@@ -157,6 +157,9 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:10px 12px
 .exp .r{font-weight:700;font-size:1.06em}.exp .r.y{color:var(--ok)}.exp .r.x{color:var(--bad)}.exp p{margin:6px 0;line-height:2.1}.exp p:has(.mfrac){line-height:2.8}
 .exp .wr{background:var(--bg2);padding:8px 14px}.exp .wr b{color:var(--bad)}
 .exp .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.vids{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:14px}.vids>span{flex-basis:100%;color:var(--mut)}.vids small{flex-basis:100%;color:var(--mut)}
+.vid{max-width:100%;white-space:normal;text-align:start;line-height:1.6;gap:7px}.vid>:first-child,.vid b{flex:none}.vid b{font-variant-numeric:tabular-nums;color:var(--hi)}.vid:hover b{color:inherit}
+.vl{list-style:none;padding:0;margin:0}.vl li{border-top:1px solid var(--line);padding:12px 0}.vl .vids{margin-top:6px}.vl li>b{display:block;text-align:start}
 .clip{display:block;width:100%;max-width:760px;margin:14px auto 0;border:1px solid var(--line);background:#fff;cursor:zoom-in;padding:6px}
 .bks{display:grid;gap:12px}.bks figure{margin:0}.bks figcaption{text-align:center;font-size:13px;color:var(--mut);margin-top:6px}
 .runh{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-block:24px 0}.runh .bar{flex:1;min-width:120px}

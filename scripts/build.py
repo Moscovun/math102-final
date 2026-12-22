@@ -56,6 +56,24 @@ for l in open('data/book_map.txt',encoding='utf8'):
             assert k in ix or '.' in k,k;mp[k]=b.split();assert all(x in bk for x in mp[k]),l
 for k,q in ix.items(): q['bk']=mp.get(k) or mp[q['s']]
 used={x for q in ix.values() for x in q['bk']};print('unused clips',sorted(set(bk)-used));bk={k:v for k,v in bk.items() if k in used}
+# videos: every minute must be a real chapter start from videos.json, every question needs at least one
+vd=json.load(open('data/videos.json',encoding='utf8'));SHORT={'tests':'Series Tests','review':'Calculus 2 Final Review','defi':'Definite Integrals','basic':'Basic Integration Rules','inv':'Integrals into Inverse Trig','log':'Rational Functions into Logarithms','csq':'Completing the Square','psr':'Power Series of Functions','ps':'Radius & Interval of Convergence','psdi':'Power Series: Differentiation & Integration','int':'Integral Test','bi':'Basic Integration','evenodd':'Even, Odd, or Neither','surf':'Surface Area of Revolution','rs':'Riemann Sums'}
+sec=lambda s:sum(int(x)*60**i for i,x in enumerate(reversed(s.split(':'))));vm={}
+for l in open('data/video_map.txt',encoding='utf8'):
+    if l[0]=='#' or not l.strip(): continue
+    a,b=l.split(': ',1)
+    for k in a.split():
+        assert k in ix and k not in vm,('video map',k);vm[k]=[]
+        for r in b.split():
+            n,_,m=r.lstrip('~').partition('@');c=[x for x in vd[n]['ch'] if x[0]==m]
+            assert bool(c)==bool(m),('no such chapter',k,r)
+            assert m or not vd[n]['ch'],('video has chapters, pick one',k,r)
+            vm[k].append([n]+([sec(m)] if m else [])+(['~'] if r[0]=='~' else []))
+assert not set(ix)-set(vm),('no video',sorted(set(ix)-set(vm)))
+for k,q in ix.items(): q['v']=vm[k]
+uv={r[0] for v in vm.values() for r in v};assert uv==set(vd),('unused videos',set(vd)-uv)
+VD={n:[v['id'],SHORT.get(n) or re.split(r' - |,| \|',re.sub('^Calculus 2 - ','',v['title']))[0].strip(' -'),v['len'],{sec(a):b for a,b in v['ch']}] for n,v in vd.items()}
+print('videos',len(vd),'questions with an exact minute',sum(any(len(r)>1 and r[1]!='~' for r in v) for v in vm.values()))
 for t in topics:
     for c,s in t['b']:
         if c=='E': assert s in ix,(t['id'],s)
@@ -95,7 +113,7 @@ for out,d,t in(('index.html',D,topics),('en.html',D_en,topics_en)):
         shell,app=english(shell),english(app)
         left=[m for m in re.findall('.{0,30}[\u0600-\u06ff]+.{0,30}',shell.replace(UI[[k for k in UI if k.startswith('href="en.html"')][0]],'')+app+js(d)+js(t))]
         assert not left,('Arabic left in English page',left[:20]);print('unused UI strings',sorted(set(UI)-hit))
-    h=shell.replace('/*CSS*/',rd('app.css')).replace('__D__',js(d)).replace('__T__',js(t)).replace('__B__',js(bk)).replace('/*JS*/',app).replace('{{NQ}}',str(len(d))).replace('{{NE}}',str(len({q['t'] for q in d})))
+    h=shell.replace('/*CSS*/',rd('app.css')).replace('__D__',js(d)).replace('__T__',js(t)).replace('__B__',js(bk)).replace('__V__',js(VD)).replace('/*JS*/',app).replace('{{NQ}}',str(len(d))).replace('{{NE}}',str(len({q['t'] for q in d})))
     open(out,'w',encoding='utf8').write(h);print(out,len(h.encode())//1024,'KB')
 if len(sys.argv)>1:json.dump([D+D_en,topics+topics_en],open(sys.argv[1],'w'),ensure_ascii=False)  # for check_tex.js
 from collections import Counter

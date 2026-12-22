@@ -11,6 +11,7 @@ for(const [n,w,h,m] of [['d',1360,900,0],['m',390,844,1]].filter(x=>!process.arg
  // flows
  await p.goto(U+'#quiz');await p.click('.modes [data-m=train]');await p.click('#qg');const ck=async()=>{await p.waitForSelector('#run .q');return p.evaluate(()=>{const id=document.querySelector('.q').dataset.q;return JSON.parse(document.getElementById('D').textContent).find(q=>q.id===id).a})};
  for(let i=0;i<10;i++){const a=await ck();await p.click(`.opt[data-opt="${i%3?a:(a+1)%5}"]`);if(!i){await p.click('[data-clip]');await p.click('[data-bk]');await p.waitForTimeout(300);await p.screenshot({path:`${out}/${EN?'en-':''}${n}-run.png`,fullPage:true})}await p.click('#nx')}
+ console.log(n,'videos',JSON.stringify(await p.evaluate(()=>{const d=document.createElement('div');let bad=[],m=0;for(const q of D){d.innerHTML=vids(q);const l=[...d.querySelectorAll('a')];if(!l.length||l.some(a=>!/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}(&t=\d+s)?$/.test(a.href)||/undefined|NaN/.test(a.textContent)))bad.push(q.id);m+=l.length}return {questions:D.length,links:m,bad}})));
  const nb=await p.evaluate(async()=>{const r=[];for(const k in BK){const i=new Image;i.src='bk/'+k+'.webp';try{await i.decode()}catch(e){r.push(k)}}return [Object.keys(BK).length,D.filter(q=>!q.bk).length,r]});console.log(n,'book clips',JSON.stringify(nb));
  console.log(n,'train',(await p.textContent('.big')).trim(),await p.evaluate(()=>S.xp+' XP'),'wrong',await p.textContent('#wrongN'));
  await p.goto(U+'#wrong');await p.click('[data-drop]');console.log('after drop',await p.textContent('#wrongN'));

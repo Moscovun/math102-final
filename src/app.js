@@ -1,5 +1,5 @@
 'use strict';
-const D=JSON.parse(document.getElementById('D').textContent),BK=JSON.parse(document.getElementById('B').textContent),T=JSON.parse(document.getElementById('T').textContent);
+const D=JSON.parse(document.getElementById('D').textContent),BK=JSON.parse(document.getElementById('B').textContent),VD=JSON.parse(document.getElementById('V').textContent),T=JSON.parse(document.getElementById('T').textContent);
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],main=$('#main');
 const byId=Object.fromEntries(D.map(q=>[q.id,q])),L='ABCDE';
 T.forEach((t,i)=>{t.i=i;t.slug=t.id.replace(' ','').toLowerCase();t.qs=D.filter(q=>q.u===i);t.rev=i>10});
@@ -40,10 +40,17 @@ function opts(){const r=document.documentElement;O.night?r.dataset.mode='night':
 $('#optNight').onclick=()=>{O.night=!O.night;opts()};$('#optBig').onclick=()=>{O.big=!O.big;opts()};
 /* the other language is its own page; progress is shared through localStorage */
 $('#lang').onclick=e=>{e.preventDefault();if(R&&!R.over&&location.hash==='#run'&&(R.mode==='blitz'||R.mode==='surv'))return toast('خلّص الجولة أول');O.lang=EN?'ar':'en';put('opt',O);location.href=e.currentTarget.getAttribute('href')+location.hash};
+/* ---------- videos: [key, start second] ---------- */
+const vtime=n=>(n>=3600?Math.floor(n/3600)+':'+String(Math.floor(n%3600/60)).padStart(2,'0'):Math.floor(n/60))+':'+String(n%60).padStart(2,'0');
+const vlink=([k,s],nm)=>{const v=VD[k],m=typeof s==='number';return `<a class="btn sm vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${v[0]}${m&&s?'&amp;t='+s+'s':''}"><span aria-hidden="true">▶</span> ${m?`<b dir="ltr">${vtime(s)}</b> `:''}<bdi lang="en">${m?(nm?'':esc(v[1])+': ')+esc(v[3][s]):nm?'':esc(v[1])+':'}</bdi>${m?'':`<span>المقطع كامل (<bdi>${v[2]}</bdi>)</span>`}</a>`};
+const vids=q=>`<div class="vids"><span>شرح الفكرة من <bdi>The Organic Chemistry Tutor</bdi></span>${q.v.map(r=>vlink(r)).join('')}${q.v.some(r=>r.includes('~'))?'<small>القناة ما عندها مقطع لنفس الفكرة. هذا يشرح خطوة وحدة من الحل.</small>':''}</div>`;
+function vcard(t){const m=new Map;for(const q of t.qs)for(const [k,s] of q.v){const e=m.get(k)||{n:0,s:new Set};e.n++;e.s.add(typeof s==='number'?s:'');m.set(k,e)}
+ const r=[...m].sort((a,b)=>b[1].n-a[1].n).map(([k,e])=>`<li><b><bdi lang="en">${esc(VD[k][1])}</bdi></b><div class="vids">${[...e.s].sort((a,b)=>a-b).map(s=>vlink([k,s],1)).join('')}</div></li>`);
+ return `<div class="card"><h2>فيديوهات الموضوع</h2><p class="note">من قناة <bdi>The Organic Chemistry Tutor</bdi>. الرقم هو الدقيقة اللي يفتح عليها المقطع.</p><ul class="vl">${r.slice(0,5).join('')}</ul>${r.length>5?`<details><summary>باقي الفيديوهات (${r.length-5})</summary><ul class="vl">${r.slice(5).join('')}</ul></details>`:''}</div>`}
 /* ---------- question card ---------- */
 function explain(q,pick,gain){const ok=pick===q.a;
  return `<div class="exp"><div class="r ${ok?'y':'x'}">${pick==null?'ما جاوبت. الجواب '+L[q.a]:ok?'صح'+(gain?' · +'+gain+' XP':''):'خطأ. الجواب الصحيح '+L[q.a]}</div><p>${tx(q.x)}</p>${q.w?`<p class="wr"><b>انتبه:</b> ${tx(q.w)}</p>`:''}${q.nk?'<p class="note">ورقة هذا الترم ما عليها علامة الجواب الصحيح. الجواب محسوب ومتحقق منه.</p>':''}
- <div class="acts"><button type="button" class="btn sm" data-clip="${q.id}">📄 السؤال من الورقة</button>${q.bk?`<button type="button" class="btn sm" data-bk="${q.bk.join(' ')}">📖 القاعدة من الكتاب</button>`:''}${q.g?`<button type="button" class="btn sm nt" data-sim="${q.g}">الأسئلة المشابهة (${D.filter(z=>z.g===q.g).length-1})</button>`:''}<a class="btn sm nt" href="#t/${T[q.u].slug}">شرح ${T[q.u].id}</a>${stat(q.id)===0?`<button type="button" class="btn sm nt" data-drop="${q.id}">✕ شيله من أخطائي</button>`:''}</div></div>`}
+ <div class="acts"><button type="button" class="btn sm" data-clip="${q.id}">📄 السؤال من الورقة</button>${q.bk?`<button type="button" class="btn sm" data-bk="${q.bk.join(' ')}">📖 القاعدة من الكتاب</button>`:''}${q.g?`<button type="button" class="btn sm nt" data-sim="${q.g}">الأسئلة المشابهة (${D.filter(z=>z.g===q.g).length-1})</button>`:''}<a class="btn sm nt" href="#t/${T[q.u].slug}">شرح ${T[q.u].id}</a>${stat(q.id)===0?`<button type="button" class="btn sm nt" data-drop="${q.id}">✕ شيله من أخطائي</button>`:''}</div>${vids(q)}</div>`}
 function qhtml(q,o={}){const p=o.pick,rv=o.reveal;
  return `<article class="q" data-q="${q.id}"><div class="meta"><span class="tag">${termName(q.t)} · س${q.n}</span><a class="tag" href="#t/${T[q.u].slug}">${q.s}</a><span class="tag lv" title="الصعوبة">${lvd(q.lv)}${LV[q.lv]}</span>${q.rep>1?`<span class="tag rep">الفكرة تكررت في ${q.rep===2?'ترمين':q.rep+' ترمات'}</span>`:''}${o.tag||''}${!rv&&!o.quiet&&stat(q.id)!==undefined?`<span class="tag">${stat(q.id)===1?'حليتها صح ✓':stat(q.id)===0?'أخطأت فيها':'حليتها قبل'}</span>`:''}<button type="button" class="star ${S.sv[q.id]?'on':''}" data-star="${q.id}" aria-pressed="${!!S.sv[q.id]}">${S.sv[q.id]?'★ محفوظ':'☆ احفظ السؤال'}</button></div>
  <div class="stem" lang="en">${stem(q)}</div><div class="opts" lang="en">${q.o.map((x,i)=>{let c='',v='';if(rv){if(i===q.a){c='ok';v='✓'}else if(i===p){c='no';v='✕'}}else if(i===p)c='sel';
@@ -152,7 +159,7 @@ topic(t){const sl=slotsOf(t.i),un=fresh(t.qs).length;let h='',ex=null,ol=[],bl=[
  main.innerHTML=`<div class="wrap">${ph(t.ar,nq(t.qs.length)+' من الفاينلات'+(sl.length?' · في آخر الفاينلات يجي عادة في '+(sl.length===1?'سؤال ':'الأسئلة ')+sl.map(s=>s.n).join(' و '):''),EN?t.id:t.id+' · '+t.en)}
  <div class="frow"><button type="button" class="btn solid" id="tt">اختبرني في الموضوع</button><button type="button" class="btn" id="tf" ${un?'':'disabled'}>حل اللي ما حليته (${un})</button><button type="button" class="btn" id="td">${S.done[t.slug]?'✓ خلصته':'أنهيت الموضوع'}</button></div>
  <div class="card"><h2>بنهاية الموضوع تقدر</h2><ul class="goals">${t.g.map(s=>`<li>${tx(s)}</li>`).join('')}</ul></div>
- <div class="card zero"><h2>شرح من الصفر</h2>${t.z.map(s=>`<p>${tx(s)}</p>`).join('')}</div>${h}
+ <div class="card zero"><h2>شرح من الصفر</h2>${t.z.map(s=>`<p>${tx(s)}</p>`).join('')}</div>${vcard(t)}${h}
  <div class="card trap"><h2>فخاخ تتكرر</h2><ul>${t.w.map(s=>`<li>${tx(s)}</li>`).join('')}</ul></div>
  <div class="card"><h2>تأكد قبل ما تنتقل</h2><div class="chk">${t.c.map((s,i)=>`<label><input type="checkbox" data-c="${t.slug+i}" ${S.chk[t.slug+i]?'checked':''}><span>${tx(s)}</span></label>`).join('')}</div></div>
  <div class="card"><h2>مصطلحات</h2><div class="tw"><table>${t.d.map(d=>`<tr><td dir="ltr" style="text-align:left"><b>${esc(d[0])}</b></td><td>${tx(d[1])}</td></tr>`).join('')}</table></div></div>
