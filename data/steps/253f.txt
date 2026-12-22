@@ -1,0 +1,124 @@
+# arabic || english || formula.   \x{..} = struck out while playing, \h{..} = highlighted. The answer line is added by the page.
+@1
+بدّل الجذر: كل اللي نحتاجه بدلالة $u$ || Replace the root: write everything in terms of $u$ || u=\sqrt x,\quad x=u^2,\quad dx=2u\,du
+عوّض. الـ$u$ فوق وتحت تختصر || Substitute. The $u$ on top cancels the one below || \int_0^\infty\frac{2\x{u}\,du}{\x{u}\,(u^2+9)}
+صارت على شكل arctan مع $a=3$ || Now it is an arctan form with $a=3$ || 2\int_0^\infty\frac{du}{u^2+\h{3}^2}=\frac23\Big[\arctan\frac u3\Big]_0^\infty
+النهاية عند $\infty$ هي $\frac\pi2$، وعند الصفر صفر || The limit at $\infty$ is $\frac\pi2$, and at zero it is zero || \frac23\Big(\h{\frac\pi2}-0\Big)
+اختصر الـ2 || Cancel the 2 || \frac{\x{2}}3\cdot\frac{\pi}{\x{2}}=\frac\pi3
+@2
+وين ينعدم المقام؟ داخل الفترة || Where is the denominator zero? Inside the interval || (x-1)^2=0\;\Rightarrow\;\h{x=1}\in[0,2]
+لازم نقسم التكامل عند $x=1$ || Split the integral at $x=1$ || \int_0^{\h{1}}\frac{dx}{(x-1)^2}+\int_{\h{1}}^2\frac{dx}{(x-1)^2}
+نحسب الجزء الأول بالنهاية || Work out the first part with a limit || \lim_{b\to1^-}\Big[\frac{-1}{x-1}\Big]_0^b=\lim_{b\to1^-}\Big(\frac{-1}{b-1}-1\Big)
+المقام يروح لصفر من جهة السالب، فالكسر ينفجر || The denominator goes to zero from the negative side, so the fraction blows up || \frac{-1}{b-1}\to\h{+\infty}
+جزء واحد متباعد يكفي || One divergent part is enough || \infty+\int_1^2\frac{dx}{(x-1)^2}\;\Rightarrow\;\text{diverges}
+@3
+المتتابعة متقاربة، فالحدين يروحون لنفس العدد $L$ || The sequence converges, so both terms go to the same number $L$ || a_n\to L,\qquad a_{n+1}\to L
+حط $L$ مكانهم في العلاقة || Put $L$ in the relation || a_{n+1}=\sqrt{6+a_n}\;\Rightarrow\;\h{L=\sqrt{6+L}}
+ربّع الطرفين || Square both sides || L^2=6+L\;\Rightarrow\;L^2-L-6=0
+حلل || Factor || (L-3)(L+2)=0
+الجذر ما يطلع سالب، فنشطب $-2$ || A square root is never negative, so strike out $-2$ || L=\h{3}\qquad\x{L=-2}
+@4
+افصلها لسلسلتين || Split it into two series || \sum_{n=1}^\infty\Big(\frac1e\Big)^n+\sum_{n=1}^\infty\Big(\frac1{e^2}\Big)^n
+الاثنين geometric وتبدأ من $n=1$: أول حد على $1-r$ || Both are geometric from $n=1$: first term over $1-r$ || \frac{r}{1-r}:\quad\frac{1/e}{1-1/e}+\frac{1/e^2}{1-1/e^2}
+اضرب الأول في $\frac ee$ والثاني في $\frac{e^2}{e^2}$ || Multiply the first by $\frac ee$ and the second by $\frac{e^2}{e^2}$ || \frac1{e-1}+\frac1{e^2-1}
+وحّد المقام: $e^2-1=(e-1)(e+1)$ || Common denominator: $e^2-1=(e-1)(e+1)$ || \frac{\h{e+1}}{(e-1)\h{(e+1)}}+\frac1{e^2-1}
+اجمع البسط || Add the numerators || \frac{(e+1)+1}{e^2-1}=\frac{e+2}{e^2-1}
+@5
+نبدأ بـ I: عوّض $u=\ln x$ || Start with I: let $u=\ln x$ || \int_2^\infty\frac{dx}{x(\ln x)^2}=\int_{\ln2}^\infty\frac{du}{u^2}
+الأس $2$ أكبر من $1$ فالتكامل عدد || The power $2$ is above $1$, so the integral is a number || \Big[-\frac1u\Big]_{\ln2}^\infty=\frac1{\ln2}\;\Rightarrow\;\h{\text{I converges}}
+II: هذي p-series، قارن $p$ بالواحد || II: a p-series, compare $p$ with one || p=\frac{2025}{2026}<1\;\Rightarrow\;\x{\text{II}}\ \text{diverges}
+III: افتح المقام، تشبه $\frac1{n^2}$ || III: expand the denominator, it behaves like $\frac1{n^2}$ || \frac1{(n+1)(n+2)}<\frac1{n^2}\;\Rightarrow\;\h{\text{III converges}}
+@6
+خذ أكبر قوة فوق وأكبر قوة تحت || Take the highest power on top and below || \frac{\h{4n^2}+7}{\h{n^{5/2}}+5n+1}
+منها نعرف مع مين نقارن || This tells us what to compare with || \frac{n^2}{n^{5/2}}=\frac1{n^{1/2}}\;\Rightarrow\;b_n=\frac1{\sqrt n}
+احسب نهاية $\frac{a_n}{b_n}$ || Find the limit of $\frac{a_n}{b_n}$ || \lim_{n\to\infty}\frac{(4n^2+7)\sqrt n}{n^{5/2}+5n+1}=\lim_{n\to\infty}\frac{4n^{5/2}+7\sqrt n}{n^{5/2}+5n+1}
+قسّم على $n^{5/2}$، والباقي يروح للصفر || Divide by $n^{5/2}$, the rest goes to zero || \lim_{n\to\infty}\frac{4+\x{\frac7{n^2}}}{1+\x{\frac5{n^{3/2}}}+\x{\frac1{n^{5/2}}}}=\h{4}
+عدد موجب، فالسلسلتين نفس المصير || A positive number, so both series behave the same || \sum\frac1{n^{1/2}},\ p=\tfrac12\le1\;\Rightarrow\;\text{diverges}
+@7
+في السلسلة المتناوبة، الخطأ أصغر من أول حد تركناه || In an alternating series the error is at most the first term left out || |R_N|\le\h{a_{N+1}}=\frac1{(N+1)!}
+نبي الخطأ أقل من $0.001$ || We want the error below $0.001$ || \frac1{(N+1)!}<\frac1{1000}\;\Rightarrow\;(N+1)!>1000
+جرّب: $6!$ ما يكفي و$7!$ يكفي || Try: $6!$ is too small, $7!$ is enough || \x{6!=720}\qquad\h{7!=5040}
+لا تنسَ تنقص واحد || Do not forget to subtract one || N+1=7\;\Rightarrow\;N=6
+@8
+أول شي بدون الإشارة: شيل $(-1)^{n+1}$ || First without the sign: drop $(-1)^{n+1}$ || \Big|\frac{\x{(-1)^{n+1}}\,n^2}{n^3+1}\Big|=\frac{n^2}{n^3+1}
+قارنها مع $\frac1n$ || Compare with $\frac1n$ || \lim_{n\to\infty}\frac{n^2}{n^3+1}\cdot n=\lim_{n\to\infty}\frac{n^3}{n^3+1}=1
+نفس مصير $\sum\frac1n$ || Same behavior as $\sum\frac1n$ || \sum|a_n|\ \text{diverges}\;\Rightarrow\;\x{\text{absolutely}}
+الحين مع الإشارة: شرط الـ AST الأول || Now with the sign: first AST condition || \lim_{n\to\infty}\frac{n^2}{n^3+1}=0\ \checkmark
+الشرط الثاني: الحدود تنزل || Second condition: the terms decrease || \Big(\frac{x^2}{x^3+1}\Big)'=\frac{x(2-x^3)}{(x^3+1)^2}<0\ \text{for } x\ge2\ \checkmark
+تتقارب بالإشارة وتتباعد بدونها || It converges with the sign and diverges without it || \h{\text{conditionally convergent}}
+@9
+I فيها factorial، فنستخدم ratio test || I has a factorial, so use the ratio test || \frac{99^{n+1}}{(n+1)!}\cdot\frac{n!}{99^n}
+فك القوة والـ factorial، واختصر || Open the power and the factorial, then cancel || \frac{99\cdot\x{99^n}}{(n+1)\,\x{n!}}\cdot\frac{\x{n!}}{\x{99^n}}
+النهاية أصغر من واحد || The limit is below one || \frac{99}{n+1}\to0<1\;\Rightarrow\;\h{\text{I converges}}
+II كلها أس $n$، فنستخدم root test || II is all to the power $n$, so use the root test || \sqrt[\x{n}]{\Big(\frac1e-e^{-n}\Big)^{\x{n}}}=\frac1e-e^{-n}
+$e^{-n}$ يروح للصفر || $e^{-n}$ goes to zero || \frac1e-\x{e^{-n}}\to\frac1e<1\;\Rightarrow\;\h{\text{II converges}}
+III: شوف الحد نفسه || III: look at the term itself || \frac n{\ln n}\to\infty\ne0\;\Rightarrow\;\x{\text{III}}\ \text{diverges}
+@10
+اكتب سلسلة $\sin x$ من الحفظ || Write the $\sin x$ series from memory || \sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots
+أضف $-x$، يروح مع أول حد || Add $-x$, it cancels the first term || -\x{x}+\x{x}-\frac{x^3}6+\frac{x^5}{120}-\cdots
+اقسم كل حد على $x^3$ || Divide each term by $x^3$ || -\frac{\x{x^3}}{6\,\x{x^3}}+\frac{x^2\cdot\x{x^3}}{120\,\x{x^3}}-\cdots
+خذ العدد اللي قدام $x^2$ || Take the number in front of $x^2$ || -\frac16+\h{\frac1{120}}\,x^2-\cdots
+@11
+Ratio test: الحد اللي بعده على الحد || Ratio test: next term over the term || \frac{|x-1|^{n+1}}{2^{n+1}\sqrt{n+1}}\cdot\frac{2^n\sqrt n}{|x-1|^n}
+افتح القوى واختصر || Open the powers and cancel || \frac{|x-1|\cdot\x{|x-1|^n}}{2\cdot\x{2^n}\sqrt{n+1}}\cdot\frac{\x{2^n}\sqrt n}{\x{|x-1|^n}}
+الجذرين نهايتهم واحد || The roots tend to one || \frac{|x-1|}2\cdot\underbrace{\sqrt{\frac n{n+1}}}_{\to1}\to\h{\frac{|x-1|}2<1}
+حل المتباينة || Solve the inequality || |x-1|<2\;\Rightarrow\;-1<x<3
+جرّب الطرف $x=3$ || Test the endpoint $x=3$ || \sum\frac{\x{2^n}}{\x{2^n}\sqrt n}=\sum\frac1{\sqrt n}\ \text{diverges}\;\Rightarrow\;\x{x=3}
+جرّب الطرف $x=-1$ || Test the endpoint $x=-1$ || \sum\frac{(-2)^n}{2^n\sqrt n}=\sum\frac{(-1)^n}{\sqrt n}\ \text{converges}\;\Rightarrow\;\h{x=-1}
+@12
+نبدأ من $\frac1{5-x}$ لأن مشتقتها هي المطلوب || Start from $\frac1{5-x}$ because its derivative is what we want || \frac{d}{dx}\Big[\frac1{5-x}\Big]=\frac1{(5-x)^2}
+المركز $2$، فأظهر $(x-2)$ || The center is $2$, so bring out $(x-2)$ || \frac1{5-x}=\frac1{3-\h{(x-2)}}
+خذ $3$ عامل مشترك عشان يصير شكل geometric || Factor out $3$ to get the geometric form || \frac13\cdot\frac1{1-\h{\frac{x-2}3}}=\sum_{n=0}^\infty\frac{(x-2)^n}{3^{n+1}}
+اشتق كل حد. حد $n=0$ ثابت فيروح || Differentiate term by term. The $n=0$ term is a constant, so it vanishes || \sum_{n=\h{1}}^\infty\frac{n(x-2)^{n-1}}{3^{n+1}}
+أزِح العداد: بدل $n$ حط $n+1$ || Shift the index: replace $n$ with $n+1$ || \sum_{n=0}^\infty\frac{(n+1)(x-2)^n}{3^{n+2}}
+@13
+سلسلة $\cos u$ من الحفظ || The $\cos u$ series from memory || \cos u=\sum_{n=0}^\infty\frac{(-1)^n\,\h{u}^{2n}}{(2n)!}
+حط $u=t^2$، والأسس تنضرب || Put $u=t^2$, the exponents multiply || \cos(t^2)=\sum_{n=0}^\infty\frac{(-1)^n\,t^{\h{4n}}}{(2n)!}
+كامل كل حد لحاله || Integrate each term || \int_0^xt^{4n}\,dt=\Big[\frac{t^{4n+1}}{4n+1}\Big]_0^x=\frac{x^{4n+1}}{4n+1}
+رجّعها داخل المجموع || Put it back in the sum || \sum_{n=0}^\infty(-1)^n\frac{\h{x^{4n+1}}}{\h{(4n+1)}(2n)!}
+@14
+خذ المقام $u$ || Let $u$ be the denominator || u=e^x+e^{-x},\qquad du=(e^x-e^{-x})\,dx
+البسط هو $du$ بالضبط || The top is exactly $du$ || \int\frac{\h{(e^x-e^{-x})\,dx}}{e^x+e^{-x}}=\int\frac{\h{du}}u=\ln|u|
+غيّر الحدود || Change the limits || x=0\to u=2,\qquad x=1\to u=e+\frac1e
+عوّض واطرح || Substitute and subtract || \ln\Big(e+\frac1e\Big)-\ln2=\ln\frac{e+\frac1e}2
+اضرب فوق وتحت في $e$ || Multiply top and bottom by $e$ || \ln\frac{e^2+1}{2e}
+@15
+مشتقة $\arctan x$ موجودة جنبها || The derivative of $\arctan x$ is right there || u=\arctan x,\qquad du=\h{\frac{dx}{1+x^2}}
+غيّر الحدود || Change the limits || x=0\to u=0,\qquad x=1\to u=\frac\pi4
+صار تكامل قوة || Now it is a power integral || \int_0^{\pi/4}\sqrt u\,du=\frac23\Big[u^{3/2}\Big]_0^{\pi/4}
+$\left(\frac\pi4\right)^{3/2}$ يعني $\frac{\pi\sqrt\pi}{4\cdot2}$ || $\left(\frac\pi4\right)^{3/2}$ is $\frac{\pi\sqrt\pi}{4\cdot2}$ || \frac23\cdot\frac{\pi\sqrt\pi}8
+اختصر $2$ مع $8$ || Cancel $2$ with $8$ || \frac{\x{2}}3\cdot\frac{\pi\sqrt\pi}{\x{8}\;4}=\frac{\pi\sqrt\pi}{12}
+@16
+حلل المقام || Factor the denominator || x^2+x^3=x^2(x+1)
+وزّعها partial fractions || Set up the partial fractions || \frac{1+x-x^2}{x^2(x+1)}=\frac Ax+\frac B{x^2}+\frac C{x+1}
+اضرب في المقام كله || Multiply by the whole denominator || 1+x-x^2=A\,x(x+1)+B(x+1)+C\,x^2
+حط $x=0$: يروح $A$ و$C$ || Put $x=0$: $A$ and $C$ vanish || 1=\x{A\cdot0}+B(1)+\x{C\cdot0}\;\Rightarrow\;\h{B=1}
+حط $x=-1$: يروح $A$ و$B$ || Put $x=-1$: $A$ and $B$ vanish || -1=\x{A\cdot0}+\x{B\cdot0}+C\;\Rightarrow\;\h{C=-1}
+قارن معامل $x^2$ || Compare the $x^2$ coefficients || -1=A+C\;\Rightarrow\;A=0
+كامل اللي بقى || Integrate what is left || \int_1^2\Big(\x{\frac0x}+\frac1{x^2}-\frac1{x+1}\Big)dx=\Big[-\frac1x-\ln(x+1)\Big]_1^2
+عوّض بالحدود || Put in the limits || \Big(-\frac12-\ln3\Big)-\Big(-1-\ln2\Big)=\frac12-\ln\frac32
+@17
+الدوران حول محور $y$ والدالة بدلالة $x$، فالأسهل shell || Rotating about the $y$-axis with a function of $x$, so shell is easiest || V=2\pi\int_a^b(\text{radius})(\text{height})\,dx
+نصف القطر $x$ والارتفاع $\frac1{x^2}$ || The radius is $x$ and the height is $\frac1{x^2}$ || V=2\pi\int_1^2\h{x}\cdot\h{\frac1{x^2}}\,dx
+اختصر $x$ || Cancel an $x$ || 2\pi\int_1^2\frac{\x{x}}{\x{x}\cdot x}\,dx=2\pi\int_1^2\frac{dx}x
+كامل وعوّض || Integrate and substitute || 2\pi\big[\ln x\big]_1^2=2\pi(\ln2-\x{\ln1})
+@18
+المشتقة تعطيك ميل المماس || The derivative gives the slope of the tangent || f'(x)=3x^2-4x+2\;\Rightarrow\;f'(1)=\h{1}
+معادلة المماس عند $(1,1)$ || The tangent line at $(1,1)$ || y-\x{1}=1(x-\x{1})\;\Rightarrow\;y=x
+اطرح المماس من الدالة || Subtract the line from the function || x^3-2x^2+2x-x=x^3-2x^2+x
+حلل عشان تطلع نقاط التقاطع || Factor to find where they meet || x(x-1)^2=0\;\Rightarrow\;\h{x=0},\ \h{x=1}
+الفرق موجب بينهم، كامل || The difference is positive between them, integrate || \int_0^1(x^3-2x^2+x)\,dx=\Big[\frac{x^4}4-\frac{2x^3}3+\frac{x^2}2\Big]_0^1
+وحّد المقامات على $12$ || Common denominator of $12$ || \frac3{12}-\frac8{12}+\frac6{12}=\frac1{12}
+@19
+الحدين فيهم $x$: عوّض بالأعلى واضرب في مشتقته، واطرح نفس الشي للأسفل. $g$ هي الدالة داخل التكامل || Both limits contain $x$: plug in the top one times its derivative, minus the same for the bottom one. $g$ is the function inside the integral || f'(x)=g(\h{\text{top}})\cdot(\text{top})'-g(\h{\text{bottom}})\cdot(\text{bottom})'
+طبّقها || Apply it || \sin\Big(\frac\pi2(x^2-1)^2\Big)\cdot2x-\sin\Big(\frac\pi2x^2\Big)\cdot1
+حط $x=2$ || Put $x=2$ || \sin\Big(\frac{9\pi}2\Big)\cdot4-\sin(2\pi)
+$\frac{9\pi}2$ هي $4\pi+\frac\pi2$، واللفات الكاملة ما تأثر || $\frac{9\pi}2$ is $4\pi+\frac\pi2$, and full turns change nothing || \sin\Big(\x{4\pi}+\frac\pi2\Big)=\h{1},\qquad\sin(2\pi)=0
+اجمع || Put it together || 1\cdot4-0=4
+@20
+تخلص من الجذر أول || Get rid of the root first || u=\sqrt x,\quad x=u^2,\quad dx=2u\,du
+غيّر الحدود وعوّض || Change the limits and substitute || \int_0^{\pi^2}\sin\sqrt x\,dx=2\int_0^{\h{\pi}}u\sin u\,du
+ضرب نوعين مختلفين: by parts || A product of two different types: by parts || w=u,\ dv=\sin u\,du\;\Rightarrow\;dw=du,\ v=-\cos u
+طبّق $wv-\int v\,dw$ || Apply $wv-\int v\,dw$ || 2\Big(\big[-u\cos u\big]_0^\pi+\int_0^\pi\cos u\,du\Big)
+كامل الجزء الثاني || Integrate the second part || 2\big[-u\cos u+\sin u\big]_0^\pi
+عوّض: $\cos\pi=-1$ و$\sin\pi=0$ || Substitute: $\cos\pi=-1$ and $\sin\pi=0$ || 2\big(-\pi(\h{-1})+\x{0}\big)=2\pi

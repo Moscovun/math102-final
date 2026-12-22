@@ -74,12 +74,23 @@ for k,q in ix.items(): q['v']=vm[k]
 uv={r[0] for v in vm.values() for r in v};assert uv==set(vd),('unused videos',set(vd)-uv)
 VD={n:[v['id'],SHORT.get(n) or re.split(r' - |,| \|',re.sub('^Calculus 2 - ','',v['title']))[0].strip(' -'),v['len'],{sec(a):b for a,b in v['ch']}] for n,v in vd.items()}
 print('videos',len(vd),'questions with an exact minute',sum(any(len(r)>1 and r[1]!='~' for r in v) for v in vm.values()))
+math=lambda x:sorted(re.sub(r'\\text\{.*?\}','',m) for m in x.split('$')[1::2])
+# worked solutions, one line per step: arabic || english || formula
+st={}
+for f in sorted(glob.glob('data/steps/*.txt')):
+    for l in open(f,encoding='utf8'):
+        l=l.rstrip('\n')
+        if l[0]=='#': continue
+        if l[0]=='@': k=f"{os.path.basename(f)[:3]}-{l[1:]}";assert k in ix and k not in st,k;st[k]=[];continue
+        p=l.split(' || ');assert len(p)==3 and math(p[0])==math(p[1]),(k,l);st[k].append(p)
+for k,v in st.items(): assert len(v)>2,k;ix[k]['st']=[[a,x] for a,_,x in v]
+print('step by step',len(st))
 for t in topics:
     for c,s in t['b']:
         if c=='E': assert s in ix,(t['id'],s)
 D=[{k:v for k,v in q.items() if v not in ('',None)} for q in qs]
 # English: same questions and formulas, translated explanations
-AR=re.compile('[\u0600-\u06ff]');math=lambda x:sorted(re.sub(r'\\text\{.*?\}','',m) for m in x.split('$')[1::2])
+AR=re.compile('[\u0600-\u06ff]')
 en={}
 for t in {q['t'] for q in qs}:
     for l in open(f'data/q_en/{t}f.txt',encoding='utf8'):
@@ -92,6 +103,7 @@ for k,q in ix.items():
     for f in 'xw':
         assert bool(q[f])==((k,f) in en),('no English',k,f)
         if q[f]:e[f]=en[k,f];assert math(q[f])==math(e[f]),('formulas differ',k,f)
+    if k in st:e['st']=[[b,x] for _,b,x in st[k]]
     D_en.append({a:b for a,b in e.items() if b not in ('',None)})
 flat=lambda t:[x for c in 'gzwc' for x in t[c]]+[x for c in 'dk' for p in t[c] for x in p]+[y for c,x in t['b'] for y in ([x] if isinstance(x,str) else x)]
 for a,b in zip(topics,topics_en,strict=True):

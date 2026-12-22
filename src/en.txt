@@ -341,3 +341,9 @@ hreflang="en" href="en.html" => hreflang="ar" href="index.html"
 فيديوهات الموضوع => Videos for this topic
 من قناة <bdi>The Organic Chemistry Tutor</bdi>. الرقم هو الدقيقة اللي يفتح عليها المقطع. => From <bdi>The Organic Chemistry Tutor</bdi>. The number is the minute the video opens at.
 باقي الفيديوهات => More videos
+الحل خطوة بخطوة => Step-by-step solution
+'الجواب '+L[q.a],'<div => 'Answer '+L[q.a],'<div
+>السابق</button><button type="button" class="btn sm" data-p="t"> => >Back</button><button type="button" class="btn sm" data-p="t">
+data-p="n">التالي => data-p="n">Next
+data-p="r">من البداية => data-p="r">Restart
+'إيقاف':'تشغيل' => 'Pause':'Play'
