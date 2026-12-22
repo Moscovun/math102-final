@@ -1,0 +1,41 @@
+@1
+> Use $\cos^2x=\frac{1+\cos2x}2$, then put $2x$ into the series of $\cos$. Don't square the series.
+@2
+> $\frac1x=\frac1{1-(-(x-1))}=\sum(-1)^n(x-1)^n$. Integrate both sides: $\ln x=\sum\frac{(-1)^n(x-1)^{n+1}}{n+1}$, and the constant is zero because $\ln1=0$.
+@3
+> $R=1$. At $x=1$: $\sum\frac{(-1)^n}n$ converges. At $x=-1$: $\sum\frac{(-1)^n(-1)^n}n=\sum\frac1n$ diverges.
+@4
+> The sum of the coefficients is $p_3(1)$, and $1$ is the center itself, and at the center $p_3(1)=f(1)=2$. You don't need a single derivative.
+@5
+> The nth root removes the exponent $n$: $\sqrt[n]{a_n}=\frac{n!}{n^2}\to\infty$ because the factorial grows faster than any power.
+@6
+> In absolute value $\sum\frac1{n\ln n}$ diverges (the integral test gives $\ln\ln x$). With the sign, $\frac1{n\ln n}$ decreases to zero, so it converges.
+@7
+> $(N+1)^4>1000$: $5^4=625$ is not enough, $6^4=1296$ is enough. So $N+1=6$ and $N=5$.
+@8
+> I and III both behave like $\frac1n$, so they diverge. II behaves like $\left(\frac25\right)^n$, so it converges.
+@9
+> I: $p=\frac53>1$ converges. II: $p=\frac15<1$ diverges. III: $\int_1^\infty xe^{-x/2}dx$ is finite, so it converges.
+@10
+> The first is $\frac3{1-1/2}=6$. The second is $\sum\left(\frac1{2n-1}-\frac1{2n+1}\right)=1$. The sum is $7$.
+@11
+> The exponential $2^n$ grows faster than any power. L'Hôpital twice: $\frac{2}{2^n(\ln2)^2}\to0$.
+@12
+> By parts, the antiderivative comes out as $xe^{-x}$ (check it by differentiating). $xe^{-x}\Big|_1^\infty=0-\frac1e=-\frac1e$.
+@13
+> The blow-up is at $x=0$, inside the interval. $\int_0^2\frac{dx}{x^3}=\lim_{a\to0^+}\left[-\frac1{2x^2}\right]_a^2=\infty$ so it diverges.
+! $\frac38$ is what you get by plugging in directly and forgetting $x=0$.
+@14
+> $\frac5{(x-1)(x+4)}=\frac1{x-1}-\frac1{x+4}$ so the integral is $\ln|x-1|-\ln|x+4|$.
+@15
+> $x=3\sin\theta$: $\int\frac{3\cos\theta\,d\theta}{9\sin^2\theta\cdot3\cos\theta}=\frac19\int\csc^2\theta\,d\theta=-\frac19\cot\theta+c$, and from the triangle $\cot\theta=\frac{\sqrt{9-x^2}}x$.
+@16
+> By parts: $u=\ln x$ and $v=-\frac1{2x^2}$: $-\frac{\ln x}{2x^2}+\frac12\int\frac{dx}{x^3}=-\frac{\ln x}{2x^2}-\frac1{4x^2}+c$.
+@17
+> Disk: $\pi\int_0^3(\sqrt x)^2dx=\pi\int_0^3x\,dx=\frac{9\pi}2$.
+@18
+> The line is on top. $\int_0^1\left[(2-x)-(x^2-1)\right]dx=3-\frac12-\frac13=\frac{13}6$.
+@19
+> $u=-\frac1t$ and $du=\frac{dt}{t^2}$ exactly: $\int2^udu=\frac{2^u}{\ln2}+c$.
+@20
+> $u=\ln x$ with limits $0\to1$: $\int_0^1u\,du=\frac12$.

@@ -1,0 +1,47 @@
+@ 9.7 | Taylor & Maclaurin Polynomials | Taylor & Maclaurin Polynomials | 9.7
+G Write the Taylor polynomial of any function at any center
+G Use it to approximate a value
+G Find a coefficient without writing everything out
+Z Some functions are hard to evaluate, like $\sqrt x$ and $e^x$. We replace them with a polynomial that looks like them near a certain point, because polynomials are easy.
+Z How do we make it look like the function? We make its value, first derivative, second derivative and so on match those of the function at the point $c$. The higher the degree, the closer the match.
+Z If $c=0$ we call it **Maclaurin**.
+V t
+H The formula
+F P_n(x)=f(c)+f'(c)(x-c)+\frac{f''(c)}{2!}(x-c)^2+\cdots+\frac{f^{(n)}(c)}{n!}(x-c)^n
+S Compute the derivatives up to the required degree.
+S Plug in $c$.
+S Divide each one by its factorial.
+E 222-18
+S $f(4)=2$, $f'(x)=\frac1{2\sqrt x}$ gives $\frac14$, $f''(x)=-\frac14x^{-3/2}$ gives $-\frac1{32}$.
+S Divide the last one by $2!$: $-\frac1{64}$.
+S $P_2=2+\frac14(x-4)-\frac1{64}(x-4)^2$.
+H Approximation questions
+P Look at the value you want, find the $x$ that produces it, and plug it into the polynomial.
+E 251-10
+S $\sec0=1$, the first derivative is $0$, and the second, $\sec x\tan^2x+\sec^3x$, gives $1$.
+S $P_2(x)=1+\frac{x^2}2$, so $P_2(1)=\frac32$.
+E 233-17
+S $e^{4x}=e$ when $x=\frac14$, so $4x=1$.
+S $1+1+\frac12+\frac16+\frac1{24}=\frac{65}{24}$.
+H The sum-of-coefficients trick
+P If the question asks for $a_3+a_2+a_1+a_0$, that is $P(1)$. Plug in $x=1$ and you are done.
+E 241-4
+S The sum $=p_3(1)$, and the center is $1$, so the value is $f(1)=2$.
+H Dividing by a power of $x$
+E 253-10
+S $-x+\sin x=-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots$
+S Divide by $x^3$: $-\frac1{3!}+\frac{x^2}{5!}-\cdots$.
+S The coefficient of $x^2$ is $\frac1{120}$.
+W Forgetting to divide by $n!$. The answer without it is always one of the choices.
+W Writing $x^2$ instead of $(x-c)^2$.
+W The second **degree** is not the same as the second **term**. $P_4$ for $\cos x$ has three terms.
+C I divide by the factorial
+C I find the right $x$ in approximation questions
+C I know that the sum of the coefficients is $P(1)$
+D Taylor polynomial || A polynomial that matches the function and its derivatives at $c$
+D Maclaurin polynomial || The same thing with $c=0$
+D Degree || The highest power, not the number of terms
+K Coefficient of $(x-c)^n$ in a Taylor polynomial || $\frac{f^{(n)}(c)}{n!}$
+K $\tan x$ up to degree three || $x+\frac{x^3}3$
+K $\sec x$ up to degree two || $1+\frac{x^2}2$
+K Sum of the coefficients of $p(x)$ || $p(1)$

@@ -1,0 +1,45 @@
+@ 9.4 | Comparison Tests | Comparison Tests | 9.4
+G Choose the series to compare with
+G Use Direct and Limit Comparison
+G Solve I, II, III questions quickly
+Z You have a series with a messy form. Instead of working it out, compare it with one whose verdict you know (a p-series or a geometric series).
+Z Smaller than a convergent one? It converges. Larger than a divergent one? It diverges. Someone who spends less than a person on a limited budget is on a limited budget too.
+Z Even easier: if the two are "the same size" as $n$ grows, they have the same verdict. That is **Limit Comparison**.
+H How to choose $b_n$
+S Keep only the largest term on top and the largest term on the bottom.
+S Simplify. What you get is $b_n$.
+S Judge $b_n$ as a p-series or a geometric series.
+E 253-6
+S The top is $4n^2$ and the bottom is $n^{5/2}$, so the ratio is $\frac4{n^{1/2}}$.
+S $\sum\frac1{\sqrt n}$ has $p=\frac12$, so it diverges.
+S So the series diverges by limit comparison with $\sum\frac1{\sqrt n}$.
+H Limit Comparison Test
+F \lim_{n\to\infty}\frac{a_n}{b_n}=L,\ \ 0<L<\infty\ \Longrightarrow\ \text{same verdict}
+H Direct Comparison Test
+F 0\le a_n\le b_n:\quad \sum b_n\text{ conv.}\Rightarrow\sum a_n\text{ conv.}\qquad \sum a_n\text{ div.}\Rightarrow\sum b_n\text{ div.}
+P Especially useful with $\sin^2n$, $\cos n$ and $\arctan n$, because they are bounded.
+E 243-6
+S I: $\frac{\sin^2n}{n^3}\le\frac1{n^3}$, converges.
+S II: like $\left(\frac65\right)^n$, with ratio greater than $1$, diverges.
+S III: $\frac n{n+1}\cdot\frac1{2^{n-1}}\le\frac1{2^{n-1}}$, converges. The answer is I and III only.
+H Lookalikes to memorize
+T Term || Behaves like || Verdict
+T $\sin\frac1n$ || $\frac1n$ || diverges
+T $\frac{2^n+1}{5^n+1}$ || $\left(\frac25\right)^n$ || converges
+T $\frac1{n\sqrt{n^2+1}}$ || $\frac1{n^2}$ || converges
+T $\frac{2+\cos n}{\sqrt n}$ || larger than $\frac1{\sqrt n}$ || diverges
+T $\frac{n^k-1}{n^k+1}$ || $1$ || diverges (nth-term)
+T $\frac1{1+2+\cdots+n}$ || $\frac2{n^2}$ || converges
+P $\sin\frac1n$ appeared in three finals. It behaves exactly like $\frac1n$ because $\lim\frac{\sin(1/n)}{1/n}=1$.
+W Comparing in the wrong direction: smaller than a **divergent** series tells you nothing, and larger than a **convergent** series tells you nothing.
+W Saying $\sum\sin\frac1n$ converges because its terms go to zero.
+W In I, II, III questions, read what is asked: **convergent** or **divergent**? It changes from one exam to the next.
+C I keep only the largest term on top and bottom
+C I know that $\sin\frac1n\sim\frac1n$
+C I check whether the question asks for convergent or divergent
+D Direct Comparison || Term-by-term comparison: smaller than a convergent series or larger than a divergent one
+D Limit Comparison || If the limit of the ratio is a positive number, the verdict is the same
+K $\sum\sin\frac1n$ || Diverges, like $\sum\frac1n$
+K $\sum\frac{\sin^2n}{n^3}$ || Converges, smaller than $\frac1{n^3}$
+K How do you choose $b_n$? || The largest term on top over the largest term on the bottom
+K What must $L$ be in the LCT? || A finite number greater than zero

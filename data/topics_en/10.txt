@@ -1,0 +1,50 @@
+@ 9.9 | Functions as Power Series | Functions as Power Series | 9.9
+G Turn any fraction into the form $\frac1{1-u}$
+G Differentiate or integrate to reach $\ln$ and $\arctan$
+G Change the center
+Z This whole topic is one game: $\frac1{1-x}=1+x+x^2+\cdots$, which is the geometric series read backwards.
+Z Whatever fraction they give you, turn it into the form $\frac a{1-u}$, then replace $u$ in the series.
+Z If the function is $\ln$ or $\arctan$, it is the integral of a fraction. If it has a square in the denominator, like $\frac1{(1-x)^2}$, it is the derivative of a fraction.
+H The basics
+F \frac1{1-u}=\sum_{n=0}^{\infty}u^n,\qquad\frac1{1+u}=\sum_{n=0}^{\infty}(-1)^nu^n,\ \ |u|<1
+H An ordinary fraction
+E 222-24
+S Make the denominator start with $1$: $\frac4{2+x^2}=\frac2{1+x^2/2}$.
+S $u=\frac{x^2}2$: $2\sum(-1)^n\frac{x^{2n}}{2^n}=\sum(-1)^n\frac{x^{2n}}{2^{n-1}}$.
+H Partial fractions
+E 252-12
+S Split: $\frac{3x-1}{x^2-1}=\frac1{x-1}+\frac2{x+1}$.
+S $\frac1{x-1}=-\sum x^n$ and $\frac2{x+1}=2\sum(-1)^nx^n$.
+S Add them: $\sum[2(-1)^n-1]x^n$.
+H Derivative: a square in the denominator
+F \frac1{(1-x)^2}=\sum_{n=1}^{\infty}nx^{n-1}=\sum_{n=0}^{\infty}(n+1)x^n
+E 253-12
+S The center is $2$: write $5-x=3-(x-2)$.
+S $\frac1{5-x}=\frac13\cdot\frac1{1-\frac{x-2}3}=\sum\frac{(x-2)^n}{3^{n+1}}$.
+S Differentiate: $\frac1{(5-x)^2}=\sum_{n\ge1}\frac{n(x-2)^{n-1}}{3^{n+1}}=\sum_{n\ge0}\frac{n+1}{3^{n+2}}(x-2)^n$.
+H Integral: ln and arctan
+F \ln(1+x)=\sum_{n=0}^{\infty}\frac{(-1)^nx^{n+1}}{n+1},\qquad\arctan x=\sum_{n=0}^{\infty}\frac{(-1)^nx^{2n+1}}{2n+1}
+E 251-12
+S Put $x^2$ in place of $x$ in $\ln(1+x)$.
+S $\sum\frac{(-1)^nx^{2n+2}}{n+1}$, with interval $[-1,1]$.
+E 243-12
+S Put $2x$ into $\arctan$: $\sum\frac{(-1)^n(2x)^{2n+1}}{2n+1}$.
+S $(2x)^{2n+1}=2\cdot4^nx^{2n+1}$, so pull the $2$ out.
+H Sums of numbers
+F \sum_{n=1}^{\infty}nx^n=\frac x{(1-x)^2}
+E 223-14
+S $x=\frac9{10}$: $\frac{0.9}{(0.1)^2}=90$.
+S Multiply by $\frac1{10}$: $9$.
+W Not making the denominator start with $1$ before substituting.
+W Forgetting the factor you pulled out, so the exponent comes out as $n$ instead of $n+1$.
+W $\frac1{x-1}=-\frac1{1-x}$, watch the minus sign.
+C I can turn any fraction into $\frac a{1-u}$
+C I change the center by writing $x=(x-c)+c$
+C I know the series of $\ln(1+x)$ and $\arctan x$
+D Geometric power series || Writing a fraction in the form $\frac a{1-u}$
+D Term-by-term || Differentiating or integrating each term on its own
+K $\frac1{1-x}$ || $\sum_{n=0}^\infty x^n$, $|x|<1$
+K $\frac1{(1-x)^2}$ || $\sum_{n=0}^\infty(n+1)x^n$
+K $\ln(1+x)$ || $\sum_{n=0}^\infty\frac{(-1)^nx^{n+1}}{n+1}$, $(-1,1]$
+K $\arctan x$ || $\sum_{n=0}^\infty\frac{(-1)^nx^{2n+1}}{2n+1}$, $[-1,1]$
+K $\sum_{n=1}^\infty nx^n$ || $\frac x{(1-x)^2}$

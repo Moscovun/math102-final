@@ -1,0 +1,53 @@
+@ 9.10 | Taylor & Maclaurin Series | Taylor & Maclaurin Series | 9.10
+G Know the six series by heart
+G Find the coefficient of any power
+G Integrate functions that have no elementary antiderivative
+G Recognize the sum of a numerical series
+Z This continues 9.7: instead of stopping at some degree we go on forever, so the series **equals** the function rather than just approximating it.
+Z You don't need to differentiate every time. Memorize a few basic series; the rest is substitution and multiplication.
+Z The big payoff: $\int e^{-x^3}dx$ has no ordinary antiderivative, but with a series we integrate it term by term.
+H The series you must memorize
+F e^x=\sum_{n=0}^{\infty}\frac{x^n}{n!}=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots
+F \sin x=\sum_{n=0}^{\infty}\frac{(-1)^nx^{2n+1}}{(2n+1)!}=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots
+F \cos x=\sum_{n=0}^{\infty}\frac{(-1)^nx^{2n}}{(2n)!}=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\cdots
+F \sinh x=\sum_{n=0}^{\infty}\frac{x^{2n+1}}{(2n+1)!},\qquad\cosh x=\sum_{n=0}^{\infty}\frac{x^{2n}}{(2n)!}
+P $\sin$ is odd so its powers are odd, and $\cos$ is even so its powers are even. $\sinh$ and $\cosh$ are the same without the alternating sign.
+V t
+H The coefficient of a given power
+E 251-13
+S $\sin(x^2)=x^2-\frac{x^6}{3!}+\frac{x^{10}}{5!}-\cdots$
+S Multiply by $x$: $x^3-\frac{x^7}{3!}+\frac{x^{11}}{5!}$. The coefficient is $\frac1{5!}$.
+E 243-13
+S $2\sin x^3=2\left(x^3-\frac{x^9}{3!}+\cdots\right)$.
+S The coefficient of $x^9$: $-\frac26=-\frac13$.
+H Integrating with a series
+E 253-13
+S $\cos(t^2)=\sum\frac{(-1)^nt^{4n}}{(2n)!}$.
+S Integrate: $\sum\frac{(-1)^nx^{4n+1}}{(4n+1)(2n)!}$.
+E 222-27
+S $e^{-2x^3}=\sum\frac{(-1)^n2^nx^{3n}}{n!}$, then multiply by $x$.
+S Integrate from $0$ to $2$: $\frac{2^n\cdot2^{3n+2}}{(3n+2)n!}=\frac{2^{4n+2}}{(3n+2)n!}$.
+H Squares of sin and cos
+F \cos^2x=\frac{1+\cos2x}2,\qquad\sin^2x=\frac{1-\cos2x}2
+P Don't square the series. Use the identity and put $2x$ into $\cos$.
+H A sum of numbers? Look for the function
+P If you see $(2n+1)!$ in the denominator, think of $\sin$; $(2n)!$ means $\cos$; and $n!$ means $e^x$.
+E 222-28
+S $\sin1=\sum_{n=0}^\infty\frac{(-1)^n}{(2n+1)!}$.
+S The sum starts at $2$, so subtract the first two terms: $\sin1-1+\frac16=\sin1-\frac56$.
+S Multiply by $-6$: $5-6\sin1$.
+W $(x^2)^{2n+1}=x^{4n+2}$, not $x^{2n+3}$. Exponents multiply.
+W In $e^{-2x^3}$ don't forget $2^n$.
+W In $f(x)=x\sin(x^2)$, notice that the coefficient of $x^{11}$ comes from $x^{10}$ inside $\sin$.
+C I can write all six series from memory
+C I can substitute $x^2$ or $-x^3$ and get the powers right
+C I use the half-angle identity with $\sin^2$ and $\cos^2$
+D Taylor series || $\sum\frac{f^{(n)}(c)}{n!}(x-c)^n$
+D Maclaurin series || Taylor with $c=0$
+D sinh, cosh || $\frac{e^x-e^{-x}}2$ and $\frac{e^x+e^{-x}}2$
+K $e^x$ || $\sum\frac{x^n}{n!}$
+K $\sin x$ || $\sum\frac{(-1)^nx^{2n+1}}{(2n+1)!}$
+K $\cos x$ || $\sum\frac{(-1)^nx^{2n}}{(2n)!}$
+K $\sinh x$ || $\sum\frac{x^{2n+1}}{(2n+1)!}$
+K $\cosh x$ || $\sum\frac{x^{2n}}{(2n)!}$
+K $\cos^2x$ || $\frac12\left(1+\cos2x\right)$, then substitute into the series

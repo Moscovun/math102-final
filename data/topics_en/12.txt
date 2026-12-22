@@ -1,0 +1,56 @@
+@ Ch 5 | Integration & FTC | Integration & FTC | 5.
+G Apply both parts of the Fundamental Theorem
+G Choose the right substitution
+G Recognize the $\ln$, $\arctan$ and $\arcsin$ forms
+Z Chapter 5 gets one or two questions on a recent final, but its tools (especially substitution) are used in everything that follows.
+Z The idea: integration undoes differentiation. If you find a function $F$ whose derivative is $f$, the area from $a$ to $b$ is $F(b)-F(a)$.
+H The Fundamental Theorem (second part)
+F \frac d{dx}\int_{g(x)}^{h(x)}f(t)\,dt=f(h(x))\,h'(x)-f(g(x))\,g'(x)
+E 253-19
+S The upper limit is $x^2-1$ with derivative $2x$. The lower limit is $x$ with derivative $1$.
+S $f'(x)=2x\sin\left(\frac\pi2(x^2-1)^2\right)-\sin\left(\frac\pi2x^2\right)$.
+S At $2$: $4\sin\frac{9\pi}2-\sin2\pi=4$.
+H Absolute value
+S Find where the expression inside the absolute value is zero.
+S Split the integral there and flip the sign of the negative part.
+E 233-3
+S The zero is at $x=\frac52$.
+S Two triangles: $\frac{49}4+\frac{49}4=\frac{49}2$.
+H Substitution
+P Look for a function **whose derivative is present** outside. If the integral is definite, change the limits along with $u$ and don't go back to $x$.
+E 253-15
+S $u=\arctan x$ and $du=\frac{dx}{1+x^2}$, with limits $0\to\frac\pi4$.
+S $\int_0^{\pi/4}\sqrt u\,du=\frac23\left(\frac\pi4\right)^{3/2}=\frac{\pi\sqrt\pi}{12}$.
+H The numerator is the derivative of the denominator
+F \int\frac{f'(x)}{f(x)}dx=\ln|f(x)|+C
+E 253-14
+S The numerator is exactly the derivative of the denominator.
+S $\left[\ln(e^x+e^{-x})\right]_0^1=\ln(e+e^{-1})-\ln2=\ln\frac{e^2+1}{2e}$.
+H Inverse trig forms
+F \int\frac{du}{\sqrt{a^2-u^2}}=\arcsin\frac ua+C,\qquad\int\frac{du}{a^2+u^2}=\frac1a\arctan\frac ua+C
+P If the denominator is $\sqrt{4x-x^2}$, complete the square first: $4x-x^2=4-(x-2)^2$.
+E 243-19
+S Multiply top and bottom by $e^{2x}$: $\int\frac{e^{2x}}{e^{4x}+1}dx$.
+S $u=e^{2x}$: $\frac12\arctan(e^{2x})+C$.
+H Riemann sums
+F \lim_{n\to\infty}\sum_{i=1}^nf(c_i)\,\Delta x=\int_a^bf(x)\,dx
+P Turn it into an integral: $c_i$ becomes $x$, and $\Delta x$ becomes $dx$.
+H Distance and average value
+F \text{distance}=\int_a^b|v(t)|\,dt,\qquad f_{\text{avg}}=\frac1{b-a}\int_a^bf(x)\,dx
+W Variable in the lower limit? It gets a minus sign.
+W Forgetting to multiply by the derivative of the limit.
+W Total distance is not displacement. You need the absolute value.
+W Switching to $u$ and forgetting to change the limits.
+C I can differentiate an integral with variable limits
+C I change the limits when I substitute
+C I can complete the square
+D FTC || $\int_a^bf=F(b)-F(a)$, and differentiating the integral gives the function back
+D Substitution || The $u$ substitution, the chain rule in reverse
+D Average value || The integral divided by the length of the interval
+D Riemann sum || Approximating area with rectangles
+K $\frac d{dx}\int_a^{h(x)}f(t)dt$ || $f(h(x))\,h'(x)$
+K $\int\frac{du}{a^2+u^2}$ || $\frac1a\arctan\frac ua+C$
+K $\int\frac{du}{\sqrt{a^2-u^2}}$ || $\arcsin\frac ua+C$
+K $\int a^u\,du$ || $\frac{a^u}{\ln a}+C$
+K Average value of a function on $[a,b]$ || $\frac1{b-a}\int_a^bf$
+K $\int\tanh x\,dx$ || $\ln(\cosh x)+C$

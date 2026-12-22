@@ -1,0 +1,48 @@
+@ 9.5 | Alternating Series | Alternating Series | 9.5
+G Tell absolute from conditional convergence
+G Find the least number of terms for a given error
+Z An alternating series switches sign: $+-+-$. Each term takes back a little of the one before, so the sum swings back and forth and settles more easily than a series with all positive terms.
+Z For example, $\sum\frac1n$ diverges, but $\sum\frac{(-1)^n}n$ converges. The alternation saved it.
+Z This topic has **two fixed questions** on every recent final: one about the number of terms (remainder) and one about the verdict (usually conditionally).
+H Alternating Series Test
+P If $a_n>0$ and you have $\sum(-1)^na_n$, it converges if:
+S $a_n$ is decreasing.
+S $\lim a_n=0$.
+H Question one: the least number of terms
+F |R_N|=|S-S_N|\le a_{N+1}
+P The error is smaller than **the first term you left out**. So solve $a_{N+1}<$ the required error, and find $N$.
+E 253-7
+S We need $\frac1{(N+1)!}<0.001$, that is $(N+1)!>1000$.
+S $6!=720$ is not enough, $7!=5040$ is enough. So $N+1=7$ and $N=6$.
+E 252-7
+S $\frac1{(N+1)^2}<0.02$, that is $(N+1)^2>50$.
+S $N+1=8$, so $N=7$.
+V a
+H Question two: absolutely or conditionally
+S Take absolute values (drop $(-1)^n$) and judge $\sum|a_n|$.
+S If it converges: **converges absolutely**. Done.
+S If it diverges: try the AST on the original. It works? **Converges conditionally**.
+S If the terms do not go to zero: **diverges**.
+E 253-8
+S In absolute value: $\frac{n^2}{n^3+1}$ behaves like $\frac1n$, diverges.
+S The original: the terms decrease to zero, so it converges by the AST.
+S The answer is converges conditionally.
+H Disguises
+P $\cos n\pi=(-1)^n$ and $\sin\frac{(2n-1)\pi}2=(-1)^{n+1}$. Replace them as soon as you see them.
+E 243-8
+S $\cos n\pi=(-1)^n$, so the series is $\sum\frac{(-1)^n}{n+1}$.
+S In absolute value it is like the harmonic series and diverges; the original converges by the AST, so it **converges conditionally**.
+W Giving $N+1$ instead of $N$. If you get $(N+1)=8$, the answer is $7$.
+W Saying converges conditionally without checking that the absolute series diverges. $\sum\frac{(-1)^{n+1}}{n^{4/3}}$ converges **absolutely** because $\frac43>1$.
+W The choice "diverges by the Alternating Series Test" is always wrong. The AST never proves divergence.
+C I turn $\cos n\pi$ into $(-1)^n$
+C I check the absolute series first
+C I subtract $1$ at the end to get $N$
+D Absolutely convergent || $\sum|a_n|$ converges, so the original definitely converges
+D Conditionally convergent || The original converges but the absolute series diverges
+D Alternating Series Test || The terms decrease to zero, so the alternating series converges
+D Remainder || The difference between the true sum and the sum of the first $N$ terms
+K Error of an alternating series after $N$ terms || At most $a_{N+1}$, the first term left out
+K $\cos n\pi$ || $(-1)^n$
+K When is $\sum\frac{(-1)^n}{n^p}$ conditionally convergent? || $0<p\le1$. If $p>1$, it is absolutely convergent
+K Does the AST prove divergence? || No, never

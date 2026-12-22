@@ -1,0 +1,47 @@
+@ 8.8 | Improper Integrals | Improper Integrals | 8.8
+G Recognize an improper integral from its form, even when the blow-up is hidden inside the interval
+G Turn it into a limit and evaluate it
+G Decide with the p-test, without computing
+Z An ordinary integral measures the area under a curve over a **finite** interval for a **bounded** function. If either condition breaks, the integral is **improper**.
+Z There is only one question: the area stretches to infinity, but does it add up to a number? If it does, we say it **converges**. If it gives $\infty$ or has no limit, we say it **diverges**.
+Z An example: $\int_1^\infty\frac1{x^2}dx=1$ is an infinitely long area that still adds up to $1$. Meanwhile $\int_1^\infty\frac1x\,dx=\infty$, even though the two curves look alike.
+H Type 1: an infinite limit
+F \int_a^\infty f(x)\,dx=\lim_{b\to\infty}\int_a^b f(x)\,dx
+P If both limits are infinite, split at any number (usually $0$). **Both parts must converge** for the whole integral to converge.
+E 253-1
+S Take $u=\sqrt x$, so $x=u^2$ and $dx=2u\,du$.
+S It becomes $\int_0^\infty\frac{2u\,du}{u(u^2+9)}=2\int_0^\infty\frac{du}{u^2+9}$.
+S $=\frac23\left[\arctan\frac u3\right]_0^\infty=\frac23\cdot\frac\pi2=\frac\pi3$.
+H Type 2: the function blows up inside the interval
+P Before you integrate anything, check the denominator: where is it zero? If the zero is inside the interval or at an endpoint, the integral is improper and you must split there.
+E 253-2
+S The denominator is zero at $x=1$, which is **inside** $[0,2]$.
+S Split: $\int_0^1+\int_1^2$. The first part is $\lim_{b\to1^-}\left[\frac{-1}{x-1}\right]_0^b=\infty$.
+S One part diverges, so the whole integral **diverges**. You don't need to do the second part.
+E 252-2
+S At $x=6$ the denominator is zero, but the antiderivative $\arcsin\frac x6$ does not blow up.
+S $\left[\arcsin\frac x6\right]_3^6=\frac\pi2-\frac\pi6=\frac\pi3$. Improper, and it still converges.
+H The p-test shortcut
+T Integral || Converges if || Diverges if
+T $\int_1^\infty\frac{dx}{x^p}$ || $p>1$ || $p\le1$
+T $\int_0^1\frac{dx}{x^p}$ || $p<1$ || $p\ge1$
+T $\int_2^\infty\frac{dx}{x(\ln x)^p}$ || $p>1$ || $p\le1$
+T $\int_0^\infty e^{-ax}dx$ || $a>0$ || $a\le0$
+P Notice that the rule flips at zero. $\frac1{\sqrt x}$ converges near zero and diverges at $\infty$.
+V p
+H Limits you always need
+F \lim_{x\to\infty}xe^{-x}=0,\qquad \lim_{x\to\infty}\frac{\ln x}x=0,\qquad \lim_{x\to\infty}\arctan x=\frac\pi2
+W Plugging straight into $\int_0^2\frac{dx}{(x-1)^2}$ and getting $-2$. The function is positive, so a negative answer is impossible, and $-2$ is usually one of the choices.
+W Saying "every improper integral diverges". No: $\int_0^2\frac{dx}{\sqrt[3]{x-1}}=0$ converges because the exponent $\frac13<1$.
+W Cancelling $\infty-\infty$ and calling it zero, as in $\int_{-1}^2\frac{dx}{x^3}$. Treat each part on its own; one divergent part is enough.
+C I checked the denominator on the interval before integrating
+C I know the p-test at $\infty$ and at $0$
+C I can do $\int\frac{dx}{x(\ln x)^p}$ by substitution
+C I can tell $\arctan$ from $\arcsin$ in the answer
+D Improper integral || An integral with an infinite limit, or a function that blows up inside the interval
+D Converges || The limit exists and is a finite number
+D Diverges || The limit is $\pm\infty$ or does not exist
+D Infinite discontinuity || A point where the function goes to $\pm\infty$
+K When does $\int_1^\infty\frac{dx}{x^p}$ converge? || $p>1$, and its value is $\frac1{p-1}$
+K When does $\int_0^1\frac{dx}{x^p}$ converge? || $p<1$, and its value is $\frac1{1-p}$
+K $\int_{-\infty}^\infty$: what does it take to converge? || Both parts, $\int_{-\infty}^0$ and $\int_0^\infty$, must converge on their own

@@ -1,0 +1,57 @@
+@1
+> $u=e^x$: $\arctan(e^x)\Big|_{-\infty}^\infty=\frac\pi2-\arctan0=\frac\pi2$. The function is positive, so the answer must be positive.
+@2
+> The blow-up is at $x=1$, inside the interval, and the exponent is $2\ge1$, so it diverges. $-2$ is the trap for plugging in directly.
+@3
+> $\ln\left(1+\frac1n\right)\approx\frac1n$ when $n$ is large, so the term is $\approx\frac{\sqrt n}n=\frac1{\sqrt n}\to0$.
+! If it were $n\ln(1+\frac1n)$, the answer would be $1$. Here it is $\sqrt n$.
+@4
+> $\frac1{1-0.3}=\frac1{0.7}=\frac{10}7$.
+@5
+> $\frac1{(N+1)^3}<0.001\Rightarrow N+1>10$, so $N+1=11$ and $N=10$.
+@6
+> $\frac{\sqrt[n]n}3$ and $\sqrt[n]n\to1$. Memorize this: the nth root of any power of $n$ goes to $1$.
+@7
+> $F'(x)=\sqrt{\sin x}\cdot\cos x$. At $\frac\pi6$: $\frac1{\sqrt2}\cdot\frac{\sqrt3}2=\frac{\sqrt6}4$.
+@8
+> $u=-\frac{x^2}4$: $\int xe^{-x^2/4}dx=-2e^{-x^2/4}$. From $0$ to $\sqrt6$: $-2e^{-3/2}+2$.
+@9
+> $u=\cosh(x-1)$ and $du=\sinh(x-1)dx$: $\int u^2du=\frac{u^3}3$.
+@10
+> There is an $x$ outside the root, so an ordinary substitution is enough: $u=4+x^2$ and $x\,dx=\frac{du}2$: $\frac14\int\sqrt u\,du=\frac16u^{3/2}$.
+@11
+> Put everything over one denominator and compare coefficients. $x^3$: $2-2+C=2$, so $C=2$. $x^2$: $-2+D-C=0$, so $D=4$. The sum is $6$.
+@12
+> $L=\sqrt{2+L}\Rightarrow L^2-L-2=0\Rightarrow(L-2)(L+1)=0$, and the positive root is $L=2$.
+@13
+> $(3k-1)(3k+2)$: the term $=\frac13\left(\frac1{3k-1}-\frac1{3k+2}\right)$, it telescopes and only the first piece survives: $\frac13\cdot\frac12=\frac16$.
+@14
+> $u=1+x^2$: $\frac12\int\frac{du}{u^p}$ converges if $p>1$. At $p=1$ you get $\ln$ and it diverges.
+@15
+> $\frac2x=2\sum(-1)^n(x-1)^n=2-2(x-1)+2(x-1)^2-2(x-1)^3+\cdots$, so $-2+2-2=-2$.
+@16
+> The function is increasing, so the upper sum uses the right endpoint $\frac{2i}n$: $\sum\frac{4i^2}{n^2}\cdot\frac2n=\frac8{n^3}\cdot\frac{n(n+1)(2n+1)}6=\frac83+\frac4n+\frac4{3n^2}$. The upper sum is larger than $\frac83$, so the sign is $+$.
+@17
+> $u=\sqrt{2x}$ so $u^2=2x$ and $dx=u\,du$: $\int\frac u{1+u}du=\int\left(1-\frac1{1+u}\right)du=u-\ln(1+u)$.
+@18
+> Complete the square: $4x-x^2=4-(x-2)^2$. It becomes $2\int\frac{dx}{\sqrt{2^2-(x-2)^2}}=2\arcsin\frac{x-2}2$.
+@19
+> $y'=-\tan x$ and $\sqrt{1+\tan^2x}=\sec x$. $L=\ln|\sec x+\tan x|\Big|_0^{\pi/3}=\ln(2+\sqrt3)$.
+@20
+> I: converges, and its sum is $e$. II: behaves like $\frac1n$, diverges. III: the term goes to $\frac12\neq0$, diverges.
+@21
+> I: $\frac n{\ln(n+1)}\to\infty$, diverges. II: the terms are $1,-1,1,\dots$ and do not go to zero. III: $\frac{(-1)^n}n$ converges by the AST.
+@22
+> I: in absolute value $p=\frac43>1$, so absolutely. II: in absolute value $p=\frac12$ diverges, and with the sign it converges, so conditionally.
+@23
+> $|x-4|<9$, so $-5<x<13$. At $13$ it is alternating and converges, and at $-5$ it becomes $-\sum\frac1n$, which diverges.
+@24
+> $\arctan(x^2)=\sum\frac{(-1)^nx^{4n+2}}{2n+1}$. Integrate: $\frac{x^{4n+3}}{4n+3}$ and substitute $x=\frac12$.
+@25
+> $\frac1{(1-x)^2}=\sum(n+1)x^n$. Multiply by $(1+x)$: the coefficient of $x^n$ becomes $(n+1)+n=2n+1$.
+@26
+> Shell with radius $4-x$: $2\pi\int_0^2(4-x)(2x-x^2)dx=2\pi\int_0^2(8x-6x^2+x^3)dx=2\pi(16-16+4)=8\pi$.
+@27
+> $u=xe^{2x}$ and $du=e^{2x}(2x+1)dx$, and $v=-\frac1{2(2x+1)}$. It becomes $-\frac{xe^{2x}}{2(2x+1)}+\frac12\int e^{2x}dx=\frac{e^{2x}}{4(2x+1)}+c$.
+@28
+> Multiply top and bottom by $e^{x^2}$: $\int\frac{xe^{x^2}}{e^{x^2}+1}dx=\frac12\ln(1+e^{x^2})\Big|_0^2=\frac12\ln\frac{1+e^4}2$.

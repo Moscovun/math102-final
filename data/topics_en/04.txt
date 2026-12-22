@@ -1,0 +1,44 @@
+@ 9.3 | Integral Test & p-Series | Integral Test & p-Series | 9.3
+G Judge a p-series at a glance
+G Know the three conditions of the Integral Test
+G Decide $\sum\frac1{n(\ln n)^p}$
+Z Picture each term of the series as a rectangle of width $1$ and height $a_n$. The total of the rectangles is close to the area under the curve $f(x)$. So if the area is finite, the sum is finite, and vice versa.
+Z That is the whole idea of the **Integral Test**: the series and the integral converge together or diverge together.
+Z The most important result: $\sum\frac1{n^p}$ converges **only** if $p>1$.
+H p-series
+F \sum_{n=1}^{\infty}\frac1{n^p}\ \text{ converges}\iff p>1
+P The exponent must be **strictly greater** than $1$. So $1.001$ converges and $\frac{2025}{2026}$ diverges.
+V p
+E 253-5
+S The first: $\int\frac{dx}{x(\ln x)^2}$ with $u=\ln x$ becomes $\int\frac{du}{u^2}$, and the exponent $2>1$, so it converges.
+S The second: a p-series with exponent less than $1$, so it diverges.
+S The third: like $\frac1{n^2}$ (it also telescopes), so it converges. The answer is I and III only.
+H Conditions of the Integral Test
+S $f$ is **positive**.
+S $f$ is **continuous**.
+S $f$ is **decreasing** (at least from some point on).
+P If they hold, evaluate $\int_1^\infty f(x)dx$; its verdict is the verdict of the series.
+E 221-20
+S By parts: $\int\frac{\ln x}{x^2}dx=-\frac{\ln x}x-\frac1x$.
+S From $1$ to $\infty$ it equals $1$, so the series converges.
+S Careful: $1$ is the value of the integral, not the sum of the series.
+H Forms you should judge instantly
+T Series || Verdict || Why
+T $\sum\frac1{n(\ln n)^p}$ || converges if $p>1$ || $u=\ln x$
+T $\sum\frac1{n\sqrt{\ln n}}$ || diverges || exponent $\frac12$
+T $\sum ne^{-n/2}$ || converges || the exponential wins
+T $\sum\frac{\arctan n}{n^2+1}$ || converges || $u=\arctan x$ gives $\frac{3\pi^2}{32}$
+T $\sum\frac n{(1+n^2)^p}$ || converges if $p>1$ || $u=1+x^2$
+T $\sum\frac{n^2}{n^3+1}$ || diverges || like $\frac1n$
+W $p=1$ diverges. Writing $p\ge1$ costs you the question.
+W The value of the integral is **not** the sum of the series.
+W Mixing up a p-series with a geometric one. In $\frac1{n^3}$ the variable is under the exponent; in $\frac1{3^n}$ the variable is in the exponent.
+C I can find $p$ even when it is hidden in a root: $\frac1{\sqrt{n^3}}$ has $p=\frac32$
+C I know the conditions: positive, continuous, decreasing
+C I remember the verdict for $\frac1{n(\ln n)^p}$
+D p-series || $\sum\frac1{n^p}$, converges if $p>1$
+D Harmonic series || $\sum\frac1n$, which diverges
+D Integral Test || A series and the integral of its function have the same verdict
+K $\sum\frac1{n^p}$ || Converges if $p>1$, otherwise diverges
+K $\sum\frac1{n(\ln n)^p}$ || Converges if $p>1$
+K Conditions of the Integral Test || Positive, continuous, decreasing

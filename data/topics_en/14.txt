@@ -1,0 +1,67 @@
+@ Ch 8 | Integration Techniques | Integration Techniques | 8.[2-7]
+G Recognize the method from the form of the integral
+G Do by parts and partial fractions quickly
+G Choose the right trig substitution
+Z Here a direct substitution does not work, and you have a toolbox. The hard part is not the computation; the hard part is **choosing the tool**.
+Z On a recent final: one trig substitution question (or 8.3), one partial fractions question and one by parts question. All three are nearly guaranteed.
+H Which method?
+T You see || Use
+T A product of two types: $x\,e^x$, $x\sec^2x$, $\ln x$ || By parts
+T $\sqrt{a^2-x^2}$ or $\sqrt{a^2+x^2}$ or $\sqrt{x^2-a^2}$ || Trig substitution
+T A fraction whose denominator factors || Partial fractions
+T $\sin^mx\cos^nx$ or $\tan^mx\sec^nx$ || Split off a factor and substitute
+T A root with $x$ inside, like $\sin\sqrt x$ || $u=\sqrt x$ first
+P Before anything else, try an ordinary substitution. $\int\frac x2\sqrt{4+x^2}dx$ looks like trig substitution but it is a simple one.
+H By parts
+F \int u\,dv=uv-\int v\,du
+P Choose $u$ in the order **LIATE**: logarithm, inverse trig, algebraic, trig, exponential.
+E 252-20
+S $u=x$ and $dv=\sec^2x\,dx$, so $v=\tan x$.
+S $x\tan x-\int\tan x\,dx=x\tan x+\ln|\cos x|+C$.
+E 253-20
+S $w=\sqrt x$ and $dx=2w\,dw$: $2\int_0^\pi w\sin w\,dw$.
+S By parts: $2\left[-w\cos w+\sin w\right]_0^\pi=2\pi$.
+E 251-20
+S $u=\ln x$ and $dv=x^{-3}dx$, so $v=-\frac1{2x^2}$.
+S $-\frac{\ln x}{2x^2}+\frac12\int x^{-3}dx=-\frac{\ln x}{2x^2}-\frac1{4x^2}+C$.
+H Partial fractions
+S If the degree on top is greater than or equal to the bottom: long division first.
+S Factor the denominator.
+S $\frac A{x-a}$ for each linear factor, $\frac A{x-a}+\frac B{(x-a)^2}$ for a repeated one, $\frac{Cx+D}{x^2+k}$ for a quadratic.
+S Find the constants by cover-up.
+E 253-16
+S The denominator is $x^2(1+x)$: $\frac Ax+\frac B{x^2}+\frac C{1+x}$.
+S $B=1$, $C=-1$, $A=0$.
+S $\left[-\frac1x-\ln(1+x)\right]_1^2=\frac12-\ln\frac32$.
+H Trig substitution
+T Form || Substitution || The root becomes
+T $\sqrt{a^2-x^2}$ || $x=a\sin\theta$ || $a\cos\theta$
+T $\sqrt{a^2+x^2}$ || $x=a\tan\theta$ || $a\sec\theta$
+T $\sqrt{x^2-a^2}$ || $x=a\sec\theta$ || $a\tan\theta$
+E 252-15
+S $x=2\tan\theta$: $\int\frac{4\cdot2\sec^2\theta}{4\tan^2\theta\cdot2\sec\theta}d\theta=\int\frac{\cos\theta}{\sin^2\theta}d\theta=-\csc\theta$.
+S From the triangle $\csc\theta=\frac{\sqrt{4+x^2}}x$, so the answer is $-\frac{\sqrt{4+x^2}}x+C$.
+H Trigonometric integrals
+B Odd power of $\cos$: set aside $\cos x$ and convert the rest with $\cos^2=1-\sin^2$.
+B Odd power of $\tan$ with $\sec$: set aside $\sec x\tan x$.
+B Even powers: half-angle.
+E 252-16
+S Write it as $\int\frac{(\sec^2x-1)}{(\sec x)^{3/2}}\sec x\tan x\,dx$.
+S $u=\sec x$: $\int\left(u^{1/2}-u^{-3/2}\right)du=\frac23u^{3/2}+2u^{-1/2}+C$.
+W Forgetting $\frac1a$ in $\arctan$ or the minus sign in by parts.
+W After a trig substitution, return to $x$ by drawing a triangle; don't leave the answer in $\theta$.
+W Indefinite integral? **Differentiate the choices** and see which one gives back the question. It always saves you.
+C I recognize the method from the form
+C I use LIATE
+C I know the trig substitution table
+D Integration by parts || The product rule in reverse
+D Partial fractions || Breaking a fraction into simpler ones
+D Trig substitution || Replacing $x$ with a trig function so the root disappears
+D LIATE || The order for choosing $u$ in by parts
+K By parts || $\int u\,dv=uv-\int v\,du$
+K $\sqrt{a^2-x^2}$ || $x=a\sin\theta$
+K $\sqrt{a^2+x^2}$ || $x=a\tan\theta$
+K $\sqrt{x^2-a^2}$ || $x=a\sec\theta$
+K $\int\ln x\,dx$ || $x\ln x-x+C$
+K $\int\sec x\,dx$ || $\ln|\sec x+\tan x|+C$
+K $\int\tan x\,dx$ || $-\ln|\cos x|+C$

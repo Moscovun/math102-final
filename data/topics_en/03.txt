@@ -1,0 +1,52 @@
+@ 9.2 | Series: Geometric & Telescoping | Series: Geometric & Telescoping | 9.2
+G Sum any geometric series
+G Sum any telescoping series using partial fractions
+G Use the nth-term test correctly
+Z A series $\sum a_n$ adds up numbers without end. We add the first term, then the first two, then three. These totals are called **partial sums** and are written $S_n$.
+Z If $S_n$ approaches a number $S$, the series converges and its sum is $S$.
+Z Only two types in this course let us find the **exact sum** easily: **geometric** and **telescoping**. Most 9.2 questions on the final combine both in one problem.
+H Geometric series
+F \sum_{n=0}^{\infty}ar^n=\frac a{1-r}\qquad\text{if }|r|<1
+P The rule that works wherever the series starts:
+F \text{Sum}=\frac{\text{first term}}{1-r}
+E 253-4
+S The first: first term $e^{-1}$ and ratio $e^{-1}$, sum $\frac{1/e}{1-1/e}=\frac1{e-1}$.
+S The second: first term $e^{-2}$ and ratio $e^{-2}$, sum $\frac1{e^2-1}$.
+S Add them: $\frac{e+1}{e^2-1}+\frac1{e^2-1}=\frac{e+2}{e^2-1}$.
+H Telescoping series
+S Split with partial fractions: $\frac1{n(n+k)}=\frac1k\left(\frac1n-\frac1{n+k}\right)$.
+S Write out the first few terms and see what cancels.
+S What survives from the beginning is the sum; what is left at the end goes to zero.
+E 251-4
+S Geometric: first term $\frac{10}3$ and ratio $\frac23$, sum $\frac{10/3}{1/3}=10$.
+S Telescoping: $\frac4{n(n+2)}=2\left(\frac1n-\frac1{n+2}\right)$. The gap is two steps, so two terms survive: $2\left(1+\frac12\right)=3$.
+S The sum is $13$.
+P The gap between the two factors tells you how many terms survive: $n(n+1)$ leaves one term, and $n(n+2)$ leaves two.
+H Logarithms telescope too
+E 223-3
+S $1-\frac1{n^2}=\frac{(n-1)(n+1)}{n^2}$.
+S In $S_N$ everything cancels except $\ln\left(\frac12\cdot\frac{N+1}N\right)$.
+S The limit is $\ln\frac12=-\ln2$.
+H nth-Term Test
+F \lim_{n\to\infty}a_n\ne0\ \Longrightarrow\ \sum a_n\text{ diverges}
+P It only proves **divergence**. If the term goes to zero we have learned nothing and need another test. The proof: the terms of $\sum\frac1n$ go to zero, yet it diverges.
+H Properties that come up as True/False
+B Convergent + convergent = convergent.
+B Convergent + divergent = divergent, **always**.
+B Divergent + divergent = anything can happen.
+B Multiplying a series by a nonzero constant does not change its verdict.
+W Using $\frac a{1-r}$ with $n=1$ without adjusting the first term. Always compute the first term yourself.
+W Forgetting to check $|r|<1$. For example, $\sum(\sin2)^n$ converges because $|\sin2|<1$.
+W In a telescoping series with a gap of two, keeping only one term and forgetting the second.
+C I can sum a geometric series from any starting point
+C I can split and cancel a telescoping series
+C I never use the nth-term test to prove convergence
+D Partial sum || The sum of the first $n$ terms, $S_n$
+D Geometric series || Each term equals the one before it times the same $r$
+D Telescoping series || Most of the terms cancel each other
+D nth-term test || If the terms do not go to zero, the series diverges
+K Sum of a geometric series || $\frac{\text{first term}}{1-r}$ if $|r|<1$
+K $\sum_{n=1}^\infty\frac1{n(n+1)}$ || $1$
+K $\sum_{n=1}^\infty\frac1{n(n+2)}$ || $\frac12\left(1+\frac12\right)=\frac34$
+K $a_n\to0$: what can we conclude about $\sum a_n$? || Nothing. It may converge or diverge
+K Convergent + divergent = ? || Always divergent

@@ -1,0 +1,64 @@
+@ Ch 7 | Area, Volume, Length | Area, Volume, Length | 7.
+G Find the area between two curves
+G Choose between washer and shell
+G Compute arc length and surface area
+Z Chapter 7 gets about three questions on every recent final: an area, a volume, and an arc length (or something in its place).
+Z They all share one idea: cut the shape into thin slices, compute one slice, and add them up with an integral.
+Z Always make a quick sketch, even a rough one. Most mistakes come from getting "top minus bottom" the wrong way round.
+H Area
+F A=\int_a^b(\text{top}-\text{bottom})\,dx
+S Set the functions equal and find the intersections (if the limits are not given).
+S Plug in a number between them to see which one is on top.
+S Integrate the difference.
+E 253-18
+S The tangent line at $(1,1)$: $f'(1)=3-4+2=1$, so $y=x$.
+S Intersections: $x^3-2x^2+x=x(x-1)^2=0$, that is $0$ and $1$.
+S $\int_0^1(x^3-2x^2+x)dx=\frac14-\frac23+\frac12=\frac1{12}$.
+E 252-18
+S $12-x^2$ is above $x$ on $[-1,1]$.
+S $\int_{-1}^1(12-x^2-x)dx=24-\frac23=\frac{70}3$.
+H Volume: disk and washer
+F V=\pi\int_a^b\left(R^2-r^2\right)dx
+P The slice is **perpendicular** to the axis of rotation. $R$ is the distance to the far edge and $r$ to the near edge.
+E 252-17
+S $R=e^{-x}$ and there is no hole.
+S $\pi\int_0^1e^{-2x}dx=\frac\pi2\left(1-\frac1{e^2}\right)$.
+H Volume: shell
+F V=2\pi\int_a^b(\text{radius})(\text{height})\,dx
+P The slice is **parallel** to the axis of rotation.
+E 253-17
+S About the $y$-axis: the radius is $x$ and the height is $\frac1{x^2}$.
+S $2\pi\int_1^2x\cdot\frac1{x^2}dx=2\pi\ln2$.
+T Rotation about || With $y=f(x)$ || Easier
+T the $x$-axis or a horizontal line || integrate with $dx$ || Disk / Washer
+T the $y$-axis or a vertical line || integrate with $dx$ || Shell
+P If the axis is $x=k$, the radius in the shell method is $|x-k|$.
+H Known cross sections
+F V=\int_a^bA(x)\,dx
+P Squares: $A=s^2$. There is no $\pi$ because nothing is being rotated.
+H Arc length
+F L=\int_a^b\sqrt{1+\left(f'(x)\right)^2}\,dx
+E 251-19
+S $f'=\frac12(e^x-e^{-x})$.
+S $1+(f')^2=\left[\frac12(e^x+e^{-x})\right]^2$ is a perfect square, so the root disappears.
+S $\left[\frac12(e^x-e^{-x})\right]_0^2=\frac12\left(e^2-\frac1{e^2}\right)$.
+P Length questions are built so that the expression under the root is a perfect square or something easy. If it isn't, recheck the derivative.
+H Surface area
+F S=2\pi\int_a^bf(x)\sqrt{1+\left(f'(x)\right)^2}\,dx
+E 233-5
+S $f=\sqrt{25-x^2}$, and $f\sqrt{1+(f')^2}=5$ is constant.
+S $2\pi\cdot5\cdot(4-(-1))=50\pi$.
+W $(R-r)^2$ instead of $R^2-r^2$. The most common mistake.
+W The curves can swap which one is on top, so you have to split.
+W Using washers about the $y$-axis with $dx$. Either use shells or switch to $dy$.
+C I know which curve is on top before I integrate
+C I can tell $R^2-r^2$ from $(R-r)^2$
+C I know the length and surface formulas
+D Washer || A ring: a disk with a hole
+D Shell || A thin cylinder parallel to the axis
+D Arc length || The length of the curve
+D Surface of revolution || The surface made by rotating a curve
+K Washer || $\pi\int(R^2-r^2)$
+K Shell || $2\pi\int(\text{radius})(\text{height})$
+K Arc length || $\int\sqrt{1+(f')^2}\,dx$
+K Surface area about $x$ || $2\pi\int f\sqrt{1+(f')^2}\,dx$

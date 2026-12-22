@@ -1,0 +1,41 @@
+@1
+> $u=\ln x$: $\int_{\ln4}^\infty u^{-3}du=\left[-\frac1{2u^2}\right]_{\ln4}^\infty=\frac1{2(\ln4)^2}$.
+@2
+> The blow-up is at $x=8$. $-6\sqrt{8-x}\Big|_0^{8^-}=0+6\sqrt8=12\sqrt2$.
+@3
+> $\frac{3\ln n}{2n}$, and $\ln$ grows slower than any power. By L'Hôpital: $\frac{3/n}2\to0$.
+! $\frac32$ is there as a trap for anyone who brings the 3 down and forgets that $\frac{\ln n}n\to0$.
+@4
+> The first starts at $n=1$: the first term $\frac{10}3$ over $1-\frac23$ gives $10$. The second is $2\sum\left(\frac1n-\frac1{n+2}\right)=2\left(1+\frac12\right)=3$. The sum is $13$.
+@5
+> I: the integral test with $u=\arctan x$ gives a finite value. II: geometric with $r=\frac13$. III: $p=1.03>1$. All of them converge.
+@6
+> I: $2+\cos n\ge1$, so the term is $\ge\frac1{\sqrt n}$, diverges. II: $<\frac1{n^2}$, converges. III: the term goes to $1\neq0$, diverges by the nth-term test.
+@7
+> We need $(N+1)!>100$. $4!=24$ is not enough, $5!=120$ is enough, so $N+1=5$ and $N=4$.
+@8
+> In absolute value it behaves like $\frac1{\sqrt n}$, so it diverges. With the sign the terms decrease to zero, so it converges by the AST. So it converges conditionally.
+@9
+> I: ratio $\to9>1$. II: ratio $\to\infty$. III: root $\to3>1$. All three diverge.
+@10
+> $f(0)=1,\ f'(0)=0,\ f''(0)=1$ so $P_2(x)=1+\frac{x^2}2$ and $P_2(1)=\frac32$.
+@11
+> $\frac{|x-4|}9<1$, so $-5<x<13$. At $x=13$: $\sum\frac{(-1)^{n+1}}n$ converges. At $x=-5$: $-\sum\frac1n$ diverges.
+@12
+> $\ln(1+u)=\sum_{n=0}^\infty\frac{(-1)^nu^{n+1}}{n+1}$, put $u=x^2$ and you get $x^{2n+2}$. Check with the first term: $\ln(1+x^2)\approx x^2$.
+@13
+> $x\sin(x^2)=\sum\frac{(-1)^nx^{4n+3}}{(2n+1)!}$. We need $4n+3=11$, so $n=2$ and the coefficient is $\frac{(+1)}{5!}$.
+@14
+> $u=e^{2x}+e^{-2x}$ and $du=2(e^{2x}-e^{-2x})dx$: $\frac12\ln u\Big|_2^{e^2+e^{-2}}=\frac12\ln\frac{e^2+e^{-2}}2$. Don't forget the $\frac12$.
+@15
+> $t=\sin\theta$ with limits $0\to\frac\pi3$: $\int\frac{\sin^2\theta\cos\theta}{\cos^3\theta}d\theta=\int\tan^2\theta\,d\theta=\tan\theta-\theta\Big|_0^{\pi/3}=\sqrt3-\frac\pi3$.
+@16
+> The denominator is $x(x-2)(x+2)$. By cover-up: at $x=0$: $\frac{12}{-4}=-3$. At $x=2$: $\frac{40}8=5$. At $x=-2$: $\frac{-8}{8}=-1$.
+@17
+> $V=\pi\int_0^1(1-x^2)^2dx=\pi\left(1-\frac23+\frac15\right)=\frac{8\pi}{15}$.
+@18
+> Intersections: $x^2+x-2=0$ at $x=-2,1$. $\int_{-2}^1(2-x-x^2)dx=\frac92$. Shortcut: the area between a parabola and a line $=\frac{|a|(x_2-x_1)^3}6=\frac{27}6$.
+@19
+> $f=\cosh x$ and $f'=\sinh x$, and $1+\sinh^2x=\cosh^2x$. $L=\int_0^2\cosh x\,dx=\sinh2=\frac{e^2-e^{-2}}2$.
+@20
+> $u=\ln x,\ dv=x^{-3}dx,\ v=-\frac1{2x^2}$: $-\frac{\ln x}{2x^2}+\frac12\int x^{-3}dx=-\frac{\ln x}{2x^2}-\frac1{4x^2}+C$.

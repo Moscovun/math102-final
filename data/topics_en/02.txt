@@ -1,0 +1,48 @@
+@ 9.1 | Sequences | Sequences | 9.1
+G Find the limit of any sequence
+G Use the Squeeze Theorem with $\sin$, $\cos$ and $(-1)^n$
+G Know what monotonic and bounded mean
+G Solve a sequence defined by itself (recursive)
+Z A sequence is an ordered list of numbers: $a_1,a_2,a_3,\ldots$. The question is: as $n$ grows, where do **the numbers themselves** go?
+Z Keep it apart from a series. The sequence $\left\{\frac1n\right\}$ goes to zero, but the sum $\sum\frac1n$ goes to $\infty$. Here we ask about the numbers, not the sum.
+H The fastest way: order of growth
+F \ln n\;\ll\;n^k\;\ll\;a^n\;\ll\;n!\;\ll\;n^n\qquad(k>0,\ a>1)
+P If the bigger one is on the bottom, the limit is $0$. If the bigger one is on top, the limit is $\infty$. If they have the same degree, the limit is the ratio of the coefficients.
+E 251-3
+S $\ln(n^3)=3\ln n$, so the term is $\frac{3\ln n}{2n}$.
+S The logarithm is slower than $n$, so the limit is $0$.
+E 241-11
+S A polynomial on top and an exponential on the bottom. The exponential wins, so the limit is $0$.
+H When you see sin or cos: squeeze
+P $\sin$ and $\cos$ stay between $-1$ and $1$. If the denominator goes to $\infty$, the limit is $0$ right away. This question shows up in most finals in different forms.
+E 252-3
+S $-\frac1{3^n}\le\frac{\cos2n}{3^n}\le\frac1{3^n}$.
+S Both sides go to zero, so the middle goes to $0$.
+H A sequence defined by itself
+S Write $L$ in place of $a_n$ and in place of $a_{n+1}$.
+S Solve the equation and reject the solution that does not fit (a root is never negative).
+E 253-3
+S $L=\sqrt{6+L}$, that is $L^2-L-6=0$.
+S $(L-3)(L+2)=0$. The terms are positive, so $L=3$.
+H Limits to memorize
+F \lim_{n\to\infty}\left(1+\frac an\right)^n=e^a,\qquad \lim_{n\to\infty}\sqrt[n]n=1,\qquad \lim_{n\to\infty}n\sin\frac1n=1
+F \lim_{n\to\infty}r^n=0\ \text{ if }|r|<1
+H Monotonic and bounded
+B **Monotonic**: always increasing or always decreasing.
+B **Bounded**: there is a number above it and a number below it that it never passes.
+B If both hold, the sequence **definitely converges**. The reverse is not true: a sequence can converge without being monotonic, like $\frac{(-1)^n}n$.
+W Mixing up the limit of a sequence with the limit of a sum.
+W $(-1)^n$ diverges on its own, but $\frac{1+(-1)^n}{n^3}$ goes to zero because the denominator grows.
+W In a general formula, the starting point ($n\ge0$ or $n\ge1$) is part of the answer. Plug in the first term and check.
+C I can order growth: $\ln$, then powers, then exponentials, then factorials
+C I squeeze as soon as I see $\sin$ or $\cos$
+C I can solve $L=\sqrt{c+L}$
+D Sequence || An ordered list of numbers, where each $n$ has a term $a_n$
+D Monotonic || Always increasing or always decreasing
+D Bounded || Trapped between two numbers
+D Squeeze Theorem || If both sides have the same limit, the middle has it too
+K $\lim\left(1+\frac an\right)^n$ || $e^a$
+K $\lim\sqrt[n]n$ || $1$
+K $\lim n\sin\frac1n$ || $1$
+K Order these: $n!$, $n^3$, $\ln n$, $2^n$ || $\ln n\ll n^3\ll2^n\ll n!$
+K How do you find the limit of $a_{n+1}=\sqrt{c+a_n}$? || Solve $L^2=c+L$ and take the positive root

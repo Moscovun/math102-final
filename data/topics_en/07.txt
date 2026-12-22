@@ -1,0 +1,47 @@
+@ 9.6 | Ratio & Root Tests | Ratio & Root Tests | 9.6
+G Know when to use Ratio and when to use Root
+G Simplify factorials without mistakes
+G Decide from the value of $L$
+Z Here we ask: how big is each term compared with the one before it, as $n$ grows? If the ratio settles at $L$, the series acts like a geometric series with ratio $L$.
+Z So the rule is the same: $L<1$ converges, $L>1$ diverges.
+Z But if $L=1$, the test **says nothing** and we need another one.
+H The rule
+F L=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|\quad\text{or}\quad L=\lim_{n\to\infty}\sqrt[n]{|a_n|}
+T $L$ || Verdict
+T $L<1$ || converges absolutely
+T $L>1$ or $\infty$ || diverges
+T $L=1$ || inconclusive, try another test
+H When to use which
+B It has $n!$ or $a^n$: **Ratio**.
+B The whole term is raised to $n$, like $\left(\frac{3n+2}{n+3}\right)^n$: **Root**.
+B Only powers of $n$, like $\frac n{n^3+1}$: neither one, because $L=1$. Go back to comparison.
+H Simplifying factorials
+F (n+1)!=(n+1)\,n!,\qquad(2n+2)!=(2n+2)(2n+1)(2n)!
+F (3n+3)!=(3n+3)(3n+2)(3n+1)(3n)!
+E 253-9
+S I: $\frac{99^{n+1}}{(n+1)!}\cdot\frac{n!}{99^n}=\frac{99}{n+1}\to0$, converges. A factorial beats any exponential.
+S II: Root gives $\frac1e-e^{-n}\to\frac1e<1$, converges.
+S III: $\frac n{\ln n}\to\infty$, diverges by the nth-term test. The answer is I and II only.
+E 252-9
+S I: like $6^n$ over a polynomial, $L=6$, diverges.
+S II: $\frac{(n+1)^2}{(3n+3)(3n+2)(3n+1)}\to0$, converges.
+S III: Root gives $\left|\frac{-3n}{2n+1}\right|^3\to\frac{27}8>1$, diverges. The answer is I and III only.
+H Quick verdicts by sight
+T Form || $L$
+T $\frac{a^n}{n!}$ || $0$, always converges
+T $\frac{n!}{a^n}$ || $\infty$, always diverges
+T $n^k r^n$ || $|r|$, the polynomial has no effect
+T $\frac{(n!)^3}{(3n)!}$ || $\frac1{27}$
+W $L=1$ means neither converges nor diverges.
+W $(2n+2)!$ opens into two factors, not one.
+W A power of $3n$ with Root: $\sqrt[n]{(\cdot)^{3n}}=(\cdot)^3$. Don't forget to cube.
+C I use Root when the whole term is raised to $n$
+C I expand $(2n+2)!$ correctly
+C I know Ratio is useless when there are only powers
+D Ratio Test || Measures the ratio of each term to the one before it
+D Root Test || Takes the nth root of the term
+D Inconclusive || The test gave no answer ($L=1$)
+K $L=1$ in Ratio or Root || Inconclusive, try another test
+K $\sum\frac{a^n}{n!}$ || Converges for every $a$
+K When do you use Root? || When the whole term is raised to a power containing $n$
+K $\lim\sqrt[n]{n^k}$ || $1$

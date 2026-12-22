@@ -1,0 +1,51 @@
+@ 9.8 | Power Series | Power Series | 9.8
+G Find $R$ with the Ratio Test
+G Check both endpoints
+G Write the interval with the right brackets
+Z A power series is a series with $x$ in it, so its verdict changes with the value of $x$. For some values it converges and for others it diverges.
+Z The nice part is that the values where it converges always form an **interval** around the center $c$. Half its length is called the **radius of convergence**, written $R$.
+Z Inside the interval it converges, outside it diverges, and the endpoints you must check by hand. The whole question comes down to the endpoints: square bracket or parenthesis?
+H The steps
+S Apply Ratio and get $|x-c|<R$.
+S Write the endpoints $c-R$ and $c+R$.
+S Plug each endpoint into the original series and judge it.
+S Square bracket $[\ ]$ if it converges, parenthesis $(\ )$ if it diverges.
+E 253-11
+S Ratio: $\frac{|x-1|}2<1$, so $R=2$ and the endpoints are $-1$ and $3$.
+S At $x=3$: $\sum\frac1{\sqrt n}$ diverges, parenthesis.
+S At $x=-1$: $\sum\frac{(-1)^n}{\sqrt n}$ converges, square bracket.
+S The answer is $[-1,3)$.
+E 251-11
+S $R=9$ and the center is $4$, so the endpoints are $-5$ and $13$.
+S At $13$: $\sum\frac{(-1)^{n+1}}n$ converges. At $-5$: $\sum\frac{-1}n$ diverges.
+S The answer is $(-5,13]$.
+H Endpoint shortcut
+T Coefficient after removing $R^n$ || Endpoints
+T $\frac1n$ or $\frac1{\sqrt n}$ ($p\le1$) || one endpoint converges, the one that turns out alternating
+T $\frac1{n^2}$ and higher ($p>1$) || both converge
+T $1$ or $n$ || both diverge
+P If the series already has $(-1)^n$, the right endpoint is the alternating one, which gives $(\ ,\ ]$. If it does not, it is the left endpoint, which gives $[\ ,\ )$.
+P The exception: if the power of $x$ is always odd or always even, like $x^{2n+1}$, the shortcut fails, so plug in yourself.
+H Special cases
+B $n!$ in the denominator: converges for every $x$, and $R=\infty$.
+B $n!$ in the numerator: converges only at the center, and $R=0$.
+E 252-11
+S $n!$ is in the numerator, so the ratio goes to $\infty$ for any $x\ne5$.
+S It converges only at $x=5$.
+H Differentiating and integrating
+P You can differentiate and integrate term by term, and $R$ **does not change**. Only the endpoints may change.
+F \int_0^1\sum a_nx^n\,dx=\sum\frac{a_n}{n+1}
+W Forgetting the center and writing $(-9,9]$ instead of $(-5,13]$.
+W Using square brackets on both sides without checking.
+W The interval can never be half-infinite like $[0,\infty)$. It must be symmetric about the center.
+C I can find $R$ and the center
+C I plug the endpoints into the original series
+C I know the $n!$ cases
+D Power series || $\sum a_n(x-c)^n$
+D Radius of convergence || The distance from the center to an endpoint
+D Interval of convergence || All values of $x$ where it converges, including the verdict at the endpoints
+K $n!$ in the denominator of a power series || $R=\infty$, all values of $x$
+K $n!$ in the numerator of a power series || $R=0$, only at the center
+K What does differentiating the series change? || $R$ stays the same, and the endpoints may change
+K $\sum\frac{x^n}n$ || $[-1,1)$
+K $\sum\frac{(-1)^nx^n}n$ || $(-1,1]$

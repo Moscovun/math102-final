@@ -1,0 +1,62 @@
+@1
+> $y=\sqrt{9-x^2}$ is a semicircle of radius $3$, and from $-3$ to $0$ it is a quarter circle: $\frac14\pi(3)^2=\frac{9\pi}4$.
+@2
+> $u=x+1$ and $x=u-1$: $2\int\left(\frac1u-\frac1{u^2}\right)du=2\ln|u|+\frac2u+C$.
+@3
+> $F(2)=0$ because the two limits are equal. $F'(x)=-4\cos(x^2)\cdot\frac1{2\sqrt x}$, and at $2$: $-\frac{2\cos4}{\sqrt2}=-\sqrt2\cos4$.
+! A variable in the lower limit means a minus sign.
+@4
+> $\lim_{t\to-\infty}\frac13(1-e^{3t})=\frac13$.
+@5
+> The top curve changes at $x=0$: $\int_{-1}^0\sqrt{x+1}\,dx+\int_0^1(1-x)dx=\frac23+\frac12=\frac76$.
+@6
+> $u=e^{-x}$, $du=-e^{-x}dx$ with limits $\frac12\to\frac{\sqrt3}2$: $-\left[\sin^{-1}u\right]=-\left(\frac\pi3-\frac\pi6\right)=-\frac\pi6$.
+! The lower limit here is larger than the upper one, so a negative answer makes sense.
+@7
+> Shell: $2\pi\int_0^1x(x^2+1)dx=2\pi\left(\frac14+\frac12\right)=\frac{3\pi}2$.
+@8
+> The distance $=\int_0^\pi|\cos t|\,dt=\int_0^{\pi/2}\cos t\,dt-\int_{\pi/2}^\pi\cos t\,dt=1+1=2$.
+! $0$ is the displacement, not the total distance.
+@9
+> $\ln(e^{2x-1})=2x-1$, so the fraction is $\frac{3x-1}{2x}=\frac32-\frac1{2x}$.
+@10
+> $4a+\frac12(64-a^2)=40$, that is $a^2-8a+16=0$ and $a=4$. We want $2a-5=3$.
+@11
+> Disk: $\pi\int_1^e(\ln x)^2dx$. By parts twice: $\pi\left[x(\ln x)^2-2x\ln x+2x\right]_1^e=\pi(e-2)$.
+@12
+> The denominator $=(x-1)(x+1)^2$, and it splits as $\frac{-1}{x-1}+\frac1{x+1}-\frac2{(x+1)^2}$. The integral is $\left[\ln\left|\frac{x+1}{x-1}\right|+\frac2{x+1}\right]_2^3=\ln2-\ln3+\frac12-\frac23$.
+@13
+> Complete the square: $3x-x^2=\frac94-\left(x-\frac32\right)^2$. $\left[\sin^{-1}\frac{x-3/2}{3/2}\right]_{3/2}^{9/4}=\sin^{-1}\frac12=\frac\pi6$.
+@14
+> Improper at both ends (at $3$ and at $\infty$). The antiderivative is $\frac13\sec^{-1}\frac{|x|}3$: from $0$ to $\frac13\cdot\frac\pi2=\frac\pi6$.
+! Don't forget $\frac13$; without it you get $\frac\pi2$, which is one of the choices.
+@15
+> $-\frac1{3^n}\le\frac{\cos2n}{3^n}\le\frac1{3^n}$ and both sides go to zero, so by the Squeeze Theorem the limit is $0$.
+@16
+> They are all p-series with exponents $\frac32,1,\frac34,\frac35,\frac12$. Only $\frac32>1$.
+@17
+> $\int_2^\infty\frac{dx}{x(\ln x)^3}=\left[\frac{-1}{2(\ln x)^2}\right]_2^\infty=\frac1{2(\ln2)^2}$ is finite, so it converges.
+@18
+> $f(4)=2$, $f'(4)=\frac14$, $f''(4)=-\frac14\cdot4^{-3/2}=-\frac1{32}$. The coefficient of the square is $\frac{f''(4)}{2!}=-\frac1{64}$.
+! $-\frac1{32}$ is the answer you get if you forget to divide by $2!$.
+@19
+> $r=\frac2x$ and we need $\left|\frac2x\right|<1$, that is $|x|>2$. The sum is $\frac1{1-2/x}=\frac x{x-2}$.
+@20
+> Only $\sin\frac1n\to0$ and it decreases. The terms of the others do not go to zero, so they diverge by the nth-term test.
+@21
+> It converges by the AST, and in absolute value $\sum\frac1{2+\sqrt n}$ behaves like $\sum\frac1{\sqrt n}$, which diverges. So it converges conditionally.
+@22
+> $\frac4{k(k+2)}=2\left(\frac1k-\frac1{k+2}\right)$, so $S_n=2\left(1+\frac12-\frac1{n+1}-\frac1{n+2}\right)=\frac{n(3n+5)}{(n+1)(n+2)}$. Quick check: $n=1$ must give $a_1=\frac43$, and $\frac{1\cdot8}{2\cdot3}=\frac43$ ✓.
+@23
+> A counterexample: $a_n=\frac1n$ gives a divergent series, and $\sum\frac2n$ diverges too. Divergent + divergent follows no rule, but convergent + divergent = always divergent.
+@24
+> $\frac4{2+x^2}=\frac2{1+x^2/2}=2\sum(-1)^n\frac{x^{2n}}{2^n}=\sum(-1)^n\frac{x^{2n}}{2^{n-1}}$.
+@25
+> The ratio $\to2|x|<1$, so $R=\frac12$. At both endpoints the terms are the size of $\frac1{(n+1)(n+2)}$, like $\frac1{n^2}$, so it converges at both.
+@26
+> $\frac{a_{n+1}}{a_n}=\frac{(2n+3)(2n-1)}{18(2n+1)(n+1)}\to\frac4{36}=\frac19<1$.
+@27
+> $xe^{-2x^3}=\sum(-1)^n\frac{2^nx^{3n+1}}{n!}$. The integral gives $\frac{2^n\cdot2^{3n+2}}{(3n+2)n!}$ and the exponent is $n+3n+2=4n+2$.
+! Don't forget the $2^n$ that comes from $(-2)^n$.
+@28
+> $\sin1=\sum_{n=0}^\infty\frac{(-1)^n}{(2n+1)!}$. The series starts at $n=2$, so remove the first two terms: $-6\left(\sin1-1+\frac16\right)=5-6\sin1$.
