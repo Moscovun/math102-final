@@ -130,6 +130,12 @@ for out,d,t in(('index.html',D,topics),('en.html',D_en,topics_en)):
     h=shell.replace('/*CSS*/',rd('app.css')).replace('__D__',js(d)).replace('__T__',js(t)).replace('__B__',js(bk)).replace('__V__',js(VD)).replace('/*JS*/',app).replace('{{NQ}}',str(len(d))).replace('{{NE}}',str(len({q['t'] for q in d})))
     open(out,'w',encoding='utf8').write(h);print(out,len(h.encode())//1024,'KB')
 if len(sys.argv)>1:json.dump([D+D_en,topics+topics_en],open(sys.argv[1],'w'),ensure_ascii=False)  # for check_tex.js
+# offline copy for the installed app: a new version only when a file other than the two pages changes
+import glob,hashlib
+core=['index.html','en.html','app.webmanifest','vendor/katex/katex.min.css','vendor/katex/katex.min.js']+sorted(glob.glob('vendor/*/fonts/*.woff2')+glob.glob('vendor/alexandria/*.woff2')+glob.glob('img/icon-*.png'))
+rest=sorted(glob.glob('od/*.webp')+glob.glob('bk/*.webp')+[f for f in glob.glob('img/*.*') if f not in core]);sw=rd('sw.js')
+ver=hashlib.sha1(sw.encode()+b''.join(f.encode()+open(f,'rb').read() for f in core[2:]+rest)).hexdigest()[:10]
+open('sw.js','w',encoding='utf8').write(sw.replace('__V__',ver).replace('__CORE__',json.dumps(core)).replace('__REST__',json.dumps(rest)))
 from collections import Counter
 print('questions',len(D),'topics',Counter(topics[q['u']]['id'] for q in D),'levels',Counter(q['lv'] for q in D))
 for g in sorted({q['g'] for q in D if 'g' in q}):

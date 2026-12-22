@@ -177,9 +177,10 @@ function swap(el,h){const d=document.createElement('div');d.innerHTML=h;const n=
 function qlist(box,list,o={}){let i=0;const step=o.step||8;box.innerHTML='<div class="ql"></div><div class="more" style="text-align:center"></div>';
  const more=()=>{$('.ql',box).insertAdjacentHTML('beforeend',list.slice(i,i+step).map(q=>qhtml(q)).join(''));i+=step;$('.more',box).innerHTML=i<list.length?`<button type="button" class="btn">عرض المزيد (باقي ${list.length-i})</button>`:'';const b=$('.more button',box);if(b)b.onclick=more};
  if(!list.length)box.innerHTML=`<div class="empty">${o.empty||'ما فيه أسئلة بهذي الفلاتر.'}</div>`;else more()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-opt],[data-star],[data-undo],[data-ink],[data-see],[data-play],[data-clip],[data-bk],[data-drop],[data-sim],[data-go],[data-cell]');if(!b)return;const d=b.dataset;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-opt],[data-star],[data-undo],[data-get],[data-ink],[data-see],[data-play],[data-clip],[data-bk],[data-drop],[data-sim],[data-go],[data-cell]');if(!b)return;const d=b.dataset;
  if(d.star){S.sv[d.star]?delete S.sv[d.star]:S.sv[d.star]=1;save();const on=!!S.sv[d.star];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'★ محفوظ':'☆ احفظ السؤال';toast(on?'انحفظ السؤال':'انشال من المحفوظة')}
  else if(d.undo)undo(d.undo,b)
+ else if(d.get!==undefined)getApp()
  else if(d.ink)board(b.closest('.q'))
  else if(d.see)see(b.closest('.q'))
  else if(d.play){const p=b.closest('.exp'),c=$('.ply',p);if(c)c.remove();else{const w=document.createElement('div');w.className='ply';b.closest('.acts').after(w);player(w,byId[d.play])}}
@@ -259,7 +260,7 @@ home(){const ok=D.filter(q=>stat(q.id)===1).length,w=wrongs().length,old=TERMS.f
  const col=(a,b)=>`<div class="col"><div class="oh"><span>س</span><span>الموضوع</span>${NEW.map(t=>`<a href="#olds/${t}" title="${termName(t)}">${t}</a>`).join('')}</div>${slots.slice(a,b).map(row).join('')}</div>`;
  main.innerHTML=`<div class="wrap"><div class="shead"><div><svg class="lg hero" aria-hidden="true"><use href="#lg"/></svg><h1>ورقة فاينل <bdi dir="ltr">MATH 102</bdi></h1><p>الفاينل 20 سؤال، وكل رقم يجي عليه غالبًا نفس الموضوع. كل دائرة تحت سؤال من فاينل سابق: اضغطها، حل السؤال، وتتظلل لك.</p></div>
  <div class="form"><div><span>حليت صح</span><b>${ok} / ${D.length}</b></div><div><span>أخطائي</span><b>${w}</b></div><div><span>المستوى</span><b>${lvl()}</b></div><div><span>النقاط</span><b id="xpt">${S.xp} XP</b></div></div></div>
- <div id="res"></div><div class="frow"><button type="button" class="btn solid" data-go="fresh">حل 20 سؤال ما حليتها</button><a class="btn" href="#steps">▶ الحل خطوة بخطوة</a><a class="btn" href="#mock">اختبار تجريبي</a><a class="btn" href="#cram">ليلة الاختبار</a><button type="button" class="btn nt" data-tour>جولة تعريفية</button></div>
+ <div id="res"></div><div class="frow"><button type="button" class="btn solid" data-go="fresh">حل 20 سؤال ما حليتها</button><a class="btn" href="#steps">▶ الحل خطوة بخطوة</a><a class="btn" href="#mock">اختبار تجريبي</a><a class="btn" href="#cram">ليلة الاختبار</a><button type="button" class="btn nt" data-tour>جولة تعريفية</button><button type="button" class="btn nt getb" data-get>⤓ نزّله كتطبيق</button></div>
  <div class="omr">${col(0,10)}${col(10,20)}</div>${LEG}
  <p class="note">هذا نمط آخر ${NEW.length} فاينلات في الموقع، مو ضمان. اضغط رقم السؤال عشان تحله من كل الترمات ورا بعض.</p>
  <section><h2>الفاينلات الأقدم</h2><p class="sub">ترتيب مواضيعها يختلف، و232 وقبلها كانت 28 سؤال.</p>${old.map(t=>{const l=D.filter(q=>q.t===t).sort((a,b)=>a.n-b.n);return `<div class="trow"><a href="#olds/${t}">${termName(t)}<small>${nq(l.length)}</small></a><div class="cells" dir="ltr">${l.map(q=>bub(q,q.n)).join('')}</div></div>`}).join('')}</section>
@@ -397,9 +398,21 @@ function tour(){if(tourOff)return;const back=location.hash||'#home',g=$('#tour')
  g.showModal();go(0);step()}
 document.addEventListener('click',e=>{if(e.target.closest('[data-tour]'))tour()});
 let cleanup=null,lastH='';
+/* ---------- installed app ---------- */
+const APP='app' in document.documentElement.dataset;let ask1=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask1=e});
+// the arrow in the app's top bar goes one level up, like a native app
+function up1(h){const [a,b]=h.split('/'),g=Object.keys(GR).find(k=>GR[k]().some(x=>x[0]===a||x[0]===h));return h==='home'||h==='run'||g&&GR[g]()[0][0]===h?'':a==='olds'&&b?'olds':g?GR[g]()[0][0]:'home'}
+function getApp(){if(ask1){ask1.prompt();ask1=null;return}const g=$('#get'),ios=/iPad|iPhone|Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1||/iPad|iPhone/.test(navigator.userAgent),sh='<svg class="shi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9H5.500v12h13V9H16M12 15V2.500M8 6l4-3.700L16 6"/></svg>';
+ g.innerHTML=`<div class="gi"><img src="img/icon-180.png" width="76" height="76" alt=""><div><h2 id="gt">حطه تطبيق في جهازك</h2><p>أيقونة على الشاشة، ويفتح شاشة كاملة، ويشتغل بدون نت.</p></div></div><ol>${(ios?['افتح هذي الصفحة في Safari.',`اضغط زر المشاركة ${sh}، وإذا ما لقيته بتلقاه داخل زر ⋯`,'انزل واختر «إضافة إلى الشاشة الرئيسية».','خلّ «فتح كتطبيق ويب» شغّال إذا طلع لك، واضغط «إضافة».']:['افتح هذي الصفحة في Chrome أو Edge.','افتح قائمة المتصفح ⋮','اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».']).map(x=>`<li>${x}</li>`).join('')}</ol><p class="note">التطبيق يحفظ تقدمك لحاله، فممكن ما يطلع فيه اللي حليته هنا في المتصفح.</p><button type="button" class="btn solid" id="gx">فهمت</button>`;
+ $('#gx').onclick=()=>g.close();g.showModal()}
+if(APP){const s=$('#spl');setTimeout(()=>s.remove(),1500);if(location.protocol!=='file:'&&navigator.serviceWorker)navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>r.active.postMessage('all')).catch(()=>{});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}
+// the picture an iPhone or iPad shows while the app opens; it must have the exact size of the screen, so it is drawn here
+else if(/iPad|iPhone/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1){const v={'--lb':'#ffe14d','--ld':'#ffe14d','--lr':'none','--lh':'#0a6847'},im=new Image;im.onload=()=>{const a=Math.min(screen.width,screen.height),b=Math.max(screen.width,screen.height),k=devicePixelRatio;for(const [w,h,o]of[[a,b,'portrait'],[b,a,'landscape']]){const c=document.createElement('canvas'),x=c.getContext('2d'),W=Math.min(w*.6,420)*k;c.width=w*k;c.height=h*k;x.fillStyle='#0a6847';x.fillRect(0,0,c.width,c.height);x.drawImage(im,(c.width-W)/2,(c.height-W*.295)/2,W,W*.295);const l=document.createElement('link');l.rel='apple-touch-startup-image';l.media=`(orientation: ${o})`;l.href=c.toDataURL('image/png');document.head.append(l)}};
+ im.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1010" height="298" viewBox="${$('#lg').getAttribute('viewBox')}" color="#fff">${$('#lg').innerHTML.replace(/var\((--\w+),[^)]*\)/g,(m,n)=>v[n])}</svg>`)}
 function route(){if(cleanup){cleanup();cleanup=null}const h=(location.hash||'#home').slice(1),[a,b]=h.split('/');
  if(h!=='run')clearInterval(tick);
  if(a==='t'){const t=T.find(t=>t.slug===b);t?V.topic(t):V.home()}else if(a==='olds')V.olds(b);else if(a==='steps')V.steps(b);else (['home','topics','bank','mock','quiz','wrong','saved','cards','match','glossary','formulas','tests','cram','guide','run'].includes(a)?V[a]:V.home)();
- mark();if(h!==lastH){scrollTo(0,0);if(lastH)main.focus({preventScroll:true})}lastH=h;document.title=(($('h1',main)||{}).textContent&&a!=='home'?$('h1',main).textContent+' · ':'')+'أبو سيف · MATH 102'}
+ mark();if(APP){const u=up1(h);$('#bk').hidden=!u;$('#bk').href='#'+(u||'home');if(lastH&&h!==lastH&&!matchMedia('(prefers-reduced-motion:reduce)').matches)main.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:200,easing:'ease-out'})}if(h!==lastH){scrollTo(0,0);if(lastH)main.focus({preventScroll:true})}lastH=h;document.title=(($('h1',main)||{}).textContent&&a!=='home'?$('h1',main).textContent+' · ':'')+'أبو سيف · MATH 102'}
 {const r=load('run',{}).r;if(r&&r.ids&&r.ids.every(i=>byId[i])){R=r;mk();if(!!R.l!==EN){R.l=EN;R.t=(R.key||'').startsWith('old')?termName(R.key.slice(3)):R.mode==='mock'?'اختبار تجريبي':'تدريب'}if(R.end&&R.end<Date.now()&&R.mode==='mock')R.late=1}}
 opts();hud();addEventListener('hashchange',()=>{if(tourOff)tourOff();route()});route();if(!O.tour&&location.hash!=='#run')tour();

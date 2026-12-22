@@ -429,3 +429,18 @@ data-p="r">من البداية => data-p="r">Restart
 المسح بالشخبطة: شغّال => Scribble to erase: on
 "أبو سيف" => "Abu Saif"
 بالتوفيق للجميع، ولا تنسوني من دعواتكم. => Good luck, everyone. Keep me in your prayers.
+content="أبو سيف" => content="Abu Saif"
+aria-label="رجوع" => aria-label="Back"
+⤓ نزّله كتطبيق => ⤓ Get it as an app
+حطه تطبيق في جهازك => Put it on your device as an app
+أيقونة على الشاشة، ويفتح شاشة كاملة، ويشتغل بدون نت. => An icon on your screen, opens full screen, and works offline.
+افتح هذي الصفحة في Safari. => Open this page in Safari.
+اضغط زر المشاركة  => Tap the Share button
+، وإذا ما لقيته بتلقاه داخل زر ⋯ => . If you do not see it, it is inside the ⋯ button
+انزل واختر «إضافة إلى الشاشة الرئيسية». => Scroll down and choose “Add to Home Screen”.
+خلّ «فتح كتطبيق ويب» شغّال إذا طلع لك، واضغط «إضافة». => Keep “Open as Web App” on if you see it, then tap “Add”.
+افتح هذي الصفحة في Chrome أو Edge. => Open this page in Chrome or Edge.
+افتح قائمة المتصفح ⋮ => Open the browser menu ⋮
+اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». => Choose “Install app” or “Add to Home screen”.
+التطبيق يحفظ تقدمك لحاله، فممكن ما يطلع فيه اللي حليته هنا في المتصفح. => The app keeps its own progress, so what you solved here in the browser may not show up in it.
+فهمت => Got it

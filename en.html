@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Abu Saif · MATH 102</title>
 <meta name="description" content="Interactive review for the MATH 102 final: a lesson from zero for every section and 260 solved questions from past finals.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-560 -260 1900 1900'%3E%3Crect x='-560' y='-260' width='1900' height='1900' rx='300' fill='%230a6847'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M424 1000V798Q480 798 528 796Q577 794 618 792Q626 791 632 798Q638 805 644 812Q651 818 657 818Q744 808 796 792Q848 775 871 752Q894 730 894 703Q894 680 882 662Q870 644 848 634Q827 623 798 623Q769 623 746 634Q724 646 712 664Q699 682 699 703Q699 729 723 752Q747 775 800 792Q854 809 944 819Q951 819 957 812Q963 805 970 798Q976 792 982 793Q1023 795 1070 796Q1116 798 1169 798V1000Q1028 1000 910 982Q793 964 706 927Q620 890 572 832Q525 774 525 694Q525 622 562 568Q599 514 660 483Q722 452 797 452Q872 452 934 482Q995 513 1032 568Q1069 622 1069 695Q1069 767 1032 819Q994 871 930 906Q865 942 782 962Q699 982 608 991Q516 1000 424 1000Z'/%3E%3Cpath d='M430 798V1000H330V798Z'/%3E%3C/g%3E%3Cpath d='M258 700Q258 660 298 660T338 700V1098Q338 1138 298 1138T258 1098ZM262 818C60 818 -200 742 -430 480C-340 830 -80 985 262 985Z' fill='%23ffe14d'/%3E%3Ccircle cx='797' cy='220' r='125' fill='%23ffe14d'/%3E%3C/svg%3E">
@@ -10,12 +10,19 @@
 <meta property="og:description" content="Interactive review for the MATH 102 final: a lesson from zero for every section and 260 solved questions from past finals.">
 <meta property="og:image" content="https://moscovun.github.io/math102-final/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta name="theme-color" content="#0a6847">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Abu Saif">
 <link rel="alternate" hreflang="ar" href="index.html">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script>if(navigator.standalone||matchMedia('(display-mode: standalone)').matches){document.documentElement.dataset.app='';try{if(!sessionStorage.math102_open&&(JSON.parse(localStorage.getItem('math102_opt')||'{}').lang==='en')===(document.documentElement.lang==='en')){sessionStorage.math102_open=1;document.documentElement.dataset.splash=''}}catch(e){}}</script>
 <script>try{var _s=JSON.parse(localStorage.getItem('math102_opt')||'{}');if(_s.night)document.documentElement.dataset.mode='night';if(_s.big)document.documentElement.dataset.big=''}catch(e){}</script>
-<style>/* An answer sheet: printed green form, round bubbles that fill in, red pen for mistakes, highlighter for what repeats. */
+<style>@font-face{font-family:Alexandria;font-weight:100 900;font-display:swap;src:url(vendor/alexandria/arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:Alexandria;font-weight:100 900;font-display:swap;src:url(vendor/alexandria/latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* An answer sheet: printed green form, round bubbles that fill in, red pen for mistakes, highlighter for what repeats. */
 :root{color-scheme:light;--bg:#fff;--bg2:#f1f8f4;--card:#fff;--card2:#e2f1e9;--line:#b4d3c4;--ink:#16211c;--mut:#50625a;--lil:#0a6847;--hi:#0a6847;--hi2:#ffe14d;--on:#16211c;--brand:#0a6847;--onb:#fff;--pen:#d32f3a;--blue:#1f5fd0;--fill:#1d2924;--ok:#0a6847;--okbg:#dcf2e6;--bad:#c4202c;--badbg:#fdecec;--mark:#1d2924;--fs:16px}
 :root[data-mode=night]{color-scheme:dark;--bg:#0f1a15;--bg2:#15241d;--card:#0f1a15;--card2:#1c3027;--line:#365546;--ink:#e8f2ec;--mut:#a3bbaf;--lil:#79d9b0;--hi:#79d9b0;--hi2:#ffe14d;--on:#16211c;--brand:#0c5a3f;--onb:#fff;--pen:#ff7d7d;--blue:#8ab4ff;--fill:#e8f2ec;--ok:#79d9b0;--okbg:#143a2b;--bad:#ff8f8f;--badbg:#3c1c1f;--mark:#e8f2ec}
 :root[data-big]{--fs:18.5px}
@@ -242,18 +249,35 @@ dialog{border:0;padding:10px;background:#fff;max-width:min(96vw,1000px);max-heig
 @media(max-width:480px){.brand{flex-direction:column;justify-content:center;align-items:flex-start;gap:0}.brand .lg{height:29px;width:101px}.brand span{border:0;padding:0;font-size:11px;line-height:1.4}}
 @media(prefers-reduced-motion:reduce){.lg.hero{animation:none}}@media print{.foot,.lg{display:none}}
 .running .foot{display:none}
+/* installed app: no browser around it, so the page behaves like one */
+.ai,.bk,#spl{display:none}.top{padding-top:env(safe-area-inset-top);padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+#get{border:0;border-radius:14px;padding:22px;width:min(460px,calc(100vw - 28px));background:var(--card);color:var(--ink)}#get::backdrop{background:rgba(6,22,15,.6)}.gi{display:flex;gap:14px;align-items:center}#get .gi img{width:76px;height:76px;min-width:0;max-width:none;margin:0;border-radius:17px;flex:none}.gi h2{margin:0;font-size:21px}.gi p{margin:2px 0 0;color:var(--mut);font-size:14.5px;line-height:1.7}#get ol{padding-inline-start:22px;margin:16px 0 10px}#get li{margin-bottom:8px}#get li::marker{font-weight:700;color:var(--hi)}.shi{width:22px;height:22px;vertical-align:-5px;fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[data-app]{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}[data-app] body{overscroll-behavior:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}[data-app] input{-webkit-user-select:text;user-select:text}
+[data-app] :is(button,.btn,.tile,.opt,.tabs a){touch-action:manipulation}[data-app] :is(.btn,.opt,.tile,.bub,.modes button):active{transform:scale(.97);transition:transform .08s}
+[data-app] :is(.getb,.foot,.hero,.brand span){display:none}[data-app] .brand .lg{height:34px;width:115px}
+[data-app] .top .wrap{min-height:54px;gap:6px}[data-app] .bk:not([hidden]){display:grid;margin-inline-start:-10px;color:var(--onb)}[dir=ltr][data-app] .bk svg{transform:scaleX(-1)}
+[data-app] .tabs{position:fixed;z-index:40;bottom:0;inset-inline:0;margin:0;gap:0;justify-content:center;background:var(--card);color:var(--mut);border-top:1px solid var(--line);padding-bottom:max(4px,calc(env(safe-area-inset-bottom) - 8px))}
+[data-app] .tabs a{flex:1;max-width:150px;flex-direction:column;justify-content:center;gap:2px;padding:7px 0 4px;min-height:56px;font-size:12px;line-height:1.5;position:relative}[data-app] .tabs a.on{color:var(--hi)}[data-app] .tabs a i{display:none}
+[data-app] .ai{display:block;width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}[data-app] .tabs .on .ai{fill:color-mix(in srgb,var(--hi) 20%,transparent);stroke-width:2.1}[data-app] .tabs .cnt{position:absolute;top:2px;inset-inline-start:calc(50% + 7px)}
+[data-app] .running .tabs{display:none}[data-app] #main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}[data-app] #toast{bottom:calc(84px + env(safe-area-inset-bottom))!important}[data-app] .shead,[data-app] .ph{padding-top:22px}
+[data-app] .subnav{background:var(--bg);border:0;padding-top:10px}[data-app] .subnav .wrap{gap:8px}[data-app] .subnav a{border:0;min-height:38px;padding:0 15px;border-radius:99px;background:var(--card2);color:var(--ink)}[data-app] .subnav a.on{background:var(--brand);color:var(--onb)}[data-app] .subnav a.dn.on::after{color:var(--onb)}
+[data-app] #board{background:var(--brand);padding-top:env(safe-area-inset-top)}[data-app] #board .bh{padding-top:6px}[data-app] #board .bm{background:var(--bg)}
+[data-splash] #spl{display:grid;place-items:center;position:fixed;inset:0;z-index:99;background:var(--brand);animation:splo .35s 1.05s ease-in forwards}#spl .lg{width:min(60vw,420px);height:auto;aspect-ratio:505/149;color:#fff;--lb:var(--hi2);--lr:none;--lh:var(--brand);animation:draw .8s cubic-bezier(.2,.8,.2,1) both}@keyframes splo{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#spl .lg{animation:none}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="-720 -130 5050 1490"><g fill="currentColor"><path d="M1169 1000V798Q1178 798 1184 826Q1189 853 1189 898Q1189 944 1184 972Q1178 1000 1169 1000ZM424 1000V798Q480 798 528 796Q577 794 618 792Q626 791 632 798Q638 805 644 812Q651 818 657 818Q744 808 796 792Q848 775 871 752Q894 730 894 703Q894 680 882 662Q870 644 848 634Q827 623 798 623Q769 623 746 634Q724 646 712 664Q699 682 699 703Q699 729 723 752Q747 775 800 792Q854 809 944 819Q951 819 957 812Q963 805 970 798Q976 792 982 793Q1023 795 1070 796Q1116 798 1169 798V1000Q1028 1000 910 982Q793 964 706 927Q620 890 572 832Q525 774 525 694Q525 622 562 568Q599 514 660 483Q722 452 797 452Q872 452 934 482Q995 513 1032 568Q1069 622 1069 695Q1069 767 1032 819Q994 871 930 906Q865 942 782 962Q699 982 608 991Q516 1000 424 1000ZM1169 1000V798H1226Q1264 798 1284 790Q1304 783 1312 765Q1320 747 1320 714V475H1494V714Q1494 803 1462 867Q1429 931 1370 965Q1310 999 1226 1000ZM1588 1000Q1504 1000 1444 966Q1384 932 1352 868Q1320 803 1320 714H1494Q1494 747 1502 765Q1509 783 1530 790Q1550 798 1588 798H1622V1000ZM1622 1000V798Q1631 798 1636 826Q1642 853 1642 898Q1642 944 1636 972Q1631 1000 1622 1000ZM1169 1000Q1160 1000 1154 972Q1149 944 1149 898Q1149 853 1154 826Q1160 798 1169 798ZM2393 1000Q2340 1000 2292 976Q2243 951 2211 899Q2179 847 2176 767L2273 721Q2274 762 2300 784Q2326 805 2356 805Q2388 805 2414 782Q2439 760 2439 714V475H2613V750Q2613 836 2581 892Q2549 947 2499 974Q2449 1000 2393 1000ZM1622 1000V798H1678Q1717 798 1737 790Q1757 783 1765 765Q1773 747 1773 714V573H1946V714Q1946 803 1914 868Q1882 932 1822 966Q1763 1000 1678 1000ZM2061 1000Q2008 1000 1960 976Q1911 951 1878 899Q1846 847 1843 767L1940 721Q1942 762 1968 784Q1994 805 2024 805Q2056 805 2082 782Q2107 760 2107 714V524H2281V750Q2281 836 2249 892Q2217 947 2167 974Q2117 1000 2061 1000ZM1622 1000Q1613 1000 1608 972Q1602 944 1602 898Q1602 853 1608 826Q1613 798 1622 798ZM3453 1000V798H3605V1000ZM3605 1000V798Q3614 798 3620 826Q3625 853 3625 898Q3625 944 3620 972Q3614 1000 3605 1000ZM3020 1291V1089H3191Q3263 1089 3290 1068Q3316 1048 3316 1011V507H3489V1011Q3489 1097 3452 1160Q3416 1223 3349 1257Q3282 1291 3191 1291ZM3270 1000Q3180 1000 3114 963Q3048 926 3012 864Q2975 803 2975 729Q2975 669 2998 619Q3021 569 3062 532Q3102 494 3156 473Q3209 452 3271 452Q3331 452 3388 470Q3445 487 3489 507L3419 686Q3335 636 3271 636Q3233 636 3206 650Q3179 664 3164 686Q3149 707 3149 730Q3149 751 3162 771Q3176 791 3203 804Q3230 816 3270 816H3434V1000ZM3760 475H3934V1000H3605V798H3760ZM3605 1000Q3596 1000 3590 972Q3585 944 3585 898Q3585 853 3590 826Q3596 798 3605 798ZM4068 1000V249H4242V1000ZM4201 129Q4126 129 4079 100Q4032 71 4032 16Q4032 -23 4054 -52Q4077 -80 4114 -96Q4150 -111 4192 -111Q4218 -111 4242 -106Q4267 -100 4289 -88L4252 -8Q4240 -10 4226 -12Q4212 -14 4200 -14Q4162 -14 4140 -2Q4117 9 4117 23Q4117 36 4140 48Q4162 59 4201 59ZM4007 157V59H4304V157ZM430 798V1000H330V798Z"/><g fill="var(--lb,currentColor)"><path d="M258 700Q258 660 298 660T338 700V1098Q338 1138 298 1138T258 1098ZM262 818C-120 818 -430 742 -700 520C-560 830 -200 985 262 985Z"/></g><path d="M190 893C-90 886 -300 826 -480 712" fill="none" stroke="var(--lh,#fff)" stroke-width="26" stroke-linecap="round" opacity=".75"/><g fill="var(--ld,currentColor)" stroke="var(--lr,none)" stroke-width="44"><circle cx="797" cy="247" r="104"/><circle cx="1505" cy="1180" r="82"/><circle cx="1285" cy="1180" r="82"/><circle cx="3787" cy="1206" r="104"/></g></g></symbol></svg>
+<div id="spl" aria-hidden="true"><svg class="lg"><use href="#lg"/></svg></div>
 <header class="top"><div class="wrap">
+<a class="ib bk" id="bk" href="#home" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
 <a class="brand" href="#home"><svg class="lg" role="img" aria-label="Abu Saif"><use href="#lg"/></svg><span>MATH 102</span></a>
 <nav class="tabs" id="tabs" aria-label="Site sections">
-<a href="#home" data-g="home"><i></i>Sheet</a>
-<a href="#topics" data-g="learn"><i></i>Learn</a>
-<a href="#bank" data-g="q"><i></i>Questions<span class="cnt" id="wrongN" title="Number of mistakes" hidden></span></a>
-<a href="#quiz" data-g="train"><i></i>Practice</a>
-<a href="#cram" data-g="mem"><i></i>Memorize</a>
+<a href="#home" data-g="home"><svg class="ai" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="9" cy="8.500" r="1.200"/><circle cx="9" cy="12.500" r="1.200"/><circle cx="9" cy="16.500" r="1.200"/><path d="M12.500 8.500H16M12.500 12.500H16M12.500 16.500H16"/></svg><i></i>Sheet</a>
+<a href="#topics" data-g="learn"><svg class="ai" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3 5v13.500c4-.5 7 0 9 1.500 2-1.500 5-2 9-1.500V5c-4-.5-7 0-9 1.500ZM12 6.500V20"/></svg><i></i>Learn</a>
+<a href="#bank" data-g="q"><svg class="ai" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4 4v-4H4ZM8 9h8M8 12h5"/></svg><i></i>Questions<span class="cnt" id="wrongN" title="Number of mistakes" hidden></span></a>
+<a href="#quiz" data-g="train"><svg class="ai" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.500" r="7.500"/><path d="M12 9.500v4l2.500 2M9.500 2.800h5"/></svg><i></i>Practice</a>
+<a href="#cram" data-g="mem"><svg class="ai" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.500 2.500 5 13.500h6l-1 8 9-11.500h-6.200Z"/></svg><i></i>Memorize</a>
 </nav>
 <div class="tools"><span class="stk cold" id="stk"></span>
 <a class="ib" id="lang" href="index.html" lang="ar" title="النسخة العربية" aria-label="النسخة العربية">ع</a>
@@ -265,6 +289,7 @@ dialog{border:0;padding:10px;background:#fff;max-width:min(96vw,1000px);max-heig
 <footer class="foot"><div class="wrap"><svg class="lg" role="img" aria-label="Abu Saif"><use href="#lg"/></svg><p>Good luck, everyone. Keep me in your prayers.</p></div></footer>
 <dialog id="dlg" aria-label="Exam paper image"><button type="button" class="ib" id="dlgx" aria-label="Close">✕</button><img id="dlgi" alt="The question on the exam paper"></dialog>
 <dialog id="board" aria-label="Whiteboard"></dialog>
+<dialog id="get" aria-labelledby="gt"></dialog>
 <dialog id="tour" aria-labelledby="tt"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript>This site needs JavaScript.</noscript>
@@ -452,9 +477,10 @@ function swap(el,h){const d=document.createElement('div');d.innerHTML=h;const n=
 function qlist(box,list,o={}){let i=0;const step=o.step||8;box.innerHTML='<div class="ql"></div><div class="more" style="text-align:center"></div>';
  const more=()=>{$('.ql',box).insertAdjacentHTML('beforeend',list.slice(i,i+step).map(q=>qhtml(q)).join(''));i+=step;$('.more',box).innerHTML=i<list.length?`<button type="button" class="btn">Show more (left: ${list.length-i})</button>`:'';const b=$('.more button',box);if(b)b.onclick=more};
  if(!list.length)box.innerHTML=`<div class="empty">${o.empty||'No questions match these filters.'}</div>`;else more()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-opt],[data-star],[data-undo],[data-ink],[data-see],[data-play],[data-clip],[data-bk],[data-drop],[data-sim],[data-go],[data-cell]');if(!b)return;const d=b.dataset;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-opt],[data-star],[data-undo],[data-get],[data-ink],[data-see],[data-play],[data-clip],[data-bk],[data-drop],[data-sim],[data-go],[data-cell]');if(!b)return;const d=b.dataset;
  if(d.star){S.sv[d.star]?delete S.sv[d.star]:S.sv[d.star]=1;save();const on=!!S.sv[d.star];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'★ Saved':'☆ Save question';toast(on?'Question saved':'Removed from saved')}
  else if(d.undo)undo(d.undo,b)
+ else if(d.get!==undefined)getApp()
  else if(d.ink)board(b.closest('.q'))
  else if(d.see)see(b.closest('.q'))
  else if(d.play){const p=b.closest('.exp'),c=$('.ply',p);if(c)c.remove();else{const w=document.createElement('div');w.className='ply';b.closest('.acts').after(w);player(w,byId[d.play])}}
@@ -534,7 +560,7 @@ home(){const ok=D.filter(q=>stat(q.id)===1).length,w=wrongs().length,old=TERMS.f
  const col=(a,b)=>`<div class="col"><div class="oh"><span>Q</span><span>Topic</span>${NEW.map(t=>`<a href="#olds/${t}" title="${termName(t)}">${t}</a>`).join('')}</div>${slots.slice(a,b).map(row).join('')}</div>`;
  main.innerHTML=`<div class="wrap"><div class="shead"><div><svg class="lg hero" aria-hidden="true"><use href="#lg"/></svg><h1>Final exam sheet: <bdi dir="ltr">MATH 102</bdi></h1><p>The final has 20 questions, and each number usually comes from the same topic. Every bubble below is a question from a past final: click it, solve it, and it fills in.</p></div>
  <div class="form"><div><span>Solved</span><b>${ok} / ${D.length}</b></div><div><span>My mistakes</span><b>${w}</b></div><div><span>Level</span><b>${lvl()}</b></div><div><span>Points</span><b id="xpt">${S.xp} XP</b></div></div></div>
- <div id="res"></div><div class="frow"><button type="button" class="btn solid" data-go="fresh">Solve 20 new questions</button><a class="btn" href="#steps">▶ Step-by-step solution</a><a class="btn" href="#mock">Mock exam</a><a class="btn" href="#cram">Night before</a><button type="button" class="btn nt" data-tour>Take the tour</button></div>
+ <div id="res"></div><div class="frow"><button type="button" class="btn solid" data-go="fresh">Solve 20 new questions</button><a class="btn" href="#steps">▶ Step-by-step solution</a><a class="btn" href="#mock">Mock exam</a><a class="btn" href="#cram">Night before</a><button type="button" class="btn nt" data-tour>Take the tour</button><button type="button" class="btn nt getb" data-get>⤓ Get it as an app</button></div>
  <div class="omr">${col(0,10)}${col(10,20)}</div>${LEG}
  <p class="note">This is the pattern of the last ${NEW.length} finals on this site, not a guarantee. Click a question number to solve it from every term in a row.</p>
  <section><h2>Older finals</h2><p class="sub">Their topics come in a different order, and 232 and earlier had 28 questions.</p>${old.map(t=>{const l=D.filter(q=>q.t===t).sort((a,b)=>a.n-b.n);return `<div class="trow"><a href="#olds/${t}">${termName(t)}<small>${nq(l.length)}</small></a><div class="cells" dir="ltr">${l.map(q=>bub(q,q.n)).join('')}</div></div>`}).join('')}</section>
@@ -672,10 +698,22 @@ function tour(){if(tourOff)return;const back=location.hash||'#home',g=$('#tour')
  g.showModal();go(0);step()}
 document.addEventListener('click',e=>{if(e.target.closest('[data-tour]'))tour()});
 let cleanup=null,lastH='';
+/* ---------- installed app ---------- */
+const APP='app' in document.documentElement.dataset;let ask1=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask1=e});
+// the arrow in the app's top bar goes one level up, like a native app
+function up1(h){const [a,b]=h.split('/'),g=Object.keys(GR).find(k=>GR[k]().some(x=>x[0]===a||x[0]===h));return h==='home'||h==='run'||g&&GR[g]()[0][0]===h?'':a==='olds'&&b?'olds':g?GR[g]()[0][0]:'home'}
+function getApp(){if(ask1){ask1.prompt();ask1=null;return}const g=$('#get'),ios=/iPad|iPhone|Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1||/iPad|iPhone/.test(navigator.userAgent),sh='<svg class="shi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9H5.500v12h13V9H16M12 15V2.500M8 6l4-3.700L16 6"/></svg>';
+ g.innerHTML=`<div class="gi"><img src="img/icon-180.png" width="76" height="76" alt=""><div><h2 id="gt">Put it on your device as an app</h2><p>An icon on your screen, opens full screen, and works offline.</p></div></div><ol>${(ios?['Open this page in Safari.',`Tap the Share button${sh}. If you do not see it, it is inside the ⋯ button`,'Scroll down and choose “Add to Home Screen”.','Keep “Open as Web App” on if you see it, then tap “Add”.']:['Open this page in Chrome or Edge.','Open the browser menu ⋮','Choose “Install app” or “Add to Home screen”.']).map(x=>`<li>${x}</li>`).join('')}</ol><p class="note">The app keeps its own progress, so what you solved here in the browser may not show up in it.</p><button type="button" class="btn solid" id="gx">Got it</button>`;
+ $('#gx').onclick=()=>g.close();g.showModal()}
+if(APP){const s=$('#spl');setTimeout(()=>s.remove(),1500);if(location.protocol!=='file:'&&navigator.serviceWorker)navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>r.active.postMessage('all')).catch(()=>{});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}
+// the picture an iPhone or iPad shows while the app opens; it must have the exact size of the screen, so it is drawn here
+else if(/iPad|iPhone/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1){const v={'--lb':'#ffe14d','--ld':'#ffe14d','--lr':'none','--lh':'#0a6847'},im=new Image;im.onload=()=>{const a=Math.min(screen.width,screen.height),b=Math.max(screen.width,screen.height),k=devicePixelRatio;for(const [w,h,o]of[[a,b,'portrait'],[b,a,'landscape']]){const c=document.createElement('canvas'),x=c.getContext('2d'),W=Math.min(w*.6,420)*k;c.width=w*k;c.height=h*k;x.fillStyle='#0a6847';x.fillRect(0,0,c.width,c.height);x.drawImage(im,(c.width-W)/2,(c.height-W*.295)/2,W,W*.295);const l=document.createElement('link');l.rel='apple-touch-startup-image';l.media=`(orientation: ${o})`;l.href=c.toDataURL('image/png');document.head.append(l)}};
+ im.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1010" height="298" viewBox="${$('#lg').getAttribute('viewBox')}" color="#fff">${$('#lg').innerHTML.replace(/var\((--\w+),[^)]*\)/g,(m,n)=>v[n])}</svg>`)}
 function route(){if(cleanup){cleanup();cleanup=null}const h=(location.hash||'#home').slice(1),[a,b]=h.split('/');
  if(h!=='run')clearInterval(tick);
  if(a==='t'){const t=T.find(t=>t.slug===b);t?V.topic(t):V.home()}else if(a==='olds')V.olds(b);else if(a==='steps')V.steps(b);else (['home','topics','bank','mock','quiz','wrong','saved','cards','match','glossary','formulas','tests','cram','guide','run'].includes(a)?V[a]:V.home)();
- mark();if(h!==lastH){scrollTo(0,0);if(lastH)main.focus({preventScroll:true})}lastH=h;document.title=(($('h1',main)||{}).textContent&&a!=='home'?$('h1',main).textContent+' · ':'')+'Abu Saif · MATH 102'}
+ mark();if(APP){const u=up1(h);$('#bk').hidden=!u;$('#bk').href='#'+(u||'home');if(lastH&&h!==lastH&&!matchMedia('(prefers-reduced-motion:reduce)').matches)main.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:200,easing:'ease-out'})}if(h!==lastH){scrollTo(0,0);if(lastH)main.focus({preventScroll:true})}lastH=h;document.title=(($('h1',main)||{}).textContent&&a!=='home'?$('h1',main).textContent+' · ':'')+'Abu Saif · MATH 102'}
 {const r=load('run',{}).r;if(r&&r.ids&&r.ids.every(i=>byId[i])){R=r;mk();if(!!R.l!==EN){R.l=EN;R.t=(R.key||'').startsWith('old')?termName(R.key.slice(3)):R.mode==='mock'?'Mock exam':'Practice'}if(R.end&&R.end<Date.now()&&R.mode==='mock')R.late=1}}
 opts();hud();addEventListener('hashchange',()=>{if(tourOff)tourOff();route()});route();if(!O.tour&&location.hash!=='#run')tour();
 </script>

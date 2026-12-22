@@ -1,0 +1,31 @@
+{
+ "id": "./",
+ "name": "أبو سيف · MATH 102",
+ "short_name": "أبو سيف",
+ "description": "مراجعة فاينل MATH 102 من الأولدات",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0a6847",
+ "theme_color": "#0a6847",
+ "icons": [
+  {
+   "src": "img/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "img/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "img/icon-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
