@@ -211,3 +211,8 @@ dialog{border:0;padding:10px;background:#fff;max-width:min(96vw,1000px);max-heig
 @media(max-width:600px){.bt{order:3;border-bottom:0;border-top:1.5px solid var(--hi);gap:2px;padding-bottom:max(6px,env(safe-area-inset-bottom))}.ic{width:32px}.sep{display:none}.bt [data-b=q],.bh .btn{font-size:13px;padding-inline:9px}.bh{gap:3px}.bq{max-height:44%;padding-top:6px}.bq .stem{font-size:.9em}.bt [data-b=q] span{display:none}.bt [data-b=q]{width:42px;padding:0;display:grid;place-items:center}#board .ib{width:40px}}
 @media(max-width:375px){.ic{width:27px}.ic i{width:19px;height:19px}}
 @media(max-height:480px) and (orientation:landscape){.bm{flex-direction:row}.bq{width:40%;max-height:none;border-bottom:0;border-inline-end:1.5px solid var(--hi)}.bh,.bt{padding-block:2px}}
+/* whiteboard lesson */
+.bgd{position:absolute;inset:0;z-index:5;overflow:hidden}.gd .hint{visibility:hidden}.bq .qm{margin-inline-start:auto;width:44px;height:34px;margin-block:-6px;border:1.5px solid var(--line);border-radius:4px;background:none;font-weight:700;color:var(--hi)}
+.scr{display:block;width:100%;max-height:110px;margin:4px 0 8px;border:1px solid var(--line);border-radius:4px;fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.scr .sc{stroke-width:2.4;stroke-dasharray:1;animation:scrb 5s linear infinite}.scr .wr{animation:scrw 5s linear infinite}
+@keyframes scrb{0%,20%{stroke-dashoffset:1;opacity:0}21%{opacity:1}60%{stroke-dashoffset:0;opacity:1}66%,100%{stroke-dashoffset:0;opacity:0}}@keyframes scrw{0%,38%{opacity:1}46%,60%{opacity:.25}66%,94%{opacity:0}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.scr .sc,.scr .wr{animation:none}.scr .wr{opacity:.35}}
