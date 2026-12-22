@@ -1,0 +1,110 @@
+@1
+مشتقة $\ln x$ موجودة جنبها || The derivative of $\ln x$ is right there || u=\ln x,\qquad du=\h{\frac{dx}x}
+غيّر الحدود || Change the limits || x=4\to u=\ln4,\qquad x\to\infty\;\Rightarrow\;u\to\infty
+صار تكامل قوة || Now it is a power integral || \int_{\ln4}^\infty u^{-3}\,du=\Big[-\frac1{2u^2}\Big]_{\ln4}^\infty
+الطرف العلوي يروح للصفر || The upper end goes to zero || -\x{0}+\frac1{2(\ln4)^2}=\frac1{2(\ln4)^2}
+@2
+وين ينعدم المقام؟ عند الطرف || Where is the denominator zero? At the endpoint || 8-x=0\;\Rightarrow\;\h{x=8}
+اكتبها نهاية || Write it as a limit || \lim_{b\to8^-}\int_0^b3(8-x)^{-1/2}\,dx
+كامل، والسالب من مشتقة $8-x$ || Integrate, the minus comes from the derivative of $8-x$ || \lim_{b\to8^-}\Big[\h{-}6\sqrt{8-x}\Big]_0^b
+عوّض || Substitute || -6\cdot\x{0}+6\sqrt8
+بسّط $\sqrt8$ || Simplify $\sqrt8$ || 6\cdot\h{2\sqrt2}=12\sqrt2
+@3
+نزّل الأس قدام $\ln$ || Bring the power down in front of $\ln$ || \ln(n^{\h{3}})=\h{3}\ln n
+اكتب النهاية من جديد || Rewrite the limit || \lim_{n\to\infty}\frac{3\ln n}{2n}=\frac\infty\infty
+L'Hôpital: اشتق فوق وتحت || L'Hôpital: differentiate top and bottom || \lim_{n\to\infty}\frac{3/n}2=\lim_{n\to\infty}\frac3{2n}
+المقام يكبر بدون حد || The denominator grows without bound || \frac3{2n}\to0
+@4
+الأولى geometric من $n=1$: أول حد على $1-r$ || The first is geometric from $n=1$: first term over $1-r$ || \frac{5\cdot\frac23}{1-\frac23}=\frac{10/\x{3}}{1/\x{3}}=\h{10}
+الثانية: فك الكسر || The second: split the fraction || \frac4{n(n+2)}=2\Big(\frac1n-\frac1{n+2}\Big)
+اكتب الحدود. الشطب يطول خطوتين || Write the terms. The cancelling is two steps apart || 2\Big(1-\x{\frac13}+\frac12-\x{\frac14}+\x{\frac13}-\frac15+\x{\frac14}-\cdots\Big)
+يبقى حدين || Two terms are left || 2\Big(1+\frac12\Big)=\h{3}
+اجمعهم || Add them || 10+3=13
+@5
+I: مشتقة arctan موجودة || I: the derivative of arctan is there || u=\arctan x,\qquad du=\h{\frac{dx}{x^2+1}}
+التكامل يطلع عدد || The integral is a number || \int_{\pi/4}^{\pi/2}u\,du=\Big[\frac{u^2}2\Big]_{\pi/4}^{\pi/2}=\frac{3\pi^2}{32}\;\Rightarrow\;\h{\text{I converges}}
+II: geometric || II: geometric || 3^{-n}=\Big(\frac13\Big)^n,\quad r=\frac13<1\;\Rightarrow\;\h{\text{II converges}}
+III: p-series || III: a p-series || p=1.03>1\;\Rightarrow\;\h{\text{III converges}}
+@6
+I: أصغر قيمة للـ cos هي $-1$ || I: the smallest value of cosine is $-1$ || 2+\cos n\ge2-1=\h{1}
+فالحد أكبر من p-series متباعدة || So the term is above a divergent p-series || \frac{2+\cos n}{\sqrt n}\ge\frac1{n^{1/2}}\;\Rightarrow\;\h{\text{I diverges}}
+II: احذف الـ1 من تحت الجذر || II: drop the 1 under the root || \frac1{n\sqrt{n^2+\x{1}}}<\frac1{n\cdot n}=\frac1{n^2}\;\Rightarrow\;\x{\text{II}}\ \text{converges}
+III: اقسم على $n^k$ || III: divide by $n^k$ || \frac{1-\x{1/n^k}}{1+\x{1/n^k}}\to1
+الحد ما يروح للصفر || The term does not go to zero || 1\ne0\;\Rightarrow\;\h{\text{III diverges}}
+@7
+الخطأ أصغر من أول حد تركناه || The error is at most the first term left out || |R_N|\le\h{a_{N+1}}=\frac1{(N+1)!}
+نبيه أقل من $0.01$ || We want it below $0.01$ || \frac1{(N+1)!}<\frac1{100}\;\Rightarrow\;(N+1)!>100
+جرّب || Try || \x{4!=24}\qquad\h{5!=120}
+لا تنسَ تنقص واحد || Do not forget to subtract one || N+1=5\;\Rightarrow\;N=4
+@8
+أول شي بدون الإشارة || First without the sign || \Big|\frac{\x{(-1)^n}}{\sqrt{n+4}}\Big|=\frac1{\sqrt{n+4}}
+قارنها مع $\frac1{\sqrt n}$ || Compare with $\frac1{\sqrt n}$ || \lim_{n\to\infty}\frac{\sqrt n}{\sqrt{n+4}}=1,\quad p=\frac12<1\;\Rightarrow\;\x{\text{absolutely}}
+الحين مع الإشارة: شرطين الـ AST || Now with the sign: the two AST conditions || \frac1{\sqrt{n+4}}\to0\ \checkmark\qquad\frac1{\sqrt{n+5}}<\frac1{\sqrt{n+4}}\ \checkmark
+تتقارب بالإشارة وتتباعد بدونها || It converges with the sign and diverges without it || \h{\text{converges conditionally}}
+@9
+I: ratio test || I: ratio test || \frac{9\cdot\x{9^n}}{(n+1)^5}\cdot\frac{n^5}{\x{9^n}}\to9>1\;\Rightarrow\;\h{\text{I diverges}}
+II: ratio test، افتح الـ factorial || II: ratio test, open the factorial || \frac{(2n+2)(2n+1)\,\x{(2n)!}}{(n+1)^5}\cdot\frac{n^5}{\x{(2n)!}}
+القوى نهايتها واحد والباقي ينفجر || The powers tend to one and the rest blows up || (2n+2)(2n+1)\to\infty\;\Rightarrow\;\h{\text{II diverges}}
+III: root test || III: root test || \sqrt[\x{n}]{\Big(\frac{3n+2}{n+3}\Big)^{\x{n}}}=\frac{3n+2}{n+3}\to3>1\;\Rightarrow\;\h{\text{III diverges}}
+@10
+اشتق مرتين || Differentiate twice || f'=\sec x\tan x,\qquad f''=\sec x\tan^2x+\sec^3x
+عوّض $x=0$: $\sec0=1$ و$\tan0=0$ || Put $x=0$: $\sec0=1$ and $\tan0=0$ || f(0)=1,\quad f'(0)=\x{0},\quad f''(0)=0+1=1
+اكتب الـ polynomial، ولا تنسَ $2!$ || Write the polynomial, and do not forget $2!$ || P_2(x)=1+\x{0\cdot x}+\frac{x^2}{\h{2!}}
+عوّض $x=1$ || Put $x=1$ || 1+\frac12=\frac32
+@11
+Ratio test: الحد اللي بعده على الحد || Ratio test: next term over the term || \frac{|x-4|\cdot\x{|x-4|^n}}{(n+1)\,9\cdot\x{9^n}}\cdot\frac{n\,\x{9^n}}{\x{|x-4|^n}}
+$\frac n{n+1}$ نهايتها واحد || $\frac n{n+1}$ tends to one || \h{\frac{|x-4|}9<1}
+حل المتباينة || Solve the inequality || -9<x-4<9\;\Rightarrow\;-5<x<13
+جرّب الطرف $x=13$ || Test the endpoint $x=13$ || \sum\frac{(-1)^{n+1}\,\x{9^n}}{n\,\x{9^n}}=\sum\frac{(-1)^{n+1}}n\ \text{converges}\;\Rightarrow\;\h{x=13}
+جرّب الطرف $x=-5$: الإشارتين ينضربون || Test the endpoint $x=-5$: the two signs multiply || \frac{(-1)^{n+1}(-1)^n}n=\frac{-1}n\ \Rightarrow\ \text{diverges},\quad\x{x=-5}
+@12
+سلسلة $\ln(1+u)$ من الحفظ || The $\ln(1+u)$ series from memory || \ln(1+u)=\sum_{n=0}^\infty\frac{(-1)^n\,\h{u}^{n+1}}{n+1}
+حط $u=x^2$ || Put $u=x^2$ || \sum_{n=0}^\infty\frac{(-1)^n(\h{x^2})^{n+1}}{n+1}
+الأسس تنضرب || The exponents multiply || (x^2)^{n+1}=x^{\h{2n+2}}
+جرّب الطرفين $x=\pm1$ || Test both endpoints $x=\pm1$ || \sum\frac{(-1)^n}{n+1}\ \text{converges}\;\Rightarrow\;\h{[-1,1]}
+@13
+سلسلة $\sin u$ من الحفظ || The $\sin u$ series from memory || \sin u=u-\frac{u^3}{3!}+\frac{u^5}{5!}-\cdots
+حط $u=x^2$ || Put $u=x^2$ || \sin(x^2)=x^2-\frac{x^6}{3!}+\frac{x^{10}}{5!}-\cdots
+اضرب في $x$، كل أس يزيد واحد || Multiply by $x$, each exponent goes up by one || x\sin(x^2)=x^3-\frac{x^7}{3!}+\h{\frac1{5!}}x^{11}-\cdots
+@14
+خذ المقام $u$ || Let $u$ be the denominator || u=e^{2x}+e^{-2x},\qquad du=\h{2}(e^{2x}-e^{-2x})\,dx
+البسط هو نص $du$ || The top is half of $du$ || \int\frac{(e^{2x}-e^{-2x})\,dx}{e^{2x}+e^{-2x}}=\h{\frac12}\int\frac{du}u
+غيّر الحدود || Change the limits || x=0\to u=2,\qquad x=1\to u=e^2+e^{-2}
+عوّض واطرح || Substitute and subtract || \frac12\big(\ln(e^2+e^{-2})-\ln2\big)=\frac12\ln\frac{e^2+e^{-2}}2
+@15
+شكل $1-t^2$، فنستخدم sin || The form $1-t^2$, so use sin || t=\sin\theta,\quad dt=\cos\theta\,d\theta,\quad(1-t^2)^{3/2}=\cos^3\theta
+غيّر الحدود || Change the limits || t=0\to\theta=0,\qquad t=\frac{\sqrt3}2\to\theta=\h{\frac\pi3}
+عوّض واختصر || Substitute and cancel || \int_0^{\pi/3}\frac{\sin^2\theta\,\x{\cos\theta}}{\cos^{2}\theta\cdot\x{\cos\theta}}\,d\theta=\int_0^{\pi/3}\tan^2\theta\,d\theta
+حوّل $\tan^2$ لشي نعرف نكامله || Turn $\tan^2$ into something we can integrate || \int_0^{\pi/3}(\h{\sec^2\theta-1})\,d\theta=\big[\tan\theta-\theta\big]_0^{\pi/3}
+عوّض || Substitute || \tan\frac\pi3-\frac\pi3=\sqrt3-\frac\pi3
+@16
+حلل المقام || Factor the denominator || x^3-4x=x(x-2)(x+2)
+وزّعها || Set up the fractions || \frac{x^2+12x+12}{x(x-2)(x+2)}=\frac Ax+\frac B{x-2}+\frac C{x+2}
+حط $x=0$ وغطّ $x$ || Put $x=0$ and cover $x$ || A=\frac{12}{\x{x}\,(-2)(2)}=\h{-3}
+حط $x=2$ وغطّ $x-2$ || Put $x=2$ and cover $x-2$ || B=\frac{4+24+12}{2\,\x{(x-2)}\,(4)}=\frac{40}8=\h{5}
+حط $x=-2$ وغطّ $x+2$ || Put $x=-2$ and cover $x+2$ || C=\frac{4-24+12}{(-2)(-4)\,\x{(x+2)}}=\frac{-8}8=\h{-1}
+كل كسر يعطي $\ln$ || Each fraction gives a $\ln$ || -3\ln|x|+5\ln|x-2|-\ln|x+2|+C
+@17
+الربع الأول: من $x=0$ لين يقطع المحور || First quadrant: from $x=0$ to where it meets the axis || 1-x^2=0\;\Rightarrow\;\h{x=1}
+لازقة في المحور، فـ disk || It touches the axis, so use disks || V=\pi\int_0^1(\h{1-x^2})^2\,dx
+افتح القوس || Expand the square || \pi\int_0^1(1-2x^2+x^4)\,dx
+كامل وعوّض || Integrate and substitute || \pi\Big(1-\frac23+\frac15\Big)
+وحّد المقام على $15$ || Common denominator of $15$ || \pi\cdot\frac{15-10+3}{15}=\frac{8\pi}{15}
+@18
+وين يتقاطعون؟ || Where do they meet? || x^2+2x=x+2\;\Rightarrow\;x^2+x-2=0
+حلل || Factor || (x+2)(x-1)=0\;\Rightarrow\;\h{x=-2},\ \h{x=1}
+مين فوق؟ جرّب $x=0$ || Who is on top? Try $x=0$ || \h{x+2}=2,\qquad x^2+2x=0
+العلوي ناقص السفلي || Top minus bottom || \int_{-2}^1(2-x-x^2)\,dx=\Big[2x-\frac{x^2}2-\frac{x^3}3\Big]_{-2}^1
+عوّض بالحدود || Put in the limits || \frac76-\Big(-\frac{10}3\Big)=\frac76+\frac{20}6=\frac{27}6=\frac92
+@19
+هذي الدالة هي cosh || This function is cosh || f=\frac{e^x+e^{-x}}2=\cosh x\;\Rightarrow\;f'=\sinh x
+حطها في قانون الطول || Put it in the length formula || L=\int_0^2\sqrt{1+\sinh^2x}\,dx
+المتطابقة تشيل الجذر || The identity removes the root || \sqrt{\h{1+\sinh^2x}}=\sqrt{\cosh^2x}=\cosh x
+كامل وعوّض || Integrate and substitute || \big[\sinh x\big]_0^2=\sinh2-\x{\sinh0}
+رجّعها بالـ$e$ || Write it with $e$ again || \sinh2=\frac{e^2-e^{-2}}2=\frac12\Big(e^2-\frac1{e^2}\Big)
+@20
+by parts، والـ$\ln$ دايم $u$ || By parts, and $\ln$ is always $u$ || u=\ln x,\ dv=x^{-3}dx\;\Rightarrow\;du=\frac{dx}x,\ v=\h{-\frac1{2x^2}}
+طبّق $uv-\int v\,du$ || Apply $uv-\int v\,du$ || -\frac{\ln x}{2x^2}+\int\frac1{2x^2}\cdot\frac1x\,dx
+اجمع الأسس || Add the exponents || -\frac{\ln x}{2x^2}+\frac12\int x^{\h{-3}}\,dx
+كامل || Integrate || -\frac{\ln x}{2x^2}+\frac12\cdot\frac{x^{-2}}{-2}
+رتّبها || Tidy up || -\frac1{2x^2}\ln x-\frac1{4x^2}+C

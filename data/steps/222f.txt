@@ -1,0 +1,152 @@
+@1
+سمّها $y$ وربّع || Call it $y$ and square || y=\sqrt{9-x^2}\;\Rightarrow\;x^2+y^2=\h{9}
+هذي دائرة، والجذر الموجب نصها العلوي || A circle, and the positive root is its upper half || r=\h{3},\qquad y\ge0
+من $-3$ إلى $0$ ربع دائرة || From $-3$ to $0$ is a quarter circle || \h{\frac14}\cdot\pi r^2
+عوّض || Substitute || \frac14\pi(3)^2=\frac{9\pi}4
+@2
+خذ $x+1$ هو $u$ || Let $x+1$ be $u$ || u=x+1,\qquad x=\h{u-1},\qquad dx=du
+عوّض || Substitute || \int\frac{2(\h{u-1})}{u^2}\,du
+وزّع القسمة || Divide each term || 2\int\Big(\frac{\x{u}}{u^{\x{2}}}-\frac1{u^2}\Big)du=2\int\Big(\frac1u-\frac1{u^2}\Big)du
+كامل. السالبين يصيرون موجب || Integrate. The two minuses become a plus || 2\ln|u|\h{+}\frac2u
+رجّع $u$ || Put $u$ back || 2\ln|x+1|+\frac2{x+1}+C
+@3
+$F(2)$: الحدين متساويين || $F(2)$: the limits are equal || F(2)=\int_{\sqrt2}^{\sqrt2}4\cos(t^4)\,dt=\h{0}
+المتغير تحت، فإشارة سالب || The variable is below, so a minus || F'(x)=\h{-}4\cos\big((\sqrt x)^4\big)\cdot(\sqrt x)'
+بسّط || Simplify || F'(x)=-\x{4}\,2\cos(x^2)\cdot\frac1{\x{2}\sqrt x}=-\frac{2\cos(x^2)}{\sqrt x}
+حط $x=2$ || Put $x=2$ || F'(2)=-\frac{2\cos4}{\sqrt2}=\h{-\sqrt2\cos4}
+اجمع || Add || \x{0}-\sqrt2\cos4
+@4
+اكتبها نهاية || Write it as a limit || \lim_{t\to-\infty}\int_{t}^0e^{3x}\,dx
+كامل: اقسم على $3$ || Integrate: divide by $3$ || \lim_{t\to-\infty}\Big[\frac{e^{3x}}3\Big]_t^0
+عوّض || Substitute || \frac13\lim_{t\to-\infty}\big(1-e^{3t}\big)
+الأسي عند السالب الكبير صفر || The exponential at a large negative is zero || \frac13\big(1-\x{e^{3t}}\big)\to\frac13
+@5
+وين يتقاطعون فوق؟ || Where do the top curves meet? || \sqrt{x+1}=1-x\;\Rightarrow\;\h{x=0}
+وين يوصلون المحور؟ || Where do they reach the axis? || \sqrt{x+1}=0\Rightarrow\h{x=-1},\qquad1-x=0\Rightarrow\h{x=1}
+السقف يتغير عند الصفر، فنقسم || The top changes at zero, so split || \int_{-1}^0\sqrt{x+1}\,dx+\int_0^1(1-x)\,dx
+كامل كل جزء || Integrate each part || \Big[\frac23(x+1)^{3/2}\Big]_{-1}^0=\frac23,\qquad\Big[x-\frac{x^2}2\Big]_0^1=\frac12
+اجمع || Add || \frac46+\frac36=\frac76
+@6
+عوّض $u=e^{-x}$ || Let $u=e^{-x}$ || du=-e^{-x}\,dx,\qquad e^{-2x}=\h{u^2}
+غيّر الحدود بنفس ترتيبها || Change the limits, keeping their order || x=\ln2\to u=\frac12,\qquad x=\ln\frac2{\sqrt3}\to u=\frac{\sqrt3}2
+شكل arcsin بسالب || The arcsin form with a minus || \h{-}\int_{1/2}^{\sqrt3/2}\frac{du}{\sqrt{1-u^2}}=-\big[\sin^{-1}u\big]_{1/2}^{\sqrt3/2}
+عوّض || Substitute || -\Big(\h{\frac\pi3}-\h{\frac\pi6}\Big)=-\frac\pi6
+@7
+الدوران حول محور $y$ والدالة بدلالة $x$، فـ shell || About the $y$-axis with a function of $x$, so use shells || V=2\pi\int_0^1(\text{radius})(\text{height})\,dx
+نصف القطر $x$ والارتفاع $x^2+1$ || The radius is $x$ and the height is $x^2+1$ || 2\pi\int_0^1\h{x}\,(\h{x^2+1})\,dx=2\pi\int_0^1(x^3+x)\,dx
+كامل وعوّض || Integrate and substitute || 2\pi\Big[\frac{x^4}4+\frac{x^2}2\Big]_0^1=2\pi\Big(\frac14+\frac12\Big)
+اختصر || Cancel || \x{2}\pi\cdot\frac3{\x{4}\;2}=\frac{3\pi}2
+@8
+المسافة الكلية تكامل السرعة بالمطلق || Total distance integrates the absolute velocity || \int_0^\pi\h{|}\cos t\h{|}\,dt
+وين يغير الجسم اتجاهه؟ || Where does it turn around? || \cos t=0\;\Rightarrow\;\h{t=\frac\pi2}
+قسّم، والجزء السالب نقلب إشارته || Split, and flip the sign of the negative part || \int_0^{\pi/2}\cos t\,dt\;\h{-}\int_{\pi/2}^\pi\cos t\,dt
+كامل || Integrate || \big[\sin t\big]_0^{\pi/2}-\big[\sin t\big]_{\pi/2}^\pi=1-(0-1)
+اجمع. الصفر هو الإزاحة مو المسافة || Add. Zero is the displacement, not the distance || 1+1=\h{2},\qquad\x{0}
+@9
+الـ$\ln$ والـ$e$ يشيلون بعض || $\ln$ and $e$ undo each other || \x{\ln}(\x{e}^{\,2x-1})=\h{2x-1}
+اجمع البسط || Collect the top || \frac{x+(2x-1)}{2x}=\frac{3x-1}{2x}
+وزّع القسمة || Divide each term || \frac{3\x{x}}{2\x{x}}-\frac1{2x}=\frac32-\frac1{2x}
+كامل || Integrate || \int\Big(\frac32-\frac1{2x}\Big)dx=\frac32x-\frac12\ln|x|+C
+@10
+الدالة تتغير عند $a$، فنقسم || The function changes at $a$, so split || \int_0^{\h{a}}4\,dx+\int_{\h{a}}^8x\,dx=40
+كامل || Integrate || 4a+\frac{64-a^2}2=40
+اضرب في $2$ ورتّب || Multiply by $2$ and tidy up || 8a+64-a^2=80\;\Rightarrow\;a^2-8a+16=0
+مربع كامل || A perfect square || (a-4)^2=0\;\Rightarrow\;\h{a=4}
+المطلوب مو $a$ || The question does not ask for $a$ itself || 2a-5=2(4)-5=3
+@11
+وين تبدأ المنطقة؟ || Where does the region start? || \ln x=0\;\Rightarrow\;\h{x=1}
+لازقة في المحور، فـ disk || It touches the axis, so use disks || V=\pi\int_1^e(\h{\ln x})^2\,dx
+by parts أول مرة || By parts, first time || \int(\ln x)^2\,dx=x(\ln x)^2-\int\x{x}\cdot\frac{2\ln x}{\x{x}}\,dx
+by parts ثاني مرة || By parts, second time || \int2\ln x\,dx=\h{2x\ln x-2x}
+عوّض، و$\ln1=0$ || Substitute, and $\ln1=0$ || \pi\Big[x(\ln x)^2-2x\ln x+2x\Big]_1^e=\pi\big(e-\x{2e}+\x{2e}-2\big)
+رتّبها || Tidy up || \pi(e-2)
+@12
+حلل المقام بالتجميع || Factor the denominator by grouping || x^2(x+1)-(x+1)=(x+1)(x^2-1)=(x-1)(x+1)^2
+العامل المكرر له كسرين || The repeated factor gets two fractions || -4x=A(x+1)^2+B(x-1)(x+1)+C(x-1)
+حط $x=1$ ثم $x=-1$ || Put $x=1$, then $x=-1$ || -4=4A\Rightarrow\h{A=-1},\qquad4=-2C\Rightarrow\h{C=-2}
+قارن معامل $x^2$ || Compare the $x^2$ coefficients || 0=A+B\;\Rightarrow\;\h{B=1}
+كامل || Integrate || \Big[-\ln|x-1|+\ln|x+1|+\frac2{x+1}\Big]_2^3
+عوّض || Substitute || \Big(-\ln2+\ln4+\frac12\Big)-\Big(\x{\ln1}+\ln3+\frac23\Big)
+اجمع || Collect || \ln2-\ln3+\frac12-\frac23=\ln\frac23-\frac16
+@13
+أكمل المربع: نص الـ$3$ وربّعه || Complete the square: half of $3$, squared || 3x-x^2=\h{\frac94}-\Big(x-\frac32\Big)^2
+شكل arcsin مع $a=\frac32$ || The arcsin form with $a=\frac32$ || \Big[\sin^{-1}\frac{x-3/2}{3/2}\Big]_{3/2}^{9/4}
+الحد العلوي || The upper limit || \frac{9/4-3/2}{3/2}=\frac{3/4}{3/2}=\h{\frac12}
+عوّض || Substitute || \sin^{-1}\frac12-\x{\sin^{-1}0}=\frac\pi6
+@14
+معتل من الجهتين || Improper at both ends || x=\h{3}\ (\text{zero below}),\qquad x\to\h{\infty}
+قانون arcsec مع $a=3$ || The arcsec formula with $a=3$ || \int\frac{dx}{x\sqrt{x^2-a^2}}=\h{\frac1a}\sec^{-1}\frac{|x|}a
+طبّقه || Apply it || \frac13\Big[\sec^{-1}\frac x3\Big]_3^\infty
+النهايات || The limits || \sec^{-1}(\infty)\to\h{\frac\pi2},\qquad\sec^{-1}(1)=0
+لا تنسَ $\frac13$ || Do not forget $\frac13$ || \frac13\cdot\frac\pi2=\frac\pi6
+@15
+=252-3
+@16
+حوّل الجذر لأس || Turn the root into a power || \sqrt[k]{n^3}=n^{\h{3/k}}
+احسب $p$ لكل خيار || Find $p$ for each option || p=\frac32,\quad\frac33,\quad\frac34,\quad\frac35,\quad\frac36
+نبي $p$ أكبر من واحد || We need $p$ above one || \h{\frac32},\quad\x{1},\quad\x{\frac34},\quad\x{\frac35},\quad\x{\frac12}
+ما بقى إلا الأول || Only the first is left || \sum\frac1{\sqrt{n^3}}=\sum\frac1{n^{3/2}}\;\Rightarrow\;\text{converges}
+@17
+مشتقة $\ln x$ موجودة: integral test || The derivative of $\ln x$ is there: integral test || u=\ln x,\qquad du=\h{\frac{dx}x}
+عوّض || Substitute || \int_2^\infty\frac{dx}{x(\ln x)^3}=\int_{\ln2}^\infty\frac{du}{u^{\h{3}}}
+كامل || Integrate || \Big[-\frac1{2u^2}\Big]_{\ln2}^\infty=\x{0}+\frac1{2(\ln2)^2}
+عدد محدود || A finite number || \h{\text{converges by the integral test}}
+@18
+المشتقات || The derivatives || f'=\frac12x^{-1/2},\qquad f''=-\frac14x^{-3/2}
+عوّض المركز $4$ || Put in the center $4$ || f(4)=2,\quad f'(4)=\frac14,\quad f''(4)=-\frac14\cdot\frac18=\h{-\frac1{32}}
+لا تنسَ القسمة على $2!$ || Do not forget to divide by $2!$ || \frac{f''(4)}{\h{2!}}=-\frac1{64}\qquad\x{-\tfrac1{32}}
+ركّبها || Put it together || P_2(x)=2+\frac14(x-4)-\frac1{64}(x-4)^2
+@19
+هذي geometric || This is geometric || a=1,\qquad r=\h{\frac2x}
+شرط التقارب || The condition to converge || \Big|\frac2x\Big|<1\;\Rightarrow\;|x|>2
+يعني || That means || \h{x<-2}\quad\text{or}\quad\h{x>2}
+المجموع، واضرب فوق وتحت في $x$ || The sum, multiplying top and bottom by $x$ || \frac1{1-\frac2x}\cdot\frac xx=\frac x{x-2}
+@20
+أول شي نشوف نهاية الحد بدون الإشارة || First look at the limit without the sign || \x{\cos\tfrac1n\to1}\qquad\x{1}\qquad\x{\tfrac n{n+1}\to1}\qquad\x{\sqrt n\to\infty}
+كلها ما راحت للصفر، بقى واحد || None of those go to zero, one is left || \sin\frac1n\to\sin0=\h{0}\ \checkmark
+وينزل، لأن الزاوية تصغر || And it decreases, since the angle shrinks || \sin\frac1{n+1}<\sin\frac1n\ \checkmark
+شرطين الـ AST تحققوا || Both AST conditions hold || \sum(-1)^n\sin\frac1n\;\Rightarrow\;\h{\text{converges}}
+@21
+أول شي بدون الإشارة || First without the sign || \Big|\frac{\x{(-1)^{n+1}}}{2+\sqrt n}\Big|=\frac1{2+\sqrt n}
+قارن مع $\frac1{\sqrt n}$ || Compare with $\frac1{\sqrt n}$ || \lim_{n\to\infty}\frac{\sqrt n}{2+\sqrt n}=1,\quad p=\frac12<1\;\Rightarrow\;\x{\text{absolutely}}
+الحين مع الإشارة: شرطين الـ AST || Now with the sign: the two AST conditions || \frac1{2+\sqrt n}\to0\ \checkmark\qquad\text{decreasing}\ \checkmark
+تتقارب بالإشارة بس || It converges only with the sign || \h{\text{converges conditionally}}
+@22
+فك الكسر || Split the fraction || \frac4{k(k+2)}=\h{2}\Big(\frac1k-\frac1{k+2}\Big)
+اكتب الحدود. الشطب يطول خطوتين || Write the terms. The cancelling is two steps apart || 2\Big(1-\x{\frac13}+\frac12-\x{\frac14}+\x{\frac13}-\cdots-\frac1{n+1}-\frac1{n+2}\Big)
+يبقى حدين أول وحدين آخر || Two at the start and two at the end are left || S_n=2\Big(\h{\frac32}-\frac{2n+3}{(n+1)(n+2)}\Big)
+وحّد المقام || Common denominator || \frac{3(n^2+3n+2)-4n-6}{(n+1)(n+2)}=\frac{3n^2+5n}{(n+1)(n+2)}
+حلل || Factor || S_n=\frac{n(3n+5)}{(n+1)(n+2)}
+@23
+نبي مثال يكسر العبارة || We want an example that breaks the statement || a_n=\h{\frac1n}
+هي متباعدة، فالشرط متحقق || It diverges, so the condition holds || \sum\frac1n\ \text{diverges}\ \checkmark
+احسب السلسلة الثانية || Work out the second series || \sum\Big(\frac1n+\frac1n\Big)=\sum\frac2n
+بعد متباعدة، والعبارة تقول متقاربة || Also divergent, but the statement says convergent || \sum\frac2n\ \h{\text{diverges}}\qquad\x{\text{convergent}}
+@24
+خذ $2$ عامل مشترك من المقام || Factor $2$ out of the denominator || \frac4{2+x^2}=\frac{\x{4}\,2}{\x{2}\big(1+\frac{x^2}2\big)}
+اكتبها على شكل $1-r$ || Write it as $1-r$ || \frac2{1-\big(\h{-\frac{x^2}2}\big)}
+صارت geometric || Now it is geometric || 2\sum_{n=0}^\infty(-1)^n\frac{x^{2n}}{2^n}
+الـ2 تنقص الأس واحد || The 2 lowers the exponent by one || \frac{2}{2^n}=\frac1{2^{\h{n-1}}}\;\Rightarrow\;\sum_{n=0}^\infty(-1)^n\frac{x^{2n}}{2^{n-1}}
+@25
+Ratio test || Ratio test || \frac{2|x|\cdot\x{2^n|x|^n}}{\x{(n+2)}(n+3)}\cdot\frac{(n+1)\x{(n+2)}}{\x{2^n|x|^n}}\to\h{2|x|<1}
+نصف القطر || The radius || |x|<\frac12\;\Rightarrow\;R=\frac12
+جرّب الطرف $x=\frac12$ || Test the endpoint $x=\frac12$ || \frac{(-1)^n\,\x{2^n}}{\x{2^n}(n+1)(n+2)}\;\Rightarrow\;\Big|a_n\Big|<\frac1{n^2},\quad\h{x=\frac12}
+جرّب الطرف $x=-\frac12$ || Test the endpoint $x=-\frac12$ || \frac1{(n+1)(n+2)}<\frac1{n^2}\;\Rightarrow\;\h{x=-\frac12}
+الطرفين داخلين || Both endpoints are in || I=\Big[-\frac12,\frac12\Big]
+@26
+وش يزيد لما نروح للحد اللي بعده؟ || What is added when we go to the next term? || \text{top: }\h{(2n+3)},\qquad\text{below: }\h{18}\cdot\h{(n+1)}
+Ratio test، والباقي يختصر || Ratio test, the rest cancels || \frac{\x{3\cdot5\cdots(2n+1)}(2n+3)}{18\cdot\x{18^n}(2n+1)(n+1)\x{n!}}\cdot\frac{\x{18^n}(2n-1)\x{n!}}{\x{3\cdot5\cdots(2n+1)}}
+اللي بقى || What is left || \frac{(2n+3)(2n-1)}{18(2n+1)(n+1)}
+نفس الدرجة، فخذ معاملات $n^2$ || Same degree, so take the $n^2$ coefficients || \frac{2\cdot2}{18\cdot2\cdot1}=\frac4{36}=\frac19
+أصغر من واحد || Below one || \frac19<1\;\Rightarrow\;\h{\text{converges}}
+@27
+سلسلة $e^u$ مع $u=-2x^3$ || The $e^u$ series with $u=-2x^3$ || e^{-2x^3}=\sum_{n=0}^\infty\frac{(-1)^n\,\h{2^n}\,x^{3n}}{n!}
+اضرب في $x$ || Multiply by $x$ || xe^{-2x^3}=\sum_{n=0}^\infty\frac{(-1)^n2^nx^{\h{3n+1}}}{n!}
+كامل كل حد || Integrate each term || \int_0^2x^{3n+1}\,dx=\Big[\frac{x^{3n+2}}{3n+2}\Big]_0^2=\frac{2^{3n+2}}{3n+2}
+اجمع أسس الـ2 || Add the exponents of 2 || 2^n\cdot2^{3n+2}=2^{\h{4n+2}}
+رجّعها داخل المجموع || Put it back in the sum || \sum_{n=0}^\infty(-1)^n\frac{2^{4n+2}}{(3n+2)\,n!}
+@28
+تشبه سلسلة $\sin1$ || It looks like the series of $\sin1$ || \sin1=\sum_{n=0}^\infty\frac{(-1)^n}{(2n+1)!}=1-\frac16+\cdots
+سلسلتنا تبدأ من $n=2$، فشيل أول حدين || Ours starts at $n=2$, so remove the first two terms || \sum_{n=\h{2}}^\infty\frac{(-1)^n}{(2n+1)!}=\sin1-1+\frac16
+و$(-1)^{n+1}\cdot6$ يعني اضرب في $-6$ || And $(-1)^{n+1}\cdot6$ means multiply by $-6$ || \h{-6}\Big(\sin1-1+\frac16\Big)
+وزّع || Distribute || -6\sin1+6-1=5-6\sin1

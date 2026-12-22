@@ -1,0 +1,107 @@
+@1
+عرض كل قطعة || The width of each piece || \Delta x=\frac{\pi-0}3=\h{\frac\pi3}
+القطع ونقاط الوسط || The pieces and their midpoints || \Big[0,\frac\pi3\Big],\Big[\frac\pi3,\frac{2\pi}3\Big],\Big[\frac{2\pi}3,\pi\Big]\to\h{\frac\pi6,\ \frac\pi2,\ \frac{5\pi}6}
+احسب الدالة عند كل نقطة || Find the function at each point || \sin\frac\pi6=\frac12,\quad\sin\frac\pi2=1,\quad\sin\frac{5\pi}6=\frac12
+اجمع واضرب في العرض || Add and multiply by the width || \frac\pi3\Big(\frac12+1+\frac12\Big)=\frac\pi3\cdot2=\frac{2\pi}3
+@2
+هذا تعريف التكامل || This is the definition of the integral || c_i\to\h{x},\qquad\Delta x_i\to\h{dx}
+حوّلها || Turn it into one || \int_0^{2\sqrt3}x\sqrt{x^2+4}\,dx
+عوّض || Substitute || u=x^2+4,\quad x\,dx=\frac{du}2,\quad u:4\to16
+كامل || Integrate || \frac12\int_4^{16}\sqrt u\,du=\frac1{\x{2}}\cdot\frac{\x{2}}3\Big[u^{3/2}\Big]_4^{16}
+عوّض: $16^{3/2}=64$ و$4^{3/2}=8$ || Substitute: $16^{3/2}=64$ and $4^{3/2}=8$ || \frac{64-8}3=\frac{56}3
+@3
+وين يصير اللي داخل المطلق صفر؟ || Where is the inside zero? || 5-2x=0\;\Rightarrow\;\h{x=\frac52}
+الشكل مثلثين، احسب القواعد || The shape is two triangles, find the bases || \frac52-(-1)=\frac72,\qquad6-\frac52=\frac72
+الارتفاعات عند الأطراف || The heights at the ends || |5-2(-1)|=7,\qquad|5-2(6)|=7
+مساحتهم متساوية || Their areas are equal || \x{2}\cdot\frac1{\x{2}}\cdot\frac72\cdot7=\frac{49}2
+@4
+الفترة متماثلة، فشيّك الفردية || The interval is symmetric, so check for odd functions || \sin^3(-x)\cos(-x)=\h{-}\sin^3x\cos x
+الفردية تكاملها صفر || An odd function integrates to zero || \x{\int_{-\pi/3}^{\pi/3}\sin^3x\cos x\,dx}+\int_{-\pi/3}^{\pi/3}\sec^2x\tan^2x\,dx
+الثانية زوجية، فنضاعف النص || The second is even, so double one half || 2\int_0^{\pi/3}\tan^2x\,\h{\sec^2x\,dx}
+$u=\tan x$ والحدود من $0$ إلى $\sqrt3$ || $u=\tan x$ with limits from $0$ to $\sqrt3$ || 2\int_0^{\sqrt3}u^2\,du=\frac23(\sqrt3)^3
+$(\sqrt3)^3=3\sqrt3$ || $(\sqrt3)^3=3\sqrt3$ || \frac2{\x{3}}\cdot\x{3}\sqrt3=2\sqrt3
+@5
+اشتق || Differentiate || y'=\frac{-x}{\sqrt{25-x^2}}
+احسب $1+(y')^2$ || Work out $1+(y')^2$ || \frac{25-\x{x^2}+\x{x^2}}{25-x^2}\;\Rightarrow\;\sqrt{1+(y')^2}=\frac5{\sqrt{25-x^2}}
+حطها في قانون السطح || Put it in the surface formula || S=2\pi\int_{-1}^4\x{\sqrt{25-x^2}}\cdot\frac5{\x{\sqrt{25-x^2}}}\,dx
+صار تكامل ثابت || It is the integral of a constant || 2\pi\cdot5\cdot\big(4-(-1)\big)=\h{10\pi\cdot5}=50\pi
+@6
+أس cos فردي: احجز واحد || The power of cos is odd: save one || \cos^3x\sin^4x=\cos^2x\,\sin^4x\cdot\h{\cos x}
+حوّل الباقي لـ sin || Turn the rest into sin || \cos^2x=1-\sin^2x
+$u=\sin x$ || $u=\sin x$ || \int(1-u^2)u^4\,\h{du}=\int(u^4-u^6)\,du
+كامل || Integrate || \frac{u^5}5-\frac{u^7}7
+رجّع $u$ || Put $u$ back || \frac{\sin^5x}5-\frac{\sin^7x}7+C
+@7
+وين ينعدم المقام؟ عند الطرف || Where is the denominator zero? At the endpoint || \h{x=0}
+اكتبها نهاية || Write it as a limit || \lim_{a\to0^+}\int_a^5\frac{10}x\,dx=\lim_{a\to0^+}10\big[\ln x\big]_a^5
+عوّض || Substitute || \lim_{a\to0^+}10(\ln5-\ln a)
+$\ln$ عند الصفر ينزل بدون حد || $\ln$ near zero drops without bound || \ln a\to-\infty\;\Rightarrow\;\h{+\infty}
+@8
+خذ أكبر قوة فوق وتحت || Keep the highest power on top and below || \frac{n^3+\x{1}}{n^2+\x{1}}\sim n
+تروح لما لا نهاية، فما لها سقف || It goes to infinity, so there is no ceiling || a_n\to\infty\;\Rightarrow\;\x{\text{bounded}}
+شوف أول كم حد || Look at the first few terms || 1,\quad\frac95=1.8,\quad\frac{28}{10}=2.8,\ \ldots
+تأكد بالمشتقة: موجبة || Confirm with the derivative: positive || \Big(\frac{x^3+1}{x^2+1}\Big)'=\frac{x(x^3+3x-2)}{(x^2+1)^2}>0,\ x\ge1
+تزيد دايم || It always increases || \h{\text{monotonic}}\quad\text{not bounded}
+@9
+البسط ياخذ قيمتين بس || The top takes only two values || 1+(-1)^n=\begin{cases}0&n\ \text{odd}\\2&n\ \text{even}\end{cases}
+فهو محصور || So it is bounded || 0\le1+(-1)^n\le\h{2}
+اقسم على $n^3$ || Divide by $n^3$ || 0\le\frac{1+(-1)^n}{n^3}\le\frac2{n^3}
+الطرفين صفر (Squeeze) || Both sides are zero (Squeeze) || \frac2{n^3}\to0\;\Rightarrow\;a_n\to\h{0}
+@10
+I: حوّل القسمة لطرح || I: turn the quotient into a difference || \ln\frac{n+1}n=\ln(n+1)-\ln n
+اكتب الحدود واشطب || Write the terms and cancel || (\x{\ln2}-\ln1)+(\x{\ln3}-\x{\ln2})+\cdots+(\ln(n+1)-\x{\ln n})
+يبقى حد يكبر بدون حد || What is left grows without bound || S_n=\ln(n+1)\to\infty\;\Rightarrow\;\h{\text{I diverges}}
+II: geometric، والأساس $\sin2$ || II: geometric with ratio $\sin2$ || r=\sin2\approx0.91
+أصغر من واحد || It is below one || |r|<1\;\Rightarrow\;\h{\text{II converges}}
+@11
+المركز $2$، فأظهر $(x-2)$ || The center is $2$, so bring out $(x-2)$ || \frac1{4-x}=\frac1{2-\h{(x-2)}}
+خذ $2$ عامل مشترك || Factor out $2$ || \frac12\cdot\frac1{1-\h{\frac{x-2}2}}
+صارت geometric || Now it is geometric || \frac12\Big[1+\frac{x-2}2+\Big(\frac{x-2}2\Big)^2+\cdots\Big]
+وزّع النص || Distribute the half || \frac12+\frac14(x-2)+\frac18(x-2)^2
+@12
+أول حد || The first term || a=\h{6}
+النسبة: حد على اللي قبله || The ratio: a term over the one before || r=\frac{-3}6=\h{-\frac12}
+متقاربة لأن || It converges because || |r|=\frac12<1
+طبّق القانون || Apply the formula || \frac a{1-r}=\frac6{1+\frac12}=\frac6{3/2}=4
+@13
+الحد يروح للصفر، فـ nth-term ما يقول شي || The term goes to zero, so the nth-term test says nothing || \frac{n^2}{n^3+1}\to0\;\Rightarrow\;\x{\text{nth-term test}}
+البسط قريب من مشتقة المقام: integral test || The top is close to the derivative of the bottom: integral test || u=x^3+1,\qquad x^2\,dx=\h{\frac{du}3}
+كامل || Integrate || \int_2^\infty\frac{x^2}{x^3+1}\,dx=\frac13\int_9^\infty\frac{du}u
+يطلع $\ln$ وينفجر || It is a $\ln$ and it blows up || \frac13\big[\ln u\big]_9^\infty=\h{\infty}\;\Rightarrow\;\text{diverges}
+@14
+مجموع الأعداد له قانون || The sum of the integers has a formula || 1+2+\cdots+n=\h{\frac{n(n+1)}2}
+اقلبه || Flip it || a_n=\frac2{n(n+1)}=\frac2{n^2+n}
+قارن مع $\frac1{n^2}$ || Compare with $\frac1{n^2}$ || \lim_{n\to\infty}\frac{2n^2}{n^2+n}=\lim_{n\to\infty}\frac2{1+\x{1/n}}=\h{2}
+عدد موجب، فنفس مصير p-series المتقاربة || A positive number, so it follows the convergent p-series || \sum\frac1{n^2},\ p=2>1\;\Rightarrow\;\text{converges}
+@15
+أول شي بدون الإشارة || First without the sign || \Big|\frac{\x{(-1)^n}\,n^{1/3}}{n+1}\Big|\sim\frac{n^{1/3}}n=\frac1{n^{2/3}}
+$p$ أصغر من واحد || $p$ is below one || p=\frac23<1\;\Rightarrow\;\x{\text{absolutely}}
+الحين مع الإشارة: يروح للصفر || Now with the sign: it goes to zero || \frac{n^{1/3}}{n+1}\to0\ \checkmark
+وينزل || And it decreases || \Big(\frac{x^{1/3}}{x+1}\Big)'=\frac{1-2x}{3x^{2/3}(x+1)^2}<0\ \checkmark
+تتقارب بالإشارة بس || It converges only with the sign || \h{\text{converges conditionally}}
+@16
+I: ratio test، افتح واختصر || I: ratio test, open and cancel || \frac{(n+1)^3\,\x{(n!)^3}}{(3n+3)(3n+2)(3n+1)\,\x{(3n)!}}\cdot\frac{\x{(3n)!}}{\x{(n!)^3}}
+نفس الدرجة، فخذ معاملات $n^3$ || Same degree, so take the $n^3$ coefficients || \to\frac1{3\cdot3\cdot3}=\frac1{27}<1\;\Rightarrow\;\h{\text{I converges}}
+II: كلها أس $n$، فـ root test || II: all to the power $n$, so the root test || \sqrt[\x{n}]{\Big(\frac{\ln n}n\Big)^{\x{n}}}=\frac{\ln n}n
+الـ$\ln$ أبطأ من $n$ || $\ln$ is slower than $n$ || \frac{\ln n}n\to0<1\;\Rightarrow\;\h{\text{II converges}}
+@17
+وش قيمة $x$ اللي تعطي $e$؟ || Which $x$ gives $e$? || e^{4x}=e\;\Rightarrow\;4x=1\;\Rightarrow\;\h{x=\frac14}
+الـ polynomial من الدرجة الرابعة || The fourth-degree polynomial || P_4(x)=1+(4x)+\frac{(4x)^2}{2!}+\frac{(4x)^3}{3!}+\frac{(4x)^4}{4!}
+كل $4x$ تصير $1$ || Every $4x$ becomes $1$ || 1+1+\frac12+\frac16+\frac1{24}
+وحّد المقام على $24$ || Common denominator of $24$ || \frac{24+24+12+4+1}{24}=\frac{65}{24}
+@18
+Ratio test: الأس يزيد $2$ || Ratio test: the exponent goes up by $2$ || \frac{x^2\cdot\x{|x|^{2n+1}}}{2n+3}\cdot\frac{2n+1}{\x{|x|^{2n+1}}}\to\h{x^2<1}
+الفترة المبدئية || The first interval || -1<x<1
+جرّب الطرف $x=1$ || Test the endpoint $x=1$ || \sum\frac{(-1)^n}{2n+1}\ \text{converges}\;\Rightarrow\;\h{x=1}
+جرّب الطرف $x=-1$: الأس فردي فيطلع سالب ثابت || Test the endpoint $x=-1$: the exponent is odd, so a fixed minus comes out || (-1)^{2n+1}=-1\;\Rightarrow\;-\sum\frac{(-1)^n}{2n+1}
+متناوبة بعد، فتتقارب || Still alternating, so it converges || \h{x=-1}\;\Rightarrow\;[-1,1]
+@19
+اقلب المقام عشان يصير $1-r$ || Flip the denominator to get $1-r$ || \frac{2x+1}{x^2-1}=\h{-}\frac{2x+1}{1-x^2}
+geometric مع $r=x^2$ || Geometric with $r=x^2$ || \frac1{1-\h{x^2}}=\sum_{n=0}^\infty x^{2n}
+اضرب في $2x+1$ || Multiply by $2x+1$ || -(2x+1)\sum_{n=0}^\infty x^{2n}
+وزّع داخل المجموع || Distribute inside the sum || -\sum_{n=0}^\infty\big(2x^{\h{2n+1}}+x^{2n}\big)
+@20
+سلسلة $e^u$ من الحفظ || The $e^u$ series from memory || e^u=\sum_{n=0}^\infty\frac{\h{u}^n}{n!}
+حط $u=\frac{x^2}2$ || Put $u=\frac{x^2}2$ || \sum_{n=0}^\infty\frac1{n!}\Big(\h{\frac{x^2}2}\Big)^n
+وزّع الأس، والأسس تنضرب || Distribute the exponent, exponents multiply || (x^2)^n=\h{x^{2n}},\qquad\x{x^{n^2}}
+رتّبها || Tidy up || \sum_{n=0}^\infty\frac{x^{2n}}{2^n\,n!}

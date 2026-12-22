@@ -1,0 +1,151 @@
+@1
+الـ sin محصور || Sine is bounded || -1\le\sin\sqrt n\le1
+اقسم على $\sqrt n$ || Divide by $\sqrt n$ || -\frac1{\sqrt n}\le\frac{\sin\sqrt n}{\sqrt n}\le\frac1{\sqrt n}
+الطرفين صفر (Squeeze) || Both sides are zero (Squeeze) || a_n\to\h{0}
+يعني تتقارب، فالعبارة الغلط هي || So it converges, and the false statement is || \x{\text{diverges}}
+@2
+شيّك الشروط أول || Check the conditions first || \text{positive}\ \checkmark\quad\text{continuous}\ \checkmark\quad\text{decreasing}\ \checkmark
+مشتقة arctan موجودة || The derivative of arctan is there || u=\arctan x,\qquad du=\h{\frac{dx}{x^2+1}}
+كامل || Integrate || \int_{\pi/4}^{\pi/2}u\,du=\Big[\frac{u^2}2\Big]_{\pi/4}^{\pi/2}=\frac{\pi^2}8-\frac{\pi^2}{32}=\h{\frac{3\pi^2}{32}}
+عدد محدود، فالسلسلة تتقارب || A finite number, so the series converges || \text{converges}\;\Rightarrow\;\x{\text{The series diverges}}
+@3
+وحّد المقام وحلل || Common denominator, then factor || 1-\frac1{n^2}=\frac{n^2-1}{n^2}=\frac{(n-1)(n+1)}{n\cdot n}
+مجموع $\ln$ هو $\ln$ حاصل الضرب || A sum of $\ln$ is the $\ln$ of the product || S_N=\ln\Big(\frac{1\cdot3}{2\cdot2}\cdot\frac{2\cdot4}{3\cdot3}\cdot\frac{3\cdot5}{4\cdot4}\cdots\Big)
+القوس الأول: $\frac{n-1}n$ يتشاطب || The first factor: $\frac{n-1}n$ cancels along || \frac1{\x{2}}\cdot\frac{\x{2}}{\x{3}}\cdot\frac{\x{3}}{\x{4}}\cdots\frac{\x{N-1}}N=\h{\frac1N}
+القوس الثاني: $\frac{n+1}n$ يتشاطب || The second factor: $\frac{n+1}n$ cancels along || \frac{\x{3}}2\cdot\frac{\x{4}}{\x{3}}\cdot\frac{\x{5}}{\x{4}}\cdots\frac{N+1}{\x{N}}=\h{\frac{N+1}2}
+اضربهم وخذ النهاية || Multiply them and take the limit || S_N=\ln\frac{N+1}{2N}\to\ln\frac12=-\ln2
+@4
+(i): لما $n\ge3$ يصير $\ln n>1$ || (i): once $n\ge3$ we have $\ln n>1$ || \frac{\ln n}{n+1}>\frac1{n+1}\;\Rightarrow\;\h{\text{(i) diverges}}
+(ii): ratio test || (ii): ratio test || \frac{\x{n!}}{(n+1)\,\x{n!}}\to0<1\;\Rightarrow\;\x{\text{(ii)}}\ \text{converges}
+(iii): أكبر قيمة لـ $\sin^2n$ واحد || (iii): the largest value of $\sin^2n$ is one || \frac{\sin^2n}{n^3}\le\frac1{n^3}\;\Rightarrow\;\x{\text{(iii)}}\ \text{converges}
+(iv): p-series || (iv): a p-series || \frac1{4n^{1/3}-\x{1}}>\frac1{4n^{1/3}},\ p=\frac13<1\;\Rightarrow\;\h{\text{(iv) diverges}}
+عدّ المتباعدة || Count the divergent ones || \h{\text{(i)}},\ \h{\text{(iv)}}\;\Rightarrow\;2
+@5
+Ratio test: الأس يزيد $2$ || Ratio test: the exponent goes up by $2$ || \frac{x^2\cdot\x{x^{2n}}}{2(n+1)}\cdot\frac{2n}{\x{x^{2n}}}\to\h{x^2<1}
+الفترة المبدئية || The first interval || -1<x<1
+الأس زوجي، فالطرفين يعطون نفس الشي || The exponent is even, so both endpoints give the same || (\pm1)^{2n}=1\;\Rightarrow\;\sum\frac1{2n}
+نص harmonic، تتباعد || Half the harmonic series, it diverges || \frac12\sum\frac1n=\infty\;\Rightarrow\;\x{x=1},\ \x{x=-1}
+@6
+بدّل $\cos n\pi$ || Replace $\cos n\pi$ || \sum_{n=0}^\infty\frac{\cos n\pi}{n+1}=\sum_{n=0}^\infty\frac{\h{(-1)^n}}{n+1}
+مع الإشارة: AST || With the sign: AST || \frac1{n+1}\to0\ \checkmark\qquad\text{decreasing}\ \checkmark\;\Rightarrow\;\text{converges}
+بدون الإشارة: harmonic || Without the sign: harmonic || \sum\frac1{n+1}\ \text{diverges}\;\Rightarrow\;\x{\text{absolutely}}
+تتقارب بالإشارة بس || It converges only with the sign || \h{\text{converges conditionally}}
+@7
+الحد اللي بعده على الحد، بالمطلق || Next term over the term, in absolute value || \frac{\left(\frac\pi2\right)^{n+1}}{(n+1)^2}\cdot\frac{n^2}{\left(\frac\pi2\right)^n}
+افتح القوة واختصر || Open the power and cancel || \frac{\frac\pi2\cdot\x{\left(\frac\pi2\right)^n}}{(n+1)^2}\cdot\frac{n^2}{\x{\left(\frac\pi2\right)^n}}=\frac\pi2\cdot\frac{n^2}{(n+1)^2}
+الكسر نهايته واحد || The fraction tends to one || \frac\pi2\cdot\h{1}=\frac\pi2\approx1.57
+أكبر من واحد || Above one || \h{1.57>1}\;\Rightarrow\;\text{diverges}
+@8
+اقسم على $a_n$ والنسبة جاهزة || Divide by $a_n$ and the ratio is ready || \frac{a_{n+1}}{a_n}=\frac{\sin n+1}{\sqrt n}\cdot\frac{\x{a_n}}{\x{a_n}}
+أكبر قيمة للبسط || The largest value of the top || \sin n+1\le1+1=\h{2}
+خذ النهاية || Take the limit || 0\le\frac{\sin n+1}{\sqrt n}\le\frac2{\sqrt n}\to0
+أصغر من واحد || Below one || 0<1\;\Rightarrow\;\h{\text{converges by the ratio test}}
+@9
+حلل المقام || Factor the denominator || x^2-x-6=(x-3)(x+2)
+حط $x=3$ وغطّ $x-3$ || Put $x=3$ and cover $x-3$ || A=\frac{3-8}{\x{(x-3)}\,(3+2)}=\frac{-5}5=\h{-1}
+حط $x=-2$ وغطّ $x+2$ || Put $x=-2$ and cover $x+2$ || B=\frac{-2-8}{(-2-3)\,\x{(x+2)}}=\frac{-10}{-5}=\h{2}
+كامل || Integrate || \int\Big(\frac{-1}{x-3}+\frac2{x+2}\Big)dx=-\ln|x-3|+2\ln|x+2|
+اجمع اللوغاريتمين || Combine the logs || \ln\Big|\frac{(x+2)^2}{x-3}\Big|+C
+@10
+شكل $\sqrt{x^2-a^2}$ مع $a=3$، فنستخدم sec || The form $\sqrt{x^2-a^2}$ with $a=3$, so use sec || x=3\sec\theta,\quad dx=3\sec\theta\tan\theta\,d\theta
+كل قطعة لحالها || Each piece on its own || x^3=\h{27}\sec^3\theta,\qquad\sqrt{x^2-9}=\h{3}\tan\theta
+اضرب || Multiply || \h{27}\cdot\h{3}\cdot\h{3}\int\sec^4\theta\tan^2\theta\,d\theta
+تأكد أن الباقي يعطي القوس || Check that the rest gives the bracket || \int(1+\tan^2\theta)\tan^2\theta\sec^2\theta\,d\theta=\frac{\tan^3\theta}3+\frac{\tan^5\theta}5\ \checkmark
+احسب الثابت || Work out the constant || k=27\cdot9=243
+@11
+سلسلة $e^x$ من الحفظ || The $e^x$ series from memory || e^x=1+x+\frac{x^2}{2!}+\cdots
+اضربها في $x^2$ || Multiply it by $x^2$ || x^2e^x=x^2+x^3+\frac{x^4}{2!}+\cdots
+نوقف عند الدرجة الثالثة || Stop at degree three || P_3(x)=x^2+x^3+\x{\frac{x^4}{2!}}+\x{\cdots}
+عوّض $x=1$ || Put $x=1$ || P_3(1)=1+1=2
+@12
+Ratio test || Ratio test || \frac{|x-5|\cdot\x{|x-5|^n}}{(n+1)\,5\cdot\x{5^n}}\cdot\frac{n\,\x{5^n}}{\x{|x-5|^n}}\to\h{\frac{|x-5|}5<1}
+حل المتباينة || Solve the inequality || -5<x-5<5\;\Rightarrow\;0<x<10
+جرّب الطرف $x=10$ || Test the endpoint $x=10$ || \sum\frac{(-1)^{n+1}}n\ \text{converges}\;\Rightarrow\;\h{x=10}
+جرّب الطرف $x=0$: الإشارتين ينضربون || Test the endpoint $x=0$: the signs multiply || \frac{(-1)^{n+1}(-1)^n}n=\frac{-1}n\;\Rightarrow\;\text{diverges},\quad\x{x=0}
+@13
+نتأكد من الصحيحة: $[0,1]$ داخل فترة التقارب || Check the true one: $[0,1]$ is inside the interval || [0,1]\subset\h{(-2,2)}
+داخلها نقدر نكامل حد حد || Inside it we may integrate term by term || \int_0^1f(x)\,dx=\sum_{n=0}^\infty a_n\int_0^1x^n\,dx
+تكامل $x^n$ || The integral of $x^n$ || \int_0^1x^n\,dx=\Big[\frac{x^{n+1}}{n+1}\Big]_0^1=\h{\frac1{n+1}}
+طلعت نفس العبارة || It is the same statement || \int_0^1f(x)\,dx=\sum_{n=0}^\infty\frac{a_n}{n+1}\ \checkmark
+@14
+نبدأ من geometric || Start from the geometric series || \sum_{n=0}^\infty x^n=\frac1{1-x}
+اشتق الطرفين || Differentiate both sides || \sum_{n=1}^\infty nx^{n-1}=\frac1{(1-x)^2}
+اضرب في $x$ || Multiply by $x$ || \sum_{n=1}^\infty nx^n=\h{\frac x{(1-x)^2}}
+حط $x=\frac9{10}$ || Put $x=\frac9{10}$ || \frac{9/10}{(1/10)^2}=\frac{9}{10}\cdot100=90
+لا تنسَ الـ $\frac1{10}$ اللي برا || Do not forget the $\frac1{10}$ outside || \frac1{\x{10}}\cdot9\x{0}=9
+@15
+المستقيم اللي يوصل النقطتين || The line joining the two points || \text{slope}=\frac{-1/2}{7\pi/6}\;\Rightarrow\;y=-\frac3{7\pi}x
+العلوي ناقص السفلي || Top minus bottom || \int_0^{7\pi/6}\sin x\,dx-\int_0^{7\pi/6}\Big(-\frac3{7\pi}x\Big)dx
+الجزء الأول || The first part || \big[-\cos x\big]_0^{7\pi/6}=\h{1+\frac{\sqrt3}2}
+الثاني مساحة مثلث || The second is a triangle area || \frac12\cdot\frac{7\pi}6\cdot\frac12=\h{\frac{7\pi}{24}}
+قارن بالمعطى || Compare with what is given || 1+\x{\frac{\sqrt3}2}+\x{\frac{7\pi}{24}}=\x{\frac{\sqrt3}2}+\x{\frac{7\pi}{24}}+k\;\Rightarrow\;k=1
+@16
+السلسلتين من الحفظ || Both series from memory || \cos x=1-\frac{x^2}2+\frac{x^4}{24}-\cdots
+والثانية || And the second || \ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\frac{x^4}4+\frac{x^5}5-\cdots
+خذ بس الأزواج اللي أسسهم تجمع $5$ || Take only the pairs whose exponents add to $5$ || 1\cdot\h{\frac{x^5}5},\qquad-\frac{x^2}2\cdot\h{\frac{x^3}3},\qquad\frac{x^4}{24}\cdot\h{x}
+اجمع المعاملات || Add the coefficients || \frac15-\frac16+\frac1{24}
+وحّد المقام على $120$ || Common denominator of $120$ || \frac{24-20+5}{120}=\frac9{120}=\frac3{40}
+@17
+سلسلة $e^u$ من الحفظ || The $e^u$ series from memory || e^u=\sum_{n=0}^\infty\frac{\h{u}^n}{n!}
+حط $u=-x^3$ || Put $u=-x^3$ || e^{-x^3}=\sum_{n=0}^\infty\frac{(-1)^nx^{\h{3n}}}{n!}
+كامل كل حد || Integrate each term || \int_0^1x^{3n}\,dx=\Big[\frac{x^{3n+1}}{3n+1}\Big]_0^1=\h{\frac1{3n+1}}
+رجّعها داخل المجموع || Put it back in the sum || \sum_{n=0}^\infty\frac{(-1)^n}{(3n+1)\,n!}
+@18
+الأولى geometric من $n=0$ || The first is geometric from $n=0$ || \frac1{1-\frac34}=\h{4}
+الثانية: فك الكسر || The second: split the fraction || \frac1{(n+1)(n+2)}=\frac1{n+1}-\frac1{n+2}
+اكتب الحدود واشطب || Write the terms and cancel || 1-\x{\frac12}+\x{\frac12}-\x{\frac13}+\x{\frac13}-\cdots=\h{1}
+اطرح || Subtract || 4-1=3
+@19
+بسّط الجذر || Simplify the root || \sqrt{\frac{i^2}{n^2}}=\frac in
+اضرب || Multiply || \frac in\cdot\frac{2i-1}{n^2}=\frac{2i^2-i}{n^3}
+وزّع المجموع || Split the sum || \frac2{n^3}\sum_{i=1}^ni^2-\frac1{n^3}\sum_{i=1}^ni
+قوانين المجاميع || The sum formulas || \frac2{n^3}\cdot\frac{n(n+1)(2n+1)}6-\frac1{n^3}\cdot\frac{n(n+1)}2
+خذ النهاية: الثاني درجته أقل فيروح || Take the limit: the second has a lower degree, so it vanishes || \frac{2\cdot2}6-\x{0}=\frac23
+@20
+المشتقة الأولى: عوّض بالحد العلوي || First derivative: plug in the top limit || G'(x)=\h{x\int_0^xf(t)\,dt}+(2x)\cdot\h{2}
+اشتق مرة ثانية، والأول product rule || Differentiate again, the first by the product rule || G''(x)=\int_0^xf(t)\,dt+x\,f(x)+4
+حط $x=0$ || Put $x=0$ || \x{\int_0^0f(t)\,dt}+\x{0\cdot f(0)}+4=4
+@21
+خذ الأس $u$ || Let $u$ be the exponent || u=(3-x)^2,\qquad du=-2(3-x)\,dx
+نحتاج $(3-x)\,dx$ || We need $(3-x)\,dx$ || (3-x)\,dx=\h{-\frac12\,du}
+غيّر الحدود بنفس ترتيبها || Change the limits, keeping their order || x=3\to u=0,\qquad x=2\to u=1
+كامل، وقسّم على $\ln7$ || Integrate, and divide by $\ln7$ || -\frac12\int_0^17^u\,du=-\frac12\Big[\frac{7^u}{\h{\ln7}}\Big]_0^1
+عوّض || Substitute || -\frac{7-1}{2\ln7}=-\frac3{\ln7}
+@22
+قانون المتوسط || The average value formula || \frac1{b-a}\int_a^bf\,dx=\frac1{e-1}\int_1^e\frac{\ln x^2}x\,dx
+نزّل الأس || Bring the power down || \ln x^{\h{2}}=\h{2}\ln x
+$u=\ln x$ والحدود من $0$ إلى $1$ || $u=\ln x$ with limits from $0$ to $1$ || \int_1^e\frac{2\ln x}x\,dx=\int_0^12u\,du=\big[u^2\big]_0^1=\h{1}
+اضرب في اللي برا || Multiply by what is outside || \frac1{e-1}\cdot1=\frac1{e-1}
+@23
+اضرب الجذرين || Multiply the roots || (3-x)(x+1)=3+2x-x^2
+أكمل المربع || Complete the square || 3+2x-x^2=\h{4}-(x-1)^2
+صارت شكل arcsin مع $a=2$ || Now it is the arcsin form with $a=2$ || \frac12\int_0^1\frac{dx}{\sqrt{2^2-(x-1)^2}}=\frac12\Big[\arcsin\frac{x-1}2\Big]_0^1
+عوّض || Substitute || \frac12\Big(\x{\arcsin0}-\arcsin\big(-\tfrac12\big)\Big)=\frac12\cdot\h{\frac\pi6}
+احسب || Work it out || \frac\pi{12}
+@24
+تعويض Weierstrass || The Weierstrass substitution || u=\tan\frac x2,\quad\cos x=\frac{1-u^2}{1+u^2},\quad dx=\frac{2\,du}{1+u^2}
+غيّر الحدود || Change the limits || x=0\to u=0,\qquad x=\frac\pi2\to u=1
+عوّض، و$1+u^2$ تختصر || Substitute, and $1+u^2$ cancels || \frac1{\frac{2(1+u^2)+1-u^2}{\x{1+u^2}}}\cdot\frac{2\,du}{\x{1+u^2}}=\frac{2\,du}{\h{3+u^2}}
+شكل arctan مع $a=\sqrt3$ || The arctan form with $a=\sqrt3$ || \int_0^1\frac{2\,du}{3+u^2}=\frac2{\sqrt3}\Big[\arctan\frac u{\sqrt3}\Big]_0^1
+عوّض وأنطق المقام || Substitute and rationalize || \frac2{\sqrt3}\cdot\h{\frac\pi6}=\frac\pi{3\sqrt3}=\frac{\sqrt3}9\pi
+@25
+وين توصل المنطقة؟ || How far does the region go? || x^2=9\;\Rightarrow\;\h{x=3}
+المحور عمودي، فـ shell || A vertical axis, so use shells || \text{radius}=\h{3-x},\qquad\text{height}=\h{9-x^2}
+حطها في القانون وافتح || Put it in the formula and expand || 2\pi\int_0^3(3-x)(9-x^2)\,dx=2\pi\int_0^3(27-9x-3x^2+x^3)\,dx
+كامل || Integrate || 2\pi\Big[27x-\frac{9x^2}2-x^3+\frac{x^4}4\Big]_0^3
+عوّض || Substitute || 2\pi\Big(81-\frac{81}2-27+\frac{81}4\Big)=\x{2}\pi\cdot\frac{135}{\x{4}\;2}=\frac{135\pi}2
+@26
+المحور $y=10$ فوق المنطقة، فـ washer || The axis $y=10$ is above the region, so use washers || V=\pi\int_1^5(R^2-r^2)\,dx
+المسافات من المحور || The distances from the axis || R=10-0=\h{10},\qquad r=\h{10-\frac{10}{x^2}}
+ربّع واطرح || Square and subtract || \x{100}-\Big(\x{100}-\frac{200}{x^2}+\frac{100}{x^4}\Big)=\frac{200}{x^2}-\frac{100}{x^4}
+طلّع $100$ برا || Take $100$ outside || 100\pi\int_1^5\Big(\frac2{x^2}-\frac1{x^4}\Big)dx
+@27
+اشتق || Differentiate || y'=3\;\Rightarrow\;\sqrt{1+(y')^2}=\sqrt{1+9}=\h{\sqrt{10}}
+قانون السطح حول محور $x$ || The surface formula about the $x$-axis || S=2\pi\int_0^3y\sqrt{1+(y')^2}\,dx=2\pi\int_0^3\h{3x}\cdot\sqrt{10}\,dx
+كامل || Integrate || 6\sqrt{10}\,\pi\Big[\frac{x^2}2\Big]_0^3
+عوّض || Substitute || \x{6}\,3\sqrt{10}\,\pi\cdot\frac9{\x{2}}=27\sqrt{10}\,\pi
+@28
+البسط مشتقة sin || The top is the derivative of sin || u=\sin x,\qquad du=\h{\cos x\,dx}
+غيّر الحدود || Change the limits || x=0\to u=0,\qquad x=\frac\pi2\to u=1
+شكل arctan || The arctan form || \int_0^1\frac{du}{1+u^2}=\big[\arctan u\big]_0^1
+عوّض || Substitute || \h{\frac\pi4}-\x{0}=\frac\pi4

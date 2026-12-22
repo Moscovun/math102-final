@@ -1,0 +1,148 @@
+@1
+قسّمها وابدأ by parts || Split it and start by parts || u=\sec x,\ dv=\sec^2x\,dx\;\Rightarrow\;du=\sec x\tan x\,dx,\ v=\tan x
+طبّق || Apply it || I=\sec x\tan x-\int\sec x\,\tan^2x\,dx
+بدّل $\tan^2x$ بـ $\sec^2x-1$ || Replace $\tan^2x$ by $\sec^2x-1$ || \sec x\tan x-\h{\int\sec^3x\,dx}+\int\sec x\,dx
+رجع لنا $I$، انقله للجهة الثانية || $I$ came back, move it to the other side || 2I=\sec x\tan x+\int\sec x\,dx
+تكامل sec من الحفظ || The integral of sec from memory || 2I=\sec x\tan x+\ln|\sec x+\tan x|
+اقسم على $2$ || Divide by $2$ || I=\frac12\big(\sec x\tan x+\ln|\sec x+\tan x|\big)+c
+@2
+الأس فردي: احجز $\sin x$ || Odd power: save a $\sin x$ || \sin^5x=(\sin^2x)^2\,\h{\sin x}=(1-\cos^2x)^2\,\h{\sin x}
+$u=\cos x$ وغيّر الحدود || $u=\cos x$ and change the limits || du=-\sin x\,dx,\qquad x=0\to u=1,\quad x=\pi\to u=-1
+السالب يقلب الحدود || The minus flips the limits || \int_{-1}^1(1-u^2)^2\,du
+الدالة زوجية، ضاعف النص || Even function, double one half || 2\int_0^1(1-2u^2+u^4)\,du=2\Big(1-\frac23+\frac15\Big)
+وحّد المقام على $15$ || Common denominator of $15$ || 2\cdot\frac{15-10+3}{15}=\frac{16}{15}
+@3
+اشتق || Differentiate || f'(x)=\sinh x
+حطها في قانون الطول || Put it in the length formula || L=\int_0^2\sqrt{\h{1+\sinh^2x}}\,dx=\int_0^2\cosh x\,dx
+كامل || Integrate || \big[\sinh x\big]_0^2=\frac{e^2-e^{-2}}2
+قدّر الأرقام || Estimate the numbers || \frac{7.39-0.14}2\approx\h{3.63}
+بين أي عددين؟ || Between which numbers? || 3<3.63<4
+@4
+اكتب البسط بدلالة $x-2$ || Write the top in terms of $x-2$ || 5x-2=5(x-2)+10-2=5(x-2)+\h{8}
+وزّع القسمة || Divide each part || \frac{5\,\x{(x-2)}}{(x-2)^{\x{2}}}+\frac8{(x-2)^2}
+الأول يعطي $\ln$ || The first gives a $\ln$ || \int\frac5{x-2}\,dx=5\ln|x-2|
+الثاني قوة، مو $\ln$ || The second is a power, not a $\ln$ || \int8(x-2)^{-2}\,dx=\h{-\frac8{x-2}}
+اجمعهم || Add them || 5\ln|x-2|-\frac8{x-2}+c
+@5
+عوّض $u=e^x$ || Let $u=e^x$ || du=e^x\,dx\;\Rightarrow\;\int\frac{du}{(u^2+1)(u-1)}
+وزّعها || Set up the fractions || 1=A(u^2+1)+(Bu+C)(u-1)
+حط $u=1$ || Put $u=1$ || 1=2A\;\Rightarrow\;\h{A=\frac12}
+قارن معامل $u^2$ والثابت || Compare the $u^2$ coefficient and the constant || 0=A+B\Rightarrow\h{B=-\frac12},\qquad1=A-C\Rightarrow\h{C=-\frac12}
+كامل كل قطعة || Integrate each piece || \frac12\int\Big(\frac1{u-1}-\frac u{u^2+1}-\frac1{u^2+1}\Big)du
+رجّع $u=e^x$ || Put $u=e^x$ back || \frac12\Big(\ln|e^x-1|-\frac12\ln(e^{2x}+1)-\arctan(e^x)\Big)+c
+@6
+تعويض Weierstrass || The Weierstrass substitution || u=\tan\frac\theta2,\quad\cos\theta=\frac{1-u^2}{1+u^2},\quad d\theta=\frac{2\,du}{1+u^2}
+غيّر الحدود || Change the limits || \theta=0\to u=0,\qquad\theta=\frac\pi2\to u=\tan\frac\pi4=1
+عوّض، و$1+u^2$ تختصر || Substitute, and $1+u^2$ cancels || \frac{1}{\frac{3(1+u^2)-2(1-u^2)}{\x{1+u^2}}}\cdot\frac{2\,du}{\x{1+u^2}}=\frac{2\,du}{\h{1+5u^2}}
+شكل arctan مع $\sqrt5\,u$ || The arctan form with $\sqrt5\,u$ || \int_0^1\frac{2\,du}{1+(\sqrt5\,u)^2}=\frac2{\sqrt5}\Big[\arctan(\sqrt5\,u)\Big]_0^1
+عوّض || Substitute || \frac2{\sqrt5}\big(\arctan\sqrt5-\x{0}\big)
+@7
+مشتقة $\ln x$ موجودة || The derivative of $\ln x$ is there || u=\ln x,\qquad du=\h{\frac{dx}x}
+غيّر الحدود || Change the limits || x=e\to u=1,\qquad x\to\infty\;\Rightarrow\;u\to\infty
+صار p-integral مع $p=1$ || Now it is a p-integral with $p=1$ || \int_1^\infty\frac{du}u=\lim_{b\to\infty}\big[\ln u\big]_1^b
+يكبر بدون حد || It grows without bound || \lim_{b\to\infty}\ln b=\h{\infty}
+@8
+بدّل الجذر || Replace the root || u=\sqrt x,\quad x=u^2,\quad dx=2u\,du
+عوّض، والـ$u$ تختصر || Substitute, and the $u$ cancels || \int_0^\infty\frac{4\cdot2\x{u}\,du}{\x{u}\,(u^2+6)}=8\int_0^\infty\frac{du}{u^2+6}
+شكل arctan مع $a=\sqrt6$ || The arctan form with $a=\sqrt6$ || \frac8{\h{\sqrt6}}\Big[\arctan\frac u{\sqrt6}\Big]_0^\infty
+النهاية عند $\infty$ هي $\frac\pi2$ || The limit at $\infty$ is $\frac\pi2$ || \frac8{\sqrt6}\cdot\h{\frac\pi2}
+اختصر || Cancel || \frac{\x{8}\,4\,\pi}{\x{2}\sqrt6}=\frac{4\pi}{\sqrt6}
+@9
+وين يتقاطعون؟ || Where do they meet? || -2^x=1-3x\;\Rightarrow\;2^x=3x-1
+جرّب أعداد || Try some numbers || x=1:\ 2=2\ \checkmark\qquad x=3:\ 8=8\ \checkmark
+مين فوق؟ جرّب $x=2$ || Who is on top? Try $x=2$ || \h{f(2)=-4}>g(2)=-5
+العلوي ناقص السفلي || Top minus bottom || \int_1^3(-2^x-1+3x)\,dx=\Big[-\frac{2^x}{\ln2}-x+\frac{3x^2}2\Big]_1^3
+عوّض بالحدود || Put in the limits || -\frac{8-2}{\ln2}-(3-1)+\frac32(9-1)
+احسب || Work it out || -\frac6{\ln2}-2+12=10-\frac6{\ln2}
+@10
+الضلع هو الوتر كامل من تحت لفوق || The side is the whole chord from bottom to top || y=\pm\sqrt{9-x^2}\;\Rightarrow\;s=\h{2}\sqrt{9-x^2}
+مساحة المثلث المتساوي الأضلاع || The area of an equilateral triangle || A=\frac{\sqrt3}4s^2=\frac{\sqrt3}{\x{4}}\cdot\x{4}(9-x^2)
+كامل المساحة، بدون $\pi$ || Integrate the area, with no $\pi$ || V=\sqrt3\int_{-3}^3(9-x^2)\,dx
+الدالة زوجية || The function is even || 2\sqrt3\Big[9x-\frac{x^3}3\Big]_0^3=2\sqrt3\,(27-9)
+احسب || Work it out || 2\sqrt3\cdot18=36\sqrt3
+@11
+وين تقطع المحور؟ || Where does it meet the axis? || 2x-x^2=x(2-x)=0\;\Rightarrow\;\h{x=0,\ 2}
+المحور عمودي، فـ shell || A vertical axis, so use shells || \text{radius}=\h{4-x},\qquad\text{height}=2x-x^2
+حطها في القانون || Put it in the formula || V=2\pi\int_0^2(4-x)(2x-x^2)\,dx
+افتح الأقواس || Expand || 2\pi\int_0^2(8x-6x^2+x^3)\,dx=2\pi\Big[4x^2-2x^3+\frac{x^4}4\Big]_0^2
+عوّض || Substitute || 2\pi(\x{16}-\x{16}+4)=8\pi
+@12
+الحدين فيهم $x$: العلوي ناقص السفلي || Both limits contain $x$: top minus bottom || F'(x)=g(\h{x+2})\cdot(x+2)'-g(\h{x})\cdot(x)'
+الدالة داخل التكامل $g(t)=4t+1$ || The function inside is $g(t)=4t+1$ || [4(x+2)+1]\cdot1-[4x+1]\cdot1
+افتح واشطب || Expand and cancel || \x{4x}+8+\x{1}-\x{4x}-\x{1}=8
+@13
+خذ الأس $u$ || Let $u$ be the exponent || u=\frac3x,\qquad du=-\frac3{x^2}\,dx\;\Rightarrow\;\frac{dx}{x^2}=\h{-\frac{du}3}
+غيّر الحدود || Change the limits || x=1\to u=3,\qquad x=3\to u=1
+السالب يقلب الحدود || The minus flips the limits || -\frac13\int_3^1e^u\,du=\h{\frac13\int_1^3}e^u\,du
+كامل وعوّض || Integrate and substitute || \frac13\big[e^u\big]_1^3=\frac13(e^3-e)
+@14
+اقسم فوق وتحت على الأقوى $3^n$ || Divide top and bottom by the strongest, $3^n$ || \frac{2^n/3^n}{3^n/3^n-1/3^n}=\frac{(2/3)^n}{1-(1/3)^n}
+أي أساس أصغر من واحد يروح للصفر || Any base below one goes to zero || \Big(\frac23\Big)^n\to\h{0},\qquad\Big(\frac13\Big)^n\to\h{0}
+عوّض || Substitute || \frac0{1-\x{0}}=0
+@15
+فك الكسر لفرق كسرين || Split it into a difference || \frac1{n(n+2)}=\h{\frac12}\Big(\frac1n-\frac1{n+2}\Big)
+اكتب الحدود. الشطب يطول خطوتين || Write the terms. The cancelling is two steps apart || \frac12\Big(1-\x{\frac13}+\frac12-\x{\frac14}+\x{\frac13}-\frac15+\x{\frac14}-\cdots\Big)
+يبقى حدين مو واحد || Two terms are left, not one || \frac12\Big(\h{1}+\h{\frac12}\Big)
+احسب || Work it out || \frac12\cdot\frac32=\frac34
+@16
+افصلها لسلسلتين || Split it into two series || 3\sum_{n=0}^\infty\Big(\frac12\Big)^n-2\sum_{n=0}^\infty\Big(\frac13\Big)^n
+الاثنين geometric من $n=0$ || Both are geometric from $n=0$ || \frac3{1-\frac12}-\frac2{1-\frac13}
+احسب كل واحد || Work out each one || \frac3{1/2}=\h{6},\qquad\frac2{2/3}=\h{3}
+اطرح || Subtract || 6-3=3
+@17
+مشتقة arctan موجودة: integral test || The derivative of arctan is there: integral test || u=\arctan x,\qquad du=\h{\frac{dx}{x^2+1}}
+غيّر الحدود || Change the limits || x=1\to u=\frac\pi4,\qquad x\to\infty\;\Rightarrow\;u\to\frac\pi2
+كامل || Integrate || \int_{\pi/4}^{\pi/2}u\,du=\frac12\Big(\frac{\pi^2}4-\frac{\pi^2}{16}\Big)=\frac{3\pi^2}{32}
+عدد محدود فالسلسلة تتقارب، بس هذا مو مجموعها || A finite number, so the series converges, but this is not its sum || \h{\text{converges}},\qquad\x{\text{sum}=\tfrac{3\pi^2}{32}}
+@18
+هذي geometric || This is geometric || r=\h{\frac3{2p}}
+تتقارب لما $|r|<1$، و$p$ موجب || It converges when $|r|<1$, and $p$ is positive || \frac3{2p}<1
+اضرب في $2p$ || Multiply by $2p$ || 3<2p\;\Rightarrow\;p>\frac32
+شيّك الحد نفسه || Check the boundary itself || p=\frac32:\ \sum1\ \text{diverges}\;\Rightarrow\;\x{p=\tfrac32}
+@19
+I: احذف الـ3 من المقام || I: drop the 3 from the denominator || \frac{4^n}{5^n+\x{3}}<\Big(\frac45\Big)^n,\quad r=\frac45<1\;\Rightarrow\;\h{\text{I converges}}
+II: لما $n\ge3$ يصير $\ln n>1$ || II: once $n\ge3$ we have $\ln n>1$ || \frac{\ln n}{n+1}>\frac{\h{1}}{n+1}\;\Rightarrow\;\x{\text{II}}\ \text{diverges}
+III: خذ أكبر قوة فوق وتحت || III: keep the highest power on top and below || \frac n{n^2+\x{1}}\sim\frac1n\;\Rightarrow\;\x{\text{III}}\ \text{diverges}
+@20
+الخطأ أصغر من أول حد تركناه || The error is at most the first term left out || \Big|\frac{(-1)^n}{2n^3-1}\Big|<\h{\frac1{100}}
+احسب الحدود من $n=0$ || Work out the terms from $n=0$ || n=0:\,1,\quad n=1:\,1,\quad n=2:\,\frac1{15},\quad n=3:\,\frac1{53}
+كمّل لين تصير أصغر || Go on until it is small enough || \x{n=3:\,\frac1{53}}\qquad\h{n=4:\,\frac1{127}<\frac1{100}}
+أول حد نتركه هو $n=4$، فعدّ اللي قبله || The first term left out is $n=4$, so count those before it || n=\underbrace{0,\,1,\,2,\,3}_{4\ \text{terms}}
+@21
+I: متناوبة وتنزل للصفر || I: alternating and decreasing to zero || \frac1{n+1}\to0\;\Rightarrow\;\x{\text{I}}\ \text{converges}
+II: اجمع الأسس || II: combine the exponents || \frac{n^{1/2}}{n^{1/3}}=n^{\frac12-\frac13}=\h{n^{1/6}}
+الحد يكبر بدل ما ينزل || The term grows instead of shrinking || n^{1/6}\to\infty\ne0\;\Rightarrow\;\h{\text{II diverges}}
+III: تنزل للصفر || III: decreases to zero || \frac1{e^n}\to0\;\Rightarrow\;\x{\text{III}}\ \text{converges}
+@22
+I: ratio test مع الـ factorial || I: ratio test with the factorial || \frac{\x{5}}{(n+1)\,\x{n!}}\cdot\frac{\x{n!}}{\x{5}}=\frac1{n+1}\to0<1\;\Rightarrow\;\x{\text{I}}\ \text{converges}
+II: ratio test || II: ratio test || \frac{9\cdot\x{9^n}}{(n+1)^5}\cdot\frac{n^5}{\x{9^n}}\to\h{9}>1
+أكبر من واحد || Above one || 9>1\;\Rightarrow\;\h{\text{II diverges}}
+III: geometric || III: geometric || e^{-3n}=\Big(\frac1{e^3}\Big)^n,\quad r=\frac1{e^3}<1\;\Rightarrow\;\x{\text{III}}\ \text{converges}
+@23
+سلسلة $\cos u$ لين الدرجة الثانية || The $\cos u$ series up to degree two || \cos u\approx1-\frac{\h{u}^2}{2!}
+حط $u=\pi x$ || Put $u=\pi x$ || p_2(x)=1-\frac{(\h{\pi x})^2}2
+عوّض $x=\frac1\pi$ || Put $x=\frac1\pi$ || 1-\frac12\Big(\x{\pi}\cdot\frac1{\x{\pi}}\Big)^2=1-\frac12=\frac12
+@24
+Ratio test: افتح الـ factorial || Ratio test: open the factorial || \frac{x^2\cdot\x{x^{2n}}}{(2n+2)(2n+1)\,\x{(2n)!}}\cdot\frac{\x{(2n)!}}{\x{x^{2n}}}
+المقام يكبر و$x$ ثابت || The denominator grows and $x$ is fixed || \frac{x^2}{(2n+2)(2n+1)}\to\h{0}
+أصغر من واحد مهما كان $x$ || Below one whatever $x$ is || 0<1\;\Rightarrow\;R=\infty
+@25
+كامل كل حد || Integrate each term || \int\frac{x^n}{2^n}\,dx=\h{\frac{x^{n+1}}{2^n(n+1)}}
+نصف القطر ما يتغير بالتكامل || Integrating does not change the radius || \Big|\frac x2\Big|<1\;\Rightarrow\;-2<x<2
+جرّب الطرف $x=2$ || Test the endpoint $x=2$ || \sum\frac{2\cdot\x{2^n}}{\x{2^n}(n+1)}=\sum\frac2{n+1}\ \text{diverges}\;\Rightarrow\;\x{x=2}
+جرّب الطرف $x=-2$ || Test the endpoint $x=-2$ || \sum\frac{(-1)^{n+1}\,2}{n+1}\ \text{converges}\;\Rightarrow\;\h{x=-2}
+@26
+المركز $-3$، فأظهر $(x+3)$ || The center is $-3$, so bring out $(x+3)$ || 2x-3=2\h{(x+3)}-6-3=2(x+3)-9
+خذ $-9$ عامل مشترك || Factor out $-9$ || \frac5{-9\big(1-\frac29(x+3)\big)}=\h{-\frac59}\cdot\frac1{1-\frac29(x+3)}
+geometric مع $r=\frac29(x+3)$ || Geometric with $r=\frac29(x+3)$ || -\frac59\sum_{n=0}^\infty\Big(\frac29\Big)^n(x+3)^n
+اجمع التسعات || Combine the nines || -5\sum_{n=0}^\infty\frac{2^n}{9^{\h{n+1}}}(x+3)^n
+@27
+سلسلة $\cos u$ من الحفظ || The $\cos u$ series from memory || \cos u=\sum_{n=0}^\infty(-1)^n\frac{\h{u}^{2n}}{(2n)!}
+حط $u=\sqrt x$ || Put $u=\sqrt x$ || (\sqrt x)^{2n}=x^{\frac1{\x{2}}\cdot\x{2}n}=\h{x^n}
+الـ factorial ما يتغير || The factorial does not change || \sum_{n=0}^\infty(-1)^n\frac{x^n}{(2n)!}
+@28
+سمّ التكامل $I$ || Call the integral $I$ || I=\int_0^b\frac{f(x)}{f(x)+f(b-x)}\,dx
+عوّض $u=b-x$، الحدود تنقلب والسالب يرجعها || Let $u=b-x$, the limits flip and the minus flips them back || I=\int_0^b\frac{f(b-u)}{f(b-u)+f(u)}\,du
+المتغير مجرد اسم. اجمع الاثنين || The variable is only a name. Add the two || 2I=\int_0^b\frac{\x{f(x)+f(b-x)}}{\x{f(x)+f(b-x)}}\,dx
+صار تكامل الواحد || It is the integral of one || 2I=\int_0^b\h{1}\,dx=b
+اقسم على $2$ || Divide by $2$ || I=\frac b2

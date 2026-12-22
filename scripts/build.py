@@ -82,7 +82,9 @@ for f in sorted(glob.glob('data/steps/*.txt')):
         l=l.rstrip('\n')
         if l[0]=='#': continue
         if l[0]=='@': k=f"{os.path.basename(f)[:3]}-{l[1:]}";assert k in ix and k not in st,k;st[k]=[];continue
+        if l[0]=='=': st[k]=l[1:];continue  # same question as another final
         p=l.split(' || ');assert len(p)==3 and math(p[0])==math(p[1]),(k,l);st[k].append(p)
+st={k:st[v] if isinstance(v,str) else v for k,v in st.items()}
 for k,v in st.items(): assert len(v)>2,k;ix[k]['st']=[[a,x] for a,_,x in v]
 print('step by step',len(st))
 for t in topics:

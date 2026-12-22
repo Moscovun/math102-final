@@ -1,0 +1,108 @@
+@1
+مشتقة $\ln x$ موجودة جنبها || The derivative of $\ln x$ is right there || u=\ln x,\qquad du=\h{\frac{dx}x}
+غيّر الحدود || Change the limits || x=1\to u=0,\qquad x\to\infty\;\Rightarrow\;u\to\infty
+صار تكامل قوة بسيط || Now it is a simple power integral || \int_0^\infty u\,du=\lim_{b\to\infty}\Big[\frac{u^2}2\Big]_0^b=\lim_{b\to\infty}\frac{b^2}2
+ما له سقف || It has no ceiling || \frac{b^2}2\to\h{\infty}\;\Rightarrow\;\x{\text{converges}}
+@2
+وين ينعدم المقام؟ عند الطرف || Where is the denominator zero? At the endpoint || 36-x^2=0\;\Rightarrow\;\h{x=6}
+اكتبها نهاية || Write it as a limit || \lim_{b\to6^-}\int_3^b\frac{dx}{\sqrt{\h{6}^2-x^2}}
+هذا شكل arcsin مع $a=6$ || This is the arcsin form with $a=6$ || \lim_{b\to6^-}\Big[\arcsin\frac x6\Big]_3^b=\arcsin1-\arcsin\frac12
+عوّض واطرح || Substitute and subtract || \h{\frac\pi2}-\h{\frac\pi6}=\frac{3\pi-\pi}6=\frac\pi3
+@3
+الـ cos محصور دايم بين $-1$ و$1$ || Cosine always stays between $-1$ and $1$ || -1\le\cos2n\le1
+اقسم الكل على $3^n$ || Divide everything by $3^n$ || -\frac1{3^n}\le\frac{\cos2n}{3^n}\le\frac1{3^n}
+الطرفين يروحون للصفر || Both sides go to zero || \h{0}\leftarrow-\frac1{3^n},\qquad\frac1{3^n}\to\h{0}
+اللي بالنص ينعصر معهم (Squeeze) || The middle is squeezed with them (Squeeze) || \lim_{n\to\infty}\frac{\cos2n}{3^n}=0
+@4
+الأولى geometric وتبدأ من $n=0$ || The first is geometric from $n=0$ || \frac1{1-r}=\frac1{1+\frac15}=\h{\frac56}
+الثانية: فك الكسر لفرق كسرين || The second: split the fraction into a difference || \frac1{(2n+1)(2n+3)}=\frac12\Big(\frac1{2n+1}-\frac1{2n+3}\Big)
+اكتب الحدود، كل واحد يشطب اللي بعده || Write the terms out, each one cancels the next || \frac12\Big(\frac13-\x{\frac15}+\x{\frac15}-\x{\frac17}+\x{\frac17}-\cdots\Big)
+يبقى أول حد || Only the first term is left || \frac12\cdot\frac13=\h{\frac16}
+اجمعهم || Add them || \frac56+\frac16=\frac66=1
+@5
+I: المقام مربع كامل || I: the denominator is a perfect square || n^4+2n^2+1=(n^2+1)^2
+كبّر الكسر بحذف الـ1 || Make it bigger by dropping the 1 || \frac n{(n^2+\x{1})^2}<\frac n{n^4}=\frac1{n^3}\;\Rightarrow\;\h{\text{I converges}}
+II: p-series، قارن $p$ بالواحد || II: a p-series, compare $p$ with one || p=1.001>1\;\Rightarrow\;\h{\text{II converges}}
+III: هنا $p$ أصغر من واحد || III: here $p$ is below one || p=0.9<1\;\Rightarrow\;\x{\text{III}}\ \text{diverges}
+@6
+I: لما $n$ يكبر الزاوية تصغر، و$\sin$ الصغير مثل زاويته || I: as $n$ grows the angle shrinks, and $\sin$ of a small angle acts like the angle || \lim_{n\to\infty}\frac{\sin(1/n)}{1/n}=\h{1}
+نفس مصير $\sum\frac1n$ || Same behavior as $\sum\frac1n$ || \sum\frac1n\ \text{diverges}\;\Rightarrow\;\h{\text{I diverges}}
+II: قارنها بـ geometric || II: compare with a geometric series || e^{-n^2}\le e^{-n}=\Big(\frac1e\Big)^n\;\Rightarrow\;\x{\text{II}}\ \text{converges}
+III: احذف الـ1 من المقام || III: drop the 1 from the denominator || \frac5{4^n+\x{1}}<5\Big(\frac14\Big)^n\;\Rightarrow\;\x{\text{III}}\ \text{converges}
+@7
+الخطأ أصغر من أول حد تركناه || The error is at most the first term left out || |R_N|\le\h{a_{N+1}}=\frac1{(N+1)^2}
+نبيه أقل من $0.02$ || We want it below $0.02$ || \frac1{(N+1)^2}<\frac1{50}\;\Rightarrow\;(N+1)^2>50
+جرّب: $7^2$ ما يكفي و$8^2$ يكفي || Try: $7^2$ is too small, $8^2$ is enough || \x{7^2=49}\qquad\h{8^2=64}
+لا تنسَ تنقص واحد || Do not forget to subtract one || N+1=8\;\Rightarrow\;N=7
+@8
+أول شي بدون الإشارة || First without the sign || \Big|\frac{\x{(-1)^n}}{\sqrt n}\Big|=\frac1{n^{1/2}}
+هذي p-series و$p$ أصغر من واحد || A p-series with $p$ below one || p=\frac12<1\;\Rightarrow\;\x{\text{absolutely}}
+الحين مع الإشارة: شرطين الـ AST || Now with the sign: the two AST conditions || \frac1{\sqrt n}\to0\ \checkmark\qquad\frac1{\sqrt{n+1}}<\frac1{\sqrt n}\ \checkmark
+تتقارب بالإشارة وتتباعد بدونها || It converges with the sign and diverges without it || \h{\text{converges conditionally}}
+@9
+I: ratio test، افتح القوة واختصر || I: ratio test, open the power and cancel || \frac{6\cdot\x{6^n}}{(n+2)^3}\cdot\frac{(n+1)^3}{\x{6^n}}\to6>1\;\Rightarrow\;\h{\text{I diverges}}
+II: ratio test مع الـ factorial || II: ratio test with the factorials || \frac{(n+1)^2\,\x{(n!)^2}}{(3n+3)(3n+2)(3n+1)\,\x{(3n)!}}\cdot\frac{\x{(3n)!}}{\x{(n!)^2}}
+فوق درجة $2$ وتحت درجة $3$ || Degree $2$ on top, degree $3$ below || \frac{(n+1)^2}{(3n+3)(3n+2)(3n+1)}\to0<1\;\Rightarrow\;\x{\text{II}}\ \text{converges}
+III: كلها أس $n$، فـ root test || III: all to the power $n$, so the root test || \sqrt[\x{n}]{\Big(\frac{3n}{2n+1}\Big)^{3\x{n}}}=\Big(\frac{3n}{2n+1}\Big)^3
+النهاية أكبر من واحد || The limit is above one || \Big(\frac32\Big)^3=\frac{27}8>1\;\Rightarrow\;\h{\text{III diverges}}
+@10
+المشتقات عند المركز $4$ || The derivatives at the center $4$ || f(4)=2,\quad f'(4)=\frac14,\quad f''(4)=-\frac1{32}
+لا تنسَ القسمة على $2!$ || Do not forget to divide by $2!$ || p_2=2+\frac14(x-4)-\h{\frac1{64}}(x-4)^2
+افتح الأقواس || Expand the brackets || 2+\frac x4-1-\frac{x^2}{64}+\frac{8x}{64}-\frac{16}{64}
+اجمع كل قوة لحالها || Collect each power || a_2=-\frac1{64},\quad a_1=\frac14+\frac18=\frac38,\quad a_0=2-1-\frac14=\frac34
+عوّض في المطلوب || Put them in || \x{64}\cdot\frac{-1}{\x{64}}+\x{8}\cdot\frac3{\x{8}}+\x{4}\cdot\frac3{\x{4}}=-1+3+3=5
+@11
+Ratio test: الحد اللي بعده على الحد || Ratio test: next term over the term || \frac{(n+1)!\,|x-5|^{n+1}}{3^{n+1}}\cdot\frac{3^n}{n!\,|x-5|^n}
+افتحها واختصر || Open it and cancel || \frac{(n+1)\,\x{n!}\,|x-5|}{3\cdot\x{3^n}}\cdot\frac{\x{3^n}}{\x{n!}}=\h{(n+1)}\frac{|x-5|}3
+الـ$n$ تكبر بدون حد || The $n$ grows without bound || x\ne5\;\Rightarrow\;(n+1)\frac{|x-5|}3\to\infty>1
+ما ينجو إلا المركز || Only the center survives || R=0\;\Rightarrow\;\h{x=5}
+@12
+حلل المقام ووزّع || Factor the denominator and split || \frac{3x-1}{(x+1)(x-1)}=\frac A{x+1}+\frac B{x-1}
+حط $x=-1$ ثم $x=1$ || Put $x=-1$, then $x=1$ || A=\frac{-4}{-2}=\h{2},\qquad B=\frac22=\h{1}
+حوّلهم لشكل $\frac1{1-r}$ || Turn both into the form $\frac1{1-r}$ || \frac2{1-(\h{-x})}-\frac1{1-\h{x}}
+كل واحد geometric || Each one is geometric || \sum_{n=0}^\infty2(-1)^nx^n-\sum_{n=0}^\infty x^n
+اجمعهم تحت مجموع واحد || Put them under one sum || \sum_{n=0}^\infty\big[2(-1)^n-1\big]x^n,\qquad|x|<1
+@13
+اكتب التعريف || Write the definition || \sinh x=\frac{e^x-e^{-x}}2
+اطرح السلسلتين، الزوجي يروح || Subtract the series, the even powers cancel || e^x-e^{-x}=\x{1}-\x{1}+2x+\x{\tfrac{x^2}2}-\x{\tfrac{x^2}2}+\frac{2x^3}{3!}+\cdots
+اقسم على $2$: الفردي بس وكله موجب || Divide by $2$: only odd powers, all positive || \sinh x=x+\frac{x^3}{3!}+\frac{x^5}{5!}+\frac{x^7}{7!}+\cdots
+خذ العدد اللي قدام $x^7$ || Take the number in front of $x^7$ || \h{\frac1{7!}}\,x^7
+@14
+خذ اللي تحت الجذر $u$ || Let $u$ be what is under the root || u=1-\sin\theta,\qquad du=\h{-\cos\theta\,d\theta}
+عوّض، وانتبه للسالب || Substitute, and watch the minus || \int\frac{\cos\theta\,d\theta}{\sqrt{1-\sin\theta}}=-\int u^{-1/2}\,du
+زِد الأس واحد واقسم عليه || Raise the power by one and divide by it || -\frac{u^{1/2}}{1/2}=-2\sqrt u
+رجّع $u$ || Put $u$ back || -2\sqrt{\h{1-\sin\theta}}+C
+@15
+شكل $\sqrt{a^2+x^2}$ مع $a=2$، فنستخدم tan || The form $\sqrt{a^2+x^2}$ with $a=2$, so use tan || x=2\tan\theta,\quad dx=2\sec^2\theta\,d\theta,\quad\sqrt{4+x^2}=2\sec\theta
+عوّض واختصر || Substitute and cancel || \int\frac{\x{4}\cdot\x{2}\sec^{\x{2}}\theta\,d\theta}{\x{4}\tan^2\theta\cdot\x{2}\x{\sec\theta}}=\int\frac{\sec\theta}{\tan^2\theta}\,d\theta
+حوّلها لـ sin و cos || Turn it into sin and cos || \frac1{\cos\theta}\cdot\frac{\cos^2\theta}{\sin^2\theta}=\frac{\cos\theta}{\sin^2\theta}
+$u=\sin\theta$ || $u=\sin\theta$ || \int\frac{du}{u^2}=-\frac1u=-\h{\frac1{\sin\theta}}
+من المثلث: المقابل $x$ والمجاور $2$ || From the triangle: opposite $x$, adjacent $2$ || \sin\theta=\frac x{\sqrt{4+x^2}}\;\Rightarrow\;-\frac{\sqrt{4+x^2}}x+C
+@16
+أس tan فردي: احجز $\sec x\tan x$ || The power of tan is odd: save a $\sec x\tan x$ || \frac{\tan^3x}{\sec^{1/2}x}=\frac{\tan^2x\cdot\h{\sec x\tan x}}{\sec^{3/2}x}
+حوّل الباقي لـ sec || Turn the rest into sec || \tan^2x=\sec^2x-1
+عوّض $u=\sec x$ || Substitute $u=\sec x$ || \int\frac{u^2-1}{u^{3/2}}\,\h{du}
+اقسم كل حد || Divide each term || \int\big(u^{1/2}-u^{-3/2}\big)du
+كامل. السالبين يصيرون موجب || Integrate. The two minuses become a plus || \frac23u^{3/2}\h{+}2u^{-1/2}+C,\qquad u=\sec x
+@17
+المنطقة لازقة في المحور، فـ disk || The region touches the axis, so use disks || V=\pi\int_a^b(\text{radius})^2\,dx
+نصف القطر هو الدالة || The radius is the function || V=\pi\int_0^1(\h{e^{-x}})^2\,dx=\pi\int_0^1e^{\h{-2x}}\,dx
+كامل: اقسم على $-2$ || Integrate: divide by $-2$ || \pi\Big[-\frac12e^{-2x}\Big]_0^1
+عوّض || Substitute || -\frac\pi2\big(e^{-2}-\h{1}\big)=\frac\pi2\Big(1-\frac1{e^2}\Big)
+@18
+مين فوق؟ جرّب $x=0$ || Who is on top? Try $x=0$ || 12-0^2=\h{12}>0
+العلوي ناقص السفلي || Top minus bottom || \int_{-1}^1(12-x^2-x)\,dx
+الحد الفردي يروح لأن الفترة متماثلة || The odd term vanishes on a symmetric interval || \int_{-1}^1(12-x^2)\,dx-\x{\int_{-1}^1x\,dx}
+كامل وعوّض || Integrate and substitute || \Big[12x-\frac{x^3}3\Big]_{-1}^1=24-\frac23
+وحّد المقام || Common denominator || \frac{72}3-\frac23=\frac{70}3
+@19
+اشتق، والـ$-1$ يروح || Differentiate, the $-1$ vanishes || f'(x)=\frac1{\x{3}}\cdot\frac{\x{3}}2x^{1/2}-\x{0}=\frac12\sqrt x
+حطها في قانون الطول || Put it in the length formula || L=\int_2^6\sqrt{1+(f')^2}\,dx=\int_2^6\sqrt{1+\h{\frac x4}}\,dx
+وحّد المقام وطلّع الـ4 من الجذر || Common denominator, then take the 4 out of the root || \sqrt{\frac{4+x}4}=\h{\frac12}\sqrt{4+x}
+كامل || Integrate || \frac1{\x{2}}\cdot\frac{\x{2}}3\Big[(4+x)^{3/2}\Big]_2^6
+عوّض بالحدود || Put in the limits || \frac13\big(10^{3/2}-6^{3/2}\big)
+@20
+ضرب نوعين مختلفين: by parts || A product of two different types: by parts || u=x,\ dv=\sec^2x\,dx\;\Rightarrow\;du=dx,\ v=\tan x
+طبّق $uv-\int v\,du$ || Apply $uv-\int v\,du$ || x\tan x-\int\tan x\,dx
+تكامل tan || The integral of tan || \int\tan x\,dx=\int\frac{\sin x}{\cos x}\,dx=\h{-\ln|\cos x|}
+سالب في سالب موجب || Minus times minus is plus || x\tan x-(-\ln|\cos x|)=x\tan x\h{+}\ln|\cos x|+C

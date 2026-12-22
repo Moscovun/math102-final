@@ -1,0 +1,139 @@
+@1
+عوّض $u=e^x$، و$e^{2x}=u^2$ || Let $u=e^x$, and $e^{2x}=u^2$ || \int\frac{\h{e^x\,dx}}{1+(e^x)^2}=\int\frac{\h{du}}{1+u^2}
+غيّر الحدود || Change the limits || x\to-\infty\;\Rightarrow\;u\to0,\qquad x\to\infty\;\Rightarrow\;u\to\infty
+شكل arctan || The arctan form || \int_0^\infty\frac{du}{1+u^2}=\big[\arctan u\big]_0^\infty
+النهاية عند $\infty$ هي $\frac\pi2$ || The limit at $\infty$ is $\frac\pi2$ || \h{\frac\pi2}-\x{0}=\frac\pi2
+@2
+وين ينعدم المقام؟ داخل الفترة || Where is the denominator zero? Inside the interval || (x-1)^2=0\;\Rightarrow\;\h{x=1}\in[0,2]
+قسّم عند $x=1$ || Split at $x=1$ || \int_0^{\h{1}}\frac{dx}{(x-1)^2}+\int_{\h{1}}^2\frac{dx}{(x-1)^2}
+الجزء الأول بالنهاية || The first part with a limit || \lim_{b\to1^-}\Big[\frac{-1}{x-1}\Big]_0^b=\lim_{b\to1^-}\Big(\frac{-1}{b-1}-1\Big)
+ينفجر || It blows up || \frac{-1}{b-1}\to\h{\infty}
+يكفي جزء واحد، والتعويض المباشر فخ || One part is enough, and plugging in directly is a trap || \text{diverges},\qquad\x{-2}
+@3
+حط $x=\frac1n$، فـ $x\to0$ || Put $x=\frac1n$, so $x\to0$ || \sqrt n\,\ln\Big(1+\frac1n\Big)=\frac{\ln(1+x)}{\sqrt x}
+الشكل $\frac00$، فـ L'Hôpital || The form is $\frac00$, so L'Hôpital || \lim_{x\to0^+}\frac{\frac1{1+x}}{\frac1{2\sqrt x}}
+اقلب الكسر اللي تحت || Flip the lower fraction || \lim_{x\to0^+}\frac{\h{2\sqrt x}}{1+x}
+عوّض $x=0$ || Put $x=0$ || \frac{0}{1+0}=0
+@4
+هذي geometric || This is geometric || (0.3)^0+(0.3)^1+(0.3)^2+\cdots
+تبدأ من $n=0$، فأول حد $1$ || It starts at $n=0$, so the first term is $1$ || a=\h{1},\qquad r=\h{0.3}
+طبّق القانون || Apply the formula || \frac a{1-r}=\frac1{1-0.3}=\frac1{0.7}
+اضرب فوق وتحت في $10$ || Multiply top and bottom by $10$ || \frac{1\cdot10}{0.7\cdot10}=\frac{10}7
+@5
+=243-7
+@6
+الجذر النوني للمقام يشيل الأس || The n-th root of the bottom removes the exponent || \sqrt[n]{\frac n{3^n}}=\frac{\sqrt[n]n}{\sqrt[\x{n}]{3^{\x{n}}}}=\frac{\sqrt[n]n}3
+البسط: خذ $\ln$ || The top: take $\ln$ || \ln\sqrt[n]n=\frac{\ln n}n\to\h{0}
+يعني البسط يروح لـ $e^0$ || So the top goes to $e^0$ || \sqrt[n]n\to e^0=\h{1}
+عوّض || Substitute || \frac{\sqrt[n]n}3\to\frac13
+@7
+الحد العلوي فيه $x$: عوّض به واضرب في مشتقته || The top limit contains $x$: plug it in, times its derivative || F'(x)=\sqrt{\h{\sin x}}\cdot(\h{\sin x})'
+احسب المشتقة || Work out the derivative || F'(x)=\sqrt{\sin x}\,\cos x
+حط $x=\frac\pi6$ || Put $x=\frac\pi6$ || \sqrt{\frac12}\cdot\frac{\sqrt3}2=\frac{\sqrt3}{2\sqrt2}
+اضرب فوق وتحت في $\sqrt2$ || Multiply top and bottom by $\sqrt2$ || \frac{\sqrt3}{2\sqrt2}\cdot\h{\frac{\sqrt2}{\sqrt2}}=\frac{\sqrt6}4
+@8
+الدالة موجبة، فالمساحة تكامل مباشر || The function is positive, so the area is a direct integral || A=\int_0^{\sqrt6}xe^{-x^2/4}\,dx
+خذ الأس $u$ || Let $u$ be the exponent || u=-\frac{x^2}4,\qquad du=-\frac x2\,dx\;\Rightarrow\;x\,dx=\h{-2\,du}
+غيّر الحدود || Change the limits || x=0\to u=0,\qquad x=\sqrt6\to u=-\frac64=-\frac32
+كامل وعوّض || Integrate and substitute || -2\big[e^u\big]_0^{-3/2}=-2\big(e^{-3/2}-\h{1}\big)
+وزّع || Distribute || 2-2e^{-3/2}
+@9
+مشتقة cosh موجودة || The derivative of cosh is there || u=\cosh(x-1),\qquad du=\h{\sinh(x-1)\,dx}
+عوّض || Substitute || \int\cosh^2(x-1)\,\h{\sinh(x-1)\,dx}=\int u^2\,\h{du}
+كامل || Integrate || \frac{u^3}3
+رجّع $u$ || Put $u$ back || \frac13\cosh^3(x-1)+c
+@10
+فيه $x$ برا الجذر، فما نحتاج trig || There is an $x$ outside the root, so no trig is needed || u=4+x^2,\qquad du=2x\,dx\;\Rightarrow\;x\,dx=\h{\frac{du}2}
+عوّض || Substitute || \int\frac12\sqrt u\cdot\frac{du}2=\frac14\int u^{1/2}\,du
+كامل || Integrate || \frac14\cdot\frac23u^{3/2}=\frac{\x{2}}{\x{12}\;6}u^{3/2}
+رجّع $u$ || Put $u$ back || \frac16(4+x^2)^{3/2}+c
+@11
+اضرب في المقام كله || Multiply by the whole denominator || 2(x-1)(x^2+4)-2x(x^2+4)+(Cx+D)x(x-1)
+قارن معامل $x^3$ || Compare the $x^3$ coefficients || 2=\x{2}-\x{2}+C\;\Rightarrow\;\h{C=2}
+قارن معامل $x^2$ || Compare the $x^2$ coefficients || 0=-2+D-C\;\Rightarrow\;\h{D=4}
+اجمع || Add || C+D=2+4=6
+@12
+كل حد هو جذر $2$ زائد اللي قبله || Each term is the root of $2$ plus the one before || a_{n+1}=\sqrt{2+\h{a_n}}
+متقاربة، فالحدين يروحون لنفس $L$ || It converges, so both terms go to the same $L$ || \h{L=\sqrt{2+L}}
+ربّع الطرفين || Square both sides || L^2=2+L\;\Rightarrow\;L^2-L-2=0
+حلل || Factor || (L-2)(L+1)=0
+الجذر ما يطلع سالب || A square root is never negative || L=\h{2}\qquad\x{L=-1}
+@13
+حلل المقام || Factor the denominator || 9k^2+3k-2=(3k-1)(3k+2)
+فك الكسر || Split the fraction || \h{\frac13}\Big(\frac1{3k-1}-\frac1{3k+2}\Big)
+اكتب الحدود واشطب || Write the terms and cancel || \frac13\Big(\frac12-\x{\frac15}+\x{\frac15}-\x{\frac18}+\x{\frac18}-\cdots\Big)
+يبقى أول حد || Only the first term is left || \frac13\cdot\h{\frac12}=\frac16
+@14
+Integral test مع $u=1+x^2$ || Integral test with $u=1+x^2$ || u=1+x^2,\qquad x\,dx=\h{\frac{du}2}
+عوّض || Substitute || \int_1^\infty\frac{x\,dx}{(1+x^2)^p}=\frac12\int_2^\infty\frac{du}{u^{\h{p}}}
+هذا p-integral || This is a p-integral || \int_2^\infty\frac{du}{u^p}\ \text{converges}\iff\h{p>1}
+عند $p=1$ يطلع $\ln$ || At $p=1$ it is a $\ln$ || \frac12\big[\ln u\big]_2^\infty=\infty\;\Rightarrow\;\x{p=1}
+@15
+المركز $1$، فأظهر $(x-1)$ || The center is $1$, so bring out $(x-1)$ || \frac2x=\frac2{1+\h{(x-1)}}
+geometric والإشارات تتبدل || Geometric with alternating signs || 2\big[1-(x-1)+(x-1)^2-(x-1)^3+\cdots\big]
+اقرأ المعاملات || Read off the coefficients || b=\h{-2},\qquad c=\h{2},\qquad d=\h{-2}
+اجمع || Add || -\x{2}+\x{2}-2=-2
+@16
+عرض كل قطعة || The width of each piece || \Delta x=\frac{2-0}n=\h{\frac2n}
+الدالة تزيد، فأعلى قيمة عند اليمين || The function increases, so the top value is at the right || x_i=\h{\frac{2i}n},\qquad f(x_i)=\frac{4i^2}{n^2}
+اجمع المستطيلات || Add the rectangles || \sum_{i=1}^n\frac{4i^2}{n^2}\cdot\frac2n=\frac8{n^3}\sum_{i=1}^ni^2
+قانون مجموع المربعات || The sum of squares formula || \frac8{n^{\x{3}\,2}}\cdot\frac{\x{n}(n+1)(2n+1)}6=\frac{4(2n^2+3n+1)}{3n^2}
+وزّع القسمة || Divide each term || \frac83+\frac4n+\frac4{3n^2}
+@17
+بدّل الجذر || Replace the root || u=\sqrt{2x},\quad u^2=2x,\quad dx=\h{u\,du}
+عوّض || Substitute || \int\frac{u\,du}{1+u}
+زِد واحد وانقص واحد || Add one and subtract one || \int\frac{(\h{1+u})-1}{1+u}\,du=\int\Big(1-\frac1{1+u}\Big)du
+كامل || Integrate || u-\ln|1+u|
+رجّع $u$ || Put $u$ back || \sqrt{2x}-\ln(1+\sqrt{2x})+c
+@18
+أكمل المربع || Complete the square || 4x-x^2=-(x^2-4x\h{+4})\h{+4}=4-(x-2)^2
+صارت شكل arcsin مع $a=2$ || Now it is the arcsin form with $a=2$ || 2\int\frac{dx}{\sqrt{\h{2}^2-(x-2)^2}}
+طبّق القانون || Apply the formula || 2\arcsin\Big(\frac{x-2}{\h{2}}\Big)+c
+@19
+اشتق || Differentiate || y'=\frac{-\sin x}{\cos x}=-\tan x
+المتطابقة تشيل الجذر || The identity removes the root || \sqrt{\h{1+\tan^2x}}=\sqrt{\sec^2x}=\sec x
+كامل sec || Integrate sec || L=\int_0^{\pi/3}\sec x\,dx=\big[\ln|\sec x+\tan x|\big]_0^{\pi/3}
+عوّض: $\sec\frac\pi3=2$ و$\tan\frac\pi3=\sqrt3$ || Substitute: $\sec\frac\pi3=2$ and $\tan\frac\pi3=\sqrt3$ || \ln(2+\sqrt3)-\x{\ln(1+0)}
+@20
+I: ratio test || I: ratio test || \frac{\x{n!}}{(n+1)\,\x{n!}}=\frac1{n+1}\to0<1\;\Rightarrow\;\h{\text{I converges}}
+II: الزاوية الصغيرة، قارن مع $\frac1n$ || II: the small angle, compare with $\frac1n$ || \lim_{n\to\infty}\frac{\sin(1/n)}{1/n}=1\;\Rightarrow\;\x{\text{II}}\ \text{diverges}
+III: اقسم على $n!$ || III: divide by $n!$ || \frac{n!}{2(n!)+1}=\frac1{2+\x{1/n!}}\to\frac12
+الحد ما يروح للصفر || The term does not go to zero || \frac12\ne0\;\Rightarrow\;\x{\text{III}}\ \text{diverges}
+@21
+I: الـ$n$ أسرع من $\ln$ || I: $n$ is faster than $\ln$ || \frac n{\ln(n+1)}\to\infty\ne0\;\Rightarrow\;\x{\text{I}}\ \text{diverges}
+II: احسب أول كم حد || II: work out the first few terms || \sin\frac\pi2=1,\quad\sin\frac{3\pi}2=-1,\quad\sin\frac{5\pi}2=1
+ما تروح للصفر || They do not go to zero || 1,-1,1,\ldots\not\to0\;\Rightarrow\;\x{\text{II}}\ \text{diverges}
+III: $\cos n\pi$ هي $(-1)^n$ || III: $\cos n\pi$ is $(-1)^n$ || \sum\frac{\h{(-1)^n}}n,\quad\frac1n\to0\;\Rightarrow\;\h{\text{III converges}}
+@22
+I بدون الإشارة || I without the sign || \Big|\frac{\x{(-1)^{n+1}}}{n^{4/3}}\Big|=\frac1{n^{4/3}}
+$p$ أكبر من واحد || $p$ is above one || p=\frac43>1\;\Rightarrow\;\h{\text{I: absolutely}}
+II بدون الإشارة || II without the sign || \frac1{\sqrt{n+4}}\sim\frac1{n^{1/2}},\quad p=\frac12<1\;\Rightarrow\;\x{\text{absolutely}}
+II مع الإشارة: AST || II with the sign: AST || \frac1{\sqrt{n+4}}\to0\ \checkmark\quad\text{decreasing}\ \checkmark\;\Rightarrow\;\h{\text{II: conditionally}}
+@23
+=251-11
+@24
+سلسلة $\arctan u$ من الحفظ || The $\arctan u$ series from memory || \arctan u=\sum_{n=0}^\infty\frac{(-1)^n\,\h{u}^{2n+1}}{2n+1}
+حط $u=x^2$ || Put $u=x^2$ || \arctan(x^2)=\sum_{n=0}^\infty\frac{(-1)^nx^{\h{4n+2}}}{2n+1}
+كامل كل حد || Integrate each term || \int_0^{1/2}x^{4n+2}\,dx=\Big[\frac{x^{4n+3}}{4n+3}\Big]_0^{1/2}
+عوّض $x=\frac12$ || Put $x=\frac12$ || \h{\frac1{(4n+3)\,2^{4n+3}}}-\x{0}
+رجّعها داخل المجموع || Put it back in the sum || \sum_{n=0}^\infty\frac{(-1)^n}{(4n+3)(2n+1)2^{4n+3}}
+@25
+اشتق سلسلة geometric || Differentiate the geometric series || \frac1{1-x}=\sum_{n=0}^\infty x^n\;\Rightarrow\;\frac1{(1-x)^2}=\sum_{n=0}^\infty\h{(n+1)}x^n
+اكتب أول الحدود || Write the first terms || \frac1{(1-x)^2}=1+2x+3x^2+4x^3+\cdots
+واضربها في $x$ || And multiply it by $x$ || \frac x{(1-x)^2}=x+2x^2+3x^3+\cdots=\sum_{n=0}^\infty\h{n}\,x^n
+اجمع السطرين || Add the two lines || 1+3x+5x^2+7x^3+\cdots
+معامل $x^n$ || The coefficient of $x^n$ || (n+1)+n=2n+1\;\Rightarrow\;\sum_{n=0}^\infty(2n+1)x^n
+@26
+=232-11
+@27
+خذ البسط $u$ والباقي $dv$ || Let the top be $u$ and the rest $dv$ || u=xe^{2x},\qquad dv=\frac{dx}{(2x+1)^2}
+اشتق وكامل || Differentiate and integrate || du=\h{(2x+1)}e^{2x}\,dx,\qquad v=\frac{-1}{2(2x+1)}
+طبّق، والقوس يختصر || Apply it, and the bracket cancels || -\frac{xe^{2x}}{2(2x+1)}+\int\frac{\x{(2x+1)}e^{2x}}{2\,\x{(2x+1)}}\,dx
+كامل || Integrate || -\frac{xe^{2x}}{2(2x+1)}+\frac{e^{2x}}4
+وحّد المقام || Common denominator || \frac{-\x{2x}e^{2x}+(\x{2x}+1)e^{2x}}{4(2x+1)}=\frac{e^{2x}}{4(2x+1)}+c
+@28
+اضرب فوق وتحت في $e^{x^2}$ || Multiply top and bottom by $e^{x^2}$ || \frac x{1+e^{-x^2}}\cdot\h{\frac{e^{x^2}}{e^{x^2}}}=\frac{xe^{x^2}}{e^{x^2}+1}
+خذ المقام $u$ || Let $u$ be the denominator || u=e^{x^2}+1,\qquad du=2xe^{x^2}\,dx
+البسط نص $du$ || The top is half of $du$ || \h{\frac12}\int\frac{du}u=\frac12\ln u
+غيّر الحدود وعوّض || Change the limits and substitute || u:2\to1+e^4\;\Rightarrow\;\frac12\big(\ln(1+e^4)-\ln2\big)
+اجمع اللوغاريتمين || Combine the logs || \frac12\ln\Big(\frac{1+e^4}2\Big)

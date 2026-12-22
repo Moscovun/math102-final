@@ -49,12 +49,15 @@ function vcard(t){const m=new Map;for(const q of t.qs)for(const [k,s] of q.v){co
  return `<div class="card"><h2>فيديوهات الموضوع</h2><p class="note">من قناة <bdi>The Organic Chemistry Tutor</bdi>. الرقم هو الدقيقة اللي يفتح عليها المقطع.</p><ul class="vl">${r.slice(0,5).join('')}</ul>${r.length>5?`<details><summary>باقي الفيديوهات (${r.length-5})</summary><ul class="vl">${r.slice(5).join('')}</ul></details>`:''}</div>`}
 /* ---------- solution played step by step: a line is written, then terms get struck out or highlighted ---------- */
 const STM={'\\x':'\\cancel{#1}','\\h':'\\colorbox{yellow}{$\\displaystyle #1$}'},CALM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function player(box,q){const st=[...q.st.map(([c,x])=>[tx(c),katex.renderToString(x,{displayMode:true,throwOnError:false,strict:'ignore',output:'html',macros:{...STM}})]),['الجواب '+L[q.a],'<div class="fin">'+tx(q.o[q.a])+'</div>']];
+// a formula with several parts is split at its top-level gaps, so on a phone it wraps between parts
+const parts=x=>{let d=0;const o=[''];for(const [c] of x.matchAll(/\\[a-z]+|\\.|[^]/gi)){if(c==='{'||c==='\\begin')d++;if(c==='}'||c==='\\end')d--;if(!d&&(c==='\\quad'||c==='\\qquad'))o.push('');else o[o.length-1]+=c}return o.filter(a=>a.trim())};
+function player(box,q){const st=[...q.st.map(([c,x])=>[tx(c),'<div>'+parts(x).map(y=>'<span class="ch">'+katex.renderToString(y,{displayMode:true,throwOnError:false,strict:'ignore',output:'html',macros:{...STM}})+'</span>').join('')+'</div>']),['الجواب '+L[q.a],'<div class="fin">'+tx(q.o[q.a])+'</div>']];
  let i=0,on=!CALM,tm=0;
  box.innerHTML=`<div class="phd"><b>الحل خطوة بخطوة</b><span class="pn" dir="ltr"></span></div><ol aria-live="polite">${st.map(([c,h],k)=>`<li hidden${k===st.length-1?' class="last"':''}><p>${c}</p><div class="pf">${h}</div></li>`).join('')}</ol><div class="pc"><button type="button" class="btn sm" data-p="b">السابق</button><button type="button" class="btn sm" data-p="t"></button><button type="button" class="btn sm solid" data-p="n">التالي</button><button type="button" class="btn sm nt" data-p="r">من البداية</button></div>`;
  const li=$$('li',box),bt=k=>$(`[data-p=${k}]`,box),end=()=>i===li.length-1;
+ const fit=l=>{const f=$('.pf',l),kt=$$('.katex',f),z=v=>kt.forEach(k=>k.style.fontSize=v);z('');if(f.scrollWidth>f.clientWidth+1)z(Math.max(.7,1.13*f.clientWidth/f.scrollWidth-.02)+'em')};
  const show=an=>{clearTimeout(tm);li.forEach((l,k)=>{l.hidden=k>i;l.classList.toggle('now',k===i);l.classList.toggle('an',k===i&&!!an&&!CALM)});
-  const l=li[i],f=$('.pf',l),kt=$('.katex',f);kt&&(kt.style.fontSize='');if(kt&&f.scrollWidth>f.clientWidth+1)kt.style.fontSize=Math.max(.7,1.13*f.clientWidth/f.scrollWidth-.02)+'em';
+  const l=li[i];fit(l);document.fonts.ready.then(()=>fit(l));
   const mk=$$('.pf svg line,.pf .colorbox',l).map(m=>[m,(m.closest('.stretchy')||m).getBoundingClientRect()]).sort(([,a],[,b])=>Math.abs(a.left-b.left)>14?a.left-b.left:a.top-b.top).map(m=>m[0]);mk.forEach((m,k)=>m.style.animationDelay=1.8+k*.8+'s');
   $('.pn',box).textContent=i+1+' / '+li.length;bt('b').disabled=!i;bt('n').disabled=end();bt('t').textContent=on&&!end()?'إيقاف':'تشغيل';bt('t').disabled=end();
   if(an){const r=l.getBoundingClientRect(),h=innerHeight-(innerWidth<800?150:90);if(r.bottom+60>h)scrollBy({top:r.bottom+60-h,behavior:CALM?'auto':'smooth'})}

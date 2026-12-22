@@ -1,0 +1,106 @@
+@1
+البسط هو مشتقة المقام || The top is the derivative of the denominator || u=1+e^x,\qquad du=\h{e^x\,dx}
+غيّر الحدود || Change the limits || x=0\to u=2,\qquad x\to\infty\;\Rightarrow\;u\to\infty
+يطلع $\ln$ || We get a $\ln$ || \int_2^\infty\frac{du}u=\lim_{b\to\infty}\big[\ln u\big]_2^b
+الـ$\ln$ يكبر بدون حد || $\ln$ grows without bound || \lim_{b\to\infty}(\ln b-\ln2)=\h{\infty}
+@2
+وين ينعدم المقام؟ داخل الفترة || Where is the denominator zero? Inside the interval || x-1=0\;\Rightarrow\;\h{x=1}\in[0,2]
+قسّم عند $x=1$ || Split at $x=1$ || \int_0^{\h{1}}(x-1)^{-1/3}dx+\int_{\h{1}}^2(x-1)^{-1/3}dx
+الجزء الأول، و$(-1)^{2/3}=1$ || The first part, and $(-1)^{2/3}=1$ || \Big[\frac32(x-1)^{2/3}\Big]_0^1=0-\frac32
+الجزء الثاني || The second part || \Big[\frac32(x-1)^{2/3}\Big]_1^2=\frac32-0
+الاثنين أعداد، فنجمعهم || Both are numbers, so add them || -\x{\frac32}+\x{\frac32}=0
+@3
+الـ sin محصور دايم || Sine is always bounded || -1\le\sin n\le1
+اقسم الكل على $n$ || Divide everything by $n$ || -\frac1n\le\frac{\sin n}n\le\frac1n
+الطرفين يروحون للصفر || Both sides go to zero || \h{0}\leftarrow-\frac1n,\qquad\frac1n\to\h{0}
+لا تخلطها مع النهاية المشهورة، هذيك عند الصفر || Do not mix it with the famous limit, that one is at zero || \x{\lim_{x\to0}\frac{\sin x}x=1}\qquad\lim_{n\to\infty}\frac{\sin n}n=0
+@4
+افصلها لسلسلتين || Split it into two series || \sum_{n=0}^\infty(0.3)^n+\sum_{n=0}^\infty(0.8)^n
+الاثنين geometric من $n=0$ || Both are geometric from $n=0$ || \frac1{1-\h{0.3}}+\frac1{1-\h{0.8}}
+احسب كل واحد || Work out each one || \frac1{0.7}+\frac1{0.2}=\frac{10}7+5
+وحّد المقام || Common denominator || \frac{10}7+\frac{35}7=\frac{45}7
+@5
+I: عوّض $u=\ln x$ || I: let $u=\ln x$ || \int_2^\infty\frac{dx}{x\sqrt{\ln x}}=\int_{\ln2}^\infty u^{-1/2}\,du
+الأس أصغر من واحد فما يتقارب || The power is below one, so no convergence || \big[2\sqrt u\big]_{\ln2}^\infty=\infty\;\Rightarrow\;\h{\text{I diverges}}
+II: geometric || II: geometric || e^{-n}=\Big(\frac1e\Big)^n,\quad r=\frac1e<1\;\Rightarrow\;\x{\text{II}}\ \text{converges}
+III: p-series و$\pi$ أكبر من واحد || III: a p-series and $\pi$ is above one || p=\pi>1\;\Rightarrow\;\x{\text{III}}\ \text{converges}
+@6
+I: أكبر قيمة لـ $\sin^2n$ واحد || I: the largest value of $\sin^2n$ is one || \frac{\h{\sin^2n}}{n^3}\le\frac{\h{1}}{n^3}\;\Rightarrow\;\h{\text{I converges}}
+II: خذ الأقوى فوق وتحت || II: keep the strongest on top and below || \frac{6^n+\x{n}}{5^n-\x{1}}\sim\Big(\frac65\Big)^n
+النسبة أكبر من واحد || The ratio is above one || r=\frac65>1\;\Rightarrow\;\x{\text{II}}\ \text{diverges}
+III: الكسر الأول أصغر من واحد || III: the first fraction is below one || \h{\frac n{n+1}}\cdot\frac1{2^{n-1}}<\frac1{2^{n-1}}\;\Rightarrow\;\h{\text{III converges}}
+@7
+الخطأ أصغر من أول حد تركناه || The error is at most the first term left out || |R_N|\le\h{a_{N+1}}=\frac1{(N+1)^3}
+نبيه أقل من $0.001$ || We want it below $0.001$ || \frac1{(N+1)^3}<\frac1{1000}\;\Rightarrow\;(N+1)^3>1000
+$10^3$ تساويها بالضبط، ونبي أكبر || $10^3$ is exactly equal, and we need more || \x{10^3=1000}\qquad\h{11^3=1331}
+لا تنسَ تنقص واحد || Do not forget to subtract one || N+1=11\;\Rightarrow\;N=10
+@8
+احسب $\cos n\pi$ لكم قيمة || Work out $\cos n\pi$ for a few values || \cos0=1,\quad\cos\pi=-1,\quad\cos2\pi=1
+هي نفسها $(-1)^n$ || It is just $(-1)^n$ || \sum_{n=0}^\infty\frac{\cos n\pi}{n+1}=\sum_{n=0}^\infty\frac{\h{(-1)^n}}{n+1}
+بدون الإشارة تصير harmonic || Without the sign it is harmonic || \sum\frac1{n+1}\ \text{diverges}\;\Rightarrow\;\x{\text{absolutely}}
+مع الإشارة: AST || With the sign: AST || \frac1{n+1}\to0\ \checkmark\qquad\text{decreasing}\ \checkmark\;\Rightarrow\;\h{\text{conditionally}}
+@9
+I: ratio test، و$n!=n\,(n-1)!$ || I: ratio test, and $n!=n\,(n-1)!$ || \frac{n\,\x{(n-1)!}}{4\cdot\x{4^n}}\cdot\frac{\x{4^n}}{\x{(n-1)!}}=\frac n4
+تنفجر || It blows up || \frac n4\to\infty\;\Rightarrow\;\x{\text{I}}\ \text{diverges}
+II: ratio test || II: ratio test || \frac{(n+1)^2}{n^2}\cdot\frac56\to\frac56<1\;\Rightarrow\;\h{\text{II converges}}
+III: root test || III: root test || \sqrt[\x{n}]{\Big(\frac{n-2}{5n+1}\Big)^{\x{n}}}\to\frac15<1\;\Rightarrow\;\h{\text{III converges}}
+@10
+اشتق || Differentiate || f'=\sec^2x,\qquad f''=2\sec^2x\tan x
+المشتقة الثالثة || The third derivative || f'''=4\sec^2x\tan^2x+2\sec^4x
+عوّض $x=0$ || Put $x=0$ || f(0)=0,\quad f'(0)=1,\quad f''(0)=0,\quad f'''(0)=\h{2}
+اكتب الـ polynomial واقسم على $3!$ || Write the polynomial and divide by $3!$ || P_3(x)=x+\frac{\x{2}\,x^3}{\x{6}\;3}=x+\frac{x^3}3
+عوّض $x=1$ || Put $x=1$ || 1+\frac13=\frac43
+@11
+Ratio test: كل شي أس $n+1$ يختصر || Ratio test: everything to the power $n+1$ cancels || \frac{|x-3|\cdot\x{|x-3|^{n+1}}}{(n+2)\,4\cdot\x{4^{n+1}}}\cdot\frac{(n+1)\,\x{4^{n+1}}}{\x{|x-3|^{n+1}}}
+الباقي نهايته || What is left tends to || \h{\frac{|x-3|}4<1}
+حل المتباينة || Solve the inequality || -4<x-3<4\;\Rightarrow\;-1<x<7
+جرّب الطرف $x=7$ || Test the endpoint $x=7$ || \sum\frac1{n+1}\ \text{diverges}\;\Rightarrow\;\x{x=7}
+جرّب الطرف $x=-1$ || Test the endpoint $x=-1$ || \sum\frac{(-1)^{n+1}}{n+1}\ \text{converges}\;\Rightarrow\;\h{x=-1}
+@12
+سلسلة $\arctan u$ من الحفظ || The $\arctan u$ series from memory || \arctan u=\sum_{n=0}^\infty\frac{(-1)^n\,\h{u}^{2n+1}}{2n+1}
+حط $u=2x$ || Put $u=2x$ || \sum_{n=0}^\infty\frac{(-1)^n(\h{2x})^{2n+1}}{2n+1}
+وزّع الأس على $2$ || Give the exponent to the $2$ || 2^{2n+1}=2\cdot2^{2n}=\h{2\cdot4^n}
+طلّع الـ2 برا || Take the 2 outside || 2\sum_{n=0}^\infty\frac{(-1)^n4^nx^{2n+1}}{2n+1}
+@13
+سلسلة $\sin u$ من الحفظ || The $\sin u$ series from memory || \sin u=u-\frac{u^3}{3!}+\cdots
+حط $u=x^3$ || Put $u=x^3$ || \sin(x^3)=x^3-\frac{x^9}{3!}+\cdots
+اضرب في $2$ || Multiply by $2$ || 2\sin(x^3)=2x^3-\h{\frac2{3!}}x^9+\cdots
+اختصر || Cancel || -\frac{\x{2}}{\x{6}\;3}=-\frac13
+@14
+وزّع القسمة على كل حد || Divide each term || \frac{2x+1}{2x}=\frac{\x{2x}}{\x{2x}}+\frac1{2x}=1+\frac1{2x}
+كامل || Integrate || \Big[x+\frac12\ln x\Big]_1^4
+عوّض || Substitute || (4-1)+\frac12(\ln4-\x{\ln1})
+$\ln4=2\ln2$ || $\ln4=2\ln2$ || 3+\frac1{\x{2}}\cdot\x{2}\ln2=3+\ln2
+@15
+عوّض $u=e^x$، و$e^{2x}=u^2$ || Let $u=e^x$, and $e^{2x}=u^2$ || \int\sqrt{1-\h{e^{2x}}}\;\h{e^x\,dx}=\int\sqrt{1-u^2}\,du
+الحين trig مع $u=\sin\theta$ || Now trig with $u=\sin\theta$ || \int\cos\theta\cdot\cos\theta\,d\theta=\int\cos^2\theta\,d\theta
+متطابقة نصف الزاوية || The half-angle identity || \int\frac{1+\cos2\theta}2\,d\theta=\frac12\Big(\theta+\frac{\sin2\theta}2\Big)
+$\sin2\theta=2\sin\theta\cos\theta$ || $\sin2\theta=2\sin\theta\cos\theta$ || \frac12\Big(\theta+\frac{\x{2}\sin\theta\cos\theta}{\x{2}}\Big)
+رجّع: $\sin\theta=e^x$ || Go back: $\sin\theta=e^x$ || \frac12\big(\arcsin(e^x)+e^x\sqrt{1-e^{2x}}\big)+C
+@16
+حلل المقام || Factor the denominator || 4x^2+5x+1=(4x+1)(x+1)
+وزّعها || Set up the fractions || 3=A(x+1)+B(4x+1)
+حط $x=-1$ ثم $x=-\frac14$ || Put $x=-1$, then $x=-\frac14$ || 3=-3B\Rightarrow\h{B=-1},\qquad3=\frac34A\Rightarrow\h{A=4}
+كامل. الـ4 تروح مع مشتقة $4x+1$ || Integrate. The 4 goes with the derivative of $4x+1$ || \int_0^2\Big(\frac4{4x+1}-\frac1{x+1}\Big)dx=\Big[\ln\frac{4x+1}{x+1}\Big]_0^2
+عوّض || Substitute || \ln\frac93-\x{\ln1}=\ln3
+@17
+لازقة في المحور، فـ disk || It touches the axis, so use disks || V=\pi\int_0^2(\text{radius})^2\,dx
+نصف القطر $2x^2$، ربّع الـ2 بعد || The radius is $2x^2$, square the 2 as well || \pi\int_0^2(2x^2)^2\,dx=\pi\int_0^2\h{4}x^4\,dx
+كامل || Integrate || 4\pi\Big[\frac{x^5}5\Big]_0^2
+عوّض || Substitute || 4\pi\cdot\frac{32}5=\frac{128\pi}5
+@18
+على الفترة $x$ سالب، فالدالة موجبة || On the interval $x$ is negative, so the function is positive || x<0\;\Rightarrow\;\frac{-4}{x^3}\h{>0}
+المساحة تكامل مباشر || The area is a direct integral || \int_{-3}^{-1}-4x^{-3}\,dx
+السالبين يروحون || The minuses cancel || \Big[\frac{-4x^{-2}}{-2}\Big]_{-3}^{-1}=\Big[\frac2{x^2}\Big]_{-3}^{-1}
+عوّض || Substitute || \frac21-\frac29=\frac{18}9-\frac29=\frac{16}9
+@19
+اضرب فوق وتحت في $e^{2x}$ || Multiply top and bottom by $e^{2x}$ || \frac1{e^{2x}+e^{-2x}}\cdot\h{\frac{e^{2x}}{e^{2x}}}=\frac{e^{2x}}{e^{4x}+1}
+عوّض $u=e^{2x}$ || Let $u=e^{2x}$ || du=2e^{2x}\,dx,\qquad e^{4x}=\h{u^2}
+صارت شكل arctan || Now it is the arctan form || \frac12\int\frac{du}{u^2+1}=\frac12\arctan u
+رجّع $u$ || Put $u$ back || \frac12\arctan(e^{2x})+C
+@20
+قوة في أسي: by parts بالجدول || A power times an exponential: tabular by parts || x^2\to2x\to2\to\h{0}
+وكامل الأسي كل مرة || And integrate the exponential each time || e^{-2x}\to-\frac12e^{-2x}\to\frac14e^{-2x}\to-\frac18e^{-2x}
+اضرب بالقطر مع إشارات $+,-,+$ || Multiply along the diagonals with signs $+,-,+$ || -\frac{x^2}2e^{-2x}-\frac x2e^{-2x}-\frac14e^{-2x}
+عوّض $x=2$ و$x=0$ || Put $x=2$ and $x=0$ || -e^{-4}\Big(2+1+\frac14\Big)+\h{\frac14}=\frac14-\frac{13}{4e^4}
+وحّد المقام || Common denominator || \frac{e^4-13}{4e^4}
