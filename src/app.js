@@ -257,7 +257,7 @@ const V={
 home(){const ok=D.filter(q=>stat(q.id)===1).length,w=wrongs().length,old=TERMS.filter(t=>!NEW.includes(t));
  const row=s=>`<div class="or"><button type="button" class="no" data-go="slot" data-v="${s.n}" title="حل السؤال رقم ${s.n} من كل فاينل" aria-label="حل السؤال رقم ${s.n} من كل فاينل">${s.n}</button><div class="tp"><a href="#t/${T[s.us[0]].slug}"><b>${T[s.us[0]].id}</b> ${secName(s.us[0])}</a>${s.us[1]!==undefined?`<small>وأحيانًا ${s.us.slice(1).map(u=>`<a href="#t/${T[u].slug}"><bdi dir="ltr">${T[u].id}</bdi></a>`).join(' أو ')}</small>`:''}</div>${s.qs.map(q=>bub(q)).join('')}</div>`;
  const col=(a,b)=>`<div class="col"><div class="oh"><span>س</span><span>الموضوع</span>${NEW.map(t=>`<a href="#olds/${t}" title="${termName(t)}">${t}</a>`).join('')}</div>${slots.slice(a,b).map(row).join('')}</div>`;
- main.innerHTML=`<div class="wrap"><div class="shead"><div><h1>ورقة فاينل <bdi dir="ltr">MATH 102</bdi></h1><p>الفاينل 20 سؤال، وكل رقم يجي عليه غالبًا نفس الموضوع. كل دائرة تحت سؤال من فاينل سابق: اضغطها، حل السؤال، وتتظلل لك.</p></div>
+ main.innerHTML=`<div class="wrap"><div class="shead"><div><svg class="lg hero" aria-hidden="true"><use href="#lg"/></svg><h1>ورقة فاينل <bdi dir="ltr">MATH 102</bdi></h1><p>الفاينل 20 سؤال، وكل رقم يجي عليه غالبًا نفس الموضوع. كل دائرة تحت سؤال من فاينل سابق: اضغطها، حل السؤال، وتتظلل لك.</p></div>
  <div class="form"><div><span>حليت صح</span><b>${ok} / ${D.length}</b></div><div><span>أخطائي</span><b>${w}</b></div><div><span>المستوى</span><b>${lvl()}</b></div><div><span>النقاط</span><b id="xpt">${S.xp} XP</b></div></div></div>
  <div id="res"></div><div class="frow"><button type="button" class="btn solid" data-go="fresh">حل 20 سؤال ما حليتها</button><a class="btn" href="#steps">▶ الحل خطوة بخطوة</a><a class="btn" href="#mock">اختبار تجريبي</a><a class="btn" href="#cram">ليلة الاختبار</a><button type="button" class="btn nt" data-tour>جولة تعريفية</button></div>
  <div class="omr">${col(0,10)}${col(10,20)}</div>${LEG}
@@ -352,7 +352,7 @@ function modeCards(k){const b=S.best,m=[['a','train','كلاسيكي','اختر 
 document.addEventListener('click',e=>{const a=e.target.closest('[data-qm]');if(a){V.qf=V.qf||{o:'',c:10,s:60,u:[],l:0,tm:[]};V.qf.m=a.dataset.qm}},true);
 /* ---------- guided tour: walks the real pages and lights up one part at a time. [page, target, title, text] ---------- */
 const DEMO='steps/253f-9',TR=[
- ['home','','حياك في موقع MATH 102','جولة دقيقتين تعرّفك على كل شي هنا: الأسئلة، الشرح، الحل المتحرك، والاختبارات.'],
+ ['home','','حياك في موقع أبو سيف','جولة دقيقتين تعرّفك على كل شي هنا: الأسئلة، الشرح، الحل المتحرك، والاختبارات.'],
  ['home','#tabs','أقسام الموقع الخمسة','الورقة هي الرئيسية. الشرح يعلمك السكاشن، والأسئلة فيها كل الأولدات، والتدريب للتحديات، والحفظ للقوانين.'],
  ['home','.omr .or','صف لكل رقم في الفاينل','هنا رقم السؤال وموضوعه المعتاد. كل دائرة سؤال من فاينل سابق، والرقم نفسه يحلّه لك من كل الترمات.'],
  ['home','.leg','وش معنى الدوائر؟','تتظلل إذا حليت صح، والحمراء خطأ. والدائرة اللي حولها أصفر فكرتها تكررت في أكثر من ترم، فابدأ فيها.'],
@@ -400,6 +400,6 @@ let cleanup=null,lastH='';
 function route(){if(cleanup){cleanup();cleanup=null}const h=(location.hash||'#home').slice(1),[a,b]=h.split('/');
  if(h!=='run')clearInterval(tick);
  if(a==='t'){const t=T.find(t=>t.slug===b);t?V.topic(t):V.home()}else if(a==='olds')V.olds(b);else if(a==='steps')V.steps(b);else (['home','topics','bank','mock','quiz','wrong','saved','cards','match','glossary','formulas','tests','cram','guide','run'].includes(a)?V[a]:V.home)();
- mark();if(h!==lastH){scrollTo(0,0);if(lastH)main.focus({preventScroll:true})}lastH=h;document.title=(($('h1',main)||{}).textContent&&a!=='home'?$('h1',main).textContent+' · ':'')+'فاينل MATH 102'}
+ mark();if(h!==lastH){scrollTo(0,0);if(lastH)main.focus({preventScroll:true})}lastH=h;document.title=(($('h1',main)||{}).textContent&&a!=='home'?$('h1',main).textContent+' · ':'')+'أبو سيف · MATH 102'}
 {const r=load('run',{}).r;if(r&&r.ids&&r.ids.every(i=>byId[i])){R=r;mk();if(!!R.l!==EN){R.l=EN;R.t=(R.key||'').startsWith('old')?termName(R.key.slice(3)):R.mode==='mock'?'اختبار تجريبي':'تدريب'}if(R.end&&R.end<Date.now()&&R.mode==='mock')R.late=1}}
 opts();hud();addEventListener('hashchange',()=>{if(tourOff)tourOff();route()});route();if(!O.tour&&location.hash!=='#run')tour();

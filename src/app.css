@@ -216,3 +216,12 @@ dialog{border:0;padding:10px;background:#fff;max-width:min(96vw,1000px);max-heig
 .scr{display:block;width:100%;max-height:110px;margin:4px 0 8px;border:1px solid var(--line);border-radius:4px;fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.scr .sc{stroke-width:2.4;stroke-dasharray:1;animation:scrb 5s linear infinite}.scr .wr{animation:scrw 5s linear infinite}
 @keyframes scrb{0%,20%{stroke-dashoffset:1;opacity:0}21%{opacity:1}60%{stroke-dashoffset:0;opacity:1}66%,100%{stroke-dashoffset:0;opacity:0}}@keyframes scrw{0%,38%{opacity:1}46%,60%{opacity:.25}66%,94%{opacity:0}100%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.scr .sc,.scr .wr{animation:none}.scr .wr{opacity:.35}}
+/* Abu Saif logo: letters take the text color, --lb blade, --ld dots, --lr dot ring, --lh groove */
+.lg{display:block;height:36px;width:125px;flex:none;color:var(--hi);--ld:var(--hi2);--lr:var(--hi);--lh:var(--bg)}[data-mode=night] .lg{--lb:var(--hi2);--lr:none}
+.brand .lg{color:var(--onb);--lb:var(--hi2);--lr:none;--lh:var(--brand)}.brand span{border-inline-start:1.5px solid rgba(255,255,255,.35);padding-inline-start:10px;font-size:15px}
+.lg.hero{height:clamp(62px,8vw,96px);width:auto;aspect-ratio:505/145;margin-bottom:10px;animation:draw .9s cubic-bezier(.2,.8,.2,1) both}@keyframes draw{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+.foot{border-top:1.5px solid var(--line);padding-block:22px}.foot .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.foot p{margin:0;color:var(--mut);font-size:14.5px}
+@media(max-width:860px){.foot{padding-bottom:100px}#main{padding-bottom:50px}}
+@media(max-width:480px){.brand{flex-direction:column;justify-content:center;align-items:flex-start;gap:0}.brand .lg{height:29px;width:101px}.brand span{border:0;padding:0;font-size:11px;line-height:1.4}}
+@media(prefers-reduced-motion:reduce){.lg.hero{animation:none}}@media print{.foot,.lg{display:none}}
+.running .foot{display:none}

@@ -1,6 +1,6 @@
 # Arabic text in src/app.js and src/index.html => its English, used to build en.html (whole phrases, longest match wins)
 const nq=n=>n===0?'ما فيه أسئلة':n$(n,'سؤال واحد','سؤالين','أسئلة','سؤال'); => const nq=n=>n===0?'No questions':n+(n===1?' question':' questions');
-فاينل MATH 102 => MATH 102 Final
+أبو سيف · MATH 102 => Abu Saif · MATH 102
 فاينل  => Final 
 سهل => Easy
 متوسط => Medium
@@ -349,7 +349,7 @@ data-p="r">من البداية => data-p="r">Restart
 'إيقاف':'تشغيل' => 'Pause':'Play'
 شوف الحل خطوة بخطوة => Watch the step-by-step solution
  حلها ينكتب قدامك سطر سطر. اضغط الزر تحت أي سؤال. =>  solved in front of you line by line. Press the button under any question.
-حياك في موقع MATH 102 => Welcome to MATH 102
+حياك في موقع أبو سيف => Welcome to Abu Saif
 جولة دقيقتين تعرّفك على كل شي هنا: الأسئلة، الشرح، الحل المتحرك، والاختبارات. => A two-minute tour of everything here: the questions, the lessons, the animated solutions and the tests.
 أقسام الموقع الخمسة => The five sections
 الورقة هي الرئيسية. الشرح يعلمك السكاشن، والأسئلة فيها كل الأولدات، والتدريب للتحديات، والحفظ للقوانين. => Sheet is the home page. Learn teaches the sections, Questions holds every old final, Practice has the challenges, and Memorize has the formulas.
@@ -427,3 +427,5 @@ data-p="r">من البداية => data-p="r">Restart
 شرح السبورة => How the board works
 المسح بالشخبطة: مقفول => Scribble to erase: off
 المسح بالشخبطة: شغّال => Scribble to erase: on
+"أبو سيف" => "Abu Saif"
+بالتوفيق للجميع، ولا تنسوني من دعواتكم. => Good luck, everyone. Keep me in your prayers.
