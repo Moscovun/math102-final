@@ -12,8 +12,8 @@
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <script>try{var _s=JSON.parse(localStorage.getItem('math102_opt')||'{}');if(_s.night)document.documentElement.dataset.mode='night';if(_s.big)document.documentElement.dataset.big=''}catch(e){}</script>
 <style>/* An answer sheet: printed green form, round bubbles that fill in, red pen for mistakes, highlighter for what repeats. */
-:root{color-scheme:light;--bg:#fff;--bg2:#f1f8f4;--card:#fff;--card2:#e2f1e9;--line:#b4d3c4;--ink:#16211c;--mut:#50625a;--lil:#0a6847;--hi:#0a6847;--hi2:#ffe14d;--on:#16211c;--brand:#0a6847;--onb:#fff;--pen:#d32f3a;--fill:#1d2924;--ok:#0a6847;--okbg:#dcf2e6;--bad:#c4202c;--badbg:#fdecec;--mark:#1d2924;--fs:16px}
-:root[data-mode=night]{color-scheme:dark;--bg:#0f1a15;--bg2:#15241d;--card:#0f1a15;--card2:#1c3027;--line:#365546;--ink:#e8f2ec;--mut:#a3bbaf;--lil:#79d9b0;--hi:#79d9b0;--hi2:#ffe14d;--on:#16211c;--brand:#0c5a3f;--onb:#fff;--pen:#ff7d7d;--fill:#e8f2ec;--ok:#79d9b0;--okbg:#143a2b;--bad:#ff8f8f;--badbg:#3c1c1f;--mark:#e8f2ec}
+:root{color-scheme:light;--bg:#fff;--bg2:#f1f8f4;--card:#fff;--card2:#e2f1e9;--line:#b4d3c4;--ink:#16211c;--mut:#50625a;--lil:#0a6847;--hi:#0a6847;--hi2:#ffe14d;--on:#16211c;--brand:#0a6847;--onb:#fff;--pen:#d32f3a;--blue:#1f5fd0;--fill:#1d2924;--ok:#0a6847;--okbg:#dcf2e6;--bad:#c4202c;--badbg:#fdecec;--mark:#1d2924;--fs:16px}
+:root[data-mode=night]{color-scheme:dark;--bg:#0f1a15;--bg2:#15241d;--card:#0f1a15;--card2:#1c3027;--line:#365546;--ink:#e8f2ec;--mut:#a3bbaf;--lil:#79d9b0;--hi:#79d9b0;--hi2:#ffe14d;--on:#16211c;--brand:#0c5a3f;--onb:#fff;--pen:#ff7d7d;--blue:#8ab4ff;--fill:#e8f2ec;--ok:#79d9b0;--okbg:#143a2b;--bad:#ff8f8f;--badbg:#3c1c1f;--mark:#e8f2ec}
 :root[data-big]{--fs:18.5px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:120px;background:var(--bg)}
@@ -209,6 +209,21 @@ dialog{border:0;padding:10px;background:#fff;max-width:min(96vw,1000px);max-heig
 .tc{position:absolute;margin:0;width:min(400px,calc(100vw - 20px));background:var(--card);border:1.5px solid var(--hi);border-radius:4px;padding:16px 18px 18px}
 .tc h2{font-size:20px;margin:10px 0 4px}.tc p{margin:0 0 14px;line-height:1.8}
 .td{display:flex;gap:4px}.td i{flex:none;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--hi)}.td i.f{background:var(--fill);border-color:var(--fill)}.td i.now{background:var(--pen);border-color:var(--pen)}
+/* whiteboard */
+#board{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink);overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#board[open]{display:flex;flex-direction:column}
+.bh,.bt{display:flex;align-items:center;gap:6px;padding:6px max(10px,env(safe-area-inset-left));background:var(--card2);flex:none}.bh{padding-top:max(6px,env(safe-area-inset-top))}.bh .sp{flex:1}.bh .btn,.bt .btn{background-color:var(--card);white-space:nowrap}.bh .btn.solid{background:var(--brand)}
+#board .ib{color:var(--ink);background:none}#board .ib:hover{background:var(--card)}#board .ib:disabled,#board .btn:disabled{opacity:.35}#board .ib[aria-pressed=true]{background:var(--brand);color:var(--onb)}
+.bt{border-bottom:1.5px solid var(--hi)}.sep{width:1px;height:26px;background:var(--line);margin-inline:4px;flex:none}.bt [data-b=q]{margin-inline-start:auto}
+.ic{width:38px;height:44px;border:0;background:none;display:grid;place-items:center;padding:0;flex:none}.ic i{width:22px;height:22px;border-radius:50%}.ic[aria-pressed=true] i{outline:2.5px solid var(--hi);outline-offset:3px}.wd{border-radius:50%;background:currentColor}
+.bm{flex:1;min-height:0;display:flex}.bq{width:min(38%,430px);overflow-y:auto;padding:14px 16px 20px;border-inline-end:1.5px solid var(--hi);flex:none;overscroll-behavior:contain}.noq .bq{display:none}
+.bq .meta{display:flex;gap:12px;font-size:13.5px;font-weight:600;color:var(--mut)}.bq .stem{direction:ltr;text-align:left;margin:8px 0 12px;font-size:1.05em;overflow-x:auto}.bq .stem img{max-width:100%}
+.bo{direction:ltr;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.bo button{flex:1 1 auto;max-width:100%;display:flex;align-items:center;gap:8px;min-height:44px;padding:5px 10px;border:1.5px solid var(--line);border-radius:4px;background:none;text-align:left;overflow-x:auto}.bo .l{flex:none;width:26px;height:26px;border-radius:50%;border:1.6px solid var(--hi);display:grid;place-items:center;font-size:12.5px;font-weight:700;color:var(--hi)}.bo .sel{border-color:var(--fill)}.bo .sel .l{background:var(--fill);border-color:var(--fill);color:var(--bg)}.bo .ok{border-color:var(--ok);background:var(--okbg)}.bo button:disabled{cursor:default}
+.bc{flex:1;position:relative;overflow:hidden;background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/28px 28px;--grid:color-mix(in srgb,var(--line) 45%,transparent)}.bc canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}.hint{position:absolute;inset:auto 0 24px;margin:0;padding-inline:20px;text-align:center;color:var(--mut);font-size:15px;pointer-events:none}
+.bq .ply p{margin:0;line-height:1.9}
+@media(max-width:860px),(orientation:portrait){.bm{flex-direction:column}.bq{width:auto;max-height:42%;border-inline-end:0;border-bottom:1.5px solid var(--hi);padding:10px 14px 12px}.bq .stem{margin:4px 0 8px}.bo{margin-bottom:8px}}
+@media(max-width:600px){.bt{order:3;border-bottom:0;border-top:1.5px solid var(--hi);gap:2px;padding-bottom:max(6px,env(safe-area-inset-bottom))}.ic{width:32px}.sep{display:none}.bt [data-b=q],.bh .btn{font-size:13px;padding-inline:9px}.bh{gap:3px}.bq{max-height:44%;padding-top:6px}.bq .stem{font-size:.9em}.bt [data-b=q] span{display:none}.bt [data-b=q]{width:42px;padding:0;display:grid;place-items:center}#board .ib{width:40px}}
+@media(max-width:375px){.ic{width:27px}.ic i{width:19px;height:19px}}
+@media(max-height:480px) and (orientation:landscape){.bm{flex-direction:row}.bq{width:40%;max-height:none;border-bottom:0;border-inline-end:1.5px solid var(--hi)}.bh,.bt{padding-block:2px}}
 </style>
 </head>
 <body>
@@ -229,6 +244,7 @@ dialog{border:0;padding:10px;background:#fff;max-width:min(96vw,1000px);max-heig
 <nav class="subnav" id="subnav" aria-label="Pages in this section" hidden><div class="wrap"></div></nav>
 <main id="main" tabindex="-1"></main>
 <dialog id="dlg" aria-label="Exam paper image"><button type="button" class="ib" id="dlgx" aria-label="Close">✕</button><img id="dlgi" alt="The question on the exam paper"></dialog>
+<dialog id="board" aria-label="Whiteboard"></dialog>
 <dialog id="tour" aria-labelledby="tt"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript>This site needs JavaScript.</noscript>
@@ -304,14 +320,86 @@ function player(box,q){const st=[...q.st.map(([c,x])=>[tx(c),'<div>'+parts(x).ma
  box.onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=b.dataset.p;if(p==='t'){on=!on;if(on&&!end()){i++;show(1)}else show()}else if(p==='r'){i=0;on=!CALM;show(1)}else{on=false;i=Math.max(0,Math.min(li.length-1,i+(p==='n'?1:-1)));show(p==='n')}};
  show(1)}
 const see=el=>{const n=swap(el,qhtml(byId[el.dataset.q],{reveal:1}));$('[data-play]',n).click();$('.ply',n).scrollIntoView({block:'center'})};
+/* forget an answer completely: the bubble is empty again and the points it gave go back */
+const undoB=id=>stat(id)===undefined?'':`<button type="button" class="btn sm nt" data-undo="${id}">↺ Clear my answer</button>`;
+function undo(id,b){const q=byId[id];delete S.a[id];if(S.x[id]){delete S.x[id];S.xp=Math.max(0,S.xp-10)}save();toast('The question is unsolved again');
+ if(!b.closest('#run'))return $('.opt',swap(b.closest('.q'),qhtml(q))).focus({preventScroll:true});
+ if(R.mode!=='train')return b.remove();
+ if(R.ans[id]!==undefined){if(R.ans[id]===q.a)R.hit--;delete R.ans[id];delete R.gain[id];keep()}draw()}
+/* ---------- whiteboard: the question stays in view, the page beside it takes a pen, a finger or a mouse ---------- */
+const INK=load('ink',{}),INKC=['--ink','--pen','--ok','--blue'],INKW=[1.6,2.6,4.4];
+const inkDB=new Promise(ok=>{try{const q=indexedDB.open('math102',1);q.onupgradeneeded=()=>q.result.createObjectStore('ink');q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)}catch(e){ok(null)}}),inkMem={};
+const inkGet=async id=>{const db=await inkDB;if(!db)return inkMem[id]||[];return new Promise(ok=>{const q=db.transaction('ink').objectStore('ink').get(id);q.onsuccess=()=>ok(q.result||[]);q.onerror=()=>ok([])})};
+const inkPut=async(id,s)=>{s.length?INK[id]=1:delete INK[id];put('ink',INK);const db=await inkDB;if(!db){inkMem[id]=s;return}const o=db.transaction('ink','readwrite').objectStore('ink');s.length?o.put(s,id):o.delete(id)};
+const inkB=q=>`<button type="button" class="btn sm" data-ink="${q.id}">✎ ${INK[q.id]?'Open your work':'Solve by hand'}</button>`;
+let BD=null;
+async function board(card){const q=byId[card.dataset.q],g=$('#board'),done=!!$('.exp',card),quiet=!!card.closest('#run')&&!done;if(BD)return;
+ const ic={undo:'M7 5 3 9l4 4M3 9h9a5 5 0 0 1 0 10H9',redo:'m13 5 4 4-4 4m4-4H8a5 5 0 0 0 0 10h3',pen:'M3 17l1-4L14 3l3 3L7 16l-4 1Z',hl:'M5 12 13 4l4 4-8 8H5v-4ZM3 19h14',eye:'M2 10s3-5 8-5 8 5 8 5-3 5-8 5-8-5-8-5Zm8-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z',er:'M8 17 3 12l9-9 5 5-9 9Zm0 0h9M7 8l5 5'},sv=k=>`<svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${ic[k]}"/></svg>`;
+ g.innerHTML=`<div class="bh"><button type="button" class="btn sm solid" data-b="x">Done</button><span class="time" id="btm"></span><span class="sp"></span><button type="button" class="btn sm nt" data-b="f" hidden></button><button type="button" class="ib" data-b="u" aria-label="Undo" title="Undo">${sv('undo')}</button><button type="button" class="ib" data-b="r" aria-label="Redo" title="Redo">${sv('redo')}</button><button type="button" class="btn sm nt" data-b="c">Clear board</button></div>
+ <div class="bt" role="toolbar" aria-label="Drawing tools">${[['p','pen','Pen'],['h','hl','Highlighter'],['e','er','Eraser']].map(([k,i,n])=>`<button type="button" class="ib" data-tl="${k}" aria-label="${n}" title="${n}">${sv(i)}</button>`).join('')}<i class="sep"></i>${['Black','Red','Green','Blue'].map((n,k)=>`<button type="button" class="ic" data-cl="${k}" aria-label="${n}" title="${n}"><i style="background:var(${INKC[k]})"></i></button>`).join('')}<i class="sep"></i><button type="button" class="ib" data-b="w" aria-label="Line thickness" title="Line thickness"><i class="wd"></i></button><button type="button" class="btn sm nt" data-b="q">${sv('eye')}<span></span></button></div>
+ <div class="bm"><aside class="bq"><div class="meta"><span class="tag">${termName(q.t)} · Q${q.n}</span><span class="tag">${q.s}</span></div><div class="stem" lang="en">${stem(q)}</div><div class="bo" lang="en">${q.o.map((x,i)=>`<button type="button" data-o="${i}" class="${done&&i===q.a?'ok':''}" ${done?'disabled':''}><span class="l">${L[i]}</span><span>${tx(x)}</span></button>`).join('')}</div><div class="frow"><button type="button" class="btn sm solid" data-b="a" hidden></button>${quiet?'':'<button type="button" class="btn sm" data-b="s">▶ Step-by-step solution</button>'}</div></aside><div class="bc"><canvas></canvas><canvas></canvas><p class="hint">Write here with a pen or your finger, and scribble over anything to erase it. Use two fingers to move or zoom the page. If you write with a pen, double-tap with a finger to switch between pen and eraser.</p></div></div>`;
+ const bc=$('.bc',g),[c0,c1]=$$('canvas',bc),x0=c0.getContext('2d'),x1=c1.getContext('2d'),B=BD={id:q.id,s:[],v:{x:0,y:0,z:1},tool:'p',c:0,w:1},tch=new Map;
+ let hist=[],hi=0,live=null,er=null,penAt=-1e9,pan=null,raf=0,sv1=0,sel=-1,dirty=0,W=0,H=0,dp=1,col=[];
+ const fing=()=>O.pen&&!O.fdraw; // a pen was used on this device: fingers move the page, so a resting hand draws nothing
+ const flush=()=>{clearTimeout(sv1);if(dirty){dirty=0;inkPut(q.id,B.s)}},later=()=>{dirty=1;clearTimeout(sv1);sv1=setTimeout(flush,500)};
+ const ui=()=>{$$('[data-tl]',g).forEach(b=>b.setAttribute('aria-pressed',b.dataset.tl===B.tool));$$('[data-cl]',g).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.cl===B.c));const d=[6,10,15][B.w];$('.wd',g).style.cssText=`width:${d}px;height:${d}px`;
+  $('[data-b=u]',g).disabled=!hi;$('[data-b=r]',g).disabled=hi>=hist.length-1;$('[data-b=c]',g).disabled=!B.s.length;$('.hint',g).hidden=!!B.s.length||!!live;
+  const f=$('[data-b=f]',g);f.hidden=!O.pen;f.textContent=O.fdraw?'Finger writes':'Finger moves';const h=$('[data-b=q]',g),hq=g.classList.contains('noq')?'Show question':'Hide question';$('span',h).textContent=hq;h.title=hq;h.setAttribute('aria-label',hq)};
+ const push=s=>{B.s=s;hist=hist.slice(0,hi+1);hist.push(s);if(hist.length>150)hist.shift();hi=hist.length-1;later();paint();ui()};
+ // one stroke: points are [x,y,pressure,...]; the pen gets thicker with pressure, the highlighter is one flat band
+ const stroke=(x,s)=>{const p=s.p,n=p.length/3,w=s.w;x.strokeStyle=x.fillStyle=col[s.c];x.lineCap=x.lineJoin='round';
+  if(s.t==='h'){x.globalAlpha=.32;x.lineWidth=w*7;x.beginPath();x.moveTo(p[0],p[1]);if(n===1)x.lineTo(p[0]+.1,p[1]);for(let i=1;i<n;i++)x.lineTo(p[i*3],p[i*3+1]);x.stroke();x.globalAlpha=1;return}
+  if(n===1){x.beginPath();x.arc(p[0],p[1],w*.8,0,7);x.fill();return}
+  let ax=p[0],ay=p[1];for(let i=1;i<n;i++){const k=i*3,e=i===n-1,bx=e?p[k]:(p[k-3]+p[k])/2,by=e?p[k+1]:(p[k-2]+p[k+1])/2;x.lineWidth=w*(.4+1.2*(p[k-1]+p[k+2])/2);x.beginPath();x.moveTo(ax,ay);x.quadraticCurveTo(p[k-3],p[k-2],bx,by);x.stroke();ax=bx;ay=by}};
+ const view=x=>{const {x:a,y:b,z}=B.v;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W*dp,H*dp);x.setTransform(z*dp,0,0,z*dp,a*dp,b*dp)};
+ const box=s=>{if(!s.b){let a=1e9,b=1e9,c=-1e9,d=-1e9;for(let i=0;i<s.p.length;i+=3){a=Math.min(a,s.p[i]);c=Math.max(c,s.p[i]);b=Math.min(b,s.p[i+1]);d=Math.max(d,s.p[i+1])}Object.defineProperty(s,'b',{value:[a-20,b-20,c+20,d+20]})}return s.b};
+ const paint=()=>{const {x,y,z}=B.v,a=-x/z,b=-y/z,c=a+W/z,d=b+H/z,k=28*z;view(x0);for(const s of B.s){const m=box(s);if(m[2]>a&&m[0]<c&&m[3]>b&&m[1]<d)stroke(x0,s)}bc.style.backgroundSize=k+'px '+k+'px';bc.style.backgroundPosition=x+'px '+y+'px'};
+ const tick1=()=>{raf=0;view(x1);if(live)stroke(x1,live)},ask=()=>{raf=raf||requestAnimationFrame(tick1)};
+ const size=()=>{const r=bc.getBoundingClientRect();W=r.width;H=r.height;if(!W||!H)return;dp=Math.min(3,devicePixelRatio||1);for(const c of[c0,c1]){c.width=Math.round(W*dp);c.height=Math.round(H*dp)}const cs=getComputedStyle(g);col=INKC.map(v=>cs.getPropertyValue(v).trim());paint();ask()};
+ const pt=e=>{const r=c1.getBoundingClientRect(),{x,y,z}=B.v;return [(e.clientX-r.left-x)/z,(e.clientY-r.top-y)/z]},r1=n=>Math.round(n*10)/10;
+ const add=e=>{const [x,y]=pt(e),p=live.p,n=p.length;if(n&&Math.hypot(x-p[n-3],y-p[n-2])<.8/B.v.z)return;p.push(r1(x),r1(y),e.pointerType==='pen'&&e.pressure?Math.round(e.pressure*100)/100:.5)};
+ const rub=e=>{const [x,y]=pt(e),[a,b]=er.at||[x,y],n=Math.ceil(Math.hypot(x-a,y-b)/6)+1,R1=9/B.v.z;er.at=[x,y];for(let k=1;k<=n;k++){const u=a+(x-a)*k/n,v=b+(y-b)*k/n;const l=B.s.filter(s=>{const m=box(s);if(u<m[0]||u>m[2]||v<m[1]||v>m[3])return 1;const p=s.p,w=R1+(s.t==='h'?s.w*3.5:s.w/2);for(let i=0;i<p.length;i+=3){const j=i+3<p.length?i+3:i,dx=p[j]-p[i],dy=p[j+1]-p[i+1],t=Math.max(0,Math.min(1,((u-p[i])*dx+(v-p[i+1])*dy)/(dx*dx+dy*dy||1)));if(Math.hypot(p[i]+t*dx-u,p[i+1]+t*dy-v)<w)return 0}return 1});if(l.length!==B.s.length){B.s=l;er.hit=1}}if(er.hit)paint()};
+ const stop=()=>{if(er&&er.hit)push(B.s);live=er=null;ask()};
+ const grab=()=>{const t=[...tch.values()];pan={v:{...B.v},t:t.map(p=>[...p]),mv:0,at:performance.now()}},move=()=>{const t=[...tch.values()],a=pan.t;if(!t.length||t.length!==a.length)return;const mid=l=>l.length>1?[(l[0][0]+l[1][0])/2,(l[0][1]+l[1][1])/2]:l[0],m0=mid(a),m1=mid(t),dd=l=>Math.hypot(l[0][0]-l[1][0],l[0][1]-l[1][1]);
+  if(!pan.mv&&t.length<2&&Math.hypot(m1[0]-m0[0],m1[1]-m0[1])<8)return;pan.mv=1;const z=t.length>1?Math.max(.4,Math.min(4,pan.v.z*dd(t)/(dd(a)||1))):pan.v.z,k=z/pan.v.z;B.v={z,x:m1[0]-(m0[0]-pan.v.x)*k,y:m1[1]-(m0[1]-pan.v.y)*k};paint();ask()};
+ c1.addEventListener('pointerdown',e=>{if(e.button>0&&e.pointerType==='mouse')return;e.preventDefault();const pen=e.pointerType==='pen',now=performance.now();
+  if(e.pointerType==='touch'){if(performance.now()-penAt<600||(live&&live.pen))return;const r=c1.getBoundingClientRect();tch.set(e.pointerId,[e.clientX-r.left,e.clientY-r.top]);
+   if(fing()||tch.size>1){if(live||er){if(er&&er.hit)push(B.s);live=er=null;ask()}if(tch.size<3)grab();return}}
+  if(pen){penAt=now;if(!O.pen){O.pen=1;put('opt',O);ui()}if(pan&&pan.mv){B.v=pan.v;paint()}pan=null;tch.clear()}
+  if(live||er)stop();try{c1.setPointerCapture(e.pointerId)}catch(x){}
+  if(B.tool==='e'||e.buttons&34){er={id:e.pointerId};rub(e)}else{live={t:B.tool,c:B.c,w:INKW[B.w],p:[]};Object.defineProperties(live,{id:{value:e.pointerId},pen:{value:pen}});add(e);ask()}$('.hint',g).hidden=true});
+ c1.addEventListener('pointermove',e=>{if(e.pointerType==='pen')penAt=performance.now();if(tch.has(e.pointerId)){const r=c1.getBoundingClientRect();tch.set(e.pointerId,[e.clientX-r.left,e.clientY-r.top]);if(pan)return move()}
+  if(live&&live.id===e.pointerId){const l=e.getCoalescedEvents?e.getCoalescedEvents():[];(l.length?l:[e]).forEach(add);ask()}else if(er&&er.id===e.pointerId)rub(e)});
+ // scribbling back and forth over writing rubs it out: 5+ full-width reversals, on top of strokes that lie mostly under it
+ const scrib=s=>{const p=s.p,n=p.length;if(s.t!=='p'||n<24)return null;let turns=0;for(const [a,b]of[[1,0],[0,1],[.7,.7],[.7,-.7]]){let lo=1e9,hi1=-1e9;for(let i=0;i<n;i+=3){const u=p[i]*a+p[i+1]*b;lo=Math.min(lo,u);hi1=Math.max(hi1,u)}const amp=(hi1-lo)*.4;if(hi1-lo<14/B.v.z)continue;let dir=0,ex=p[0]*a+p[1]*b,k=0;for(let i=3;i<n;i+=3){const u=p[i]*a+p[i+1]*b;if(dir>=0&&u>ex||dir<=0&&u<ex){if(!dir&&Math.abs(u-ex)<amp)continue;dir=dir||Math.sign(u-ex);ex=u}else if(dir&&Math.abs(u-ex)>amp){dir=-dir;ex=u;k++}}turns=Math.max(turns,k)}
+  if(turns<5)return null;const m=box(s),x=m[0]+16,y=m[1]+16,x2=m[2]-16,y2=m[3]-16,l=B.s.filter(o=>{let c=0;for(let i=0;i<o.p.length;i+=3)c+=o.p[i]>x&&o.p[i]<x2&&o.p[i+1]>y&&o.p[i+1]<y2;return c<o.p.length/3*.6});return l.length<B.s.length?l:null};
+ let tap=null;const twice=(e,g0)=>{const t=performance.now();if(g0.mv||g0.t.length>1||t-g0.at>250){tap=null;return}if(tap&&t-tap[0]<400&&Math.hypot(e.clientX-tap[1],e.clientY-tap[2])<40){tap=null;B.tool=B.tool==='e'?B.was||'p':(B.was=B.tool,'e');ui()}else tap=[t,e.clientX,e.clientY]};
+ const up=e=>{if(e.pointerType==='pen')penAt=performance.now();if(tch.delete(e.pointerId)&&pan){const g0=pan;if(tch.size)grab();else{pan=null;twice(e,g0)}return}
+  if(live&&live.id===e.pointerId){const s=live;live=null;if(e.type==='pointerup'||s.p.length>6)push(scrib(s)||[...B.s,s]);ask();ui()}else if(er&&er.id===e.pointerId)stop()};
+ c1.addEventListener('contextmenu',e=>e.preventDefault());c1.addEventListener('pointerup',up);c1.addEventListener('pointercancel',up);
+ for(const t of['touchstart','touchmove'])c1.addEventListener(t,e=>e.preventDefault(),{passive:false}); // keeps Safari from selecting or scrolling under the pencil
+ c1.addEventListener('wheel',e=>{e.preventDefault();const v=B.v;if(e.ctrlKey){const r=c1.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,z=Math.max(.4,Math.min(4,v.z*Math.exp(-e.deltaY/300))),k=z/v.z;B.v={z,x:x-(x-v.x)*k,y:y-(y-v.y)*k}}else B.v={z:v.z,x:v.x-e.deltaX,y:v.y-e.deltaY};paint();ask()},{passive:false});
+ const hop=d=>{const n=hi+d;if(n<0||n>=hist.length)return;hi=n;B.s=hist[hi];later();paint();ui()};
+ const ro=new ResizeObserver(size),iv=setInterval(()=>{if(!card.isConnected)return end();const t=$('#time');$('#btm').textContent=t?t.textContent:''},300);
+ const hide=()=>document.hidden&&flush();document.addEventListener('visibilitychange',hide);addEventListener('pagehide',flush);
+ const end=()=>{if(!BD)return;flush();BD=null;ro.disconnect();clearInterval(iv);document.removeEventListener('visibilitychange',hide);removeEventListener('pagehide',flush);removeEventListener('hashchange',end);document.removeEventListener('keydown',keys);g.close();g.innerHTML='';const b=card.isConnected&&$('[data-ink]',card);if(b){b.outerHTML=inkB(q);$('[data-ink]',card).focus({preventScroll:true})}};
+ addEventListener('hashchange',end);B.end=end;
+ g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.tl)B.tool=d.tl;else if(d.cl){B.c=+d.cl;if(B.tool==='e')B.tool='p'}
+  else if(d.o!==undefined&&!done){sel=sel===+d.o?-1:+d.o;$$('[data-o]',g).forEach(o=>o.classList.toggle('sel',+o.dataset.o===sel));const a=$('[data-b=a]',g);a.hidden=sel<0;a.textContent='Submit '+L[sel]}
+  else switch(d.b){case'x':return end();case'u':hop(-1);break;case'r':hop(1);break;case'c':push([]);break;case'w':B.w=(B.w+1)%3;break;case'f':O.fdraw=!O.fdraw;put('opt',O);break;case'q':g.classList.toggle('noq');break;
+   case'a':{const k=sel;end();const o=$(`[data-opt="${k}"]`,card);if(o)o.click();return}
+   case's':{const p=$('.ply',g);if(p)p.remove();else{const w=document.createElement('div');w.className='ply';b.closest('.frow').after(w);player(w,q);w.scrollIntoView({block:'nearest'})}}}
+  ui()};
+ document.addEventListener('keydown',keys);function keys(e){if((e.ctrlKey||e.metaKey)&&/^[zy]$/i.test(e.key)){e.preventDefault();hop(e.key.toLowerCase()==='y'||e.shiftKey?1:-1)}};g.oncancel=e=>{e.preventDefault();end()};
+ g.classList.remove('noq');hist=[[]];g.showModal();size();ro.observe(bc);ui();const s=await inkGet(q.id);if(BD!==B)return;hist[0]=s;if(hist.length>1)hist=hist.map((l,i)=>i?[...s,...l]:l);B.s=hist[hi];paint();ui()}
 /* ---------- question card ---------- */
 function explain(q,pick,gain){const ok=pick===q.a;
  return `<div class="exp"><div class="r ${ok?'y':'x'}">${pick==null?'Not answered. The answer is '+L[q.a]:ok?'Correct'+(gain?' · +'+gain+' XP':''):'Wrong. The correct answer is '+L[q.a]}</div><p>${tx(q.x)}</p>${q.w?`<p class="wr"><b>Careful:</b> ${tx(q.w)}</p>`:''}${q.nk?'<p class="note">This term’s paper does not mark the correct choice. The answer was worked out and checked.</p>':''}
- <div class="acts">${q.st?`<button type="button" class="btn sm solid" data-play="${q.id}">▶ Step-by-step solution</button>`:''}<button type="button" class="btn sm" data-clip="${q.id}">📄 Question on the paper</button>${q.bk?`<button type="button" class="btn sm" data-bk="${q.bk.join(' ')}">📖 Rule from the textbook</button>`:''}${q.g?`<button type="button" class="btn sm nt" data-sim="${q.g}">Similar questions (${D.filter(z=>z.g===q.g).length-1})</button>`:''}<a class="btn sm nt" href="#t/${T[q.u].slug}">Learn ${T[q.u].id}</a>${stat(q.id)===0?`<button type="button" class="btn sm nt" data-drop="${q.id}">✕ Remove from my mistakes</button>`:''}</div>${vids(q)}</div>`}
+ <div class="acts">${q.st?`<button type="button" class="btn sm solid" data-play="${q.id}">▶ Step-by-step solution</button>`:''}${inkB(q)}<button type="button" class="btn sm" data-clip="${q.id}">📄 Question on the paper</button>${q.bk?`<button type="button" class="btn sm" data-bk="${q.bk.join(' ')}">📖 Rule from the textbook</button>`:''}${q.g?`<button type="button" class="btn sm nt" data-sim="${q.g}">Similar questions (${D.filter(z=>z.g===q.g).length-1})</button>`:''}<a class="btn sm nt" href="#t/${T[q.u].slug}">Learn ${T[q.u].id}</a>${stat(q.id)===0?`<button type="button" class="btn sm nt" data-drop="${q.id}">✕ Remove from my mistakes</button>`:''}${undoB(q.id)}</div>${vids(q)}</div>`}
 function qhtml(q,o={}){const p=o.pick,rv=o.reveal;
  return `<article class="q" data-q="${q.id}"><div class="meta"><span class="tag">${termName(q.t)} · Q${q.n}</span><a class="tag" href="#t/${T[q.u].slug}">${q.s}</a><span class="tag lv" title="Difficulty">${lvd(q.lv)}${LV[q.lv]}</span>${q.rep>1?`<span class="tag rep">Idea repeated in ${q.rep===2?'2 terms':q.rep+' terms'}</span>`:''}${o.tag||''}${!rv&&!o.quiet&&stat(q.id)!==undefined?`<span class="tag">${stat(q.id)===1?'Solved ✓':stat(q.id)===0?'Got it wrong':'Solved before'}</span>`:''}<button type="button" class="star ${S.sv[q.id]?'on':''}" data-star="${q.id}" aria-pressed="${!!S.sv[q.id]}">${S.sv[q.id]?'★ Saved':'☆ Save question'}</button></div>
  <div class="stem" lang="en">${stem(q)}</div><div class="opts" lang="en">${q.o.map((x,i)=>{let c='',v='';if(rv){if(i===q.a){c='ok';v='✓'}else if(i===p){c='no';v='✕'}}else if(i===p)c='sel';
- return `<button type="button" class="opt ${c}" data-opt="${i}" ${rv?'disabled':''}><span class="l">${L[i]}</span><span class="t">${tx(x)}</span><span class="v">${v}</span></button>`}).join('')}</div>${rv?explain(q,p,o.gain):q.st&&!o.quiet?`<div class="see"><button type="button" class="btn sm" data-see="${q.id}">▶ Watch the step-by-step solution</button></div>`:''}</article>`}
+ return `<button type="button" class="opt ${c}" data-opt="${i}" ${rv?'disabled':''}><span class="l">${L[i]}</span><span class="t">${tx(x)}</span><span class="v">${v}</span></button>`}).join('')}</div>${rv?explain(q,p,o.gain):o.quiet&&R&&R.mode==='blitz'?'':`<div class="see frow">${inkB(q)}${o.quiet?'':`<button type="button" class="btn sm" data-see="${q.id}">▶ Watch the step-by-step solution</button>${undoB(q.id)}`}</div>`}</article>`}
 const lvChips=(l,on)=>[0,1,2,3].map(n=>{const c=n?l.filter(q=>q.lv===n).length:l.length;return `<button type="button" class="chip ${on===n?'on':''}" data-l="${n}" ${c?'':'disabled'}>${n?lvd(n)+LV[n]:'All levels'} (${c})</button>`}).join('');
 function lvList(bar,box,list,o){const go=n=>{bar.innerHTML=lvChips(list,n);$$('[data-l]',bar).forEach(b=>b.onclick=()=>{go(+b.dataset.l);$(`[data-l="${n=+b.dataset.l}"]`,bar).focus()});qlist(box,n?list.filter(q=>q.lv===n):list,o)};go(0)}
 /* pick one or more past finals; nothing picked = all */
@@ -321,8 +409,10 @@ function swap(el,h){const d=document.createElement('div');d.innerHTML=h;const n=
 function qlist(box,list,o={}){let i=0;const step=o.step||8;box.innerHTML='<div class="ql"></div><div class="more" style="text-align:center"></div>';
  const more=()=>{$('.ql',box).insertAdjacentHTML('beforeend',list.slice(i,i+step).map(q=>qhtml(q)).join(''));i+=step;$('.more',box).innerHTML=i<list.length?`<button type="button" class="btn">Show more (left: ${list.length-i})</button>`:'';const b=$('.more button',box);if(b)b.onclick=more};
  if(!list.length)box.innerHTML=`<div class="empty">${o.empty||'No questions match these filters.'}</div>`;else more()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-opt],[data-star],[data-see],[data-play],[data-clip],[data-bk],[data-drop],[data-sim],[data-go],[data-cell]');if(!b)return;const d=b.dataset;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-opt],[data-star],[data-undo],[data-ink],[data-see],[data-play],[data-clip],[data-bk],[data-drop],[data-sim],[data-go],[data-cell]');if(!b)return;const d=b.dataset;
  if(d.star){S.sv[d.star]?delete S.sv[d.star]:S.sv[d.star]=1;save();const on=!!S.sv[d.star];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'★ Saved':'☆ Save question';toast(on?'Question saved':'Removed from saved')}
+ else if(d.undo)undo(d.undo,b)
+ else if(d.ink)board(b.closest('.q'))
  else if(d.see)see(b.closest('.q'))
  else if(d.play){const p=b.closest('.exp'),c=$('.ply',p);if(c)c.remove();else{const w=document.createElement('div');w.className='ply';b.closest('.acts').after(w);player(w,byId[d.play])}}
  else if(d.clip){const p=b.closest('.exp'),c=$('.clip',p);if(c)c.remove();else{const im=new Image;im.className='clip';im.src='od/'+d.clip+'.webp';im.alt='The question on the exam paper';im.onclick=()=>{$('#dlgi').src=im.src;$('#dlg').showModal()};p.append(im)}}
@@ -354,7 +444,7 @@ function draw(){const q=byId[R.ids[R.i]],m=R.mode,p=R.ans[q.id],done=p!==undefin
  main.innerHTML=`<div class="wrap" id="run"><div class="runh"><b>${R.t}</b>${m==='surv'?`<span aria-label="Lives">${'❤'.repeat(R.hearts)}${'♡'.repeat(3-R.hearts)}</span>`:''}${m==='blitz'||m==='surv'?`<b>${R.hit} correct</b>`:`<bdi dir="ltr">${R.i+1} / ${R.ids.length}</bdi><div class="bar"><i style="width:${(R.i+(done?1:0))/R.ids.length*100}%;background:var(--lil)"></i></div>`}${R.end?'<span class="time" id="time"></span>':''}<button type="button" class="btn sm nt" id="quit">${m==='mock'?'Submit exam':'End'}</button></div>
  ${m==='mock'?'<div class="navq" id="navq"></div>':''}
  ${qhtml(q,{pick:p,reveal:done&&m!=='blitz',gain:R.gain[q.id],quiet:1})}
- <div class="frow" style="justify-content:space-between">${m==='mock'?`<button type="button" class="btn nt" id="prev" ${R.i?'':'disabled'}>Previous</button><button type="button" class="btn nt" id="flag">${R.fl[q.id]?'⚑ Remove flag':'⚐ Flag for later'}</button><button type="button" class="btn solid" id="nx" ${last?'disabled':''}>Next</button>`:m==='blitz'?'':`<button type="button" class="btn nt" id="skip" ${done||last?'hidden':''}>Skip</button><span></span><button type="button" class="btn solid" id="nx" ${done?'':'hidden'}>${last||(m==='surv'&&R.hearts<1)?'Result':'Next'}</button>`}</div></div>`;
+ <div class="frow" style="justify-content:space-between">${m==='mock'?`<button type="button" class="btn nt" id="prev" ${R.i?'':'disabled'}>Previous</button><button type="button" class="btn nt" id="flag">${R.fl[q.id]?'⚑ Remove flag':'⚐ Flag for later'}</button><button type="button" class="btn solid" id="nx" ${last?'disabled':''}>Next</button>`:m==='blitz'?'':`<button type="button" class="btn nt" id="skip" ${done||last?'hidden':''}>Skip</button><span>${m==='train'&&!done&&R.ids.length===1?undoB(q.id):''}</span><button type="button" class="btn solid" id="nx" ${done?'':'hidden'}>${last||(m==='surv'&&R.hearts<1)?'Result':'Next'}</button>`}</div></div>`;
  navq();$('#quit').onclick=()=>{if(m==='mock'){const e=R.ids.length-Object.keys(R.ans).length;if(e&&!confirm('You still have '+nq(e)+' unanswered. Submit?'))return}finish()};
  const on=(i,f)=>{const b=$('#'+i);if(b)b.onclick=f};on('nx',next);on('skip',next);on('prev',()=>{R.i--;keep();draw()});on('flag',()=>{R.fl[q.id]?delete R.fl[q.id]:R.fl[q.id]=1;keep();draw()});clock()}
 function finish(){if(!R||R.over)return;R.over=1;clearInterval(tick);const an=R.ids.filter(id=>R.ans[id]!==undefined);let xp=0;
@@ -370,7 +460,7 @@ function result(){const {hit,base,xp}=R.res,pc=base?Math.round(hit/base*100):0,b
  ${R.mode==='mock'?'<section><h2>Review the whole exam</h2><div id="rv"></div></section>':bad.length?'<section><h2>The ones you missed</h2><div id="rv"></div></section>':''}</div>`;
  const l=R.mode==='mock'?R.ids:bad;if($('#rv'))$('#rv').innerHTML=l.map(id=>qhtml(byId[id],{pick:R.ans[id]??null,reveal:1})).join('');
  if($('#again'))$('#again').onclick=()=>start(bad.concat(miss).map(id=>byId[id]),{t:'Redoing mistakes'})}
-document.addEventListener('keydown',e=>{if(location.hash!=='#run'||!R||R.over||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT/.test(e.target.tagName)||$('#dlg').open)return;
+document.addEventListener('keydown',e=>{if(location.hash!=='#run'||!R||R.over||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT/.test(e.target.tagName)||$('dialog[open]'))return;
  const k=e.key.toLowerCase(),i='12345'.indexOf(k)>-1?+k-1:'abcde'.indexOf(k);if(k.length===1&&i>-1){e.preventDefault();pick(i)}else if(k==='enter'&&!/BUTTON|A/.test(e.target.tagName)){const n=$('#nx');if(n&&!n.hidden&&!n.disabled)n.click()}});
 /* ---------- plots ---------- */
 const PW=560,PH=320,path=(f,x0,x1,y0,y1,n=240)=>{let d='',pen=0;for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=f(x);if(!isFinite(y)||y<y0-3*(y1-y0)||y>y1+3*(y1-y0)){pen=0;continue}d+=(pen?'L':'M')+((x-x0)/(x1-x0)*PW).toFixed(1)+' '+((y1-y)/(y1-y0)*PH).toFixed(1);pen=1}return d};
@@ -500,7 +590,8 @@ const DEMO='steps/253f-9',TR=[
  ['home','.leg','What do the bubbles mean?','A filled bubble is one you got right, and red is a mistake. A yellow ring means the idea came up in more than one term, so start with those.'],
  ['steps','#sl .q','The question card','On top: the term, section and difficulty. Press any choice to see the correction and explanation right away.'],
  ['steps','#sl .star','Save a question','The star saves the question so you can come back to it.'],
- ['steps','#sl .see','Step-by-step solution','It is under every question, and you do not need to answer first. The next stop shows it running.'],
+ ['steps','#sl [data-ink]','Solve by hand','A full board with the question in view. Write with an iPad pencil, any other pen or your finger, and scribble over a mistake to erase it. Your work is saved for each question.'],
+ ['steps','#sl [data-see]','Step-by-step solution','It is under every question, and you do not need to answer first. The next stop shows it running.'],
  [DEMO,'.ply li.now','The solution is written in front of you','Each step is written on its own, and what cancels is struck out in red. Pause, Next and Back are below it.'],
  [DEMO,'.exp .acts','Go to the source','See the question on the exam paper, the rule from the textbook, similar questions, and the lesson for that section.'],
  [DEMO,'.exp .vids','A video at the right minute','Every question comes with a video on its idea, and it opens at the minute shown.'],
