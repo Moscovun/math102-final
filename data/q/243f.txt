@@ -1,0 +1,165 @@
+@1 8.8
+$\int_0^\infty\frac{e^x}{1+e^x}\,dx$
+= diverges
+- converges to $1$
+- converges to $0$
+- converges to $e$
+- converges to $\frac1e$
+> $\ln(1+e^x)\Big|_0^b\to\infty$. وأصلًا الدالة نفسها تروح لـ $1$ مو $0$، فالمساحة لا نهائية.
+@2 8.8
+$\int_0^2\frac{dx}{\sqrt[3]{x-1}}$
+= converges to $0$
+- diverges
+- converges to $1$
+- converges to $2$
+- converges to $3$
+> قسّم عند $x=1$: $\frac32(x-1)^{2/3}$. الجزء الأول $0-\frac32=-\frac32$ والثاني $\frac32-0=\frac32$. كل واحد محدود، فالمجموع $0$.
+! لازم تتأكد إن كل نص متقارب **لحاله** قبل تجمع. هنا الأس $\frac13<1$ فمتقارب.
+@3 9.1
+The sequence whose $n$th term is $a_n=\frac{\sin n}n$ converges to
+= $0$
+- $2\pi$
+- $\pi$
+- $\frac\pi2$
+- $2$
+> Squeeze: $-\frac1n\le\frac{\sin n}n\le\frac1n$. لا تخلطها مع $\lim_{x\to0}\frac{\sin x}x=1$، هنا $n\to\infty$.
+@4 9.2
+$\sum_{n=0}^{\infty}[(0.3)^n+(0.8)^n]=$
+= $\frac{45}7$
+- $\frac{44}7$
+- $\frac{43}7$
+- $\frac{46}7$
+- $\frac{47}7$
+> $\frac1{1-0.3}+\frac1{1-0.8}=\frac{10}7+5=\frac{45}7$.
+@5 9.3
+Which one of the following series is/are divergent?
+(I) $\sum_{n=2}^{\infty}\frac1{n\sqrt{\ln n}}$   (II) $\sum_{n=1}^{\infty}e^{-n}$   (III) $\sum_{n=1}^{\infty}\frac1{n^\pi}$
+= I only
+- I and II only
+- II and III only
+- I, II and III
+- I and III only
+> I: $u=\ln x$ يعطي $\int u^{-1/2}du$ diverges (القاعدة: $\frac1{n(\ln n)^p}$ تتقارب إذا $p>1$ بس). II: geometric $r=\frac1e$. III: $p=\pi>1$.
+@6 9.4
+Which one of the following series is/are convergent?
+(I) $\sum_{n=1}^{\infty}\frac{\sin^2n}{n^3}$   (II) $\sum_{n=1}^{\infty}\frac{6^n+n}{5^n-1}$   (III) $\sum_{n=1}^{\infty}\frac n{(n+1)2^{n-1}}$
+= I and III only
+- I and II only
+- II and III only
+- II only
+- I only
+> I: $\le\frac1{n^3}$ converges. II: تشبه $\left(\frac65\right)^n$ diverges. III: $\frac n{n+1}<1$ فالحد أصغر من $\frac1{2^{n-1}}$ converges.
+@7 9.5
+The least number of terms required to approximate the sum of the series $\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n^3}$ with an error of less than $0.001$ is
+(Hint: Use the Remainder Theorem)
+= $10$
+- $12$
+- $14$
+- $16$
+- $18$
+> $\frac1{(N+1)^3}<\frac1{1000}\Rightarrow N+1>10$ يعني $N+1=11$ و$N=10$. انتبه: $N+1=10$ يعطي بالضبط $0.001$ وهو مو **أقل** منه.
+@8 9.5
+The series $\sum_{n=0}^{\infty}\frac{\cos n\pi}{n+1}$
+= converges conditionally
+- diverges
+- converges absolutely
+- diverges by the Alternating Series Test
+- converges absolutely by the Integral Test
+> $\cos n\pi=(-1)^n$ متنكّرة. فهي alternating harmonic: تتقارب بالـ AST، وبالمطلقة $\sum\frac1{n+1}$ diverges.
+@9 9.6
+Which one of the following series is/are convergent?
+(I) $\sum_{n=1}^{\infty}\frac{(n-1)!}{4^n}$   (II) $\sum_{n=1}^{\infty}n^2\left(\frac56\right)^n$   (III) $\sum_{n=1}^{\infty}\left(\frac{n-2}{5n+1}\right)^n$
+= II and III only
+- II only
+- III only
+- I and II only
+- I and III only
+> I: ratio $\frac n4\to\infty$ diverges. II: ratio $\to\frac56<1$ converges. III: root $\to\frac15<1$ converges.
+@10 9.7
+Using a third degree Maclaurin polynomial of the function $f(x)=\tan x$, the approximation of the value $\tan1$ is equal to
+= $\frac43$
+- $\frac53$
+- $\frac73$
+- $\frac23$
+- $\frac83$
+> $\tan x\approx x+\frac{x^3}3$. عند $x=1$: $1+\frac13=\frac43$.
+@11 9.8
+The interval of convergence for the series $\sum_{n=1}^{\infty}\frac{(x-3)^{n+1}}{(n+1)4^{n+1}}$ is
+= $[-1,7)$
+- $(-1,7)$
+- $[-1,7]$
+- $(-1,7]$
+- $(-\infty,\infty)$
+> $\frac{|x-3|}4<1$ إذن $-1<x<7$. عند $x=7$: $\sum\frac1{n+1}$ diverges. عند $x=-1$: متناوبة converges.
+@12 9.9
+A power series representation for the function $f(x)=\arctan(2x)$ centered at $c=0$ is
+= $2\sum_{n=0}^{\infty}\frac{(-1)^n4^nx^{2n+1}}{2n+1}$
+- $\sum_{n=0}^{\infty}\frac{(-1)^n4^nx^{2n+1}}{2n+1}$
+- $2\sum_{n=0}^{\infty}\frac{(-1)^n2^nx^{2n+1}}{2n+1}$
+- $\sum_{n=0}^{\infty}\frac{(-1)^n2^nx^{2n+1}}{2n+1}$
+- $2\sum_{n=0}^{\infty}(-1)^n4^nx^{2n+1}$
+> $\arctan u=\sum\frac{(-1)^nu^{2n+1}}{2n+1}$ و$u=2x$: $(2x)^{2n+1}=2\cdot4^n\,x^{2n+1}$.
+@13 9.10
+The coefficient of $x^9$ in the Maclaurin series for the function $f(x)=2\sin x^3$ is
+= $-\frac13$
+- $\frac13$
+- $\frac12$
+- $-\frac12$
+- $\frac16$
+> $2\sin(x^3)=2\left(x^3-\frac{x^9}{3!}+\cdots\right)$، فمعامل $x^9$ هو $-\frac26=-\frac13$.
+@14 5.7
+$\int_1^4\frac{2x+1}{2x}\,dx=$
+= $3+\ln2$
+- $2+\ln3$
+- $3-\ln2$
+- $2-\ln3$
+- $3+\ln3$
+> وزّع القسمة: $\int_1^4\left(1+\frac1{2x}\right)dx=3+\frac12\ln4=3+\ln2$.
+@15 8.4
+$\int e^x\sqrt{1-e^{2x}}\,dx=$
+= $\frac12\left(\arcsin(e^x)+e^x\sqrt{1-e^{2x}}\right)+C$
+- $\arcsin(e^x)+e^x\sqrt{1-e^{2x}}+C$
+- $\frac12\left(\arccos(e^x)+e^x\sqrt{1-e^{2x}}\right)+C$
+- $\arccos(e^x)+e^x\sqrt{1-e^{2x}}+C$
+- $\frac12\left(\arcsin(e^x)-e^x\sqrt{1-e^{2x}}\right)+C$
+> $u=e^x$ يعطي $\int\sqrt{1-u^2}\,du$، ثم $u=\sin\theta$: $\int\cos^2\theta\,d\theta=\frac12(\theta+\sin\theta\cos\theta)$ وارجع بالتعويض.
+@16 8.5
+$\int_0^2\frac3{4x^2+5x+1}\,dx=$
+= $\ln3$
+- $\ln2$
+- $\ln4$
+- $\ln5$
+- $\ln6$
+> $\frac3{(4x+1)(x+1)}=\frac4{4x+1}-\frac1{x+1}$. التكامل $\ln\frac{4x+1}{x+1}\Big|_0^2=\ln\frac93-\ln1=\ln3$.
+@17 7.2
+The volume of the solid generated by revolving the region bounded by the graphs of $y=2x^2$, $y=0$, and $x=2$ about the $x$-axis is
+= $\frac{128\pi}5$
+- $\frac{64\pi}5$
+- $\frac{32\pi}5$
+- $\frac{16\pi}5$
+- $\frac{8\pi}5$
+> $V=\pi\int_0^2(2x^2)^2dx=4\pi\cdot\frac{x^5}5\Big|_0^2=\frac{128\pi}5$. لا تنسى تربيع الـ 2.
+@18 7.1
+The area of the region bounded by the graphs of the equations $y=\frac{-4}{x^3}$, $y=0$, $x=-3$ and $x=-1$ is
+= $\frac{16}9$
+- $\frac{14}9$
+- $\frac{13}9$
+- $\frac{17}9$
+- $\frac{19}9$
+> الدالة موجبة لأن $x$ سالب. $\int_{-3}^{-1}-4x^{-3}dx=\frac2{x^2}\Big|_{-3}^{-1}=2-\frac29=\frac{16}9$.
+@19 5.8
+$\int\frac{dx}{e^{2x}+e^{-2x}}=$
+= $\frac12\arctan(e^{2x})+C$
+- $\arctan(e^{2x})+C$
+- $\frac12\arctan(e^{-2x})+C$
+- $\arctan(e^{-2x})+C$
+- $\ln(e^{2x}+e^{-2x})+C$
+> اضرب فوق وتحت بـ $e^{2x}$: $\int\frac{e^{2x}}{e^{4x}+1}dx$، و$u=e^{2x}$: $\frac12\int\frac{du}{u^2+1}=\frac12\arctan(e^{2x})+C$.
+@20 8.2
+$\int_0^2x^2e^{-2x}\,dx=$
+= $\frac{-13+e^4}{4e^4}$
+- $\frac{13+e^4}{4e^4}$
+- $\frac{13-e^4}{4e^4}$
+- $\frac{-13-e^4}{4e^4}$
+- $\frac{-13+e^4}{e^4}$
+> بالجدول (tabular): $-e^{-2x}\left(\frac{x^2}2+\frac x2+\frac14\right)\Big|_0^2=\frac14-\frac{13}{4e^4}=\frac{e^4-13}{4e^4}$.

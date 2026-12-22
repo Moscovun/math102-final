@@ -1,0 +1,47 @@
+@ 9.6 | Ratio & Root Tests | اختبارا النسبة والجذر | 9.6
+G تعرف متى Ratio ومتى Root
+G تبسط الـ factorials بدون غلط
+G تحكم من قيمة $L$
+Z هنا نسأل: كل حد كم يساوي من اللي قبله لما $n$ يكبر؟ إذا النسبة تستقر عند $L$ فالسلسلة تتصرف مثل geometric بنسبة $L$.
+Z عشان كذا القاعدة نفسها: $L<1$ تتقارب، $L>1$ تتباعد.
+Z بس إذا $L=1$ الاختبار **ما يقول شي** ونحتاج غيره.
+H القاعدة
+F L=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|\quad\text{or}\quad L=\lim_{n\to\infty}\sqrt[n]{|a_n|}
+T $L$ || الحكم
+T $L<1$ || converges absolutely
+T $L>1$ أو $\infty$ || diverges
+T $L=1$ || inconclusive، جرّب غيره
+H متى أستخدم أي واحد
+B فيه $n!$ أو $a^n$: **Ratio**.
+B الحد كله أس $n$، مثل $\left(\frac{3n+2}{n+3}\right)^n$: **Root**.
+B قوى $n$ بس، مثل $\frac n{n^3+1}$: لا هذا ولا هذا، لأن $L=1$. ارجع للمقارنة.
+H تبسيط الـ factorial
+F (n+1)!=(n+1)\,n!,\qquad(2n+2)!=(2n+2)(2n+1)(2n)!
+F (3n+3)!=(3n+3)(3n+2)(3n+1)(3n)!
+E 253-9
+S I: $\frac{99^{n+1}}{(n+1)!}\cdot\frac{n!}{99^n}=\frac{99}{n+1}\to0$، تتقارب. الـ factorial يغلب أي أسي.
+S II: Root يعطي $\frac1e-e^{-n}\to\frac1e<1$، تتقارب.
+S III: $\frac n{\ln n}\to\infty$، تتباعد بالـ nth-term. الجواب I and II only.
+E 252-9
+S I: مثل $6^n$ على polynomial، $L=6$، تتباعد.
+S II: $\frac{(n+1)^2}{(3n+3)(3n+2)(3n+1)}\to0$، تتقارب.
+S III: Root يعطي $\left|\frac{-3n}{2n+1}\right|^3\to\frac{27}8>1$، تتباعد. الجواب I and III only.
+H حكم سريع بالنظر
+T الشكل || $L$
+T $\frac{a^n}{n!}$ || $0$، تتقارب دايمًا
+T $\frac{n!}{a^n}$ || $\infty$، تتباعد دايمًا
+T $n^k r^n$ || $|r|$، الـ polynomial ما يأثر
+T $\frac{(n!)^3}{(3n)!}$ || $\frac1{27}$
+W $L=1$ ما تعني تتقارب ولا تتباعد.
+W $(2n+2)!$ تفك لحدين مو حد واحد.
+W الأس $3n$ مع الـ Root: $\sqrt[n]{(\cdot)^{3n}}=(\cdot)^3$، لا تنسى التكعيب.
+C أستخدم Root إذا الحد كله أس $n$
+C أفك $(2n+2)!$ صح
+C أعرف إن Ratio ما ينفع مع القوى بس
+D Ratio Test || يقيس نسبة كل حد للي قبله
+D Root Test || ياخذ الجذر النوني للحد
+D Inconclusive || الاختبار ما عطانا نتيجة ($L=1$)
+K $L=1$ في Ratio أو Root || Inconclusive، جرّب اختبار ثاني
+K $\sum\frac{a^n}{n!}$ || تتقارب لأي $a$
+K متى Root؟ || لما الحد كله مرفوع لأس فيه $n$
+K $\lim\sqrt[n]{n^k}$ || $1$

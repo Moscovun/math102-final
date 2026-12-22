@@ -1,0 +1,230 @@
+@1 8.8
+$\int_{-\infty}^\infty\frac{e^x}{1+e^{2x}}\,dx=$
+= $\frac\pi2$
+- $\frac\pi4$
+- $-\frac\pi2$
+- $-\frac\pi4$
+- $0$
+> $u=e^x$: $\arctan(e^x)\Big|_{-\infty}^\infty=\frac\pi2-\arctan0=\frac\pi2$. الدالة موجبة فالجواب لازم موجب.
+@2 8.8
+$\int_0^2\frac1{(x-1)^2}\,dx$
+= diverges
+- is equal to $1$
+- is equal to $-2$
+- is equal to $2$
+- is equal to $0$
+> الانفجار عند $x=1$ داخل الفترة، والأس $2\ge1$ فتتباعد. $-2$ هي فخ التعويض المباشر.
+@3 9.1
+The sequence $\left\{\sqrt n\ln\left(1+\frac1n\right)\right\}$
+= converges to $0$
+- converges to $1$
+- converges to $2$
+- converges to $e$
+- diverges
+> $\ln\left(1+\frac1n\right)\approx\frac1n$ لما $n$ كبير، فالحد $\approx\frac{\sqrt n}n=\frac1{\sqrt n}\to0$.
+! لو كانت $n\ln(1+\frac1n)$ كان الجواب $1$. هنا $\sqrt n$.
+@4 9.2
+$\sum_{n=0}^{\infty}(0.3)^n=$
+= $\frac{10}7$
+- $\frac{11}7$
+- $\frac{12}7$
+- $\frac97$
+- $\frac87$
+> $\frac1{1-0.3}=\frac1{0.7}=\frac{10}7$.
+@5 9.5
+Consider the series $\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n^3}$. The least number of terms required to approximate the sum of the series with an error less than $0.001$ is
+(Hint: Use Alternating Series Remainder Theorem)
+= $10$
+- $8$
+- $12$
+- $14$
+- $6$
+> $\frac1{(N+1)^3}<0.001\Rightarrow N+1>10$ إذن $N+1=11$ و$N=10$.
+@6 9.6
+Using the Root test for the series $\sum_{n=1}^{\infty}a_n$ where $a_n=\frac n{3^n}$, we have $\lim_{n\to\infty}\sqrt[n]{|a_n|}=$
+= $\frac13$
+- $\frac23$
+- $1$
+- $\frac43$
+- $\frac12$
+> $\frac{\sqrt[n]n}3$ و$\sqrt[n]n\to1$. احفظها: الجذر النوني لأي قوة من $n$ يروح لـ $1$.
+@7 5.4
+If $F(x)=\int_0^{\sin x}\sqrt t\,dt$, then $F'\left(\frac\pi6\right)=$
+= $\frac{\sqrt6}4$
+- $\sqrt6$
+- $\frac{\sqrt6}2$
+- $\frac{\sqrt6}3$
+- $\frac{\sqrt2}2$
+> $F'(x)=\sqrt{\sin x}\cdot\cos x$. عند $\frac\pi6$: $\frac1{\sqrt2}\cdot\frac{\sqrt3}2=\frac{\sqrt6}4$.
+@8 7.1
+The area of the region bounded by the graphs of the equations $y=xe^{-x^2/4}$, $y=0$, $x=0$ and $x=\sqrt6$ is
+= $2-2e^{-3/2}$
+- $1-e^{-3/2}$
+- $2+2e^{-3/2}$
+- $-2-2e^{-3/2}$
+- $e^{-3/2}$
+> $u=-\frac{x^2}4$: $\int xe^{-x^2/4}dx=-2e^{-x^2/4}$. من $0$ إلى $\sqrt6$: $-2e^{-3/2}+2$.
+@9 5.9
+$\int\cosh^2(x-1)\sinh(x-1)\,dx=$
+= $\frac13\cosh^3(x-1)+c$
+- $\frac13\sinh^3(x-1)+c$
+- $\cosh^3(x-1)+c$
+- $\sinh^3(x-1)+c$
+- $\tanh^3(x-1)+c$
+> $u=\cosh(x-1)$ و$du=\sinh(x-1)dx$: $\int u^2du=\frac{u^3}3$.
+@10 8.4
+$\int\frac x2\sqrt{4+x^2}\,dx=$
+= $\frac16(4+x^2)^{3/2}+c$
+- $\frac14(4+x^2)^{3/2}+c$
+- $\frac16(4+x^2)^{1/2}+c$
+- $\frac14(4+x^2)^{1/2}+c$
+- $\frac16(2+x^2)^{3/2}+c$
+> فيه $x$ برا الجذر، فتعويض عادي يكفي: $u=4+x^2$ و$x\,dx=\frac{du}2$: $\frac14\int\sqrt u\,du=\frac16u^{3/2}$.
+@11 8.5
+If $\frac{2x^3-4x-8}{(x^2-x)(x^2+4)}=\frac2x-\frac2{x-1}+\frac{Cx+D}{x^2+4}$, then $C+D=$
+= $6$
+- $8$
+- $10$
+- $4$
+- $2$
+> وحّد المقام وقارن المعاملات. $x^3$: $2-2+C=2$ إذن $C=2$. $x^2$: $-2+D-C=0$ إذن $D=4$. المجموع $6$.
+@12 9.1
+Given that the sequence $\sqrt2,\ \sqrt{2+\sqrt2},\ \sqrt{2+\sqrt{2+\sqrt2}},\dots$ is a convergent sequence, its limit is equal to
+= $2$
+- $\sqrt2$
+- $\sqrt3$
+- $3$
+- $2+\sqrt2$
+> $L=\sqrt{2+L}\Rightarrow L^2-L-2=0\Rightarrow(L-2)(L+1)=0$، والموجب $L=2$.
+@13 9.2
+$\sum_{k=1}^{\infty}\frac1{9k^2+3k-2}=$
+= $\frac16$
+- $\frac15$
+- $\frac17$
+- $\frac14$
+- $\frac13$
+> $(3k-1)(3k+2)$: الحد $=\frac13\left(\frac1{3k-1}-\frac1{3k+2}\right)$، telescoping يبقى أول واحد: $\frac13\cdot\frac12=\frac16$.
+@14 9.3
+Using the integral test, and for positive values of $p$, the series $\sum_{n=1}^{\infty}\frac n{(1+n^2)^p}$ converges if
+= $p>1$
+- $0<p<1$
+- $p\ge1$
+- $0<p\le1$
+- $p>0$
+> $u=1+x^2$: $\frac12\int\frac{du}{u^p}$ تتقارب إذا $p>1$. عند $p=1$ يطلع $\ln$ ويتباعد.
+@15 9.7
+If $P_3(x)=2+b(x-1)+c(x-1)^2+d(x-1)^3$ is the 3rd Taylor polynomial for the function $f(x)=\frac2x$, centered at $x=1$, then $b+c+d=$
+= $-2$
+- $-4$
+- $4$
+- $2$
+- $0$
+> $\frac2x=2\sum(-1)^n(x-1)^n=2-2(x-1)+2(x-1)^2-2(x-1)^3+\cdots$ إذن $-2+2-2=-2$.
+@16 5.2
+The upper sum for the region bounded by the graph of $f(x)=x^2$ and the $x$-axis between $x=0$ and $x=2$ in terms of $n$ (the number of subintervals) is
+= $\frac83+\frac4n+\frac4{3n^2}$
+- $\frac53+\frac2n+\frac2{3n^2}$
+- $\frac83-\frac4n+\frac4{3n^2}$
+- $\frac53-\frac2n+\frac2{3n^2}$
+- $\frac83+\frac4{3n^2}$
+> الدالة متزايدة فالـ upper = النقطة اليمنى $\frac{2i}n$: $\sum\frac{4i^2}{n^2}\cdot\frac2n=\frac8{n^3}\cdot\frac{n(n+1)(2n+1)}6=\frac83+\frac4n+\frac4{3n^2}$. الـ upper أكبر من $\frac83$ فالإشارة $+$.
+@17 5.7
+$\int\frac{dx}{1+\sqrt{2x}}=$
+= $\sqrt{2x}-\ln(1+\sqrt{2x})+c$
+- $\sqrt{2x}+\ln(1+\sqrt{2x})+c$
+- $\ln(1+\sqrt{2x})+c$
+- $\sqrt{2x}+c$
+- $\sqrt x-\ln(1+\sqrt x)+c$
+> $u=\sqrt{2x}$ فـ $u^2=2x$ و$dx=u\,du$: $\int\frac u{1+u}du=\int\left(1-\frac1{1+u}\right)du=u-\ln(1+u)$.
+@18 5.8
+$\int\frac{2\,dx}{\sqrt{4x-x^2}}=$
+= $2\arcsin\left(\frac{x-2}2\right)+c$
+- $\arcsin\left(\frac{x-2}2\right)+c$
+- $\arcsin\left(\frac{x+2}2\right)+c$
+- $2\arcsin\left(\frac{x+2}2\right)+c$
+- $4\arcsin(x-2)+c$
+> أكمل المربع: $4x-x^2=4-(x-2)^2$. فصارت $2\int\frac{dx}{\sqrt{2^2-(x-2)^2}}=2\arcsin\frac{x-2}2$.
+@19 7.4
+The arc length of the graph of the function $y=\ln(\cos x)$ over the interval $\left[0,\frac\pi3\right]$ is
+= $\ln(2+\sqrt3)$
+- $\ln(1+\sqrt3)$
+- $\ln(2+\sqrt2)$
+- $\ln(2-\sqrt3)$
+- $\ln(1-\sqrt3)$
+> $y'=-\tan x$ و$\sqrt{1+\tan^2x}=\sec x$. $L=\ln|\sec x+\tan x|\Big|_0^{\pi/3}=\ln(2+\sqrt3)$.
+@20 9.4
+Which of the following series is convergent?
+(I) $\sum_{n=0}^{\infty}\frac1{n!}$   (II) $\sum_{n=1}^{\infty}\sin\frac1n$   (III) $\sum_{n=0}^{\infty}\frac{n!}{2(n!)+1}$
+= I only
+- I and II only
+- I and III only
+- I, II and III
+- II and III only
+> I: converges ومجموعها $e$. II: تشبه $\frac1n$ diverges. III: الحد يروح لـ $\frac12\neq0$ diverges.
+@21 9.5
+Which of the following series is convergent?
+(I) $\sum_{n=1}^{\infty}\frac{(-1)^nn}{\ln(n+1)}$   (II) $\sum_{n=1}^{\infty}\sin\frac{(2n-1)\pi}2$   (III) $\sum_{n=1}^{\infty}\frac1n\cos n\pi$
+= III only
+- I and III only
+- I and II only
+- I only
+- I, II and III
+> I: $\frac n{\ln(n+1)}\to\infty$ diverges. II: الحدود $1,-1,1,\dots$ ما تروح للصفر. III: $\frac{(-1)^n}n$ converges بالـ AST.
+@22 9.5
+Consider the following series
+(I) $\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n^{4/3}}$   (II) $\sum_{n=0}^{\infty}\frac{(-1)^n}{\sqrt{n+4}}$
+Then
+= I converges absolutely but II converges conditionally
+- I and II converge absolutely
+- I and II converge conditionally
+- I converges absolutely but II diverges
+- I diverges but II converges absolutely
+> I: بالمطلقة $p=\frac43>1$ إذن absolutely. II: بالمطلقة $p=\frac12$ diverges، وبالإشارة تتقارب إذن conditionally.
+@23 9.8
+The interval of convergence of the power series $\sum_{n=1}^{\infty}\frac{(-1)^{n+1}(x-4)^n}{n9^n}$ is
+= $(-5,13]$
+- $[-5,13]$
+- $[-5,13)$
+- $(-5,13)$
+- $(-\infty,\infty)$
+> $|x-4|<9$ إذن $-5<x<13$. عند $13$ متناوبة converges، وعند $-5$ تصير $-\sum\frac1n$ diverges.
+@24 9.10
+$\int_0^{1/2}\arctan(x^2)\,dx=$
+= $\sum_{n=0}^{\infty}\frac{(-1)^n}{(4n+3)(2n+1)2^{4n+3}}$
+- $\sum_{n=0}^{\infty}\frac{(-1)^n}{(4n-3)(2n-1)2^{4n+3}}$
+- $\sum_{n=0}^{\infty}\frac{(-1)^n}{(4n+3)(2n+1)2^{4n-3}}$
+- $\sum_{n=0}^{\infty}\frac{(-1)^{n+1}}{(4n+3)(2n+1)2^{4n+3}}$
+- $\sum_{n=1}^{\infty}\frac{(-1)^n}{(4n+3)(2n+1)2^{4n+3}}$
+> $\arctan(x^2)=\sum\frac{(-1)^nx^{4n+2}}{2n+1}$. كامل: $\frac{x^{4n+3}}{4n+3}$ وعوض $x=\frac12$.
+@25 9.9
+The power series representation for the function $f(x)=\frac{1+x}{(1-x)^2}$ is
+= $\sum_{n=0}^{\infty}(2n+1)x^n,\ |x|<1$
+- $\sum_{n=0}^{\infty}(n+1)x^n,\ |x|<1$
+- $\sum_{n=0}^{\infty}(2n-1)x^n,\ |x|<1$
+- $\sum_{n=0}^{\infty}(2n+1)x^{n+1},\ |x|<1$
+- $\sum_{n=0}^{\infty}(n-1)x^n,\ |x|<1$
+> $\frac1{(1-x)^2}=\sum(n+1)x^n$. اضرب بـ $(1+x)$: معامل $x^n$ يصير $(n+1)+n=2n+1$.
+@26 7.3
+The volume of the solid generated by revolving the region bounded by the graphs of the equations $y=2x-x^2$ and $y=0$ about the line $x=4$ is
+= $8\pi$
+- $6\pi$
+- $4\pi$
+- $10\pi$
+- $12\pi$
+> Shell ونصف القطر $4-x$: $2\pi\int_0^2(4-x)(2x-x^2)dx=2\pi\int_0^2(8x-6x^2+x^3)dx=2\pi(16-16+4)=8\pi$.
+@27 8.2
+$\int\frac{xe^{2x}}{(2x+1)^2}\,dx=$
+= $\frac{e^{2x}}{4(2x+1)}+c$
+- $\frac{e^{2x}}{2(2x+1)}+c$
+- $\frac{e^{2x}}{4(x+1)}+c$
+- $\frac{e^x}{4(2x+1)}+c$
+- $\frac{e^x}{2(2x+1)}+c$
+> $u=xe^{2x}$ و$du=e^{2x}(2x+1)dx$، و$v=-\frac1{2(2x+1)}$. فيصير $-\frac{xe^{2x}}{2(2x+1)}+\frac12\int e^{2x}dx=\frac{e^{2x}}{4(2x+1)}+c$.
+@28 5.7
+$\int_0^2\frac x{1+e^{-x^2}}\,dx=$
+= $\frac12\ln\left(\frac{1+e^4}2\right)$
+- $\frac12\ln\left(\frac{1+e^{-4}}2\right)$
+- $\frac12\ln(1+e^4)$
+- $\frac12\ln(1+e^{-4})$
+- $\ln\left(\frac{1+e^4}2\right)$
+> اضرب فوق وتحت بـ $e^{x^2}$: $\int\frac{xe^{x^2}}{e^{x^2}+1}dx=\frac12\ln(1+e^{x^2})\Big|_0^2=\frac12\ln\frac{1+e^4}2$.

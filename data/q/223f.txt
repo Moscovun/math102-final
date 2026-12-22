@@ -1,0 +1,228 @@
+@1 9.1
+Which one of the following is **False** about the sequence with the $n$th term $a_n=\frac{\sin\sqrt n}{\sqrt n}$?
+= diverges
+- converges
+- not monotonic
+- bounded
+- $a_n$ approaches $0$ as $n\to\infty$
+> Squeeze: $|a_n|\le\frac1{\sqrt n}\to0$ إذن converges إلى $0$. فالعبارة الخطأ هي «diverges». والباقي صح: تتذبذب (not monotonic) ومحصورة.
+@2 9.3
+Which one of the following statements is **False** when the integral test is applied to $\sum_{n=1}^{\infty}\frac{\arctan n}{n^2+1}$?
+= The series diverges
+- The series converges
+- $f(x)=\frac{\arctan x}{x^2+1}$ is positive for $x\ge1$
+- $f(x)=\frac{\arctan x}{x^2+1}$ is decreasing for $x\ge1$
+- $f(x)=\frac{\arctan x}{x^2+1}$ is continuous for $x\ge1$
+> $u=\arctan x$: $\int_1^\infty=\frac{u^2}2\Big|_{\pi/4}^{\pi/2}=\frac{3\pi^2}{32}$ محدود، إذن converges. والشروط الثلاثة (positive, continuous, decreasing) متحققة.
+@3 9.2
+$\sum_{n=2}^{\infty}\ln\left(1-\frac1{n^2}\right)$
+= converges to $-\ln2$
+- converges to $\ln3-\ln2$
+- converges to $\ln2-\ln3$
+- converges to $\ln2$
+- diverges
+> $1-\frac1{n^2}=\frac{(n-1)(n+1)}{n^2}$. حاصل الضرب يتلاشى: $\prod_{n=2}^N=\frac{N+1}{2N}\to\frac12$، فالمجموع $\ln\frac12=-\ln2$.
+@4 9.4
+How many of these series
+(i) $\sum_{n=1}^{\infty}\frac{\ln n}{n+1}$   (ii) $\sum_{n=0}^{\infty}\frac1{n!}$   (iii) $\sum_{n=1}^{\infty}\frac{\sin^2n}{n^3}$   (iv) $\sum_{n=1}^{\infty}\frac1{4\sqrt[3]n-1}$
+is (are) **divergent** series?
+= $2$
+- $0$
+- $1$
+- $3$
+- $4$
+> (i): أكبر من $\frac1{n+1}$ لما $n\ge3$ diverges. (ii): converges إلى $e$. (iii): $\le\frac1{n^3}$ converges. (iv): تشبه $\frac1{n^{1/3}}$ diverges. المجموع اثنتين.
+@5 9.8
+$\sum_{n=1}^{\infty}\frac{x^{2n}}{2n}$
+= converges for $-1<x<1$
+- converges for $-1\le x<1$
+- converges for $x=1$ or $x=-1$
+- converges for $x>1$ or $x<-1$
+- diverges for all $x\in\mathbb R$
+> Ratio: $x^2<1$. عند $x=\pm1$ الأس زوجي فيطلع نفس الشي: $\sum\frac1{2n}$ diverges. الطرفين مفتوحين.
+@6 9.5
+Which of the following series converges conditionally?
+= $\sum_{n=0}^{\infty}\left(\frac{\cos n\pi}{n+1}\right)$
+- $\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n\sqrt n}$
+- $\sum_{n=1}^{\infty}\frac{\cos\left(n\frac\pi3\right)}{n^2}$
+- $\sum_{n=0}^{\infty}\frac{(-1)^n}{e^{n^2}}$
+- $\sum_{n=0}^{\infty}\frac{(-1)^n}{(2n+1)!}$
+> $\cos n\pi=(-1)^n$ فتصير $\sum\frac{(-1)^n}{n+1}$ conditional. الباقي كلهم absolutely: $n^{3/2}$، و$n^2$، و$e^{n^2}$، والـ factorial.
+@7 9.6
+Applying the ratio test to the series $\sum_{n=1}^{\infty}\frac{(-1)^{n-1}\left(\frac\pi2\right)^n}{n^2}$, we get $\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|$
+= $>1$ and then the series diverges
+- $<1$ and then the series converges
+- $=1$ and then the ratio test is inconclusive
+- $=\infty$
+- $=0$
+> النهاية $\frac\pi2\cdot\frac{n^2}{(n+1)^2}\to\frac\pi2\approx1.57>1$ إذن diverges.
+@8 9.6
+If $a_1=1$, and $a_{n+1}=\frac{\sin n+1}{\sqrt n}\,a_n$, then $\sum_{n=1}^{\infty}a_n$
+= converges by the ratio test
+- diverges by the ratio test
+- the ratio test is inconclusive
+- converges by the integral test
+- diverges by the integral test
+> النسبة جاهزة عطاك إياها: $\left|\frac{a_{n+1}}{a_n}\right|=\frac{\sin n+1}{\sqrt n}\le\frac2{\sqrt n}\to0<1$.
+@9 8.5
+$\int\frac{x-8}{x^2-x-6}\,dx=$
+= $\ln\left|\frac{(x+2)^2}{x-3}\right|+C$
+- $\ln\left|\frac{x+2}{(x-3)^2}\right|+C$
+- $\ln\left|\frac{x+2}{x-3}\right|+C$
+- $\ln\left|\frac{x-3}{x+2}\right|+C$
+- $\ln\left|\frac{(x-3)^2}{x+2}\right|+C$
+> $(x-3)(x+2)$ وبالـ cover-up: عند $3$: $\frac{-5}5=-1$. عند $-2$: $\frac{-10}{-5}=2$. الناتج $2\ln|x+2|-\ln|x-3|$.
+@10 8.4
+If $\int_3^4x^3\sqrt{x^2-9}\,dx=k\left[\frac{\tan^3\theta}3+\frac{\tan^5\theta}5\right]_0^{\sec^{-1}(4/3)}$, then $k=$
+= $243$
+- $139$
+- $97$
+- $175$
+- $39$
+> $x=3\sec\theta$: $x^3=27\sec^3\theta$، الجذر $3\tan\theta$، $dx=3\sec\theta\tan\theta\,d\theta$. الثوابت $27\cdot3\cdot3=243$.
+@11 9.7
+If $P_3(x)$ is the third Maclaurin polynomial for $f(x)=x^2e^x$, then $P_3(1)=$
+= $2$
+- $1$
+- $3$
+- $4$
+- $5$
+> $x^2e^x=x^2(1+x+\cdots)=x^2+x^3+\cdots$ نوقف عند الدرجة $3$: $P_3(1)=1+1=2$.
+@12 9.8
+If $f(x)=\sum_{n=1}^{\infty}\frac{(-1)^{n+1}(x-5)^n}{n5^n}$, then the interval of convergence for $f(x)$ is
+= $(0,10]$
+- $(0,10)$
+- $[0,10)$
+- $(-5,5)$
+- $(-5,5]$
+> $|x-5|<5$ إذن $0<x<10$. عند $10$: متناوبة converges. عند $0$: $-\sum\frac1n$ diverges.
+@13 9.8
+Which one of the following statements is **True**?
+= If $f(x)=\sum_{n=0}^{\infty}a_nx^n$ converges for $|x|<2$, then $\int_0^1f(x)\,dx=\sum_{n=0}^{\infty}\frac{a_n}{n+1}$
+- If the power series $\sum_{n=1}^{\infty}a_nx^n$ converges for $x=2$, then it also converges for $x=-2$
+- It is possible to find a power series whose interval of convergence is $[0,\infty)$
+- If the interval of convergence for $\sum_{n=0}^{\infty}a_nx^n$ is $(-1,1)$, then the interval of convergence for $\sum_{n=0}^{\infty}a_n(x-1)^n$ is $(-2,0)$
+- The radius of convergence for $\sum_{n=1}^{\infty}\frac1n$ is $1$
+> داخل فترة التقارب تقدر تكامل حد حد: $\int_0^1x^n=\frac1{n+1}$. البقية خطأ: الطرفين ممكن يختلفون، والفترة لازم متماثلة حول المركز، والإزاحة تعطي $(0,2)$ مو $(-2,0)$.
+@14 9.9
+$\frac1{10}\sum_{n=1}^{\infty}n\left(\frac9{10}\right)^n=$
+= $9$
+- $\frac1{10}$
+- $10$
+- $90$
+- $\frac9{10}$
+> $\sum nx^n=\frac x{(1-x)^2}$ (اشتق الـ geometric واضرب بـ $x$). عند $x=0.9$: $\frac{0.9}{0.01}=90$، ضرب $\frac1{10}$ يعطي $9$.
+@15 7.1
+If the area between the graph of $y=\sin x$ and the line segment joining the points $(0,0)$ and $\left(\frac{7\pi}6,-\frac12\right)$ (shown in the figure) equals $\frac{\sqrt3}2+\frac{7\pi}{24}+k$, then $k=$
+% 223f-15
+= $1$
+- $2$
+- $3$
+- $4$
+- $5$
+> المساحة $=\int_0^{7\pi/6}\sin x\,dx$ زائد مساحة المثلث تحت المحور $\frac12\cdot\frac{7\pi}6\cdot\frac12=\frac{7\pi}{24}$. والأول $1-\cos\frac{7\pi}6=1+\frac{\sqrt3}2$. إذن $k=1$.
+@16 9.10
+The coefficient of $x^5$ in the power series of $f(x)=(\cos x)\ln(1+x)$ is
+= $\frac3{40}$
+- $\frac5{24}$
+- $-\frac16$
+- $\frac38$
+- $\frac15$
+> اضرب $\left(1-\frac{x^2}2+\frac{x^4}{24}\right)\left(x-\frac{x^2}2+\frac{x^3}3-\frac{x^4}4+\frac{x^5}5\right)$ وخذ اللي يعطي $x^5$: $\frac15-\frac16+\frac1{24}=\frac3{40}$.
+@17 9.10
+$\int_0^1e^{-x^3}\,dx=$
+= $\sum_{n=0}^{\infty}\frac{(-1)^n}{(3n+1)\cdot n!}$
+- $\sum_{n=1}^{\infty}\frac1{(3n+1)^n}$
+- $\sum_{n=1}^{\infty}\frac{(-1)^n}{(3n)(2n+1)!}$
+- $\sum_{n=0}^{\infty}\frac{(-1)^n}{(3n+1)(2n+1)!}$
+- $\sum_{n=0}^{\infty}\frac1{(3n+1)(2n+1)}$
+> $e^{-x^3}=\sum\frac{(-1)^nx^{3n}}{n!}$ وتكامل $x^{3n}$ من $0$ إلى $1$ هو $\frac1{3n+1}$.
+@18 9.2
+$\sum_{n=0}^{\infty}\left[\left(\frac34\right)^n-\frac1{(n+1)(n+2)}\right]=$
+= $3$
+- $2$
+- $1$
+- $4$
+- $5$
+> الأولى $\frac1{1-3/4}=4$. الثانية telescoping $\sum\left(\frac1{n+1}-\frac1{n+2}\right)=1$. الناتج $4-1=3$.
+@19 5.3
+$\lim_{n\to\infty}\sum_{i=1}^{n}\left[\sqrt{\frac{i^2}{n^2}}\left(\frac{2i-1}{n^2}\right)\right]=$
+= $\frac23$
+- $\frac13$
+- $\frac12$
+- $\frac52$
+- $2$
+> $\frac in\cdot\frac{2i-1}{n^2}=\frac{2i^2-i}{n^3}$. و$\sum i^2\approx\frac{n^3}3$ أما $\sum i\approx\frac{n^2}2$ فيختفي. الناتج $\frac23$.
+@20 5.4
+If $G(x)=\int_0^x\left[s\int_0^sf(t)\,dt\right]ds+\int_0^{2x}t\,dt$, then $G''(0)=$
+= $4$
+- $0$
+- $G'(0)$
+- $1$
+- $2$
+> $G'(x)=x\int_0^xf(t)dt+(2x)(2)$. اشتق مرة ثانية: $G''(x)=\int_0^xf(t)dt+xf(x)+4$، وعند $0$ يبقى $4$.
+@21 5.5
+$\int_3^2(3-x)7^{(3-x)^2}\,dx=$
+= $\frac{-3}{\ln7}$
+- $\frac2{\ln7}$
+- $\frac{-6}{\ln7}$
+- $\frac1{\ln7}$
+- $\frac4{\ln7}$
+> $u=(3-x)^2$ و$du=-2(3-x)dx$، والحدود $0\to1$: $-\frac12\int_0^17^udu=-\frac12\cdot\frac{7-1}{\ln7}=-\frac3{\ln7}$.
+@22 5.7
+The average value of $f(x)=\frac{\ln x^2}x$ over $[1,e]$ is
+= $\frac1{e-1}$
+- $\frac1e$
+- $1$
+- $\frac1{e^2}$
+- $e$
+> $\frac1{e-1}\int_1^e\frac{2\ln x}xdx=\frac1{e-1}(\ln x)^2\Big|_1^e=\frac1{e-1}$.
+@23 5.8
+$\int_0^1\frac{dx}{2\sqrt{3-x}\sqrt{x+1}}=$
+= $\frac\pi{12}$
+- $\frac\pi3$
+- $\frac\pi4$
+- $\frac\pi6$
+- $\frac\pi2$
+> $(3-x)(x+1)=3+2x-x^2=4-(x-1)^2$. فالتكامل $\frac12\arcsin\frac{x-1}2\Big|_0^1=\frac12\left(0+\frac\pi6\right)=\frac\pi{12}$.
+@24 8.7
+The area of the region bounded by the graph of $y=\frac1{2+\cos x}$ (as shown in the figure) and $y=0$ for $0\le x\le\frac\pi2$ is
+% 223f-24
+= $\frac{\sqrt3}9\pi$
+- $\frac\pi{\sqrt3}$
+- $3\sqrt3\pi$
+- $\frac{\sqrt3}2\pi$
+- $\frac{\sqrt3}{27}\pi$
+> تعويض $u=\tan\frac x2$: $\cos x=\frac{1-u^2}{1+u^2}$ و$dx=\frac{2du}{1+u^2}$. يصير $\int_0^1\frac{2\,du}{3+u^2}=\frac2{\sqrt3}\arctan\frac1{\sqrt3}=\frac\pi{3\sqrt3}=\frac{\sqrt3}9\pi$.
+@25 7.3
+If the region bounded by $y=x^2$, $x=0$, and $y=9$ in the 1st quadrant is revolved about the line $x=3$, then the volume of the resulting solid is
+= $\frac{135\pi}2$
+- $\frac{123\pi}3$
+- $\frac{113\pi}5$
+- $\frac{27\pi}4$
+- $\frac{143\pi}6$
+> Shell: نصف القطر $3-x$ والارتفاع $9-x^2$: $2\pi\int_0^3(3-x)(9-x^2)dx=2\pi\cdot\frac{135}4=\frac{135\pi}2$.
+@26 7.2
+The volume of the solid that results from revolving the region bounded by $y=\frac{10}{x^2}$, $y=0$, $x=1$ and $x=5$ about the line $y=10$ is given by
+= $100\pi\int_1^5\left(\frac2{x^2}-\frac1{x^4}\right)dx$
+- $2\pi\int_1^5\frac{100}x-\frac2{x^4}\,dx$
+- $\pi\int_1^5\left(100-\frac1{x^4}\right)dx$
+- $200\pi\int_1^5\left(\frac1x-\frac1{x^3}\right)dx$
+- $10\pi\int_1^5\left(\frac1x-\frac1{x^3}\right)dx$
+> Washer: الكبير $R=10$ (لين المحور $y=0$) والصغير $r=10-\frac{10}{x^2}$. $R^2-r^2=\frac{200}{x^2}-\frac{100}{x^4}$.
+@27 7.4
+The area of the surface generated by revolving the graph of $y=3x$ over $[0,3]$ about the $x$-axis is
+= $27\sqrt{10}\,\pi$
+- $3\sqrt{10}\,\pi$
+- $9\sqrt{10}\,\pi$
+- $18\sqrt{10}\,\pi$
+- $6\sqrt{10}\,\pi$
+> $S=2\pi\int_0^33x\sqrt{1+9}\,dx=6\sqrt{10}\pi\cdot\frac92=27\sqrt{10}\pi$.
+@28 5.8
+$\int_0^{\pi/2}\frac{\cos x}{1+\sin^2x}\,dx=$
+= $\frac\pi4$
+- $\frac\pi2$
+- $\frac\pi3$
+- $\left(\frac\pi2\right)^2$
+- $\pi$
+> $u=\sin x$ والحدود $0\to1$: $\int_0^1\frac{du}{1+u^2}=\arctan1=\frac\pi4$.

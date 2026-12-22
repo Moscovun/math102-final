@@ -1,0 +1,163 @@
+@1 9.10
+The Maclaurin series for the function $f(x)=\cos^2x$ is:
+= $\frac12\left[1+\sum_{n=0}^{\infty}\frac{(-1)^n(2x)^{2n}}{(2n)!}\right]$
+- $\sum_{n=0}^{\infty}\frac{(-1)^n(2x)^{2n}}{(2n)!}$
+- $1+\sum_{n=0}^{\infty}\frac{(-1)^n(2x)^{2n}}{(2n)!}$
+- $\frac12+\sum_{n=0}^{\infty}\frac{(-1)^n(2x)^{2n}}{(2n)!}$
+- $\frac12\left[1+\sum_{n=0}^{\infty}\frac{(-1)^n(2x)^n}{n!}\right]$
+> استخدم $\cos^2x=\frac{1+\cos2x}2$ ثم حط $2x$ في متسلسلة $\cos$. لا تربّع المتسلسلة.
+@2 9.9
+A power series for $f(x)=\ln x$ centered at $x=1$ is
+= $\sum_{n=0}^{\infty}(-1)^n\frac{(x-1)^{n+1}}{n+1}$
+- $\sum_{n=0}^{\infty}\frac{(x-1)^{n+1}}{n+1}$
+- $\sum_{n=0}^{\infty}\frac{x^{n+1}}{n+1}$
+- $\sum_{n=0}^{\infty}(-1)^n(x-1)^{n+1}$
+- $\sum_{n=0}^{\infty}(-1)^n\frac{(x-1)^n}{n+2}$
+> $\frac1x=\frac1{1-(-(x-1))}=\sum(-1)^n(x-1)^n$. كامل الطرفين: $\ln x=\sum\frac{(-1)^n(x-1)^{n+1}}{n+1}$، والثابت صفر لأن $\ln1=0$.
+@3 9.8
+The interval of convergence for $\sum_{n=1}^{\infty}\frac{(-1)^nx^n}{n}$ is
+= $(-1,1]$
+- $[-1,1)$
+- $[-1,1]$
+- $(-1,1)$
+- $(-\infty,\infty)$
+> $R=1$. عند $x=1$: $\sum\frac{(-1)^n}n$ converges. عند $x=-1$: $\sum\frac{(-1)^n(-1)^n}n=\sum\frac1n$ diverges.
+@4 9.7
+If a Taylor polynomial for $f(x)=\frac2x$ centered at $c=1$ is written in the form $p_3(x)=a_3x^3+a_2x^2+a_1x+a_0$, then $a_3+a_2+a_1+a_0=$
+= $2$
+- $1$
+- $0$
+- $-1$
+- $-2$
+> مجموع المعاملات هو $p_3(1)$، و$1$ هو المركز نفسه، وعند المركز $p_3(1)=f(1)=2$. ما تحتاج تحسب ولا مشتقة.
+@5 9.6
+By calculating $L=\lim_{n\to\infty}\sqrt[n]{|a_n|}$, where $a_n=\frac{(n!)^n}{(n^n)^2}$, the series $\sum_{n=1}^{\infty}a_n$
+= diverges and $L=\infty$
+- converges and $L=0$
+- converges and $L=\frac12$
+- diverges and $L=2$
+- converges and $L=1$
+> الجذر النوني يشيل الأس $n$: $\sqrt[n]{a_n}=\frac{n!}{n^2}\to\infty$ لأن الـ factorial أسرع من أي قوة.
+@6 9.5
+The series $\sum_{n=2}^{\infty}\frac{(-1)^n}{n\ln n}$
+= converges conditionally
+- diverges
+- converges absolutely
+- diverges by the Alternating Series Test
+- converges absolutely by the Integral Test
+> بالمطلقة $\sum\frac1{n\ln n}$ diverges (integral test يعطي $\ln\ln x$). وبالإشارة $\frac1{n\ln n}$ تنزل للصفر فتتقارب.
+@7 9.5
+The least number of terms required to approximate the sum of the series $\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n^4}$ with an error of less than $0.001$ is
+= $5$
+- $7$
+- $9$
+- $4$
+- $8$
+> $(N+1)^4>1000$: $5^4=625$ ما يكفي، $6^4=1296$ يكفي. إذن $N+1=6$ و$N=5$.
+@8 9.4
+Which one of the following series is **convergent**?
+(I) $\sum_{n=1}^{\infty}\frac n{n^2+1}$   (II) $\sum_{n=1}^{\infty}\frac{2^n+1}{5^n+1}$   (III) $\sum_{n=1}^{\infty}\sin\frac1n$
+= II only
+- I and II only
+- II and III only
+- I and III only
+- I, II, and III
+> I وIII كلهم يشبهون $\frac1n$ إذن diverge. II تشبه $\left(\frac25\right)^n$ إذن converges.
+@9 9.3
+Which one of the following series is **divergent**?
+(I) $\sum_{n=1}^{\infty}\frac1{n^{5/3}}$   (II) $\sum_{n=1}^{\infty}\frac1{\sqrt[5]n}$   (III) $\sum_{n=1}^{\infty}ne^{-n/2}$
+= II only
+- I and II only
+- II and III only
+- I and III only
+- I, II, and III
+> I: $p=\frac53>1$ converges. II: $p=\frac15<1$ diverges. III: $\int_1^\infty xe^{-x/2}dx$ محدود إذن converges.
+@10 9.2
+$\sum_{n=0}^{\infty}\frac3{2^n}+\sum_{n=1}^{\infty}\frac2{4n^2-1}=$
+= $7$
+- $9$
+- $5$
+- $11$
+- $10$
+> الأولى $\frac3{1-1/2}=6$. الثانية $\sum\left(\frac1{2n-1}-\frac1{2n+1}\right)=1$. المجموع $7$.
+@11 9.1
+The sequence $a_n=\frac{n^2}{2^n-1}$
+= converges and its limit equals $0$
+- diverges
+- converges and its limit equals $1$
+- converges and its limit equals $4$
+- converges and its limit equals $2$
+> الأسي $2^n$ أسرع من أي قوة. بـ L'Hôpital مرتين: $\frac{2}{2^n(\ln2)^2}\to0$.
+@12 8.8
+$\int_1^\infty(1-x)e^{-x}\,dx=$
+= converges to $-\frac1e$
+- diverges
+- converges to $e$
+- converges to $1$
+- converges to $0$
+> By parts يطلع أصل الدالة $xe^{-x}$ (تأكد بالاشتقاق). $xe^{-x}\Big|_1^\infty=0-\frac1e=-\frac1e$.
+@13 8.8
+$\int_{-1}^2\frac{dx}{x^3}$
+= diverges
+- converges to $\frac38$
+- converges to $3$
+- converges to $0$
+- converges to $1$
+> الانفجار عند $x=0$ داخل الفترة. $\int_0^2\frac{dx}{x^3}=\lim_{a\to0^+}\left[-\frac1{2x^2}\right]_a^2=\infty$ إذن diverges.
+! $\frac38$ هي جواب اللي يعوض مباشرة وينسى $x=0$.
+@14 8.5
+$\int\frac5{x^2+3x-4}\,dx=$
+= $\ln\left|\frac{x-1}{x+4}\right|+c$
+- $\left|\frac{x+1}{x+4}\right|+c$
+- $\ln\left|\frac{x+1}{x-4}\right|+c$
+- $\ln\left|\frac{x+4}{x+1}\right|+c$
+- $\left|\frac{x+4}{x+1}\right|+c$
+> $\frac5{(x-1)(x+4)}=\frac1{x-1}-\frac1{x+4}$ فالتكامل $\ln|x-1|-\ln|x+4|$.
+@15 8.4
+$\int\frac{dx}{x^2\sqrt{9-x^2}}=$
+= $-\frac{\sqrt{9-x^2}}{9x}+c$
+- $\frac{\sqrt{9-x^2}}{9x}+c$
+- $-\frac{\sqrt{9-x^2}}{x}+c$
+- $-\frac{\sqrt{9-x^2}}{9x^2}+c$
+- $\frac{\sqrt{9-x^2}}{9x^2}+c$
+> $x=3\sin\theta$: $\int\frac{3\cos\theta\,d\theta}{9\sin^2\theta\cdot3\cos\theta}=\frac19\int\csc^2\theta\,d\theta=-\frac19\cot\theta+c$، ومن المثلث $\cot\theta=\frac{\sqrt{9-x^2}}x$.
+@16 8.2
+$\int\frac{\ln x}{x^3}\,dx=$
+= $-\frac1{2x^2}\ln x-\frac1{4x^2}+c$
+- $-\frac1{x^2}\ln x-\frac1{4x^2}+c$
+- $-\frac1{2x^2}\ln x+\frac1{2x^2}+c$
+- $-\frac1{2x^2}\ln x+\frac1{4x^2}+c$
+- $-\frac1{x^2}\ln x+\frac1{x^2}+c$
+> By parts: $u=\ln x$ و$v=-\frac1{2x^2}$: $-\frac{\ln x}{2x^2}+\frac12\int\frac{dx}{x^3}=-\frac{\ln x}{2x^2}-\frac1{4x^2}+c$.
+@17 7.2
+The volume of the solid generated by revolving the region bounded by the graphs of $y=\sqrt x$, $y=0$, and $x=3$ about the $x$-axis is
+= $\frac{9\pi}2$
+- $\frac{7\pi}2$
+- $\frac{11\pi}2$
+- $\frac{13\pi}2$
+- $\frac{15\pi}2$
+> Disk: $\pi\int_0^3(\sqrt x)^2dx=\pi\int_0^3x\,dx=\frac{9\pi}2$.
+@18 7.1
+The area of the region bounded by the graphs of the equations $y=x^2-1$, $y=-x+2$, $x=0$ and $x=1$ is
+= $\frac{13}6$
+- $\frac{13}5$
+- $\frac{17}6$
+- $\frac{13}4$
+- $\frac{13}2$
+> الخط فوق. $\int_0^1\left[(2-x)-(x^2-1)\right]dx=3-\frac12-\frac13=\frac{13}6$.
+@19 5.5
+$\int\frac1{t^2}\left(2^{-1/t}\right)dt=$
+= $\frac{2^{-1/t}}{\ln2}+c$
+- $2^{-1/t}+c$
+- $\frac{-2^{-1/t}}{\ln2}+c$
+- $-2^{-1/t}+c$
+- $\frac{2^{1/t}}{\ln2}+c$
+> $u=-\frac1t$ و$du=\frac{dt}{t^2}$ بالضبط: $\int2^udu=\frac{2^u}{\ln2}+c$.
+@20 5.5
+$\int_1^e\frac{\ln x}x\,dx=$
+= $\frac12$
+- $1$
+- $0$
+- $\frac1e$
+- $e$
+> $u=\ln x$ والحدود $0\to1$: $\int_0^1u\,du=\frac12$.

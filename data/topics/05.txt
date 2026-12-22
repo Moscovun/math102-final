@@ -1,0 +1,45 @@
+@ 9.4 | Comparison Tests | اختبارات المقارنة | 9.4
+G تختار السلسلة اللي تقارن فيها
+G تستخدم Direct و Limit Comparison
+G تحل أسئلة I, II, III بسرعة
+Z عندك سلسلة شكلها معقد. بدل ما تحلها، قارنها بوحدة تعرف حكمها (p-series أو geometric).
+Z أصغر من متقاربة؟ تتقارب. أكبر من متباعدة؟ تتباعد. مثل واحد يصرف أقل من شخص ميزانيته محدودة، أكيد ميزانيته محدودة.
+Z والأسهل: إذا الثنتين "نفس الحجم" لما $n$ يكبر، لهم نفس الحكم. هذا **Limit Comparison**.
+H كيف تختار $b_n$
+S خذ أكبر حد في البسط وأكبر حد في المقام بس.
+S بسّط. اللي يطلع هو $b_n$.
+S احكم على $b_n$ بـ p-series أو geometric.
+E 253-6
+S البسط $4n^2$ والمقام $n^{5/2}$، النسبة $\frac4{n^{1/2}}$.
+S $\sum\frac1{\sqrt n}$ فيها $p=\frac12$، تتباعد.
+S إذن السلسلة تتباعد بالـ limit comparison مع $\sum\frac1{\sqrt n}$.
+H Limit Comparison Test
+F \lim_{n\to\infty}\frac{a_n}{b_n}=L,\ \ 0<L<\infty\ \Longrightarrow\ \text{same verdict}
+H Direct Comparison Test
+F 0\le a_n\le b_n:\quad \sum b_n\text{ conv.}\Rightarrow\sum a_n\text{ conv.}\qquad \sum a_n\text{ div.}\Rightarrow\sum b_n\text{ div.}
+P ينفع خصوصًا مع $\sin^2n$ و $\cos n$ و $\arctan n$ لأنها محصورة.
+E 243-6
+S I: $\frac{\sin^2n}{n^3}\le\frac1{n^3}$، تتقارب.
+S II: مثل $\left(\frac65\right)^n$، والنسبة أكبر من $1$، تتباعد.
+S III: $\frac n{n+1}\cdot\frac1{2^{n-1}}\le\frac1{2^{n-1}}$، تتقارب. الجواب I and III only.
+H أشباه لازم تحفظها
+T الحد || يشبه || الحكم
+T $\sin\frac1n$ || $\frac1n$ || تتباعد
+T $\frac{2^n+1}{5^n+1}$ || $\left(\frac25\right)^n$ || تتقارب
+T $\frac1{n\sqrt{n^2+1}}$ || $\frac1{n^2}$ || تتقارب
+T $\frac{2+\cos n}{\sqrt n}$ || أكبر من $\frac1{\sqrt n}$ || تتباعد
+T $\frac{n^k-1}{n^k+1}$ || $1$ || تتباعد (nth-term)
+T $\frac1{1+2+\cdots+n}$ || $\frac2{n^2}$ || تتقارب
+P $\sin\frac1n$ تكررت في ثلاث فاينلات. مثل $\frac1n$ بالضبط لأن $\lim\frac{\sin(1/n)}{1/n}=1$.
+W تقارن بالاتجاه الغلط: أصغر من **متباعدة** ما تفيد شي، وأكبر من **متقاربة** ما تفيد شي.
+W تخلي $\sin\frac1n$ تتقارب لأنها تروح لصفر.
+W في أسئلة I, II, III اقرأ المطلوب: **convergent** ولا **divergent**؟ يتبدل بين ترم وترم.
+C آخذ أكبر حد فوق وتحت بس
+C أعرف $\sin\frac1n\sim\frac1n$
+C أتأكد هل السؤال عن convergent أو divergent
+D Direct Comparison || مقارنة حد بحد: أصغر من متقاربة أو أكبر من متباعدة
+D Limit Comparison || إذا نهاية النسبة رقم موجب، نفس الحكم
+K $\sum\sin\frac1n$ || تتباعد، مثل $\sum\frac1n$
+K $\sum\frac{\sin^2n}{n^3}$ || تتقارب، أصغر من $\frac1{n^3}$
+K كيف تختار $b_n$؟ || أكبر حد فوق على أكبر حد تحت
+K $L$ في LCT وش لازم تكون؟ || رقم محدود أكبر من صفر

@@ -1,0 +1,56 @@
+@ Ch 5 | Integration & FTC | مراجعة شابتر 5: التكامل | 5.
+G تطبق النظرية الأساسية بنوعيها
+G تختار التعويض الصح
+G تعرف أشكال $\ln$ و $\arctan$ و $\arcsin$
+Z شابتر 5 في الفاينل الحديث عليه سؤال أو سؤالين، بس أدواته (خصوصًا التعويض) تستخدمها في كل شي بعده.
+Z الفكرة: التكامل عكس الاشتقاق. إذا لقيت دالة $F$ مشتقتها $f$، فالمساحة من $a$ إلى $b$ هي $F(b)-F(a)$.
+H النظرية الأساسية (الثانية)
+F \frac d{dx}\int_{g(x)}^{h(x)}f(t)\,dt=f(h(x))\,h'(x)-f(g(x))\,g'(x)
+E 253-19
+S الحد العلوي $x^2-1$ ومشتقته $2x$. السفلي $x$ ومشتقته $1$.
+S $f'(x)=2x\sin\left(\frac\pi2(x^2-1)^2\right)-\sin\left(\frac\pi2x^2\right)$.
+S عند $2$: $4\sin\frac{9\pi}2-\sin2\pi=4$.
+H القيمة المطلقة
+S لقى وين اللي داخل المطلق يساوي صفر.
+S اقسم التكامل عندها، واقلب إشارة الجزء السالب.
+E 233-3
+S الصفر عند $x=\frac52$.
+S مثلثين: $\frac{49}4+\frac{49}4=\frac{49}2$.
+H التعويض
+P دوّر دالة **مشتقتها موجودة** برّا. إذا التكامل محدود، غيّر الحدود مع $u$ ولا ترجع لـ $x$.
+E 253-15
+S $u=\arctan x$ و $du=\frac{dx}{1+x^2}$، والحدود $0\to\frac\pi4$.
+S $\int_0^{\pi/4}\sqrt u\,du=\frac23\left(\frac\pi4\right)^{3/2}=\frac{\pi\sqrt\pi}{12}$.
+H البسط مشتقة المقام
+F \int\frac{f'(x)}{f(x)}dx=\ln|f(x)|+C
+E 253-14
+S البسط مشتقة المقام بالضبط.
+S $\left[\ln(e^x+e^{-x})\right]_0^1=\ln(e+e^{-1})-\ln2=\ln\frac{e^2+1}{2e}$.
+H أشكال المعكوسات
+F \int\frac{du}{\sqrt{a^2-u^2}}=\arcsin\frac ua+C,\qquad\int\frac{du}{a^2+u^2}=\frac1a\arctan\frac ua+C
+P إذا المقام $\sqrt{4x-x^2}$ كمّل المربع أول: $4x-x^2=4-(x-2)^2$.
+E 243-19
+S اضرب فوق وتحت في $e^{2x}$: $\int\frac{e^{2x}}{e^{4x}+1}dx$.
+S $u=e^{2x}$: $\frac12\arctan(e^{2x})+C$.
+H مجاميع ريمان
+F \lim_{n\to\infty}\sum_{i=1}^nf(c_i)\,\Delta x=\int_a^bf(x)\,dx
+P حولها لتكامل: $c_i$ تصير $x$، و $\Delta x$ تصير $dx$.
+H المسافة والمتوسط
+F \text{distance}=\int_a^b|v(t)|\,dt,\qquad f_{\text{avg}}=\frac1{b-a}\int_a^bf(x)\,dx
+W الحد السفلي متغير؟ إشارته سالب.
+W تنسى تضرب في مشتقة الحد.
+W المسافة الكلية غير الإزاحة. لازم القيمة المطلقة.
+W تغير لـ $u$ وتنسى تغير الحدود.
+C أشتق تكامل حدوده متغيرة
+C أغير الحدود مع التعويض
+C أكمل المربع
+D FTC || $\int_a^bf=F(b)-F(a)$، واشتقاق التكامل يرجع الدالة
+D Substitution || تعويض $u$ عكس قاعدة السلسلة
+D Average value || التكامل على طول الفترة
+D Riemann sum || تقريب المساحة بمستطيلات
+K $\frac d{dx}\int_a^{h(x)}f(t)dt$ || $f(h(x))\,h'(x)$
+K $\int\frac{du}{a^2+u^2}$ || $\frac1a\arctan\frac ua+C$
+K $\int\frac{du}{\sqrt{a^2-u^2}}$ || $\arcsin\frac ua+C$
+K $\int a^u\,du$ || $\frac{a^u}{\ln a}+C$
+K متوسط الدالة على $[a,b]$ || $\frac1{b-a}\int_a^bf$
+K $\int\tanh x\,dx$ || $\ln(\cosh x)+C$

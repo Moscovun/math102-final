@@ -1,0 +1,165 @@
+@1 8.8
+$\int_4^\infty\frac{dx}{x(\ln x)^3}$
+= converges to $\frac1{2(\ln4)^2}$
+- diverges
+- converges to $\frac1{(\ln4)^2}$
+- converges to $\frac2{(\ln4)^2}$
+- converges to $\frac1{2(\ln2)^2}$
+> $u=\ln x$: $\int_{\ln4}^\infty u^{-3}du=\left[-\frac1{2u^2}\right]_{\ln4}^\infty=\frac1{2(\ln4)^2}$.
+@2 8.8
+$\int_0^8\frac3{\sqrt{8-x}}\,dx$
+= converges to $12\sqrt2$
+- diverges
+- converges to $6\sqrt2$
+- converges to $4\sqrt2$
+- converges to $\sqrt2$
+> الانفجار عند $x=8$. $-6\sqrt{8-x}\Big|_0^{8^-}=0+6\sqrt8=12\sqrt2$.
+@3 9.1
+The sequence whose $n$th term is $a_n=\frac{\ln(n^3)}{2n}$ converges to
+= $0$
+- $\frac32$
+- $3$
+- $\frac23$
+- $2$
+> $\frac{3\ln n}{2n}$، والـ $\ln$ أبطأ من أي قوة. بـ L'Hôpital: $\frac{3/n}2\to0$.
+! $\frac32$ موجودة كفخ للي ينزّل الـ 3 وينسى إن $\frac{\ln n}n\to0$.
+@4 9.2
+$\sum_{n=1}^{\infty}5\left(\frac23\right)^n+\sum_{n=1}^{\infty}\frac4{n(n+2)}=$
+= $13$
+- $14$
+- $15$
+- $16$
+- $18$
+> الأولى تبدأ من $n=1$: أول حد $\frac{10}3$ على $1-\frac23$ يعطي $10$. الثانية $2\sum\left(\frac1n-\frac1{n+2}\right)=2\left(1+\frac12\right)=3$. المجموع $13$.
+@5 9.3
+Which one of the following series is/are convergent?
+(I) $\sum_{n=1}^{\infty}\frac{\arctan n}{n^2+1}$   (II) $\sum_{n=1}^{\infty}3^{-n}$   (III) $\sum_{n=1}^{\infty}\frac1{n^{1.03}}$
+= I, II and III
+- I and II only
+- I and III only
+- II and III only
+- III only
+> I: integral test مع $u=\arctan x$ يعطي قيمة محدودة. II: geometric و$r=\frac13$. III: $p=1.03>1$. كلهم converge.
+@6 9.4
+Which one of the following series is/are divergent?
+(I) $\sum_{n=1}^{\infty}\frac{2+\cos n}{\sqrt n}$   (II) $\sum_{n=1}^{\infty}\frac1{n\sqrt{n^2+1}}$   (III) $\sum_{n=1}^{\infty}\frac{n^k-1}{n^k+1},\ k>2$
+= I and III only
+- I and II only
+- II and III only
+- II only
+- I only
+> I: $2+\cos n\ge1$ فالحد $\ge\frac1{\sqrt n}$ diverges. II: $<\frac1{n^2}$ converges. III: الحد يروح لـ $1\neq0$ diverges بالـ nth-term.
+@7 9.5
+The least number of terms required to approximate the sum of the series $\sum_{n=1}^{\infty}\frac{(-1)^n}{n!}$ with an error of less than $0.01$ is
+(Hint: Use the Remainder Theorem)
+= $4$
+- $6$
+- $2$
+- $8$
+- $10$
+> نبي $(N+1)!>100$. $4!=24$ ما يكفي، $5!=120$ يكفي، إذن $N+1=5$ و$N=4$.
+@8 9.5
+The series $\sum_{n=0}^{\infty}\frac{(-1)^n}{\sqrt{n+4}}$
+= converges conditionally
+- diverges
+- converges absolutely
+- diverges by the Alternating Series Test
+- converges by the Integral Test
+> بالمطلقة تشبه $\frac1{\sqrt n}$ إذن diverges. ومع الإشارة تنزل للصفر فتتقارب بالـ AST. إذن conditionally.
+@9 9.6
+Which one of the following series is/are divergent?
+(I) $\sum_{n=1}^{\infty}\frac{9^n}{n^5}$   (II) $\sum_{n=1}^{\infty}\frac{(2n)!}{n^5}$   (III) $\sum_{n=1}^{\infty}\left(\frac{3n+2}{n+3}\right)^n$
+= I, II and III
+- I and II only
+- II and III only
+- I and III only
+- III only
+> I: ratio $\to9>1$. II: ratio $\to\infty$. III: root $\to3>1$. الثلاث كلها diverge.
+@10 9.7
+Using a second degree Maclaurin polynomial of the function $f(x)=\sec x$, the approximation of the value $\sec1$ is equal to
+= $\frac32$
+- $\frac52$
+- $\frac72$
+- $\frac92$
+- $\frac{11}2$
+> $f(0)=1,\ f'(0)=0,\ f''(0)=1$ فـ $P_2(x)=1+\frac{x^2}2$ و$P_2(1)=\frac32$.
+@11 9.8
+The interval of convergence for the series $\sum_{n=1}^{\infty}\frac{(-1)^{n+1}(x-4)^n}{n9^n}$
+= $(-5,13]$
+- $[-5,13]$
+- $(4,9]$
+- $[4,9]$
+- $(-5,13)$
+> $\frac{|x-4|}9<1$ إذن $-5<x<13$. عند $x=13$: $\sum\frac{(-1)^{n+1}}n$ converges. عند $x=-5$: $-\sum\frac1n$ diverges.
+@12 9.9
+A power series representation for the function $f(x)=\ln(x^2+1)$ centered at $c=0$ is
+= $\sum_{n=0}^{\infty}\frac{(-1)^nx^{2n+2}}{n+1},\ [-1,1]$
+- $\sum_{n=0}^{\infty}\frac{(-1)^nx^{2n}}{n+1},\ [-1,1]$
+- $\sum_{n=0}^{\infty}\frac{(-1)^nx^{n+1}}{n+1},\ [-1,1]$
+- $\sum_{n=0}^{\infty}\frac{(-1)^nx^{2n+1}}{n+1},\ [-1,1]$
+- $\sum_{n=1}^{\infty}\frac{(-1)^nx^{2n+2}}{n},\ [-1,1]$
+> $\ln(1+u)=\sum_{n=0}^\infty\frac{(-1)^nu^{n+1}}{n+1}$، حط $u=x^2$ يطلع $x^{2n+2}$. تأكد بأول حد: $\ln(1+x^2)\approx x^2$.
+@13 9.10
+The coefficient of $x^{11}$ in the Maclaurin series for the function $f(x)=x\sin(x^2)$ is
+= $\frac1{5!}$
+- $-\frac1{5!}$
+- $-\frac1{4!}$
+- $\frac1{4!}$
+- $\frac1{9!}$
+> $x\sin(x^2)=\sum\frac{(-1)^nx^{4n+3}}{(2n+1)!}$. نبي $4n+3=11$ إذن $n=2$ والمعامل $\frac{(+1)}{5!}$.
+@14 5.7
+$\int_0^1\frac{e^{2x}-e^{-2x}}{e^{2x}+e^{-2x}}\,dx=$
+= $\frac12\ln\frac{e^2+e^{-2}}2$
+- $\ln(e^2+e^{-2})$
+- $\ln\left(\frac{e^2+e^{-2}}2\right)$
+- $\frac12\ln2(e^2+e^{-2})$
+- $\ln(e^2-e^{-2})$
+> $u=e^{2x}+e^{-2x}$ و$du=2(e^{2x}-e^{-2x})dx$: $\frac12\ln u\Big|_2^{e^2+e^{-2}}=\frac12\ln\frac{e^2+e^{-2}}2$. لا تنسى الـ $\frac12$.
+@15 8.4
+$\int_0^{\sqrt3/2}\frac{t^2}{(1-t^2)^{3/2}}\,dt=$
+= $\sqrt3-\frac\pi3$
+- $\sqrt2+\frac\pi3$
+- $\sqrt3+\frac\pi6$
+- $\sqrt2+\frac\pi6$
+- $\sqrt3-\pi$
+> $t=\sin\theta$ والحدود $0\to\frac\pi3$: $\int\frac{\sin^2\theta\cos\theta}{\cos^3\theta}d\theta=\int\tan^2\theta\,d\theta=\tan\theta-\theta\Big|_0^{\pi/3}=\sqrt3-\frac\pi3$.
+@16 8.5
+$\int\frac{x^2+12x+12}{x^3-4x}\,dx=$
+= $5\ln|x-2|-\ln|x+2|-3\ln|x|+C$
+- $\ln|x-2|-\ln|x+2|-\ln|x|+C$
+- $5\ln|x-2|-\ln|x+2|+\ln|x|+C$
+- $\ln|x-2|+\ln|x+2|-3\ln|x|+C$
+- $5\ln|x-2|+\ln|x+2|-3\ln|x|+C$
+> المقام $x(x-2)(x+2)$. بالـ cover-up: عند $x=0$: $\frac{12}{-4}=-3$. عند $x=2$: $\frac{40}8=5$. عند $x=-2$: $\frac{-8}{8}=-1$.
+@17 7.2
+The volume of the solid generated by revolving the region bounded by the graphs of $y=1-x^2$ (in the first quadrant) about the $x$-axis is
+= $\frac{8\pi}{15}$
+- $\frac{4\pi}{15}$
+- $\frac{8\pi}5$
+- $\frac{4\pi}5$
+- $\frac{2\pi}{15}$
+> $V=\pi\int_0^1(1-x^2)^2dx=\pi\left(1-\frac23+\frac15\right)=\frac{8\pi}{15}$.
+@18 7.1
+The area of the region bounded by the graphs of the equations $y=x^2+2x$ and $y=x+2$ is
+= $\frac92$
+- $\frac72$
+- $\frac52$
+- $\frac{11}2$
+- $\frac{13}2$
+> التقاطع: $x^2+x-2=0$ عند $x=-2,1$. $\int_{-2}^1(2-x-x^2)dx=\frac92$. اختصار: مساحة بين بارابولا وخط $=\frac{|a|(x_2-x_1)^3}6=\frac{27}6$.
+@19 7.4
+The arc length of the graph of the function $f(x)=\frac12(e^x+e^{-x})$ over the interval $[0,2]$ is
+= $\frac12\left(e^2-\frac1{e^2}\right)$
+- $\frac14\left(e^2+\frac1{e^2}\right)$
+- $\left(e^2+\frac1e\right)$
+- $\frac12\left(e-\frac1e\right)$
+- $\frac14\left(e+\frac1{e^2}\right)$
+> $f=\cosh x$ و$f'=\sinh x$، و$1+\sinh^2x=\cosh^2x$. $L=\int_0^2\cosh x\,dx=\sinh2=\frac{e^2-e^{-2}}2$.
+@20 8.2
+$\int\frac{\ln x}{x^3}\,dx=$
+= $-\frac1{2x^2}\ln x-\frac1{4x^2}+C$
+- $\frac1{x^2}\ln x-\frac1{4x^2}+C$
+- $-\frac1{x^2}\ln x+\frac1{x^2}+C$
+- $-\frac1{2x^2}\ln x+\frac1{x^2}+C$
+- $-\frac1{x^2}\ln x+\frac1{2x^2}+C$
+> $u=\ln x,\ dv=x^{-3}dx,\ v=-\frac1{2x^2}$: $-\frac{\ln x}{2x^2}+\frac12\int x^{-3}dx=-\frac{\ln x}{2x^2}-\frac1{4x^2}+C$.
