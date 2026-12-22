@@ -5,52 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>فاينل MATH 102</title>
 <meta name="description" content="مراجعة تفاعلية لفاينل MATH 102: شرح من الصفر لكل سكشن و{{NQ}} سؤال من الفاينلات السابقة بالحل.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231a1433'/%3E%3Ctext x='16' y='24' font-size='22' text-anchor='middle' fill='%23ffb45e' font-family='serif' font-style='italic'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a6847'/%3E%3Ccircle cx='10' cy='16' r='5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='22' cy='16' r='6' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
-<script>try{var _s=JSON.parse(localStorage.getItem('math102_opt')||'{}');if(_s.day)document.documentElement.dataset.mode='day';if(_s.big)document.documentElement.dataset.big=''}catch(e){}</script>
+<script>try{var _s=JSON.parse(localStorage.getItem('math102_opt')||'{}');if(_s.night)document.documentElement.dataset.mode='night';if(_s.big)document.documentElement.dataset.big=''}catch(e){}</script>
 <style>/*CSS*/</style>
 </head>
 <body>
-<aside class="side" id="side" aria-label="القائمة">
-<a class="brand" href="#home"><span class="logo" aria-hidden="true">∫</span><span>MATH 102<small>مراجعة الفاينل</small></span></a>
-<div class="sprog" id="sprog"></div>
-<h4>المراجعة والاختبار</h4>
-<nav>
-<a href="#home"><span class="n">⌂</span>الرئيسية</a>
-<a href="#map"><span class="n">⌖</span>خريطة الفاينل</a>
-<a href="#bank"><span class="n">★</span>بنك الأسئلة</a>
-<a href="#mock"><span class="n">◷</span>اختبار تجريبي</a>
-<a href="#olds"><span class="n">▤</span>الأولدات حسب الترم</a>
-<a href="#quiz"><span class="n">⚑</span>التحديات</a>
-<a href="#wrong"><span class="n">✗</span>أخطائي<span class="c" id="wrongN" hidden></span></a>
-<a href="#saved"><span class="n">☆</span>المحفوظة<span class="c g" id="savedN" hidden></span></a>
-</nav>
-<h4>سكاشن الفاينل</h4><nav id="navA"></nav>
-<h4>مراجعة الشباتر السابقة</h4><nav id="navB"></nav>
-<h4>الحفظ</h4>
-<nav>
-<a href="#cram"><span class="n">☾</span>ليلة الاختبار</a>
-<a href="#tests"><span class="n">⑂</span>أي اختبار تقارب؟</a>
-<a href="#formulas"><span class="n">#</span>قوانين للحفظ</a>
-<a href="#cards"><span class="n">◈</span>بطاقات المراجعة</a>
-<a href="#match"><span class="n">⇄</span>لعبة التوصيل</a>
-<a href="#glossary"><span class="n">⌕</span>قاموس المصطلحات</a>
-<a href="#guide"><span class="n">✓</span>خطة المذاكرة</a>
-</nav>
-<div class="sopts">
-<button type="button" id="optDay" aria-pressed="false">◐ الوضع الفاتح</button>
-<button type="button" id="optBig" aria-pressed="false">Aa خط أكبر</button>
-</div>
-</aside>
-<div class="shade" id="shade" hidden></div>
 <header class="top"><div class="wrap">
-<button class="ib menu" id="menu" type="button" aria-label="القائمة"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
 <a class="brand" href="#home">MATH 102</a>
-<div class="hud"><div class="stk cold" id="stk" title="السلسلة الحالية"><svg width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><path d="M8 0C9 5 15 7 15 13a7 7 0 0 1-14 0c0-3 2-5 3-6 0 2 1 3 2 3C6 7 6 3 8 0Z" fill="currentColor"/></svg><span id="stkn">0</span></div>
-<div class="lv"><b id="lvn"></b><div class="xpb"><i id="xpb"></i></div><span id="xpt"></span></div></div>
+<nav class="tabs" id="tabs" aria-label="أقسام الموقع">
+<a href="#home" data-g="home"><i></i>الورقة</a>
+<a href="#topics" data-g="learn"><i></i>الشرح</a>
+<a href="#bank" data-g="q"><i></i>الأسئلة<span class="cnt" id="wrongN" title="عدد أخطائك" hidden></span></a>
+<a href="#quiz" data-g="train"><i></i>التدريب</a>
+<a href="#cram" data-g="mem"><i></i>الحفظ</a>
+</nav>
+<div class="tools"><span class="stk cold" id="stk"></span>
+<button type="button" class="ib" id="optBig" aria-pressed="false" aria-label="خط أكبر" title="خط أكبر">Aa</button>
+<button type="button" class="ib" id="optNight" aria-pressed="false" aria-label="الوضع الليلي" title="الوضع الليلي"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M17 12.2A7.5 7.5 0 0 1 7.8 3 7.5 7.5 0 1 0 17 12.2Z" fill="currentColor"/></svg></button></div>
 </div></header>
+<nav class="subnav" id="subnav" aria-label="صفحات القسم" hidden><div class="wrap"></div></nav>
 <main id="main" tabindex="-1"></main>
 <dialog id="dlg" aria-label="صورة الورقة"><button type="button" class="ib" id="dlgx" aria-label="إغلاق">✕</button><img id="dlgi" alt="السؤال من ورقة الاختبار"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>

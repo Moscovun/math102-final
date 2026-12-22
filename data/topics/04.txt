@@ -1,4 +1,4 @@
-@ 9.3 | Integral Test & p-Series | اختبار التكامل و p-series | 9.3
+@ 9.3 | Integral Test & p-Series | اختبار التكامل و p‑series | 9.3
 G تحكم على p-series بنظرة
 G تعرف شروط Integral Test الثلاثة
 G تحكم على $\sum\frac1{n(\ln n)^p}$
