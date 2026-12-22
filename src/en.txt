@@ -347,3 +347,5 @@ hreflang="en" href="en.html" => hreflang="ar" href="index.html"
 data-p="n">التالي => data-p="n">Next
 data-p="r">من البداية => data-p="r">Restart
 'إيقاف':'تشغيل' => 'Pause':'Play'
+شوف الحل خطوة بخطوة => Watch the step-by-step solution
+ حلها ينكتب قدامك سطر سطر. اضغط الزر تحت أي سؤال. =>  solved in front of you line by line. Press the button under any question.
