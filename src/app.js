@@ -55,10 +55,10 @@ function player(box,q){const st=[...q.st.map(([c,x])=>[tx(c),katex.renderToStrin
  const li=$$('li',box),bt=k=>$(`[data-p=${k}]`,box),end=()=>i===li.length-1;
  const show=an=>{clearTimeout(tm);li.forEach((l,k)=>{l.hidden=k>i;l.classList.toggle('now',k===i);l.classList.toggle('an',k===i&&!!an&&!CALM)});
   const l=li[i],f=$('.pf',l),kt=$('.katex',f);kt&&(kt.style.fontSize='');if(kt&&f.scrollWidth>f.clientWidth+1)kt.style.fontSize=Math.max(.7,1.13*f.clientWidth/f.scrollWidth-.02)+'em';
-  const mk=$$('.pf svg line,.pf .colorbox',l).map(m=>[m,(m.closest('.stretchy')||m).getBoundingClientRect()]).sort(([,a],[,b])=>Math.abs(a.left-b.left)>14?a.left-b.left:a.top-b.top).map(m=>m[0]);mk.forEach((m,k)=>m.style.animationDelay=.9+k*.5+'s');
+  const mk=$$('.pf svg line,.pf .colorbox',l).map(m=>[m,(m.closest('.stretchy')||m).getBoundingClientRect()]).sort(([,a],[,b])=>Math.abs(a.left-b.left)>14?a.left-b.left:a.top-b.top).map(m=>m[0]);mk.forEach((m,k)=>m.style.animationDelay=1.8+k*.8+'s');
   $('.pn',box).textContent=i+1+' / '+li.length;bt('b').disabled=!i;bt('n').disabled=end();bt('t').textContent=on&&!end()?'إيقاف':'تشغيل';bt('t').disabled=end();
   if(an){const r=l.getBoundingClientRect(),h=innerHeight-(innerWidth<800?150:90);if(r.bottom+60>h)scrollBy({top:r.bottom+60-h,behavior:CALM?'auto':'smooth'})}
-  if(on&&!end())tm=setTimeout(()=>{if(box.isConnected&&on){i++;show(1)}},2300+$('p',l).textContent.length*22+mk.length*500)};
+  if(on&&!end())tm=setTimeout(()=>{if(box.isConnected&&on){i++;show(1)}},4000+$('p',l).textContent.length*40+mk.length*800)};
  box.onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=b.dataset.p;if(p==='t'){on=!on;if(on&&!end()){i++;show(1)}else show()}else if(p==='r'){i=0;on=!CALM;show(1)}else{on=false;i=Math.max(0,Math.min(li.length-1,i+(p==='n'?1:-1)));show(p==='n')}};
  show(1)}
 const see=el=>{const n=swap(el,qhtml(byId[el.dataset.q],{reveal:1}));$('[data-play]',n).click();$('.ply',n).scrollIntoView({block:'center'})};

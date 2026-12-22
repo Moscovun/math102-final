@@ -174,7 +174,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:10px 12px
 .ply ol{list-style:none;margin:0;padding:0}.ply li{padding:10px 14px;border-inline-start:4px solid transparent;opacity:.72}.ply li+li{border-top:1px solid var(--line)}.ply li.now{opacity:1;border-inline-start-color:var(--pen)}.exp .ply p{margin:0;line-height:1.9;color:var(--mut)}.ply li.now p{color:var(--ink)}
 .pf{direction:ltr;text-align:center;overflow-x:auto;overflow-y:hidden;padding:8px 2px}.pf .katex-display{margin:0}.ply .fin{font-weight:700;font-size:1.12em}.ply .last{background:var(--okbg)}.ply .last p{color:var(--ok)!important;font-weight:700}
 .pf svg line{stroke:var(--pen);stroke-width:.09em;stroke-dasharray:150%}.pf .colorbox{background-color:var(--hi2)!important}:root[data-mode=night] .pf .colorbox{background-color:#6b5d08!important}
-.ply .an p{animation:pfade .4s both}.ply .an .pf>*{animation:pwrite .85s .15s cubic-bezier(.4,0,.3,1) both}.ply .an svg line{animation:pstrike .45s ease-in-out both}.ply .an .colorbox{animation:pwrite .5s ease-out both}
+.ply .an p{animation:pfade .6s both}.ply .an .pf>*{animation:pwrite 1.5s .3s cubic-bezier(.4,0,.3,1) both}.ply .an svg line{animation:pstrike .8s ease-in-out both}.ply .an .colorbox{animation:pwrite .8s ease-out both}
 @keyframes pfade{from{opacity:0}}@keyframes pwrite{from{clip-path:inset(-30% 100% -30% 0)}to{clip-path:inset(-30% -2% -30% 0)}}@keyframes pstrike{from{stroke-dashoffset:150%}to{stroke-dashoffset:0%}}
 .vids{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:14px}.vids>span{flex-basis:100%;color:var(--mut)}.vids small{flex-basis:100%;color:var(--mut)}
 .vid{max-width:100%;white-space:normal;text-align:start;line-height:1.6;gap:7px}.vid>:first-child,.vid b{flex:none}.vid b{font-variant-numeric:tabular-nums;color:var(--hi)}.vid:hover b{color:inherit}
@@ -287,10 +287,10 @@ function player(box,q){const st=[...q.st.map(([c,x])=>[tx(c),katex.renderToStrin
  const li=$$('li',box),bt=k=>$(`[data-p=${k}]`,box),end=()=>i===li.length-1;
  const show=an=>{clearTimeout(tm);li.forEach((l,k)=>{l.hidden=k>i;l.classList.toggle('now',k===i);l.classList.toggle('an',k===i&&!!an&&!CALM)});
   const l=li[i],f=$('.pf',l),kt=$('.katex',f);kt&&(kt.style.fontSize='');if(kt&&f.scrollWidth>f.clientWidth+1)kt.style.fontSize=Math.max(.7,1.13*f.clientWidth/f.scrollWidth-.02)+'em';
-  const mk=$$('.pf svg line,.pf .colorbox',l).map(m=>[m,(m.closest('.stretchy')||m).getBoundingClientRect()]).sort(([,a],[,b])=>Math.abs(a.left-b.left)>14?a.left-b.left:a.top-b.top).map(m=>m[0]);mk.forEach((m,k)=>m.style.animationDelay=.9+k*.5+'s');
+  const mk=$$('.pf svg line,.pf .colorbox',l).map(m=>[m,(m.closest('.stretchy')||m).getBoundingClientRect()]).sort(([,a],[,b])=>Math.abs(a.left-b.left)>14?a.left-b.left:a.top-b.top).map(m=>m[0]);mk.forEach((m,k)=>m.style.animationDelay=1.8+k*.8+'s');
   $('.pn',box).textContent=i+1+' / '+li.length;bt('b').disabled=!i;bt('n').disabled=end();bt('t').textContent=on&&!end()?'Pause':'Play';bt('t').disabled=end();
   if(an){const r=l.getBoundingClientRect(),h=innerHeight-(innerWidth<800?150:90);if(r.bottom+60>h)scrollBy({top:r.bottom+60-h,behavior:CALM?'auto':'smooth'})}
-  if(on&&!end())tm=setTimeout(()=>{if(box.isConnected&&on){i++;show(1)}},2300+$('p',l).textContent.length*22+mk.length*500)};
+  if(on&&!end())tm=setTimeout(()=>{if(box.isConnected&&on){i++;show(1)}},4000+$('p',l).textContent.length*40+mk.length*800)};
  box.onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=b.dataset.p;if(p==='t'){on=!on;if(on&&!end()){i++;show(1)}else show()}else if(p==='r'){i=0;on=!CALM;show(1)}else{on=false;i=Math.max(0,Math.min(li.length-1,i+(p==='n'?1:-1)));show(p==='n')}};
  show(1)}
 const see=el=>{const n=swap(el,qhtml(byId[el.dataset.q],{reveal:1}));$('[data-play]',n).click();$('.ply',n).scrollIntoView({block:'center'})};
