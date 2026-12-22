@@ -190,3 +190,9 @@ dialog{border:0;padding:10px;background:#fff;max-width:min(96vw,1000px);max-heig
 #toast{position:fixed;bottom:22px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:var(--bg);font-weight:600;border-radius:4px;padding:10px 20px;z-index:60;opacity:0;transform:translateY(14px);transition:.25s;pointer-events:none}#toast.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{.tabs,.top,.subnav,.btn,.star{display:none!important}}
+/* guided tour */
+#tour{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;overflow:hidden;color:var(--ink)}#tour::backdrop{background:none}
+.hole{position:absolute;border-radius:6px;box-shadow:0 0 0 3px var(--hi2),0 0 0 200vmax rgba(6,22,15,.72);pointer-events:none}
+.tc{position:absolute;margin:0;width:min(400px,calc(100vw - 20px));background:var(--card);border:1.5px solid var(--hi);border-radius:4px;padding:16px 18px 18px}
+.tc h2{font-size:20px;margin:10px 0 4px}.tc p{margin:0 0 14px;line-height:1.8}
+.td{display:flex;gap:4px}.td i{flex:none;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--hi)}.td i.f{background:var(--fill);border-color:var(--fill)}.td i.now{background:var(--pen);border-color:var(--pen)}

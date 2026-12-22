@@ -162,7 +162,7 @@ home(){const ok=D.filter(q=>stat(q.id)===1).length,w=wrongs().length,old=TERMS.f
  const col=(a,b)=>`<div class="col"><div class="oh"><span>س</span><span>الموضوع</span>${NEW.map(t=>`<a href="#olds/${t}" title="${termName(t)}">${t}</a>`).join('')}</div>${slots.slice(a,b).map(row).join('')}</div>`;
  main.innerHTML=`<div class="wrap"><div class="shead"><div><h1>ورقة فاينل <bdi dir="ltr">MATH 102</bdi></h1><p>الفاينل 20 سؤال، وكل رقم يجي عليه غالبًا نفس الموضوع. كل دائرة تحت سؤال من فاينل سابق: اضغطها، حل السؤال، وتتظلل لك.</p></div>
  <div class="form"><div><span>حليت صح</span><b>${ok} / ${D.length}</b></div><div><span>أخطائي</span><b>${w}</b></div><div><span>المستوى</span><b>${lvl()}</b></div><div><span>النقاط</span><b id="xpt">${S.xp} XP</b></div></div></div>
- <div id="res"></div><div class="frow"><button type="button" class="btn solid" data-go="fresh">حل 20 سؤال ما حليتها</button><a class="btn" href="#steps">▶ الحل خطوة بخطوة</a><a class="btn" href="#mock">اختبار تجريبي</a><a class="btn" href="#cram">ليلة الاختبار</a></div>
+ <div id="res"></div><div class="frow"><button type="button" class="btn solid" data-go="fresh">حل 20 سؤال ما حليتها</button><a class="btn" href="#steps">▶ الحل خطوة بخطوة</a><a class="btn" href="#mock">اختبار تجريبي</a><a class="btn" href="#cram">ليلة الاختبار</a><button type="button" class="btn nt" data-tour>جولة تعريفية</button></div>
  <div class="omr">${col(0,10)}${col(10,20)}</div>${LEG}
  <p class="note">هذا نمط آخر ${NEW.length} فاينلات في الموقع، مو ضمان. اضغط رقم السؤال عشان تحله من كل الترمات ورا بعض.</p>
  <section><h2>الفاينلات الأقدم</h2><p class="sub">ترتيب مواضيعها يختلف، و232 وقبلها كانت 28 سؤال.</p>${old.map(t=>{const l=D.filter(q=>q.t===t).sort((a,b)=>a.n-b.n);return `<div class="trow"><a href="#olds/${t}">${termName(t)}<small>${nq(l.length)}</small></a><div class="cells" dir="ltr">${l.map(q=>bub(q,q.n)).join('')}</div></div>`}).join('')}</section>
@@ -190,7 +190,7 @@ topic(t){const sl=slotsOf(t.i),un=fresh(t.qs).length;let h='',ex=null,ol=[],bl=[
  $('#td').onclick=e=>{S.done[t.slug]?delete S.done[t.slug]:S.done[t.slug]=1;save();e.target.textContent=S.done[t.slug]?'✓ خلصته':'أنهيت الموضوع'};
  $$('[data-c]').forEach(c=>c.onchange=()=>{c.checked?S.chk[c.dataset.c]=1:delete S.chk[c.dataset.c];save()})},
 bank(){const F=V.bf||(V.bf={u:'',t:'',s:'',x:'',l:0});main.innerHTML=`<div class="wrap">${ph('بنك الأسئلة','كل أسئلة الفاينلات. جاوب ويطلع لك الحل وصورة السؤال من الورقة.')}
- <div class="frow"><select class="inp" id="fu" aria-label="الموضوع"><option value="">كل المواضيع</option>${T.map(t=>`<option value="${t.i}">${t.id} ${t.ar}</option>`).join('')}</select><select class="inp" id="ft" aria-label="الترم"><option value="">كل الترمات</option>${TERMS.map(t=>`<option>${t}</option>`).join('')}</select><input class="inp" id="fx" dir="ltr" style="flex:1 1 200px" placeholder="arctan, volume, interval…" aria-label="بحث في نص السؤال"></div>
+ <div class="frow" id="fb"><select class="inp" id="fu" aria-label="الموضوع"><option value="">كل المواضيع</option>${T.map(t=>`<option value="${t.i}">${t.id} ${t.ar}</option>`).join('')}</select><select class="inp" id="ft" aria-label="الترم"><option value="">كل الترمات</option>${TERMS.map(t=>`<option>${t}</option>`).join('')}</select><input class="inp" id="fx" dir="ltr" style="flex:1 1 200px" placeholder="arctan, volume, interval…" aria-label="بحث في نص السؤال"></div>
  <div class="frow" id="fl" style="margin-top:12px"></div>
  <div class="frow" style="margin-bottom:12px">${[['','الكل'],['n','ما حليتها'],['w','أخطائي'],['s','المحفوظة'],['r','المكررة']].map(x=>`<button type="button" class="chip" data-s="${x[0]}">${x[1]}</button>`).join('')}</div>
  <p class="note" style="margin:0 0 10px">${LVN}</p><div class="frow" style="justify-content:space-between"><span id="fc" class="note"></span><button type="button" class="btn sm" id="fr">حلهم واحد واحد</button></div><div id="bl"></div></div>`;
@@ -253,10 +253,55 @@ const quick=q=>['9.1','9.3','9.4','9.6'].includes(q.s)||(q.s==='9.5'&&!/least/.t
 function modeCards(k){const b=S.best,m=[['a','train','كلاسيكي','اختر المواضيع والعدد، والشرح بعد كل سؤال.',b.sk?'أطول سلسلة '+b.sk:''],['b','blitz','سباق 60 ثانية','تتقارب ولا تتباعد؟ جاوب بالنظر قبل يخلص الوقت.',b.blitz60?'أفضل رقم '+b.blitz60:''],['c','surv','البقاء','ثلاث قلوب. كم سؤال تصمد؟',b.surv?'أفضل رقم '+b.surv:''],['d','rep','المكررات','أفكار جت في أكثر من فاينل.',nq(D.filter(q=>q.rep>1).length)]];
  return m.map(x=>k==='a'?`<a class="mode ${x[0]}" href="#quiz" data-qm="${x[1]}"><h3>${x[2]}</h3><p>${x[3]}</p><small>${x[4]}</small></a>`:`<button type="button" class="mode ${x[0]}" data-m="${x[1]}"><h3>${x[2]}</h3><p>${x[3]}</p><small>${x[4]}</small></button>`).join('')}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-qm]');if(a){V.qf=V.qf||{o:'',c:10,s:60,u:[],l:0,tm:[]};V.qf.m=a.dataset.qm}},true);
+/* ---------- guided tour: walks the real pages and lights up one part at a time. [page, target, title, text] ---------- */
+const DEMO='steps/253f-9',TR=[
+ ['home','','حياك في موقع MATH 102','جولة دقيقتين تعرّفك على كل شي هنا: الأسئلة، الشرح، الحل المتحرك، والاختبارات.'],
+ ['home','#tabs','أقسام الموقع الخمسة','الورقة هي الرئيسية. الشرح يعلمك السكاشن، والأسئلة فيها كل الأولدات، والتدريب للتحديات، والحفظ للقوانين.'],
+ ['home','.omr .or','صف لكل رقم في الفاينل','هنا رقم السؤال وموضوعه المعتاد. كل دائرة سؤال من فاينل سابق، والرقم نفسه يحلّه لك من كل الترمات.'],
+ ['home','.leg','وش معنى الدوائر؟','تتظلل إذا حليت صح، والحمراء خطأ. والدائرة اللي حولها أصفر فكرتها تكررت في أكثر من ترم، فابدأ فيها.'],
+ ['steps','#sl .q','بطاقة السؤال','فوق: الترم والسكشن والصعوبة. اضغط أي خيار ويطلع لك التصحيح والشرح على طول.'],
+ ['steps','#sl .star','احفظ السؤال','النجمة تحفظ السؤال عشان ترجع له بعدين.'],
+ ['steps','#sl .see','الحل خطوة بخطوة','موجود تحت كل سؤال، وما يحتاج تجاوب أول. شف كيف يشتغل في الخطوة الجاية.'],
+ [DEMO,'.ply li.now','الحل ينكتب قدامك','كل خطوة تنكتب لحالها، واللي يختصر ينشطب بالأحمر. وتحته أزرار إيقاف والتالي والسابق.'],
+ [DEMO,'.exp .acts','ارجع للمصدر','شف صورة السؤال من ورقة الاختبار، والقاعدة من الكتاب، والأسئلة المشابهة، وشرح السكشن.'],
+ [DEMO,'.exp .vids','فيديو على الدقيقة','كل سؤال معه مقطع يشرح فكرته، ويفتح لك على الدقيقة المكتوبة.'],
+ ['topics','#main .trow','الشرح من الصفر','اختر سكشن: تلقى شرحه، وأمثلة من الفاينلات، والفخاخ، ثم تدريب عليه.'],
+ ['bank','#fb','دوّر على اللي تبيه','اختر الموضوع أو الترم، أو ابحث بكلمة من السؤال. وتحتها الصعوبة، واللي ما حليتها.'],
+ ['bank','#subnav','أخطاؤك تتجمع لحالها','أي سؤال تغلط فيه يروح لصفحة أخطائي، واللي عليه نجمة يروح للمحفوظة. ومن هنا بعد كل فاينل لحاله.'],
+ ['quiz','.modes','التحديات','تدريب عادي، أو سباق وقت، أو ثلاث قلوب، أو الأفكار المكررة. كل سؤال تحله صح أول مرة يعطيك 10 XP.'],
+ ['mock','#main .card','اختبار تجريبي','اختر من أي فاينلات يجيك، وحل بوقت مثل الاختبار. النتيجة تطلع بعد التسليم.'],
+ ['cram','#subnav','الحفظ وليلة الاختبار','ملخص آخر ليلة، وكيف تختار اختبار التقارب، وقوانين وبطاقات وقاموس، وخطة مذاكرة إذا ما تدري من وين تبدأ.'],
+ ['home','.tools','على راحتك','بدّل اللغة، أو كبّر الخط، أو شغّل الوضع الليلي. تقدمك ينحفظ في جهازك لحاله، بدون تسجيل.'],
+ ['home','[data-tour]','خلصنا','تبي تعيد الجولة؟ اضغط هذا الزر أي وقت. والحين ابدأ بأول سؤال.']];
+let tourOff=null;
+function tour(){if(tourOff)return;const back=location.hash||'#home',g=$('#tour'),n=TR.length;let i=0,raf=0,at=0,seen=null,cur=null,dead=0;
+ g.innerHTML=`<div class="hole"></div><section class="tc" aria-live="polite"><div class="td" aria-hidden="true">${TR.map(()=>'<i></i>').join('')}</div><h2 id="tt"></h2><p></p><div class="frow"><button type="button" class="btn sm solid" data-w="n"></button><button type="button" class="btn sm nt" data-w="b">السابق</button><button type="button" class="btn sm nt" data-w="x"></button></div></section>`;
+ const hole=$('.hole',g),box=$('.tc',g),nx=$('[data-w=n]',g);
+ const go=k=>{i=k;const [pg,,h,p]=TR[i];if((location.hash||'#home')!=='#'+pg){history.replaceState(null,'','#'+pg);route()}
+  if(TR[i][1].startsWith('.exp')){const b=$('.ply [data-p=n]');b&&b.click()} // stops the player so the page holds still
+  $('#tt').textContent=h;$('p',box).textContent=p;$$('.td i',g).forEach((d,k)=>d.className=k<i?'f':k===i?'f now':'');
+  nx.textContent=!i?'ابدأ الجولة':i===n-1?'حل أول سؤال':'التالي';$('[data-w=b]',g).hidden=!i;$('[data-w=x]',g).textContent=!i?'بدون جولة':i===n-1?'إنهاء':'تخطي';
+  at=performance.now();seen=null;nx.focus({preventScroll:true})};
+ // every frame: keep the target in view for the first moments, then keep the light and the card on it
+ const step=()=>{raf=requestAnimationFrame(step);const q=TR[i][1],e=q&&$(q),r0=e&&e.getBoundingClientRect(),ok=r0&&r0.width>0,W=innerWidth,H=innerHeight,cw=box.offsetWidth,ch=box.offsetHeight,bar=$('.top').getBoundingClientRect().bottom;
+  if(ok&&e!==seen){seen=e;at=performance.now()}
+  if(ok&&performance.now()-at<450){if(e.closest('.top,#subnav'))scrollTo(0,0);else scrollTo(0,scrollY+r0.top-bar-(e.matches('.star')?70:18))}
+  let t;if(ok){const r=e.getBoundingClientRect(),P=6;let y=Math.max(4,r.top-P),z=Math.min(H-4,r.bottom+P),cy;
+   if(H-z>=ch+22)cy=z+12;else if(y>=ch+22)cy=y-ch-12;else{cy=H-ch-10;z=Math.min(z,cy-12)}
+   const x=Math.max(4,r.left-P),x2=Math.min(W-4,r.right+P);t=[x,y,x2-x,Math.max(24,z-y),Math.max(10,Math.min(W-cw-10,(x+x2-cw)/2)),cy]}
+  else t=[W/2,H/2,0,0,(W-cw)/2,Math.max(10,(H-ch)/2)];
+  cur=!cur||CALM?t:cur.map((v,k)=>Math.abs(t[k]-v)<.5?t[k]:v+(t[k]-v)*.24);
+  hole.style.cssText=`left:${cur[0]}px;top:${cur[1]}px;width:${cur[2]}px;height:${cur[3]}px`;box.style.left=cur[4]+'px';box.style.top=cur[5]+'px'};
+ const end=start1=>{if(dead)return;dead=1;tourOff=null;cancelAnimationFrame(raf);g.close();g.innerHTML='';O.tour=1;put('opt',O);const h=start1?'#home':back;if(location.hash!==h){history.replaceState(null,'',h);route()}if(start1)$('[data-go=fresh]').click();else scrollTo(0,0)};
+ tourOff=end;g.onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const w=b.dataset.w;if(w==='x')end();else if(w==='b')go(i-1);else if(i===n-1)end(1);else go(i+1)};
+ g.onkeydown=e=>{const f=EN?'ArrowRight':'ArrowLeft',b=EN?'ArrowLeft':'ArrowRight';if(e.key===f&&i<n-1)go(i+1);else if(e.key===b&&i)go(i-1)};
+ g.oncancel=e=>{e.preventDefault();end()};g.onclose=()=>end();
+ g.showModal();go(0);step()}
+document.addEventListener('click',e=>{if(e.target.closest('[data-tour]'))tour()});
 let cleanup=null,lastH='';
 function route(){if(cleanup){cleanup();cleanup=null}const h=(location.hash||'#home').slice(1),[a,b]=h.split('/');
  if(h!=='run')clearInterval(tick);
  if(a==='t'){const t=T.find(t=>t.slug===b);t?V.topic(t):V.home()}else if(a==='olds')V.olds(b);else if(a==='steps')V.steps(b);else (['home','topics','bank','mock','quiz','wrong','saved','cards','match','glossary','formulas','tests','cram','guide','run'].includes(a)?V[a]:V.home)();
  mark();if(h!==lastH){scrollTo(0,0);if(lastH)main.focus({preventScroll:true})}lastH=h;document.title=(($('h1',main)||{}).textContent&&a!=='home'?$('h1',main).textContent+' · ':'')+'فاينل MATH 102'}
 {const r=load('run',{}).r;if(r&&r.ids&&r.ids.every(i=>byId[i])){R=r;mk();if(!!R.l!==EN){R.l=EN;R.t=(R.key||'').startsWith('old')?termName(R.key.slice(3)):R.mode==='mock'?'اختبار تجريبي':'تدريب'}if(R.end&&R.end<Date.now()&&R.mode==='mock')R.late=1}}
-opts();hud();addEventListener('hashchange',route);route();
+opts();hud();addEventListener('hashchange',()=>{if(tourOff)tourOff();route()});route();if(!O.tour&&location.hash!=='#run')tour();
