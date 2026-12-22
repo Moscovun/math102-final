@@ -125,7 +125,8 @@ def terms(a,eps,s=1):
     while a(N+s)>=eps:N+=1
     return N
 fac=mp.factorial;E=mp.e
-MAN={'253-3':lambda:it(6),'253-7':lambda:terms(lambda n:1/fac(n),.001),'253-10':lambda:tay(lambda x:(sin(x)-x),5)[5],'253-17':lambda:2*pi*Q(lambda x:1/x,1,2),
+MAN={'232-9':lambda:Q(lambda x:-2**x-1+3*x,1,3),'232-10':lambda:sq(3)*Q(lambda x:9-x*x,-3,3),'232-11':lambda:2*pi*Q(lambda x:(4-x)*(2*x-x*x),0,2),'232-20':lambda:[abs(mp.nsum(lambda n:(-1)**int(n)/(2*n**3-1),[N,mp.inf]))<.01 for N in range(9)].index(True),'232-12':lambda:mp.diff(lambda x:Q(lambda t:4*t+1,x,x+2),1),'232-23':lambda:1-mp.mpf(1)/2,
+'253-3':lambda:it(6),'253-7':lambda:terms(lambda n:1/fac(n),.001),'253-10':lambda:tay(lambda x:(sin(x)-x),5)[5],'253-17':lambda:2*pi*Q(lambda x:1/x,1,2),
 '253-18':lambda:Q(lambda x:abs(x**3-2*x*x+2*x-x),0,1),'253-19':lambda:mp.diff(lambda x:Q(lambda t:sin(pi/2*t*t),x,x*x-1),2),
 '252-7':lambda:terms(lambda n:mp.mpf(1)/n**2,.02),'252-17':lambda:pi*Q(lambda x:exp(-2*x),0,1),'252-18':lambda:Q(lambda x:12-x*x-x,-1,1),'252-19':lambda:arc(lambda x:sq(x)/2,2,6),
 '252-13':lambda:tay(mp.sinh,7)[7],'252-10':lambda:(lambda t:64*t[2]+8*(t[1]-8*t[2])+4*(t[0]-4*t[1]+16*t[2]))(tay(sq,2,4)),
@@ -151,7 +152,7 @@ if __name__=='__main__':
         m=re.search(r'\$(.*?)=?\$',st)
         try:
             # nsum/quad cannot reach these (log-slow tail, mixed geometric+telescoping); checked analytically
-            if key in ('251-1','223-18','221-17','233-19'): raise ValueError('analytic')
+            if key in ('251-1','223-18','221-17','233-19','232-7'): raise ValueError('analytic')
             s=m.group(1).strip()
             if key=='223-14':s=s
             optv=[re.search(r'\$(.*)\$',o) for o in opts]

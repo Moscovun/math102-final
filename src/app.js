@@ -1,5 +1,5 @@
 'use strict';
-const D=JSON.parse(document.getElementById('D').textContent),T=JSON.parse(document.getElementById('T').textContent);
+const D=JSON.parse(document.getElementById('D').textContent),BK=JSON.parse(document.getElementById('B').textContent),T=JSON.parse(document.getElementById('T').textContent);
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],main=$('#main');
 const byId=Object.fromEntries(D.map(q=>[q.id,q])),L='ABCDE';
 T.forEach((t,i)=>{t.i=i;t.slug=t.id.replace(' ','').toLowerCase();t.qs=D.filter(q=>q.u===i);t.rev=i>10});
@@ -43,7 +43,7 @@ $('#optDay').onclick=()=>{O.day=!O.day;opts()};$('#optBig').onclick=()=>{O.big=!
 /* ---------- question card ---------- */
 function explain(q,pick,gain){const ok=pick===q.a;
  return `<div class="exp"><div class="r ${ok?'y':'x'}">${pick==null?'ما جاوبت. الجواب '+L[q.a]:ok?'صح'+(gain?' · +'+gain+' XP':''):'خطأ. الجواب الصحيح '+L[q.a]}</div><p>${tx(q.x)}</p>${q.w?`<p class="wr"><b>انتبه:</b> ${tx(q.w)}</p>`:''}${q.nk?'<p class="note">ورقة هذا الترم ما عليها علامة الجواب الصحيح. الجواب محسوب ومتحقق منه.</p>':''}
- <div class="acts"><button type="button" class="btn sm" data-clip="${q.id}">📄 السؤال من الورقة</button>${q.g?`<button type="button" class="btn sm nt" data-sim="${q.g}">الأسئلة المشابهة (${D.filter(z=>z.g===q.g).length-1})</button>`:''}<a class="btn sm nt" href="#t/${T[q.u].slug}">شرح ${T[q.u].id}</a>${stat(q.id)===0?`<button type="button" class="btn sm nt" data-drop="${q.id}">✕ شيله من أخطائي</button>`:''}</div></div>`}
+ <div class="acts"><button type="button" class="btn sm" data-clip="${q.id}">📄 السؤال من الورقة</button>${q.bk?`<button type="button" class="btn sm" data-bk="${q.bk.join(' ')}">📖 القاعدة من الكتاب</button>`:''}${q.g?`<button type="button" class="btn sm nt" data-sim="${q.g}">الأسئلة المشابهة (${D.filter(z=>z.g===q.g).length-1})</button>`:''}<a class="btn sm nt" href="#t/${T[q.u].slug}">شرح ${T[q.u].id}</a>${stat(q.id)===0?`<button type="button" class="btn sm nt" data-drop="${q.id}">✕ شيله من أخطائي</button>`:''}</div></div>`}
 function qhtml(q,o={}){const p=o.pick,rv=o.reveal;
  return `<article class="q" data-q="${q.id}"><div class="meta"><span class="tag">${termName(q.t)} · س${q.n}</span><a class="tag" href="#t/${T[q.u].slug}">${q.s}</a>${q.rep>1?`<span class="tag rep">الفكرة تكررت في ${q.rep===2?'ترمين':q.rep+' ترمات'}</span>`:''}${o.tag||''}${!rv&&!o.quiet&&stat(q.id)!==undefined?`<span class="tag">${stat(q.id)===1?'حليتها صح ✓':stat(q.id)===0?'أخطأت فيها':'حليتها قبل'}</span>`:''}<button type="button" class="star ${S.sv[q.id]?'on':''}" data-star="${q.id}" aria-pressed="${!!S.sv[q.id]}">${S.sv[q.id]?'★ محفوظ':'☆ احفظ السؤال'}</button></div>
  <div class="stem" lang="en">${stem(q)}</div><div class="opts" lang="en">${q.o.map((x,i)=>{let c='',v='';if(rv){if(i===q.a){c='ok';v='✓'}else if(i===p){c='no';v='✕'}}else if(i===p)c='sel';
@@ -53,9 +53,10 @@ function swap(el,h){const d=document.createElement('div');d.innerHTML=h;const n=
 function qlist(box,list,o={}){let i=0;const step=o.step||8;box.innerHTML='<div class="ql"></div><div class="more" style="text-align:center"></div>';
  const more=()=>{$('.ql',box).insertAdjacentHTML('beforeend',list.slice(i,i+step).map(q=>qhtml(q)).join(''));i+=step;$('.more',box).innerHTML=i<list.length?`<button type="button" class="btn">عرض المزيد (باقي ${list.length-i})</button>`:'';const b=$('.more button',box);if(b)b.onclick=more};
  if(!list.length)box.innerHTML=`<div class="empty">${o.empty||'ما فيه أسئلة بهذي الفلاتر.'}</div>`;else more()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-opt],[data-star],[data-clip],[data-drop],[data-sim],[data-go],[data-cell]');if(!b)return;const d=b.dataset;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-opt],[data-star],[data-clip],[data-bk],[data-drop],[data-sim],[data-go],[data-cell]');if(!b)return;const d=b.dataset;
  if(d.star){S.sv[d.star]?delete S.sv[d.star]:S.sv[d.star]=1;save();const on=!!S.sv[d.star];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'★ محفوظ':'☆ احفظ السؤال';toast(on?'انحفظ السؤال':'انشال من المحفوظة')}
  else if(d.clip){const p=b.closest('.exp'),c=$('.clip',p);if(c)c.remove();else{const im=new Image;im.className='clip';im.src='od/'+d.clip+'.webp';im.alt='السؤال من ورقة الاختبار';im.onclick=()=>{$('#dlgi').src=im.src;$('#dlg').showModal()};p.append(im)}}
+ else if(d.bk){const p=b.closest('.exp'),c=$('.bks',p);if(c)c.remove();else{const w=document.createElement('div');w.className='bks';for(const k of d.bk.split(' ')){const f=document.createElement('figure'),im=new Image,t=document.createElement('figcaption');im.className='clip';im.src='bk/'+k+'.webp';im.alt=BK[k][0];im.onclick=()=>{$('#dlgi').src=im.src;$('#dlg').showModal()};t.innerHTML=`<bdi dir="ltr">${BK[k][0]}</bdi> · صفحة ${BK[k][1]} من الكتاب`;f.append(im,t);w.append(f)}p.append(w)}}
  else if(d.drop){S.a[d.drop]=2;save();b.remove();toast('انشال من أخطائي');if(location.hash==='#wrong')route()}
  else if(d.sim){const l=D.filter(q=>q.g==d.sim);start(l,{t:'أسئلة بنفس الفكرة'})}
  else if(d.cell)start([byId[d.cell]],{t:'سؤال واحد'});
@@ -133,7 +134,7 @@ home(){const ok=D.filter(q=>stat(q.id)===1).length,w=wrongs().length,un=fresh(D)
  let i=0;const o=TAY.sin,hp=$('#hp'),f=()=>{hp.innerHTML=taySvg(o,o.d[i%6])};i=matchMedia('(prefers-reduced-motion:reduce)').matches?3:0;f();if(!i)cleanup=(t=>()=>clearInterval(t))(setInterval(()=>{i++;f()},1500))},
 map(){main.innerHTML=`<div class="wrap">${ph('خريطة الفاينل','آخر '+NEW.length+' فاينلات ('+NEW.join('، ')+') كلها 20 سؤال، وأغلب الأرقام يجي عليها نفس السكشن كل مرة.')}
  <div class="stat"><div><b>20</b><span>سؤال اختيار من متعدد</span></div><div><b>120</b><span>دقيقة، يعني 6 دقايق للسؤال</span></div><div><b>${slots.filter(s=>s.fix).length}</b><span>سؤال موضوعه ثابت في كل المرات</span></div></div>
- <p class="note">المربع المعبّى موضوعه ثابت، والمنقّط يتغير بين الترمات. هذا نمط من الاختبارات السابقة، مو ضمان. فاينلات 231 وقبلها كانت 28 سؤال.</p>
+ <p class="note">المربع المعبّى موضوعه ثابت، والمنقّط يتغير بين الترمات. هذا نمط من الاختبارات السابقة، مو ضمان. فاينلات 232 وقبلها كانت 28 سؤال.</p>
  <div class="mapt">${slots.map(s=>`<div class="slot"><span class="no ${s.fix?'':'v'}">${s.n}</span><b>${s.us.map(u=>`<a href="#t/${T[u].slug}"><span dir="ltr">${T[u].id}</span> ${T[u].rev?T[u].ar.replace(/^.*: /,''):T[u].ar}</a>`).join(' <span class="note">أو</span> ')}</b><div class="tm">${s.qs.map(q=>`<button type="button" data-cell="${q.id}" class="${stat(q.id)===1?'ok':stat(q.id)===0?'no':''}">${q.t}</button>`).join('')}</div><button type="button" class="btn sm" data-go="slot" data-v="${s.n}">تدرّب</button></div>`).join('')}</div>
  <div class="frow" style="margin-top:22px"><a class="btn solid" href="#mock">جرّب اختبار بنفس التوزيع</a></div></div>`},
 topic(t){const sl=slotsOf(t.i),un=fresh(t.qs).length;let h='',ex=null,ol=[],bl=[],tb=[];

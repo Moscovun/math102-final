@@ -1,0 +1,50 @@
+# slug | pdf page (0-based) | box top y | caption        -> one small framed box from the textbook, never a page
+def-int | 325 | 193 | Riemann Sum
+area-int | 327 | 583 | Definite Integral as Area
+props | 330 | 97 | Properties of Definite Integrals
+sums | 313 | 158 | Summation Formulas
+ftc1 | 336 | 60 | Fundamental Theorem of Calculus
+avg | 339 | 117 | Average Value
+ftc2 | 342 | 158 | Second Fundamental Theorem
+sub | 356 | 152 | Change of Variables
+sub-g | 354 | 528 | Guidelines: Change of Variables
+even | 358 | 141 | Even and Odd Functions
+log | 374 | 221 | Log Rule
+invtrig | 383 | 354 | Inverse Trig Integrals
+hyp | 393 | 129 | Hyperbolic Functions
+hyp-id | 392 | 594 | Hyperbolic Identities
+area | 463 | 60 | Area Between Two Curves
+disk | 473 | 434 | Disk Method
+cross | 477 | 448 | Known Cross Sections
+shell | 484 | 60 | Shell Method
+arc | 493 | 60 | Arc Length
+surf | 497 | 382 | Surface of Revolution
+parts | 541 | 412 | Integration by Parts
+sincos | 550 | 485 | Powers of Sine and Cosine
+sectan | 553 | 138 | Powers of Secant and Tangent
+trigsub | 559 | 419 | Trigonometric Substitution
+pf | 569 | 334 | Partial Fractions
+weier | 587 | 395 | Rational Functions of Sine and Cosine
+imp-inf | 590 | 475 | Improper: Infinite Limits
+imp-dis | 593 | 448 | Improper: Discontinuities
+seq | 607 | 361 | Limit of a Sequence
+squeeze | 609 | 265 | Squeeze Theorem
+mono | 613 | 370 | Bounded Monotonic Sequences
+series | 617 | 494 | Convergent and Divergent Series
+geo | 619 | 418 | Geometric Series
+nth | 621 | 668 | nth-Term Test
+inttest | 627 | 208 | Integral Test
+pser | 629 | 319 | p-Series
+dct | 634 | 397 | Direct Comparison Test
+lct | 636 | 141 | Limit Comparison Test
+ast | 641 | 342 | Alternating Series Test
+altrem | 643 | 129 | Alternating Series Remainder
+abscond | 644 | 650 | Absolute and Conditional Convergence
+ratio | 649 | 196 | Ratio Test
+root | 652 | 129 | Root Test
+taypoly | 660 | 405 | Taylor and Maclaurin Polynomials
+powconv | 670 | 468 | Convergence of a Power Series
+powdiff | 674 | 190 | Derivative and Integral of Power Series
+powops | 681 | 141 | Operations with Power Series
+tayser | 687 | 61 | Taylor and Maclaurin Series
+powlist | 692 | 117 | Power Series for Elementary Functions

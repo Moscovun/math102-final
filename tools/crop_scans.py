@@ -5,7 +5,7 @@ warnings.filterwarnings('ignore')
 import pymupdf,numpy as np
 from PIL import Image
 src,out=sys.argv[1:3]
-JOBS={'232-e2':range(0,9),'233-e1':range(0,7),'233-e2':range(0,7),'233-f':range(0,10),'221-f':range(0,14),'222-f':range(1,15),'261-e1':range(0,7),'261-e2':range(1,8)}
+JOBS={'232-f':range(0,14),'232-e2':range(0,9),'233-e1':range(0,7),'233-e2':range(0,7),'233-f':range(0,10),'221-f':range(0,14),'222-f':range(1,15),'261-e1':range(0,7),'261-e2':range(1,8)}
 def trim(im):
     a=np.array(im.convert('L'))<170;r=np.where(a.sum(1)>1)[0];c=np.where(a.sum(0)>1)[0]
     return im.crop((max(0,c[0]-12),max(0,r[0]-10),min(im.width,c[-1]+14),min(im.height,r[-1]+12)))

@@ -1,0 +1,75 @@
+# section or question id : clip slugs (question overrides section)
+5.2: sums
+5.3: def-int
+5.4: ftc1
+5.5: sub
+5.7: log
+5.8: invtrig
+5.9: hyp
+7.1: area
+7.2: disk
+7.3: shell
+7.4: arc
+8.2: parts
+8.3: sincos
+8.4: trigsub
+8.5: pf
+8.7: weier
+8.8: imp-inf
+9.1: seq
+9.2: geo
+9.3: inttest
+9.4: lct
+9.5: ast
+9.6: ratio
+9.7: taypoly
+9.8: powconv
+9.9: geo powops
+9.10: powlist
+233-1: def-int
+222-1: area-int
+222-10: area-int props
+253-19 232-12 231-7 223-20 222-3 221-2: ftc2
+233-4: even
+252-14 241-19 222-9: sub-g
+222-9 243-14 222-2 231-17: log
+223-22: avg
+231-9: hyp
+253-14: log
+253-15: sub
+231-8 243-18: area-int
+223-15: area-int
+232-10 221-7: cross
+233-5 223-27 221-12: surf
+251-19 232-3: arc hyp-id
+222-11: disk parts
+252-16: sectan
+232-1: sectan parts
+221-9: avg sincos
+231-10: sub-g
+231-1: imp-inf invtrig
+253-2 252-2 251-2 243-2 241-13 233-7 231-2: imp-dis
+253-1 222-14: imp-inf imp-dis
+221-14 241-12: imp-inf parts
+252-3 243-3 222-15 221-16 223-1 233-9: squeeze
+233-8 253-3 231-12: mono
+221-15: seq
+252-4 251-4 241-10 223-18 221-17: geo series
+231-13 232-15 223-3 222-22 221-18 222-23: series
+233-10: series geo
+222-16: pser
+253-5 252-5 251-5 243-5 241-9 221-19: inttest pser
+252-6 243-6 232-19 223-4: dct lct
+251-6 221-21: dct
+253-6 221-22: lct pser
+253-7 252-7 251-7 243-7 241-7 232-20 231-5: altrem
+253-8 252-8 251-8 243-8 241-6 233-15 231-22 223-6 222-21 221-23: ast abscond
+232-21 231-21 222-20: ast nth
+241-5 231-6: root
+253-9 251-9 243-9 233-16: ratio root
+253-11 252-11 251-11 243-11 241-3 233-18 232-24 231-23 223-5 223-12 222-25 221-25 221-26: powconv ratio
+232-25 223-13: powdiff
+253-12 241-2 231-25 223-14: geo powdiff
+251-12 243-12: powlist powops
+253-13 231-24 223-17 222-27: powlist powdiff
+233-11: tayser

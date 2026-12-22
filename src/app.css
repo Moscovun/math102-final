@@ -164,3 +164,7 @@ dialog{border:0;padding:10px;border-radius:16px;background:#fff;max-width:min(96
 #toast{position:fixed;bottom:22px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:var(--bg);font-weight:700;border-radius:14px;padding:10px 20px;z-index:60;opacity:0;transform:translateY(14px);transition:.25s;pointer-events:none}#toast.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{.side,.top,.btn,.star{display:none!important}#main{margin:0}}
+
+.bks{display:grid;gap:12px}.bks figure{margin:0}.bks figcaption{text-align:center;font-size:13px;color:var(--mut);margin-top:6px}
+.exp p:has(.mfrac){line-height:2.8}
+.opt .t,.stem>div,ol.st>li{padding-bottom:5px}
