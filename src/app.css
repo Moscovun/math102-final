@@ -252,3 +252,4 @@ dialog{border:0;padding:10px;background:#fff;max-width:min(96vw,1000px);max-heig
 .cka{display:flex;gap:10px;align-items:flex-start;margin-top:16px;cursor:pointer}.cka input{width:22px;height:22px;flex:none;margin:3px 0 0;accent-color:var(--brand)}#get h2{margin:0 0 4px;font-size:21px}#get .chip small{opacity:.75;font-size:.85em}#get .btn:disabled{opacity:.45}
 .bq .frow{align-items:center}.rs{color:var(--ok)}.rs:empty{display:none}
 #btm{white-space:nowrap;flex:none}@media(max-width:600px){#btm{font-size:15px;margin-inline:4px}}
+.foot .cr{font-size:13px;opacity:.85;margin-top:8px}

@@ -469,3 +469,4 @@ aria-label="رجوع" => aria-label="Back"
 'تبدلت ' => 'Swapped '
 'انشالت ' => 'Took out '
 >شيل فاينل< => >Remove a final<
+© أبو سيف. الموقع وشروحاته من إعدادي، وأسئلة الاختبارات ومقتطفات الكتاب والمقاطع حقوقها لأصحابها. => © Abu Saif. The site and its explanations are my work. Exam questions, book excerpts and videos belong to their owners.
