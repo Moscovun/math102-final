@@ -1,7 +1,7 @@
 @ Ch 5 | Integration & FTC | Integration & FTC | 5.
 G Apply both parts of the Fundamental Theorem
 G Choose the right substitution
-G Recognize the $\ln$, $\arctan$ and $\arcsin$ forms
+G Recognize the $\ln$, $\arctan$, $\arcsin$ and $\text{arcsec}$ forms
 Z Chapter 5 gets one or two questions on a recent final, but its tools (especially substitution) are used in everything that follows.
 Z The idea: integration undoes differentiation. If you find a function $F$ whose derivative is $f$, the area from $a$ to $b$ is $F(b)-F(a)$.
 H The Fundamental Theorem (second part)
@@ -28,6 +28,12 @@ S The numerator is exactly the derivative of the denominator.
 S $\left[\ln(e^x+e^{-x})\right]_0^1=\ln(e+e^{-1})-\ln2=\ln\frac{e^2+1}{2e}$.
 H Inverse trig forms
 F \int\frac{du}{\sqrt{a^2-u^2}}=\arcsin\frac ua+C,\qquad\int\frac{du}{a^2+u^2}=\frac1a\arctan\frac ua+C
+F \int\frac{du}{u\sqrt{u^2-a^2}}=\frac1a\,\text{arcsec}\frac{|u|}a+C
+P How do you tell them apart? A root with $a^2-u^2$ is $\arcsin$. No root and a plus sign is $\arctan$. A root with $u^2-a^2$ and a $u$ outside the root is $\text{arcsec}$.
+E 222-14
+S Here $a=3$, so the antiderivative is $\frac13\,\text{arcsec}\frac{|x|}3$.
+S At $x=3$: $\text{arcsec}\,1=0$. Toward $\infty$ it goes to $\frac\pi2$.
+S The result is $\frac13\cdot\frac\pi2=\frac\pi6$. Do not forget the $\frac13$.
 P If the denominator is $\sqrt{4x-x^2}$, complete the square first: $4x-x^2=4-(x-2)^2$.
 E 243-19
 S Multiply top and bottom by $e^{2x}$: $\int\frac{e^{2x}}{e^{4x}+1}dx$.
@@ -54,3 +60,4 @@ K $\int\frac{du}{\sqrt{a^2-u^2}}$ || $\arcsin\frac ua+C$
 K $\int a^u\,du$ || $\frac{a^u}{\ln a}+C$
 K Average value of a function on $[a,b]$ || $\frac1{b-a}\int_a^bf$
 K $\int\tanh x\,dx$ || $\ln(\cosh x)+C$
+K $\int\frac{du}{u\sqrt{u^2-a^2}}$ || $\frac1a\,\text{arcsec}\frac{|u|}a+C$

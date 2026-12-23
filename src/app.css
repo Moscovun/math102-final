@@ -258,3 +258,8 @@ dialog{border:0;padding:10px;background:#fff;max-width:min(96vw,1000px);max-heig
 [data-ok]{scroll-margin-block:140px 100px}[data-ok][hidden]{display:none}
 /* the marked option stays solid under a finger or the mouse */
 .opt.sel:not([disabled]){background:var(--card2)}.opt.sel:not([disabled]) .l{background:var(--fill);color:var(--bg)}
+/* lesson index */
+.ix{margin-top:28px}.ixl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:0 28px;margin-top:8px}.ixl button{display:flex;align-items:center;gap:12px;min-height:46px;padding:6px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;text-align:start;line-height:1.5}.ixl button:hover{background:var(--bg2)}.ixl b{flex:none;min-width:46px;color:var(--hi)}
+details.ix summary{cursor:pointer;min-height:46px;display:flex;align-items:center;font-weight:700;color:var(--hi);border-block:1px solid var(--line)}details.ix summary::before{content:'+';width:26px;font-size:20px}details.ix[open] summary::before{content:'−'}
+#ixb{position:fixed;z-index:4;inset-inline-end:16px;bottom:24px;box-shadow:0 2px 10px rgba(0,0,0,.25)}#ixb[hidden]{display:none}@media(max-width:860px){#ixb{bottom:calc(74px + env(safe-area-inset-bottom))}}@media print{#ixb,.ix{display:none}}
+:root:not([lang=en]) .ixl b{text-align:right}

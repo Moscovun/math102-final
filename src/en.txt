@@ -480,3 +480,9 @@ aria-label="رجوع" => aria-label="Back"
 >كم سؤال؟< => >How many?<
 'ضيف ' => 'Add '
 'انضاف ' => 'Added '
+فهرس الدروس => Index of lessons
+>الفهرس< => >Index<
+☰ الفهرس => ☰ Index
+>إغلاق< => >Close<
+افتح شرح الدرس => Open this lesson
+فهرس القوانين: روح لدرس معيّن => Formula index: go to a lesson

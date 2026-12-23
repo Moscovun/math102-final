@@ -1,7 +1,7 @@
 @ Ch 5 | Integration & FTC | مراجعة شابتر 5: التكامل | 5.
 G تطبق النظرية الأساسية بنوعيها
 G تختار التعويض الصح
-G تعرف أشكال $\ln$ و $\arctan$ و $\arcsin$
+G تعرف أشكال $\ln$ و $\arctan$ و $\arcsin$ و $\text{arcsec}$
 Z شابتر 5 في الفاينل الحديث عليه سؤال أو سؤالين، بس أدواته (خصوصًا التعويض) تستخدمها في كل شي بعده.
 Z الفكرة: التكامل عكس الاشتقاق. إذا لقيت دالة $F$ مشتقتها $f$، فالمساحة من $a$ إلى $b$ هي $F(b)-F(a)$.
 H النظرية الأساسية (الثانية)
@@ -28,6 +28,12 @@ S البسط مشتقة المقام بالضبط.
 S $\left[\ln(e^x+e^{-x})\right]_0^1=\ln(e+e^{-1})-\ln2=\ln\frac{e^2+1}{2e}$.
 H أشكال المعكوسات
 F \int\frac{du}{\sqrt{a^2-u^2}}=\arcsin\frac ua+C,\qquad\int\frac{du}{a^2+u^2}=\frac1a\arctan\frac ua+C
+F \int\frac{du}{u\sqrt{u^2-a^2}}=\frac1a\,\text{arcsec}\frac{|u|}a+C
+P كيف تفرّق بينها؟ جذر وفيه $a^2-u^2$ فهي $\arcsin$. بدون جذر وفيه جمع فهي $\arctan$. جذر وفيه $u^2-a^2$ وبرّا الجذر $u$ فهي $\text{arcsec}$.
+E 222-14
+S هنا $a=3$، فالأصل $\frac13\,\text{arcsec}\frac{|x|}3$.
+S عند $x=3$: $\text{arcsec}\,1=0$. وعند $\infty$ يروح لـ $\frac\pi2$.
+S الناتج $\frac13\cdot\frac\pi2=\frac\pi6$. لا تنسى $\frac13$.
 P إذا المقام $\sqrt{4x-x^2}$ كمّل المربع أول: $4x-x^2=4-(x-2)^2$.
 E 243-19
 S اضرب فوق وتحت في $e^{2x}$: $\int\frac{e^{2x}}{e^{4x}+1}dx$.
@@ -54,3 +60,4 @@ K $\int\frac{du}{\sqrt{a^2-u^2}}$ || $\arcsin\frac ua+C$
 K $\int a^u\,du$ || $\frac{a^u}{\ln a}+C$
 K متوسط الدالة على $[a,b]$ || $\frac1{b-a}\int_a^bf$
 K $\int\tanh x\,dx$ || $\ln(\cosh x)+C$
+K $\int\frac{du}{u\sqrt{u^2-a^2}}$ || $\frac1a\,\text{arcsec}\frac{|u|}a+C$
