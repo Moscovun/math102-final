@@ -487,3 +487,5 @@ aria-label="رجوع" => aria-label="Back"
 افتح شرح الدرس => Open this lesson
 فهرس القوانين: روح لدرس معيّن => Formula index: go to a lesson
 'السؤال '+(R.i+1)+' من '+R.ids.length:'السؤال '+q.n => 'Question '+(R.i+1)+' of '+R.ids.length:'Question '+q.n
+ارسم شكل مستقيم => Draw a clean shape
+ارسم خط أو مثلث أو مربع أو دائرة، ووقّف القلم لحظة قبل ما ترفعه، ويتعدّل لحاله. ولو ما أعجبك، سهم التراجع يرجّع رسمتك. => Draw a line, triangle, square or circle, and hold the pen still for a moment before you lift it. It straightens by itself. If you do not like it, undo brings your drawing back.
