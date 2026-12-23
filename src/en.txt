@@ -499,3 +499,4 @@ aria-label="رجوع" => aria-label="Back"
 اختر ترم أو أكثر. بدون اختيار = الكل. => Pick one term or more. No choice means all of them.
 شيل الاختيار => Clear the choice
 n+(n>10?' ترم':' أترام') => n+' terms'
+جرّب الصوت => Try the sound
