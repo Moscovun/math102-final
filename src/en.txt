@@ -500,3 +500,13 @@ aria-label="رجوع" => aria-label="Back"
 شيل الاختيار => Clear the choice
 n+(n>10?' ترم':' أترام') => n+' terms'
 جرّب الصوت => Try the sound
+صوت أخذ الـ XP => Sound for gaining XP
+صوت زيادة المستوى => Sound for a new level
+صوت الموقع => Site sound
+اختر ملف => Choose a file
+رجّع صوت الموقع => Use the site sound
+الملف كبير. اختر صوت قصير => That file is too big. Choose a short sound
+جهازك ما قدر يقرأ هذا الملف => Your device cannot read this file
+ما قدرت أحفظ الملف في جهازك => The file could not be saved on your device
+حط صوتك الخاص => Use your own sound
+عندك ملف الصوت اللي تبيه؟ اختره من جهازك ويشتغل بداله. يبقى في جهازك بس، وما ينرفع للموقع. => Have the sound file you want? Choose it from your device and it plays instead. It stays on your device and is never uploaded.

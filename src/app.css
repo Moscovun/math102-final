@@ -276,3 +276,5 @@ details.ix summary{cursor:pointer;min-height:46px;display:flex;align-items:cente
 /* terms in the question bank */
 #ft{width:auto;min-width:150px;display:inline-flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}#ft::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}#ft[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
 #fts{margin-top:10px;padding:10px 14px 12px;border:1.5px solid var(--line);border-radius:4px}#fts .note{margin:0 0 4px}#fta{margin-top:8px}
+/* your own sounds */
+.ownd{margin-top:8px}.ownd summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font-weight:600;font-size:14.5px;color:var(--hi);text-decoration:underline;text-underline-offset:4px}.owr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 0;border-top:1px solid var(--line)}.owr .note{margin:0;overflow-wrap:anywhere}.owr label{position:relative;overflow:hidden;cursor:pointer}.owr input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}.owr label:focus-within{outline:3px solid var(--hi);outline-offset:2px}
