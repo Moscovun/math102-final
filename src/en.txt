@@ -401,7 +401,7 @@ data-p="r">من البداية => data-p="r">Restart
 هايلايتر => Highlighter
 ممحاة => Eraser
 سماكة الخط => Line thickness
-اكتب هنا بالقلم أو بإصبعك، وشخبط فوق أي كتابة وتنمسح. حرّك الصفحة أو كبّرها بإصبعين. ولو تكتب بقلم، ضغطتين بإصبعك تبدّل بين القلم والممحاة. => Write here with a pen or your finger, and scribble over anything to erase it. Use two fingers to move or zoom the page. If you write with a pen, double-tap with a finger to switch between pen and eraser.
+اكتب هنا بالقلم أو بإصبعك، وشخبط فوق أي كتابة وتنمسح. حرّك الصفحة أو كبّرها بإصبعين. ولو تكتب بقلم، ضغطتين بإصبعك تبدّل بين القلم والممحاة. وقلم سامسونج: ارفعه شوي فوق الشاشة واضغط زره. => Write here with a pen or your finger, and scribble over anything to erase it. Use two fingers to move or zoom the page. If you write with a pen, double-tap with a finger to switch between pen and eraser. With a Samsung S Pen, lift it slightly off the screen and press its button.
 الإصبع يكتب => Finger writes
 الإصبع يحرّك => Finger moves
 أظهر السؤال => Show question
@@ -423,9 +423,14 @@ data-p="r">من البداية => data-p="r">Restart
 امسح بالشخبطة => Scribble to erase
 خلك على القلم نفسه، وشخبط فوق الغلط رايح جاي بدون ما ترفع يدك. الكلام يبهت، وأول ما ترفع القلم ينمسح. وتقدر توقفها من الزر اللي تحت السؤال. => Stay on the pen and scribble back and forth over the mistake without lifting. The writing fades, and it is erased when you lift the pen. You can turn this off with the button under the question.
 كبّر وبدّل => Zoom and switch
-بإصبعين تكبّر الصفحة وتحركها. وإذا تكتب بالقلم، ضغطتين بإصبعك تبدّل بين القلم والممحاة. => Two fingers zoom and move the page. If you write with a pen, double-tap with a finger to switch between pen and eraser.
+بإصبعين تكبّر الصفحة وتحركها. وإذا تكتب بالقلم، ضغطتين بإصبعك تبدّل بين القلم والممحاة. وقلم سامسونج: ارفعه شوي فوق الشاشة واضغط زره. => Two fingers zoom and move the page. If you write with a pen, double-tap with a finger to switch between pen and eraser. With a Samsung S Pen, lift it slightly off the screen and press its button.
 أدواتك => Your tools
-قلم وهايلايتر وممحاة، ثم الألوان، والنقطة تغيّر سماكة الخط. => Pen, highlighter and eraser, then the colors. The dot changes the line thickness.
+تحديد وتحريك => Select and move
+>نسخ< => >Copy<
+>حذف< => >Delete<
+حدّد وحرّك => Select and move it
+اضغط المربع المنقّط، ودوّر حول الكلام، وبعدها اسحبه للمكان اللي تبيه. وتقدر تنسخه أو تحذفه أو تغيّر لونه. => Tap the dashed square, circle the writing, then drag it where you want. You can also copy it, delete it or change its color.
+قلم وهايلايتر وممحاة وتحديد، ثم الألوان، والنقطة تغيّر سماكة الخط. => Pen, highlighter, eraser and select, then the colors. The dot changes the line thickness.
 تراجع، والباقي ينحفظ لحاله => Undo, and the rest saves itself
 السهم يرجّع آخر شي سويته حتى المسح. وحلّك ينحفظ لهذا السؤال، وزر تم يرجعك. => The arrow takes back the last thing you did, erasing included. Your work is saved for this question, and Done takes you back.
 ابدأ الحل => Start solving
@@ -449,3 +454,4 @@ aria-label="رجوع" => aria-label="Back"
 اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». => Choose “Install app” or “Add to Home screen”.
 التطبيق يحفظ تقدمك لحاله، فممكن ما يطلع فيه اللي حليته هنا في المتصفح. => The app keeps its own progress, so what you solved here in the browser may not show up in it.
 فهمت => Got it
+'ممحاة':'رجعنا للقلم' => 'Eraser':'Back to the pen'
