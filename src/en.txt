@@ -376,7 +376,7 @@ data-p="r">من البداية => data-p="r">Restart
 الشرح من الصفر => Lessons from zero
 اختر سكشن: تلقى شرحه، وأمثلة من الفاينلات، والفخاخ، ثم تدريب عليه. => Pick a section for its lesson, examples from the finals, the traps, and then practice.
 دوّر على اللي تبيه => Find what you want
-اختر الموضوع أو الترم، أو ابحث بكلمة من السؤال. وتحتها الصعوبة، واللي ما حليتها. => Pick a topic or a term, or search for a word in the question. Below are the difficulty and the ones you have not solved.
+اختر الموضوع، أو ترم أو أكثر، أو ابحث بكلمة من السؤال. وتحتها الصعوبة، واللي ما حليتها. => Pick a topic, or one or more terms, or search for a word in the question. Below are the difficulty and the ones you have not solved.
 أخطاؤك تتجمع لحالها => Your mistakes collect themselves
 أي سؤال تغلط فيه يروح لصفحة أخطائي، واللي عليه نجمة يروح للمحفوظة. ومن هنا بعد كل فاينل لحاله. => Any question you miss goes to your mistakes page, and starred ones go to the saved page. Each final on its own is here too.
 تدريب عادي، أو سباق وقت، أو ثلاث قلوب، أو الأفكار المكررة. كل سؤال تحله صح أول مرة يعطيك 10 XP. => Regular practice, a race against time, three hearts, or the repeated ideas. Each question you get right for the first time gives you 10 XP.
@@ -496,3 +496,6 @@ aria-label="رجوع" => aria-label="Back"
 'المستوى '+b => 'Level '+b
 'ذكر كل ربع ساعة: مقفول' => 'Dhikr every 15 minutes: off'
 'ذكر كل ربع ساعة: شغّال' => 'Dhikr every 15 minutes: on'
+اختر ترم أو أكثر. بدون اختيار = الكل. => Pick one term or more. No choice means all of them.
+شيل الاختيار => Clear the choice
+n+(n>10?' ترم':' أترام') => n+' terms'

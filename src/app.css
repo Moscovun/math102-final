@@ -273,3 +273,6 @@ details.ix summary{cursor:pointer;min-height:46px;display:flex;align-items:cente
 .xph{margin-top:16px}.xph .note{margin:6px 0 10px}
 /* dhikr */
 .dkr{position:fixed;z-index:65;top:calc(74px + env(safe-area-inset-top));inset-inline:0;margin:auto;width:max-content;max-width:min(88vw,520px);padding:14px 24px;border:1.5px solid var(--hi);border-radius:10px;background:var(--card);color:var(--hi);font-weight:700;font-size:18px;line-height:1.9;text-align:center;pointer-events:none;box-shadow:0 6px 24px rgba(0,0,0,.18);transition:opacity .5s;animation:dkin .5s}.dkr.out{opacity:0}@keyframes dkin{from{opacity:0;transform:translateY(-12px)}}#board .dkr{top:calc(124px + env(safe-area-inset-top))}
+/* terms in the question bank */
+#ft{width:auto;min-width:150px;display:inline-flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}#ft::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}#ft[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+#fts{margin-top:10px;padding:10px 14px 12px;border:1.5px solid var(--line);border-radius:4px}#fts .note{margin:0 0 4px}#fta{margin-top:8px}
