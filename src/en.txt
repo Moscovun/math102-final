@@ -470,3 +470,13 @@ aria-label="رجوع" => aria-label="Back"
 'انشالت ' => 'Took out '
 >شيل فاينل< => >Remove a final<
 © أبو سيف. الموقع وشروحاته من إعدادي، وأسئلة الاختبارات ومقتطفات الكتاب والمقاطع حقوقها لأصحابها. => © Abu Saif. The site and its explanations are my work. Exam questions, book excerpts and videos belong to their owners.
+>ما أعرف الحل< => >I don’t know<
+ما عرفته، وانحسب خطأ. الجواب  => Not known, counted as wrong. The answer is 
+>ضيف فاينل< => >Add a final<
+ضيف فاينل لاختبارك => Add a final to your exam
+أسئلته تجي مكان أسئلة ما جاوبتها من نفس المواضيع. عدد الأسئلة ووقتك وأجوبتك ما تتغير. => Its questions take the place of unanswered ones on the same topics. The number of questions, your time and your answers stay as they are.
+أسئلته تدخل مع الأسئلة الباقية لك. => Its questions join the ones you still have ahead.
+ وتجيك بس اللي تطابق اختياراتك في البداية. =>  Only questions that match what you chose at the start are added.
+>كم سؤال؟< => >How many?<
+'ضيف ' => 'Add '
+'انضاف ' => 'Added '

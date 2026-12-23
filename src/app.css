@@ -253,3 +253,8 @@ dialog{border:0;padding:10px;background:#fff;max-width:min(96vw,1000px);max-heig
 .bq .frow{align-items:center}.rs{color:var(--ok)}.rs:empty{display:none}
 #btm{white-space:nowrap;flex:none}@media(max-width:600px){#btm{font-size:15px;margin-inline:4px}}
 .foot .cr{font-size:13px;opacity:.85;margin-top:8px}
+.idk[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:var(--bg)}
+#get h3{margin:16px 0 0;font-size:16px}
+[data-ok]{scroll-margin-block:140px 100px}[data-ok][hidden]{display:none}
+/* the marked option stays solid under a finger or the mouse */
+.opt.sel:not([disabled]){background:var(--card2)}.opt.sel:not([disabled]) .l{background:var(--fill);color:var(--bg)}
