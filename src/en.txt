@@ -486,3 +486,4 @@ aria-label="رجوع" => aria-label="Back"
 >إغلاق< => >Close<
 افتح شرح الدرس => Open this lesson
 فهرس القوانين: روح لدرس معيّن => Formula index: go to a lesson
+'السؤال '+(R.i+1)+' من '+R.ids.length:'السؤال '+q.n => 'Question '+(R.i+1)+' of '+R.ids.length:'Question '+q.n
