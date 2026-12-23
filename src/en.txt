@@ -417,6 +417,9 @@ data-p="r">من البداية => data-p="r">Restart
 "إعادة" => "Redo"
 'قلم' => 'Pen'
 'اعتمد ' => 'Submit '
+صح عليك ✓ => Correct ✓
+انحفظ جوابك ✓ => Answer saved ✓
+>السؤال التالي< => >Next question<
 اختر الجواب من هنا واعتمده. وزر العين يخفي السؤال إذا تبي مساحة أكبر. => Pick your answer here and submit it. The eye button hides the question when you want more room.
 السؤال قدامك => The question stays in view
 اكتب حلّك هنا => Write your work here
