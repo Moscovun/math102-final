@@ -130,7 +130,8 @@ const nq=n=>n===0?'ما فيه أسئلة':n$(n,'سؤال واحد','سؤالي�
 : وقفت عند سؤال  => : you stopped at question 
  من $ =>  of $
 كمّل => Continue
-إلغاء => Discard
+data-go="drop0">إلغاء< => data-go="drop0">Discard<
+data-cx>إلغاء< => data-cx>Cancel<
  من الفاينلات =>  from finals
  · خلصته ✓ =>  · done ✓
 كل سكشن: شرح من الصفر، أمثلة من الفاينلات، الفخاخ، ثم تدريب. الدوائر أسئلته. => Each section has a lesson from zero, examples from finals, the traps, then practice. The bubbles are its questions.
