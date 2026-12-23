@@ -36,7 +36,7 @@ const nq=n=>n===0?'ما فيه أسئلة':n$(n,'سؤال واحد','سؤالي�
 الصعوبة => Difficulty
 الفكرة تكررت في  => Idea repeated in 
 ترمين => 2 terms
- ترمات =>  terms
+ أترام =>  terms
 حليتها صح ✓ => Solved ✓
 أخطأت فيها => Got it wrong
 حليتها قبل => Solved before
@@ -123,7 +123,7 @@ const nq=n=>n===0?'ما فيه أسئلة':n$(n,'سؤال واحد','سؤالي�
 النقاط => Points
 حل 20 سؤال ما حليتها => Solve 20 new questions
 هذا نمط آخر  => This is the pattern of the last 
- فاينلات في الموقع، مو ضمان. اضغط رقم السؤال عشان تحله من كل الترمات ورا بعض. =>  finals on this site, not a guarantee. Click a question number to solve it from every term in a row.
+ فاينلات في الموقع، مو ضمان. اضغط رقم السؤال عشان تحله من كل الأترام ورا بعض. =>  finals on this site, not a guarantee. Click a question number to solve it from every term in a row.
 الفاينلات الأقدم => Older finals
 ترتيب مواضيعها يختلف، و232 وقبلها كانت 28 سؤال. => Their topics come in a different order, and 232 and earlier had 28 questions.
 كل سؤال تحله صح لأول مرة يعطيك 10 XP. => Every question you get right for the first time gives you 10 XP.
@@ -160,7 +160,7 @@ data-cx>إلغاء< => data-cx>Cancel<
 كل أسئلة الفاينلات. جاوب ويطلع لك الحل وصورة السؤال من الورقة. => Every question from the finals. Answer it to see the solution and the question on the original paper.
 كل المواضيع => All topics
 الترم => Term
-كل الترمات => All terms
+كل الأترام => All terms
 بحث في نص السؤال => Search the question text
 الكل => All
 ما حليتها => Not solved yet
@@ -360,7 +360,7 @@ data-p="r">من البداية => data-p="r">Restart
 أقسام الموقع الخمسة => The five sections
 الورقة هي الرئيسية. الشرح يعلمك السكاشن، والأسئلة فيها كل الأولدات، والتدريب للتحديات، والحفظ للقوانين. => Sheet is the home page. Learn teaches the sections, Questions holds every old final, Practice has the challenges, and Memorize has the formulas.
 صف لكل رقم في الفاينل => One row per final question
-هنا رقم السؤال وموضوعه المعتاد. كل دائرة سؤال من فاينل سابق، والرقم نفسه يحلّه لك من كل الترمات. => The question number and its usual topic. Each bubble is a question from a past final, and the number itself opens that question from every term.
+هنا رقم السؤال وموضوعه المعتاد. كل دائرة سؤال من فاينل سابق، والرقم نفسه يحلّه لك من كل الأترام. => The question number and its usual topic. Each bubble is a question from a past final, and the number itself opens that question from every term.
 وش معنى الدوائر؟ => What do the bubbles mean?
 تتظلل إذا حليت صح، والحمراء خطأ. والدائرة اللي حولها أصفر فكرتها تكررت في أكثر من ترم، فابدأ فيها. => A filled bubble is one you got right, and red is a mistake. A yellow ring means the idea came up in more than one term, so start with those.
 بطاقة السؤال => The question card
