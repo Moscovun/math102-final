@@ -401,7 +401,7 @@ data-p="r">من البداية => data-p="r">Restart
 هايلايتر => Highlighter
 ممحاة => Eraser
 سماكة الخط => Line thickness
-اكتب هنا بالقلم أو بإصبعك، وشخبط فوق أي كتابة وتنمسح. حرّك الصفحة أو كبّرها بإصبعين. ولو تكتب بقلم، ضغطتين بإصبعك تبدّل بين القلم والممحاة. وقلم سامسونج: ارفعه شوي فوق الشاشة واضغط زره. => Write here with a pen or your finger, and scribble over anything to erase it. Use two fingers to move or zoom the page. If you write with a pen, double-tap with a finger to switch between pen and eraser. With a Samsung S Pen, lift it slightly off the screen and press its button.
+اكتب هنا بالقلم أو بإصبعك، وشخبط فوق أي كتابة وتنمسح. حرّك الصفحة أو كبّرها بإصبعين. ولو تكتب بقلم، ضغطتين بإصبعك تبدّل بين القلم والممحاة. => Write here with a pen or your finger, and scribble over anything to erase it. Use two fingers to move or zoom the page. If you write with a pen, double-tap with a finger to switch between pen and eraser.
 الإصبع يكتب => Finger writes
 الإصبع يحرّك => Finger moves
 أظهر السؤال => Show question
@@ -423,7 +423,7 @@ data-p="r">من البداية => data-p="r">Restart
 امسح بالشخبطة => Scribble to erase
 خلك على القلم نفسه، وشخبط فوق الغلط رايح جاي بدون ما ترفع يدك. الكلام يبهت، وأول ما ترفع القلم ينمسح. وتقدر توقفها من الزر اللي تحت السؤال. => Stay on the pen and scribble back and forth over the mistake without lifting. The writing fades, and it is erased when you lift the pen. You can turn this off with the button under the question.
 كبّر وبدّل => Zoom and switch
-بإصبعين تكبّر الصفحة وتحركها. وإذا تكتب بالقلم، ضغطتين بإصبعك تبدّل بين القلم والممحاة. وقلم سامسونج: ارفعه شوي فوق الشاشة واضغط زره. => Two fingers zoom and move the page. If you write with a pen, double-tap with a finger to switch between pen and eraser. With a Samsung S Pen, lift it slightly off the screen and press its button.
+بإصبعين تكبّر الصفحة وتحركها. وإذا تكتب بالقلم، ضغطتين بإصبعك تبدّل بين القلم والممحاة. => Two fingers zoom and move the page. If you write with a pen, double-tap with a finger to switch between pen and eraser.
 أدواتك => Your tools
 تحديد وتحريك => Select and move
 >نسخ< => >Copy<
@@ -454,4 +454,14 @@ aria-label="رجوع" => aria-label="Back"
 اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». => Choose “Install app” or “Add to Home screen”.
 التطبيق يحفظ تقدمك لحاله، فممكن ما يطلع فيه اللي حليته هنا في المتصفح. => The app keeps its own progress, so what you solved here in the browser may not show up in it.
 فهمت => Got it
-'ممحاة':'رجعنا للقلم' => 'Eraser':'Back to the pen'
+شيل فاينل من اختبارك => Take a final out of your exam
+أسئلته تتبدل بأسئلة من نفس المواضيع من فاينلات ثانية. وقتك وباقي أجوبتك ما تتأثر. => Its questions are swapped for questions on the same topics from other finals. Your time and your other answers stay as they are.
+أسئلته اللي ما جاوبتها تنشال، وتكمل على الباقي. => Its unanswered questions are taken out, and you carry on with the rest.
+بدّل كمان اللي جاوبتها منه (${d})، وتنمسح أجوبتها => Also swap the ones you answered from it (${d}); those answers are cleared
+خلّ فاينل واحد على الأقل. => Keep at least one final.
+جاوبت كل أسئلته خلاص. => You already answered all of its questions.
+'بدّل':'شيل' => 'Swap':'Take out'
+ما فيه أسئلة تكفي بعد ما ينشال => There are not enough questions left without it
+'تبدلت ' => 'Swapped '
+'انشالت ' => 'Took out '
+>شيل فاينل< => >Remove a final<

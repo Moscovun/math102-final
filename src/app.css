@@ -249,4 +249,4 @@ dialog{border:0;padding:10px;background:#fff;max-width:min(96vw,1000px);max-heig
 /* whiteboard selection */
 .sb{position:absolute;z-index:2;display:flex;gap:4px;padding:4px;background:var(--card);border:1.5px solid var(--blue);border-radius:6px}.sb[hidden]{display:none}.sb .btn{min-height:40px;border:0}
 @media(max-width:600px){#board .bt .ib{width:38px}.bt .ic{width:28px}}@media(max-width:375px){#board .bt{padding-inline:6px;gap:1px}#board .bt .ib{width:34px}.bt .ic{width:26px}.bt [data-b=q]{width:36px}}
-.say{position:absolute;z-index:3;top:14px;left:50%;transform:translateX(-50%);padding:6px 16px;border-radius:99px;background:var(--fill);color:var(--bg);font-weight:600;font-size:14.5px;pointer-events:none}.say[hidden]{display:none}
+.cka{display:flex;gap:10px;align-items:flex-start;margin-top:16px;cursor:pointer}.cka input{width:22px;height:22px;flex:none;margin:3px 0 0;accent-color:var(--brand)}#get h2{margin:0 0 4px;font-size:21px}#get .chip small{opacity:.75;font-size:.85em}#get .btn:disabled{opacity:.45}
