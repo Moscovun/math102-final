@@ -44,6 +44,7 @@ C I know the series of $\ln(1+x)$ and $\arctan x$
 D Geometric power series || Writing a fraction in the form $\frac a{1-u}$
 D Term-by-term || Differentiating or integrating each term on its own
 K $\frac1{1-x}$ || $\sum_{n=0}^\infty x^n$, $|x|<1$
+K $\frac1{1+x}$ || $\sum_{n=0}^\infty(-1)^nx^n$, $|x|<1$
 K $\frac1{(1-x)^2}$ || $\sum_{n=0}^\infty(n+1)x^n$
 K $\ln(1+x)$ || $\sum_{n=0}^\infty\frac{(-1)^nx^{n+1}}{n+1}$, $(-1,1]$
 K $\arctan x$ || $\sum_{n=0}^\infty\frac{(-1)^nx^{2n+1}}{2n+1}$, $[-1,1]$

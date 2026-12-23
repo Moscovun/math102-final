@@ -278,7 +278,12 @@ $L=0$ أو $\\infty$ (غالبًا) => $L=0$ or $\\infty$ (usually)
 تكامل محدود لدالة موجبة ما يطلع سالب. احذف الخيارات السالبة على طول. => The definite integral of a positive function is never negative. Cross out the negative choices right away.
 أسئلة interval of convergence: المركز و $R$ يحذفون نص الخيارات قبل ما تشيك الطرفين. => Interval of convergence questions: the center and $R$ rule out half the choices before you check the endpoints.
 اقرأ آخر كلمة في أسئلة I, II, III: convergent ولا divergent. => Read the last word in I, II, III questions: convergent or divergent.
-السلاسل اللي عليها الشغل => The series everything depends on
+وهذي تفيدك معها => And this one helps too
+ست متسلسلات لازم تحفظها => Six series you must memorize
+خطة المادة تطلب حفظها بالاسم للفاينل. غطّها، اكتبها من راسك، ثم اضغط الصف وتأكد. => The course plan asks for these by name in the final. Cover them, write them from memory, then tap a row to check.
+غطّها واختبر نفسك => Cover them and test yourself
+أظهرها كلها => Show them all
+أظهر المتسلسلة => Show the series
 أهم الفخاخ => The biggest traps
 أفكار تكررت ( => Ideas that repeated (
 جت في أكثر من ترم بأرقام مختلفة أو نفسها. اضغط وحل كل نسخها. => They came up in more than one term, with the same numbers or different ones. Click to solve every version.
