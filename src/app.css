@@ -264,3 +264,12 @@ details.ix summary{cursor:pointer;min-height:46px;display:flex;align-items:cente
 #ixb{position:fixed;z-index:4;inset-inline-end:16px;bottom:24px;box-shadow:0 2px 10px rgba(0,0,0,.25)}#ixb[hidden]{display:none}@media(max-width:860px){#ixb{bottom:calc(74px + env(safe-area-inset-bottom))}}@media print{#ixb,.ix{display:none}}
 :root:not([lang=en]) .ixl b{text-align:right}
 .bn{display:block;font-size:17px;line-height:1.4;margin-bottom:6px}@media(max-width:600px){.bn{font-size:15px;margin-bottom:4px}}
+/* XP bar and orbs */
+.xpb{direction:ltr;position:relative;padding-top:25px;width:100%}.xpb span{display:block;height:13px;border:2px solid #16211c;border-radius:3px;background:#2f4a3a;overflow:hidden;position:relative}.xpb span i{display:block;height:100%;background:#7ee02c;box-shadow:inset 0 -4px 0 #58b016;transition:width .12s linear}.xpb span::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),rgba(22,33,28,.75) calc(10% - 2px) 10%)}
+.xpb b{position:absolute;top:0;inset-inline:0;z-index:1;text-align:center;font-size:21px;line-height:26px;font-weight:800;color:#8bf03a;-webkit-text-stroke:4px #16211c;paint-order:stroke fill}
+.xpp{position:fixed;inset:0;z-index:70;overflow:hidden;pointer-events:none}.xpw{position:absolute;bottom:26px;inset-inline:0;margin:auto;width:min(330px,82vw);text-align:center}.xpw small{display:inline-block;min-height:26px;font-weight:700;font-size:15px;padding:1px 12px;border-radius:99px}.xpw.up small{background:#16211c;color:#8bf03a;animation:xpup .35s}@keyframes xpup{from{transform:scale(.6)}60%{transform:scale(1.15)}}
+.orb{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#f6ff9a 0 18%,#b8f53c 40%,#5fc21a 78%);border:1.5px solid #3c7d10}
+@media(max-width:860px){.xpw{bottom:calc(84px + env(safe-area-inset-bottom))}}
+.xph{margin-top:16px}.xph .note{margin:6px 0 10px}
+/* dhikr */
+.dkr{position:fixed;z-index:65;top:calc(74px + env(safe-area-inset-top));inset-inline:0;margin:auto;width:max-content;max-width:min(88vw,520px);padding:14px 24px;border:1.5px solid var(--hi);border-radius:10px;background:var(--card);color:var(--hi);font-weight:700;font-size:18px;line-height:1.9;text-align:center;pointer-events:none;box-shadow:0 6px 24px rgba(0,0,0,.18);transition:opacity .5s;animation:dkin .5s}.dkr.out{opacity:0}@keyframes dkin{from{opacity:0;transform:translateY(-12px)}}#board .dkr{top:calc(124px + env(safe-area-inset-top))}

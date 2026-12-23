@@ -286,6 +286,15 @@ details.ix summary{cursor:pointer;min-height:46px;display:flex;align-items:cente
 #ixb{position:fixed;z-index:4;inset-inline-end:16px;bottom:24px;box-shadow:0 2px 10px rgba(0,0,0,.25)}#ixb[hidden]{display:none}@media(max-width:860px){#ixb{bottom:calc(74px + env(safe-area-inset-bottom))}}@media print{#ixb,.ix{display:none}}
 :root:not([lang=en]) .ixl b{text-align:right}
 .bn{display:block;font-size:17px;line-height:1.4;margin-bottom:6px}@media(max-width:600px){.bn{font-size:15px;margin-bottom:4px}}
+/* XP bar and orbs */
+.xpb{direction:ltr;position:relative;padding-top:25px;width:100%}.xpb span{display:block;height:13px;border:2px solid #16211c;border-radius:3px;background:#2f4a3a;overflow:hidden;position:relative}.xpb span i{display:block;height:100%;background:#7ee02c;box-shadow:inset 0 -4px 0 #58b016;transition:width .12s linear}.xpb span::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),rgba(22,33,28,.75) calc(10% - 2px) 10%)}
+.xpb b{position:absolute;top:0;inset-inline:0;z-index:1;text-align:center;font-size:21px;line-height:26px;font-weight:800;color:#8bf03a;-webkit-text-stroke:4px #16211c;paint-order:stroke fill}
+.xpp{position:fixed;inset:0;z-index:70;overflow:hidden;pointer-events:none}.xpw{position:absolute;bottom:26px;inset-inline:0;margin:auto;width:min(330px,82vw);text-align:center}.xpw small{display:inline-block;min-height:26px;font-weight:700;font-size:15px;padding:1px 12px;border-radius:99px}.xpw.up small{background:#16211c;color:#8bf03a;animation:xpup .35s}@keyframes xpup{from{transform:scale(.6)}60%{transform:scale(1.15)}}
+.orb{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#f6ff9a 0 18%,#b8f53c 40%,#5fc21a 78%);border:1.5px solid #3c7d10}
+@media(max-width:860px){.xpw{bottom:calc(84px + env(safe-area-inset-bottom))}}
+.xph{margin-top:16px}.xph .note{margin:6px 0 10px}
+/* dhikr */
+.dkr{position:fixed;z-index:65;top:calc(74px + env(safe-area-inset-top));inset-inline:0;margin:auto;width:max-content;max-width:min(88vw,520px);padding:14px 24px;border:1.5px solid var(--hi);border-radius:10px;background:var(--card);color:var(--hi);font-weight:700;font-size:18px;line-height:1.9;text-align:center;pointer-events:none;box-shadow:0 6px 24px rgba(0,0,0,.18);transition:opacity .5s;animation:dkin .5s}.dkr.out{opacity:0}@keyframes dkin{from{opacity:0;transform:translateY(-12px)}}#board .dkr{top:calc(124px + env(safe-area-inset-top))}
 </style>
 </head>
 <body>
@@ -336,7 +345,7 @@ const S=load('st',{a:{},x:{},sv:{},xp:0,sk:0,best:{},done:{},chk:{},kn:{}}),O=lo
 const save=()=>{put('st',S);hud()};
 const stat=id=>S.a[id]; // 1 correct, 0 wrong, 2 removed from mistakes
 const wrongs=()=>D.filter(q=>stat(q.id)===0),fresh=l=>l.filter(q=>stat(q.id)===undefined),saved=()=>D.filter(q=>S.sv[q.id]);
-function record(q,ok){S.a[q.id]=ok?1:0;let g=0;if(ok){S.sk++;S.best.sk=Math.max(S.best.sk||0,S.sk);if(!S.x[q.id]){S.x[q.id]=1;g=10;S.xp+=g}}else S.sk=0;save();return g}
+function record(q,ok){S.a[q.id]=ok?1:0;let g=0;if(ok){S.sk++;S.best.sk=Math.max(S.best.sk||0,S.sk);if(!S.x[q.id]){S.x[q.id]=1;g=10;S.xp+=g;xpGain(g)}}else S.sk=0;save();return g}
 /* ---------- text + math ---------- */
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),kc=new Map();
 function km(s,d){const k=(d?'D':'')+s;if(kc.has(k))return kc.get(k);let h;try{h=katex.renderToString(d?s:'\\displaystyle '+s,{displayMode:!!d,throwOnError:false,strict:'ignore',output:'html'});const nb=!d&&s.replace(/\\[a-zA-Z]+/g,'x').replace(/[{}^_\\ ]/g,'').length<27;h=h.replace('<span class="katex">','<span class="katex'+(nb?' nb':'')+'" role="math" aria-label="'+esc(s)+'">')}catch(e){h=esc(s)}kc.set(k,h);return h}
@@ -350,7 +359,6 @@ const toast=(m)=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clea
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const mast=l=>l.length?Math.round(l.filter(q=>stat(q.id)===1).length/l.length*100):0;
 /* ---------- hud + nav ---------- */
-const lvl=()=>Math.floor(Math.sqrt(S.xp/60))+1;
 function hud(){const w=wrongs().length;$('#wrongN').hidden=!w;$('#wrongN').textContent=w;$('#stk').textContent='Streak '+S.sk;$('#stk').classList.toggle('cold',S.sk<2);mark()}
 /* five tabs; the strip under the bar holds the pages of the open tab */
 const GR={learn:()=>[['topics','All sections'],...T.map(t=>['t/'+t.slug,`<bdi dir="ltr">${t.id}</bdi>`,S.done[t.slug]])],q:()=>[['bank','Question bank'],['olds','Old exams by term'],['wrong','My mistakes'+(wrongs().length?` (${wrongs().length})`:'')],['saved','Saved'+(saved().length?` (${saved().length})`:'')]],train:()=>[['quiz','Challenges'],['mock','Mock exam']],mem:()=>[['cram','Night before'],['tests','Which convergence test?'],['formulas','Formulas to memorize'],['cards','Flashcards'],['match','Matching game'],['glossary','Glossary'],['guide','Study plan']]};
@@ -362,6 +370,29 @@ function opts(){const r=document.documentElement;O.night?r.dataset.mode='night':
 $('#optNight').onclick=()=>{O.night=!O.night;opts()};$('#optBig').onclick=()=>{O.big=!O.big;opts()};
 /* the other language is its own page; progress is shared through localStorage */
 $('#lang').onclick=e=>{e.preventDefault();if(R&&!R.over&&location.hash==='#run'&&(R.mode==='blitz'||R.mode==='surv'))return toast('Finish this round first');O.lang=EN?'ar':'en';put('opt',O);location.href=e.currentTarget.getAttribute('href')+location.hash};
+/* ---------- XP: levels get longer as you climb, orbs fly to a bar, each one rings, and every fifth level gets the long sound.
+   All sounds are made here with Web Audio; no recording from any game is used ---------- */
+const xpAt=x=>{let l=0,n=7;while(x>=n){x-=n;l++;n=l<16?2*l+7:l<31?5*l-38:9*l-158}return {l,x,n}},lvl=()=>xpAt(S.xp).l;
+const xpBar=x=>{const v=xpAt(x);return `<div class="xpb"><b>${v.l}</b><span><i style="width:${v.x/v.n*100}%"></i></span></div>`};
+const tone=(c,t,f,d,v,to)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d*.5);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.02)};
+const ding=(c,t)=>{const f=1250*(.8+Math.random()*.5);tone(c,t,f,.2,.1,f*1.12);tone(c,t,f*2.76,.1,.035);tone(c,t+.045,f*1.5,.16,.05)};
+const chime=(c,t,big)=>{(big?[523,659,784,1047,1319,1568,2093]:[784,1047,1319]).forEach((f,i)=>{const a=t+i*(big?.075:.06);tone(c,a,f,big?1.3:.4,big?.07:.08);tone(c,a,f*2.01,big?.7:.2,.022)});if(big)for(let i=0;i<9;i++)tone(c,t+.5+i*.085,2093*[1,1.26,1.5][i%3],.3,.02)};
+let AC=null,tapAt=null,xq=0,xs=0,xEl=null,xEnd=0,xLast=0;document.addEventListener('click',e=>{const b=e.target.closest('#snd');if(!b)return;O.mute=!O.mute;put('opt',O);b.setAttribute('aria-pressed',!O.mute);b.textContent=O.mute?'XP sound: off':'XP sound: on';const c=audio();if(c)ding(c,c.currentTime+.03)});
+document.addEventListener('pointerdown',e=>{tapAt=[e.clientX,e.clientY]},true);
+const audio=()=>{if(O.mute)return null;try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;if(navigator.audioSession)navigator.audioSession.type='ambient';AC=new C}if(AC.state!=='running')AC.resume().catch(()=>{});return AC}catch(e){return null}};
+function xpGain(g){audio();if(!xq)setTimeout(xpPlay);xq+=g}
+function xpPlay(){const all=xq,n=Math.min(14,3+Math.ceil(all/20)),host=()=>$('#board').open?$('#board'):document.body;xq=0;if(!xEl||!xEl.isConnected){if(!xEl)xs=S.xp-all;const w=document.createElement('div');w.className='xpp';w.innerHTML='<div class="xpw"></div>';xEl=w;host().append(w)}
+ const show=()=>{const v=xpAt(xs),w=$('.xpw',xEl);if(!w.firstChild)w.innerHTML='<small role="status"></small>'+xpBar(xs);$('b',w).textContent=v.l;$('i',w).style.width=v.x/v.n*100+'%'};show();const from=tapAt||[innerWidth/2,innerHeight/2];
+ const land=i=>{if(!xEl)return;if(!xEl.isConnected)host().append(xEl);const a=xpAt(xs).l;xs+=Math.floor(all*(i+1)/n)-Math.floor(all*i/n);show();const b=xpAt(xs).l,c=audio();if(c)ding(c,c.currentTime+.01);
+  if(b>a){const big=Math.floor(b/5)>Math.floor(a/5),w=$('.xpw',xEl);$('small',w).textContent='Level '+b;w.classList.remove('up');void w.offsetWidth;w.classList.add('up');if(c&&(big||performance.now()-xLast>260)){xLast=performance.now();chime(c,c.currentTime+.06,big)}}
+  clearTimeout(xEnd);xEnd=setTimeout(()=>{if(xEl)xEl.remove();xEl=null},2600)};
+ for(let i=0;i<n;i++){const at=420+i*95;setTimeout(()=>land(i),at);if(CALM||!xEl.animate)continue;const o=document.createElement('i'),t=$('.xpb span',xEl).getBoundingClientRect(),x=t.left+t.width*(.2+.6*Math.random()),y=t.top+t.height/2,dx=(Math.random()-.5)*110,dy=-30-Math.random()*60,k=.7+Math.random()*.6,p=(a,b,s)=>`translate(${a}px,${b}px) scale(${s})`;o.className='orb';xEl.append(o);
+  const m=o.animate([{transform:p(from[0],from[1],.2),opacity:0},{transform:p(from[0]+dx,from[1]+dy,k),opacity:1,offset:.4,easing:'ease-in'},{transform:p(x,y,k*.6),opacity:1}],{duration:at,easing:'ease-out',fill:'both'});m.onfinish=()=>o.remove()}}
+/* ---------- a dhikr after every quarter of an hour with the site open and in view. It takes no taps and leaves by itself ---------- */
+const DK=["سبحان الله وبحمده، سبحان الله العظيم","اللهم صلِّ وسلِّم على نبينا محمد","لا حول ولا قوة إلا بالله","أستغفر الله وأتوب إليه","سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر","لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير","حسبنا الله ونعم الوكيل","ربِّ زدني علمًا","ربِّ اشرح لي صدري، ويسِّر لي أمري","لا إله إلا أنت سبحانك إني كنت من الظالمين","اللهم إني أسألك علمًا نافعًا، ورزقًا طيبًا، وعملًا متقبلًا","اللهم أعنّي على ذكرك وشكرك وحسن عبادتك","سبحان الله وبحمده، عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته","اللهم لا سهل إلا ما جعلته سهلًا، وأنت تجعل الحَزْن إذا شئت سهلًا"],DKW=9e5,dkName=()=>O.nodk?'Dhikr every 15 minutes: off':'Dhikr every 15 minutes: on';let dkL=Date.now();const dkS=load('dk',{t:0,q:[]});
+function dkShow(){if(!dkS.q.length||dkS.q.some(i=>i>=DK.length)){const l=dkS.last;dkS.q=shuf(DK.map((_,i)=>i));if(dkS.q[0]===l)dkS.q.push(dkS.q.shift())}const i=dkS.last=dkS.q.shift(),w=document.createElement('div');w.className='dkr';w.lang='ar';w.dir='rtl';w.setAttribute('role','status');w.textContent=DK[i];$$('.dkr').forEach(x=>x.remove());($('dialog[open]')||document.body).append(w);setTimeout(()=>w.classList.add('out'),1e4);setTimeout(()=>w.remove(),10600)}
+function dkTick(){const n=Date.now(),d=n-dkL;dkL=n;if(document.hidden||O.nodk)return;dkS.t+=Math.min(d,2e4);if(dkS.t>=DKW&&!(R&&!R.over&&R.mode==='blitz'&&location.hash==='#run')&&!$('#tour').open&&!$('.bgd')){dkS.t=0;dkShow()}put('dk',dkS)}
+setInterval(dkTick,15e3);document.addEventListener('click',e=>{const b=e.target.closest('#dks');if(!b)return;O.nodk=!O.nodk;put('opt',O);b.setAttribute('aria-pressed',!O.nodk);b.textContent=dkName()});
 /* ---------- videos: [key, start second] ---------- */
 const vtime=n=>(n>=3600?Math.floor(n/3600)+':'+String(Math.floor(n%3600/60)).padStart(2,'0'):Math.floor(n/60))+':'+String(n%60).padStart(2,'0');
 const vlink=([k,s],nm)=>{const v=VD[k],m=typeof s==='number';return `<a class="btn sm vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${v[0]}${m&&s?'&amp;t='+s+'s':''}"><span aria-hidden="true">▶</span> ${m?`<b dir="ltr">${vtime(s)}</b> `:''}<bdi lang="en">${m?(nm?'':esc(v[1])+': ')+esc(v[3][s]):nm?'':esc(v[1])+':'}</bdi>${m?'':`<span>whole video (<bdi>${v[2]}</bdi>)</span>`}</a>`};
@@ -698,7 +729,7 @@ home(){const ok=D.filter(q=>stat(q.id)===1).length,w=wrongs().length,old=TERMS.f
  const row=s=>`<div class="or"><button type="button" class="no" data-go="slot" data-v="${s.n}" title="Solve question ${s.n} from every final" aria-label="Solve question ${s.n} from every final">${s.n}</button><div class="tp"><a href="#t/${T[s.us[0]].slug}"><b>${T[s.us[0]].id}</b> ${secName(s.us[0])}</a>${s.us[1]!==undefined?`<small>sometimes ${s.us.slice(1).map(u=>`<a href="#t/${T[u].slug}"><bdi dir="ltr">${T[u].id}</bdi></a>`).join(' or ')}</small>`:''}</div>${s.qs.map(q=>bub(q)).join('')}</div>`;
  const col=(a,b)=>`<div class="col"><div class="oh"><span>Q</span><span>Topic</span>${NEW.map(t=>`<a href="#olds/${t}" title="${termName(t)}">${t}</a>`).join('')}</div>${slots.slice(a,b).map(row).join('')}</div>`;
  main.innerHTML=`<div class="wrap"><div class="shead"><div><svg class="lg hero" aria-hidden="true"><use href="#lg"/></svg><h1>Final exam sheet: <bdi dir="ltr">MATH 102</bdi></h1><p>The final has 20 questions, and each number usually comes from the same topic. Every bubble below is a question from a past final: click it, solve it, and it fills in.</p></div>
- <div class="form"><div><span>Solved</span><b>${ok} / ${D.length}</b></div><div><span>My mistakes</span><b>${w}</b></div><div><span>Level</span><b>${lvl()}</b></div><div><span>Points</span><b id="xpt">${S.xp} XP</b></div></div></div>
+ <div class="form"><div><span>Solved</span><b>${ok} / ${D.length}</b></div><div><span>My mistakes</span><b>${w}</b></div><div><span>Level</span><b>${lvl()}</b></div><div><span>Points</span><b id="xpt">${S.xp} XP</b></div></div><div class="xph">${xpBar(S.xp)}<p class="note">${xpAt(S.xp).n-xpAt(S.xp).x} XP to level ${lvl()+1}</p><div class="frow"><button type="button" class="btn sm nt" id="snd" aria-pressed="${!O.mute}">${O.mute?'XP sound: off':'XP sound: on'}</button><button type="button" class="btn sm nt" id="dks" aria-pressed="${!O.nodk}">${dkName()}</button></div></div></div>
  <div id="res"></div><div class="frow"><button type="button" class="btn solid" data-go="fresh">Solve 20 new questions</button><a class="btn" href="#steps">▶ Step-by-step solution</a><a class="btn" href="#mock">Mock exam</a><a class="btn" href="#cram">Night before</a><button type="button" class="btn nt" data-tour>Take the tour</button><button type="button" class="btn nt getb" data-get>⤓ Get it as an app</button></div>
  <div class="omr">${col(0,10)}${col(10,20)}</div>${LEG}
  <p class="note">This is the pattern of the last ${NEW.length} finals on this site, not a guarantee. Click a question number to solve it from every term in a row.</p>

@@ -490,3 +490,9 @@ aria-label="رجوع" => aria-label="Back"
 ارسم شكل مستقيم => Draw a clean shape
 ارسم خط أو مثلث أو مربع أو دائرة، ووقّف القلم لحظة قبل ما ترفعه، ويتعدّل لحاله. ولو ما أعجبك، سهم التراجع يرجّع رسمتك. => Draw a line, triangle, square or circle, and hold the pen still for a moment before you lift it. It straightens by itself. If you do not like it, undo brings your drawing back.
 >السؤال السابق< => >Previous question<
+باقي ${xpAt(S.xp).n-xpAt(S.xp).x} XP للمستوى ${lvl()+1} => ${xpAt(S.xp).n-xpAt(S.xp).x} XP to level ${lvl()+1}
+'صوت الـ XP: مقفول' => 'XP sound: off'
+'صوت الـ XP: شغّال' => 'XP sound: on'
+'المستوى '+b => 'Level '+b
+'ذكر كل ربع ساعة: مقفول' => 'Dhikr every 15 minutes: off'
+'ذكر كل ربع ساعة: شغّال' => 'Dhikr every 15 minutes: on'

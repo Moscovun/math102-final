@@ -14,7 +14,7 @@ const S=load('st',{a:{},x:{},sv:{},xp:0,sk:0,best:{},done:{},chk:{},kn:{}}),O=lo
 const save=()=>{put('st',S);hud()};
 const stat=id=>S.a[id]; // 1 correct, 0 wrong, 2 removed from mistakes
 const wrongs=()=>D.filter(q=>stat(q.id)===0),fresh=l=>l.filter(q=>stat(q.id)===undefined),saved=()=>D.filter(q=>S.sv[q.id]);
-function record(q,ok){S.a[q.id]=ok?1:0;let g=0;if(ok){S.sk++;S.best.sk=Math.max(S.best.sk||0,S.sk);if(!S.x[q.id]){S.x[q.id]=1;g=10;S.xp+=g}}else S.sk=0;save();return g}
+function record(q,ok){S.a[q.id]=ok?1:0;let g=0;if(ok){S.sk++;S.best.sk=Math.max(S.best.sk||0,S.sk);if(!S.x[q.id]){S.x[q.id]=1;g=10;S.xp+=g;xpGain(g)}}else S.sk=0;save();return g}
 /* ---------- text + math ---------- */
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),kc=new Map();
 function km(s,d){const k=(d?'D':'')+s;if(kc.has(k))return kc.get(k);let h;try{h=katex.renderToString(d?s:'\\displaystyle '+s,{displayMode:!!d,throwOnError:false,strict:'ignore',output:'html'});const nb=!d&&s.replace(/\\[a-zA-Z]+/g,'x').replace(/[{}^_\\ ]/g,'').length<27;h=h.replace('<span class="katex">','<span class="katex'+(nb?' nb':'')+'" role="math" aria-label="'+esc(s)+'">')}catch(e){h=esc(s)}kc.set(k,h);return h}
@@ -28,7 +28,6 @@ const toast=(m)=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clea
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const mast=l=>l.length?Math.round(l.filter(q=>stat(q.id)===1).length/l.length*100):0;
 /* ---------- hud + nav ---------- */
-const lvl=()=>Math.floor(Math.sqrt(S.xp/60))+1;
 function hud(){const w=wrongs().length;$('#wrongN').hidden=!w;$('#wrongN').textContent=w;$('#stk').textContent='سلسلة '+S.sk;$('#stk').classList.toggle('cold',S.sk<2);mark()}
 /* five tabs; the strip under the bar holds the pages of the open tab */
 const GR={learn:()=>[['topics','كل السكاشن'],...T.map(t=>['t/'+t.slug,`<bdi dir="ltr">${t.id}</bdi>`,S.done[t.slug]])],q:()=>[['bank','بنك الأسئلة'],['olds','الأولدات حسب الترم'],['wrong','أخطائي'+(wrongs().length?` (${wrongs().length})`:'')],['saved','المحفوظة'+(saved().length?` (${saved().length})`:'')]],train:()=>[['quiz','التحديات'],['mock','اختبار تجريبي']],mem:()=>[['cram','ليلة الاختبار'],['tests','أي اختبار تقارب؟'],['formulas','قوانين للحفظ'],['cards','بطاقات'],['match','لعبة التوصيل'],['glossary','قاموس المصطلحات'],['guide','خطة المذاكرة']]};
@@ -40,6 +39,29 @@ function opts(){const r=document.documentElement;O.night?r.dataset.mode='night':
 $('#optNight').onclick=()=>{O.night=!O.night;opts()};$('#optBig').onclick=()=>{O.big=!O.big;opts()};
 /* the other language is its own page; progress is shared through localStorage */
 $('#lang').onclick=e=>{e.preventDefault();if(R&&!R.over&&location.hash==='#run'&&(R.mode==='blitz'||R.mode==='surv'))return toast('خلّص الجولة أول');O.lang=EN?'ar':'en';put('opt',O);location.href=e.currentTarget.getAttribute('href')+location.hash};
+/* ---------- XP: levels get longer as you climb, orbs fly to a bar, each one rings, and every fifth level gets the long sound.
+   All sounds are made here with Web Audio; no recording from any game is used ---------- */
+const xpAt=x=>{let l=0,n=7;while(x>=n){x-=n;l++;n=l<16?2*l+7:l<31?5*l-38:9*l-158}return {l,x,n}},lvl=()=>xpAt(S.xp).l;
+const xpBar=x=>{const v=xpAt(x);return `<div class="xpb"><b>${v.l}</b><span><i style="width:${v.x/v.n*100}%"></i></span></div>`};
+const tone=(c,t,f,d,v,to)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d*.5);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.02)};
+const ding=(c,t)=>{const f=1250*(.8+Math.random()*.5);tone(c,t,f,.2,.1,f*1.12);tone(c,t,f*2.76,.1,.035);tone(c,t+.045,f*1.5,.16,.05)};
+const chime=(c,t,big)=>{(big?[523,659,784,1047,1319,1568,2093]:[784,1047,1319]).forEach((f,i)=>{const a=t+i*(big?.075:.06);tone(c,a,f,big?1.3:.4,big?.07:.08);tone(c,a,f*2.01,big?.7:.2,.022)});if(big)for(let i=0;i<9;i++)tone(c,t+.5+i*.085,2093*[1,1.26,1.5][i%3],.3,.02)};
+let AC=null,tapAt=null,xq=0,xs=0,xEl=null,xEnd=0,xLast=0;document.addEventListener('click',e=>{const b=e.target.closest('#snd');if(!b)return;O.mute=!O.mute;put('opt',O);b.setAttribute('aria-pressed',!O.mute);b.textContent=O.mute?'صوت الـ XP: مقفول':'صوت الـ XP: شغّال';const c=audio();if(c)ding(c,c.currentTime+.03)});
+document.addEventListener('pointerdown',e=>{tapAt=[e.clientX,e.clientY]},true);
+const audio=()=>{if(O.mute)return null;try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;if(navigator.audioSession)navigator.audioSession.type='ambient';AC=new C}if(AC.state!=='running')AC.resume().catch(()=>{});return AC}catch(e){return null}};
+function xpGain(g){audio();if(!xq)setTimeout(xpPlay);xq+=g}
+function xpPlay(){const all=xq,n=Math.min(14,3+Math.ceil(all/20)),host=()=>$('#board').open?$('#board'):document.body;xq=0;if(!xEl||!xEl.isConnected){if(!xEl)xs=S.xp-all;const w=document.createElement('div');w.className='xpp';w.innerHTML='<div class="xpw"></div>';xEl=w;host().append(w)}
+ const show=()=>{const v=xpAt(xs),w=$('.xpw',xEl);if(!w.firstChild)w.innerHTML='<small role="status"></small>'+xpBar(xs);$('b',w).textContent=v.l;$('i',w).style.width=v.x/v.n*100+'%'};show();const from=tapAt||[innerWidth/2,innerHeight/2];
+ const land=i=>{if(!xEl)return;if(!xEl.isConnected)host().append(xEl);const a=xpAt(xs).l;xs+=Math.floor(all*(i+1)/n)-Math.floor(all*i/n);show();const b=xpAt(xs).l,c=audio();if(c)ding(c,c.currentTime+.01);
+  if(b>a){const big=Math.floor(b/5)>Math.floor(a/5),w=$('.xpw',xEl);$('small',w).textContent='المستوى '+b;w.classList.remove('up');void w.offsetWidth;w.classList.add('up');if(c&&(big||performance.now()-xLast>260)){xLast=performance.now();chime(c,c.currentTime+.06,big)}}
+  clearTimeout(xEnd);xEnd=setTimeout(()=>{if(xEl)xEl.remove();xEl=null},2600)};
+ for(let i=0;i<n;i++){const at=420+i*95;setTimeout(()=>land(i),at);if(CALM||!xEl.animate)continue;const o=document.createElement('i'),t=$('.xpb span',xEl).getBoundingClientRect(),x=t.left+t.width*(.2+.6*Math.random()),y=t.top+t.height/2,dx=(Math.random()-.5)*110,dy=-30-Math.random()*60,k=.7+Math.random()*.6,p=(a,b,s)=>`translate(${a}px,${b}px) scale(${s})`;o.className='orb';xEl.append(o);
+  const m=o.animate([{transform:p(from[0],from[1],.2),opacity:0},{transform:p(from[0]+dx,from[1]+dy,k),opacity:1,offset:.4,easing:'ease-in'},{transform:p(x,y,k*.6),opacity:1}],{duration:at,easing:'ease-out',fill:'both'});m.onfinish=()=>o.remove()}}
+/* ---------- a dhikr after every quarter of an hour with the site open and in view. It takes no taps and leaves by itself ---------- */
+const DK=__DK__,DKW=9e5,dkName=()=>O.nodk?'ذكر كل ربع ساعة: مقفول':'ذكر كل ربع ساعة: شغّال';let dkL=Date.now();const dkS=load('dk',{t:0,q:[]});
+function dkShow(){if(!dkS.q.length||dkS.q.some(i=>i>=DK.length)){const l=dkS.last;dkS.q=shuf(DK.map((_,i)=>i));if(dkS.q[0]===l)dkS.q.push(dkS.q.shift())}const i=dkS.last=dkS.q.shift(),w=document.createElement('div');w.className='dkr';w.lang='ar';w.dir='rtl';w.setAttribute('role','status');w.textContent=DK[i];$$('.dkr').forEach(x=>x.remove());($('dialog[open]')||document.body).append(w);setTimeout(()=>w.classList.add('out'),1e4);setTimeout(()=>w.remove(),10600)}
+function dkTick(){const n=Date.now(),d=n-dkL;dkL=n;if(document.hidden||O.nodk)return;dkS.t+=Math.min(d,2e4);if(dkS.t>=DKW&&!(R&&!R.over&&R.mode==='blitz'&&location.hash==='#run')&&!$('#tour').open&&!$('.bgd')){dkS.t=0;dkShow()}put('dk',dkS)}
+setInterval(dkTick,15e3);document.addEventListener('click',e=>{const b=e.target.closest('#dks');if(!b)return;O.nodk=!O.nodk;put('opt',O);b.setAttribute('aria-pressed',!O.nodk);b.textContent=dkName()});
 /* ---------- videos: [key, start second] ---------- */
 const vtime=n=>(n>=3600?Math.floor(n/3600)+':'+String(Math.floor(n%3600/60)).padStart(2,'0'):Math.floor(n/60))+':'+String(n%60).padStart(2,'0');
 const vlink=([k,s],nm)=>{const v=VD[k],m=typeof s==='number';return `<a class="btn sm vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${v[0]}${m&&s?'&amp;t='+s+'s':''}"><span aria-hidden="true">▶</span> ${m?`<b dir="ltr">${vtime(s)}</b> `:''}<bdi lang="en">${m?(nm?'':esc(v[1])+': ')+esc(v[3][s]):nm?'':esc(v[1])+':'}</bdi>${m?'':`<span>المقطع كامل (<bdi>${v[2]}</bdi>)</span>`}</a>`};
@@ -376,7 +398,7 @@ home(){const ok=D.filter(q=>stat(q.id)===1).length,w=wrongs().length,old=TERMS.f
  const row=s=>`<div class="or"><button type="button" class="no" data-go="slot" data-v="${s.n}" title="حل السؤال رقم ${s.n} من كل فاينل" aria-label="حل السؤال رقم ${s.n} من كل فاينل">${s.n}</button><div class="tp"><a href="#t/${T[s.us[0]].slug}"><b>${T[s.us[0]].id}</b> ${secName(s.us[0])}</a>${s.us[1]!==undefined?`<small>وأحيانًا ${s.us.slice(1).map(u=>`<a href="#t/${T[u].slug}"><bdi dir="ltr">${T[u].id}</bdi></a>`).join(' أو ')}</small>`:''}</div>${s.qs.map(q=>bub(q)).join('')}</div>`;
  const col=(a,b)=>`<div class="col"><div class="oh"><span>س</span><span>الموضوع</span>${NEW.map(t=>`<a href="#olds/${t}" title="${termName(t)}">${t}</a>`).join('')}</div>${slots.slice(a,b).map(row).join('')}</div>`;
  main.innerHTML=`<div class="wrap"><div class="shead"><div><svg class="lg hero" aria-hidden="true"><use href="#lg"/></svg><h1>ورقة فاينل <bdi dir="ltr">MATH 102</bdi></h1><p>الفاينل 20 سؤال، وكل رقم يجي عليه غالبًا نفس الموضوع. كل دائرة تحت سؤال من فاينل سابق: اضغطها، حل السؤال، وتتظلل لك.</p></div>
- <div class="form"><div><span>حليت صح</span><b>${ok} / ${D.length}</b></div><div><span>أخطائي</span><b>${w}</b></div><div><span>المستوى</span><b>${lvl()}</b></div><div><span>النقاط</span><b id="xpt">${S.xp} XP</b></div></div></div>
+ <div class="form"><div><span>حليت صح</span><b>${ok} / ${D.length}</b></div><div><span>أخطائي</span><b>${w}</b></div><div><span>المستوى</span><b>${lvl()}</b></div><div><span>النقاط</span><b id="xpt">${S.xp} XP</b></div></div><div class="xph">${xpBar(S.xp)}<p class="note">باقي ${xpAt(S.xp).n-xpAt(S.xp).x} XP للمستوى ${lvl()+1}</p><div class="frow"><button type="button" class="btn sm nt" id="snd" aria-pressed="${!O.mute}">${O.mute?'صوت الـ XP: مقفول':'صوت الـ XP: شغّال'}</button><button type="button" class="btn sm nt" id="dks" aria-pressed="${!O.nodk}">${dkName()}</button></div></div></div>
  <div id="res"></div><div class="frow"><button type="button" class="btn solid" data-go="fresh">حل 20 سؤال ما حليتها</button><a class="btn" href="#steps">▶ الحل خطوة بخطوة</a><a class="btn" href="#mock">اختبار تجريبي</a><a class="btn" href="#cram">ليلة الاختبار</a><button type="button" class="btn nt" data-tour>جولة تعريفية</button><button type="button" class="btn nt getb" data-get>⤓ نزّله كتطبيق</button></div>
  <div class="omr">${col(0,10)}${col(10,20)}</div>${LEG}
  <p class="note">هذا نمط آخر ${NEW.length} فاينلات في الموقع، مو ضمان. اضغط رقم السؤال عشان تحله من كل الأترام ورا بعض.</p>

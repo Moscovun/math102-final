@@ -111,6 +111,7 @@ flat=lambda t:[x for c in 'gzwc' for x in t[c]]+[x for c in 'dk' for p in t[c] f
 for a,b in zip(topics,topics_en,strict=True):
     A,B=flat(a),flat(b);assert len(A)==len(B) and [c for c,_ in a['b']]==[c for c,_ in b['b']],a['id']
     for x,y in zip(A,B): assert '$' not in x+y or sorted(math(x))==sorted(math(y)) or '||' in x,(a['id'],x,y)
+DK=open('data/dhikr.txt',encoding='utf8').read().split('\n')[:-1];assert len(DK)==len(set(DK)) and all(DK)  # stays Arabic in both languages
 UI={}
 for l in open('src/en.txt',encoding='utf8'):
     if l[0]!='#':
@@ -127,7 +128,7 @@ for out,d,t in(('index.html',D,topics),('en.html',D_en,topics_en)):
         shell,app=english(shell),english(app)
         left=[m for m in re.findall('.{0,30}[\u0600-\u06ff]+.{0,30}',shell.replace(UI[[k for k in UI if k.startswith('href="en.html"')][0]],'')+app+js(d)+js(t))]
         assert not left,('Arabic left in English page',left[:20]);print('unused UI strings',sorted(set(UI)-hit))
-    h=shell.replace('/*CSS*/',rd('app.css')).replace('__D__',js(d)).replace('__T__',js(t)).replace('__B__',js(bk)).replace('__V__',js(VD)).replace('/*JS*/',app).replace('{{NQ}}',str(len(d))).replace('{{NE}}',str(len({q['t'] for q in d})))
+    h=shell.replace('/*CSS*/',rd('app.css')).replace('__D__',js(d)).replace('__T__',js(t)).replace('__B__',js(bk)).replace('__V__',js(VD)).replace('/*JS*/',app.replace('__DK__',js(DK))).replace('{{NQ}}',str(len(d))).replace('{{NE}}',str(len({q['t'] for q in d})))
     open(out,'w',encoding='utf8').write(h);print(out,len(h.encode())//1024,'KB')
 if len(sys.argv)>1:json.dump([D+D_en,topics+topics_en],open(sys.argv[1],'w'),ensure_ascii=False)  # for check_tex.js
 # offline copy for the installed app: a new version only when a file other than the two pages changes
