@@ -281,3 +281,12 @@ details.ix summary{cursor:pointer;min-height:46px;display:flex;align-items:cente
 /* save the question from the board */
 .bnr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px}.bnr .bn{margin:0}.bnr .star{border:0;background:none;min-height:40px;padding:0 4px;font-weight:600;font-size:13.5px;color:var(--hi)}.bnr .star.on{color:var(--ink)}
 .dkr.mv{animation:none}
+/* drawings in the explanations: green is what we take, yellow is one slice, red is from where to where */
+.dw{margin:14px 0;padding:12px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg)}.dws{display:block;width:100%;height:auto;margin:0 auto;direction:ltr;overflow:visible}.dw figcaption{margin-top:8px;font-size:.95em;line-height:2}
+.dws text{font:600 13.5px Alexandria,'DejaVu Sans',sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}.dws text.p{fill:var(--pen)}.dws text.s{fill:var(--ink);font-size:13px}
+.dws path,.dws ellipse,.dws rect{vector-effect:non-scaling-stroke}.dws .rg{fill:var(--ok);fill-opacity:.24;stroke:none}.dws .rg.n{fill:var(--bad)}.dws .rg.ln{stroke:var(--hi);stroke-width:1.5}.dws .mr{fill:var(--ok);fill-opacity:.09}.dws .ax{stroke:var(--mut);stroke-width:1.2;fill:none}
+.dws .cu{fill:none;stroke:var(--hi);stroke-width:2.6;stroke-linejoin:round}.dws .cu.g{stroke:var(--pen)}.dws .cu.d{stroke-width:1.6;stroke-dasharray:5 5;opacity:.6}.dws .cu.hot{stroke:var(--pen);stroke-width:5;stroke-linecap:round}
+.dws .iv{fill:none;stroke:var(--pen);stroke-width:4.5}.dws .tk{stroke:var(--mut);stroke-width:1.5}.dws .tk.on{stroke:var(--pen);stroke-width:3}.dws .po{fill:var(--ink);stroke:var(--bg);stroke-width:1.5}.dws .as,.dws .ro{fill:none;stroke:var(--pen);stroke-width:1.6;stroke-dasharray:7 5}.dws .bx{fill:none;stroke:var(--pen);stroke-width:2;stroke-dasharray:6 4}
+.dws .sl{fill:var(--hi2);fill-opacity:.85;stroke:var(--on);stroke-width:1.2}.dws .el{fill:none;stroke:var(--blue);stroke-width:2}.dws .me{fill:none;stroke:var(--blue);stroke-width:2;stroke-dasharray:4 3}.dws .sq{fill:none;stroke:var(--mut);stroke-width:1.5}
+.dws .rg:not(.ln){animation:dwr 1.4s .2s ease-out both}@keyframes dwr{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.bq .dw{padding:8px;margin:0;border-width:0 0 1px;border-radius:0}

@@ -90,6 +90,11 @@ print('step by step',len(st))
 for t in topics:
     for c,s in t['b']:
         if c=='E': assert s in ix,(t['id'],s)
+dw={}
+for l in open('data/draw.txt',encoding='utf8'):
+    if l[0]=='#': continue
+    k,a,b=l.rstrip('\n').split(' || ');k=k.replace('f-','-');assert k in ix and k not in dw and math(a)==math(b),('drawing',k);dw[k]=b;ix[k]['dw']=a
+print('drawings',len(dw))
 D=[{k:v for k,v in q.items() if v not in ('',None)} for q in qs]
 # English: same questions and formulas, translated explanations
 AR=re.compile('[\u0600-\u06ff]')
@@ -106,6 +111,7 @@ for k,q in ix.items():
         assert bool(q[f])==((k,f) in en),('no English',k,f)
         if q[f]:e[f]=en[k,f];assert math(q[f])==math(e[f]),('formulas differ',k,f)
     if k in st:e['st']=[[b,x] for _,b,x in st[k]]
+    if k in dw:e['dw']=dw[k]
     D_en.append({a:b for a,b in e.items() if b not in ('',None)})
 flat=lambda t:[x for c in 'gzwc' for x in t[c]]+[x for c in 'dk' for p in t[c] for x in p]+[y for c,x in t['b'] for y in ([x] if isinstance(x,str) else x)]
 for a,b in zip(topics,topics_en,strict=True):
@@ -123,7 +129,7 @@ def english(s):
 js=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 rd=lambda f:open('src/'+f,encoding='utf8').read()
 for out,d,t in(('index.html',D,topics),('en.html',D_en,topics_en)):
-    shell,app=rd('index.html'),rd('app.js')
+    shell,app=rd('index.html'),rd('app.js').replace('/*DRAWS*/',rd('draws.js'))
     if out=='en.html':
         shell,app=english(shell),english(app)
         left=[m for m in re.findall('.{0,30}[\u0600-\u06ff]+.{0,30}',shell.replace(UI[[k for k in UI if k.startswith('href="en.html"')][0]],'')+app+js(d)+js(t))]
