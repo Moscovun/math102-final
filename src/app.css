@@ -280,3 +280,4 @@ details.ix summary{cursor:pointer;min-height:46px;display:flex;align-items:cente
 .ownd{margin-top:8px}.ownd summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font-weight:600;font-size:14.5px;color:var(--hi);text-decoration:underline;text-underline-offset:4px}.owr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 0;border-top:1px solid var(--line)}.owr .note{margin:0;overflow-wrap:anywhere}.owr label{position:relative;overflow:hidden;cursor:pointer}.owr input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}.owr label:focus-within{outline:3px solid var(--hi);outline-offset:2px}
 /* save the question from the board */
 .bnr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px}.bnr .bn{margin:0}.bnr .star{border:0;background:none;min-height:40px;padding:0 4px;font-weight:600;font-size:13.5px;color:var(--hi)}.bnr .star.on{color:var(--ink)}
+.dkr.mv{animation:none}
