@@ -1,0 +1,180 @@
+@1 8.7 3 ~inv@2:51 g:weier
+$\int_0^{\pi/2}\frac{d\theta}{3-2\cos\theta}=$
+= $\frac2{\sqrt5}\arctan\sqrt5$
+- $\frac1{\sqrt5}\arctan\sqrt5$
+- $\frac2{\sqrt5}\arctan5$
+- $\frac1{\sqrt5}\arctan5$
+- $\sqrt5\arctan\sqrt5$
+> مع $u=\tan\frac\theta2$ يصير $\int_0^1\frac{2\,du}{1+5u^2}$. الـ $5u^2=(\sqrt5u)^2$، فالتكامل $\frac2{\sqrt5}\arctan(\sqrt5u)$ من $0$ إلى $1$. || With $u=\tan\frac\theta2$ it becomes $\int_0^1\frac{2\,du}{1+5u^2}$. Since $5u^2=(\sqrt5u)^2$, the integral is $\frac2{\sqrt5}\arctan(\sqrt5u)$ from $0$ to $1$.
+! اقسم على $\sqrt5$ مو على $5$، لأن اللي داخل $\arctan$ هو $\sqrt5u$. || Divide by $\sqrt5$, not by $5$, because the inside of $\arctan$ is $\sqrt5u$.
+* عوّض $u=\tan\frac\theta2$ || Let $u=\tan\frac\theta2$ || \cos\theta=\frac{1-u^2}{1+u^2},\quad d\theta=\frac{2\,du}{1+u^2},\quad u:0\to1
+* اضرب في $1+u^2$ || Multiply by $1+u^2$ || \int_0^1\frac{2\,du}{3+3u^2-2+2u^2}=\int_0^1\frac{2\,du}{1+\h{5u^2}}
+* كامل || Integrate || \frac2{\sqrt5}\Big[\arctan(\sqrt5u)\Big]_0^1=\frac2{\sqrt5}\arctan\sqrt5
+@2 8.5 2 pf@12:04 g:pflin
+$\int\frac{3-x}{3x^2-2x-1}\,dx=$
+= $\frac{-5}6\ln|3x+1|+\frac12\ln|x-1|+C$
+- $\frac{-5}3\ln|3x+1|+\frac12\ln|x-1|+C$
+- $\frac{-5}6\ln|3x+1|-\frac12\ln|x-1|+C$
+- $\frac{-5}3\ln|3x+1|-\frac12\ln|x-1|+C$
+- $\ln|3x+1|-\ln|x-1|+C$
+> المقام $(3x+1)(x-1)$. عند $x=1$: $B=\frac12$، وعند $x=-\frac13$: $A=-\frac52$. تكامل الأول ينقسم على $3$: $-\frac56\ln|3x+1|$. || The denominator is $(3x+1)(x-1)$. At $x=1$: $B=\frac12$, and at $x=-\frac13$: $A=-\frac52$. The first integral is divided by $3$: $-\frac56\ln|3x+1|$.
+! $\int\frac{dx}{3x+1}=\frac13\ln|3x+1|$. نسيان الثلث هو الخيار الثاني. || $\int\frac{dx}{3x+1}=\frac13\ln|3x+1|$. Forgetting the third gives the second option.
+* حلل المقام || Factor the denominator || 3x^2-2x-1=(3x+1)(x-1)
+* عوض $x=1$ ثم $x=-\frac13$ || Put $x=1$, then $x=-\frac13$ || 3-x=A(x-1)+B(3x+1)\;\Rightarrow\;B=\frac12,\quad A=-\frac52
+* كامل، وانتبه للـ $3$ || Integrate, and mind the $3$ || -\frac52\cdot\h{\frac13}\ln|3x+1|+\frac12\ln|x-1|+C
+@3 8.5 2 pf@26:37 g:pfconst
+If $\frac{2x^3-4x-8}{x(x-1)(x^2+4)}=\frac2x-\frac2{x-1}+\frac{Cx+D}{x^2+4}$, then $C+D=$
+= $6$
+- $8$
+- $2$
+- $4$
+- $0$
+? 2+4
+> $A$ و$B$ معطاة، فباقي ثابتين. قارن $x^3$: $2=2-2+C$ فـ $C=2$. وعند $x=2$ يطلع $0=1-2+\frac{4+D}8$ فـ $D=4$. || $A$ and $B$ are given, so only two constants are left. Compare $x^3$: $2=2-2+C$, so $C=2$. At $x=2$ you get $0=1-2+\frac{4+D}8$, so $D=4$.
+! المعطى فيه $A$ و$B$ جاهزة، فلا تحسبها من جديد. || $A$ and $B$ are already given, so do not work them out again.
+* قارن معامل $x^3$ || Compare the $x^3$ coefficient || 2=2-2+C\;\Rightarrow\;C=2
+* عوض $x=2$ || Put $x=2$ || \frac{16-8-8}{2\cdot1\cdot8}=0=1-2+\frac{4+D}8
+* حل || Solve || 4+D=8\;\Rightarrow\;D=4
+* المجموع || The sum || 2+4=6
+@4 8.4 2 tsub@1:15 g:tsubcube
+$\int\frac1{(16-x^2)^{3/2}}\,dx=$
+= $\frac1{16}\left(\frac x{\sqrt{16-x^2}}\right)+C$
+- $\frac14\left(\frac x{\sqrt{16-x^2}}\right)+C$
+- $\frac12\left(\frac x{\sqrt{16-x^2}}\right)+C$
+- $\frac18\left(\frac x{\sqrt{16-x^2}}\right)+C$
+- $\frac x{\sqrt{16-x^2}}+C$
+> مع $x=4\sin\theta$ المقام $64\cos^3\theta$، ويبقى $\frac1{16}\int\sec^2\theta\,d\theta=\frac1{16}\tan\theta$. من المثلث $\tan\theta=\frac x{\sqrt{16-x^2}}$. || With $x=4\sin\theta$ the denominator is $64\cos^3\theta$, leaving $\frac1{16}\int\sec^2\theta\,d\theta=\frac1{16}\tan\theta$. From the triangle $\tan\theta=\frac x{\sqrt{16-x^2}}$.
+! $(16)^{3/2}=64$، و$\frac4{64}=\frac1{16}$. || $(16)^{3/2}=64$, and $\frac4{64}=\frac1{16}$.
+* عوّض || Substitute || x=4\sin\theta,\quad dx=4\cos\theta\,d\theta,\quad16-x^2=16\cos^2\theta
+* بسّط || Simplify || \int\frac{4\cos\theta}{64\cos^3\theta}\,d\theta=\frac1{16}\int\sec^2\theta\,d\theta
+* كامل ورجّع من المثلث || Integrate and go back with the triangle || \frac1{16}\tan\theta=\frac1{16}\cdot\frac x{\sqrt{16-x^2}}+C
+d المثلث من $x=4\sin\theta$: المقابل $x$ والوتر $4$، فالـ $\tan$ هي المقابل على الجذر. || The triangle from $x=4\sin\theta$: opposite $x$, hypotenuse $4$, so $\tan$ is the opposite side over the root.
+@5 8.4 1 tsub@8:52 g:tsubcube
+$\int\frac{dx}{(x^2+1)^{3/2}}=$
+= $\frac x{\sqrt{x^2+1}}+C$
+- $\frac{\sqrt{x^2+1}}x+C$
+- $\sqrt{x^2+1}+C$
+- $\frac1{\sqrt{x^2+1}}+C$
+- $\frac{3x}{\sqrt{x^2+1}}+C$
+> مع $x=\tan\theta$ يصير $\int\frac{\sec^2\theta}{\sec^3\theta}\,d\theta=\int\cos\theta\,d\theta=\sin\theta=\frac x{\sqrt{x^2+1}}$. || With $x=\tan\theta$ it becomes $\int\frac{\sec^2\theta}{\sec^3\theta}\,d\theta=\int\cos\theta\,d\theta=\sin\theta=\frac x{\sqrt{x^2+1}}$.
+! احفظ الشكل: $\int\frac{dx}{(x^2+a^2)^{3/2}}=\frac x{a^2\sqrt{x^2+a^2}}$. يتكرر. || Remember the form: $\int\frac{dx}{(x^2+a^2)^{3/2}}=\frac x{a^2\sqrt{x^2+a^2}}$. It keeps coming back.
+* عوّض || Substitute || x=\tan\theta,\quad dx=\sec^2\theta\,d\theta,\quad(x^2+1)^{3/2}=\sec^3\theta
+* بسّط || Simplify || \int\frac{\sec^2\theta}{\sec^3\theta}\,d\theta=\int\cos\theta\,d\theta=\sin\theta
+* رجّع من المثلث || Back from the triangle || \sin\theta=\frac x{\sqrt{x^2+1}}
+d المثلث من $x=\tan\theta$: المقابل $x$ والمجاور $1$. || The triangle from $x=\tan\theta$: opposite $x$ and adjacent $1$.
+@6 8.3 1 trig@1:49 g:cos3
+$\int_0^{\pi/2}\cos^3x\,dx=$
+= $\frac23$
+- $\frac43$
+- $1$
+- $\frac13$
+- $\frac53$
+> $\cos^3x=(1-\sin^2x)\cos x$. مع $u=\sin x$ يصير $\int_0^1(1-u^2)\,du=1-\frac13=\frac23$. || $\cos^3x=(1-\sin^2x)\cos x$. With $u=\sin x$ it becomes $\int_0^1(1-u^2)\,du=1-\frac13=\frac23$.
+! الحدود تتغير: $\sin0=0$ و$\sin\frac\pi2=1$. || The limits change: $\sin0=0$ and $\sin\frac\pi2=1$.
+* خذ $\cos x$ وحدة || Take one $\cos x$ || \int_0^{\pi/2}(1-\sin^2x)\,\h{\cos x\,dx}
+* عوّض $u=\sin x$ || Let $u=\sin x$ || \int_0^1(1-u^2)\,du=1-\frac13=\frac23
+@7 8.3 2 trig@27:22 bi@15:19 b:sectan g:tansec
+$\int\sec^6(4x)\tan(4x)\,dx=$
+= $\frac{\sec^6(4x)}{24}+C$
+- $\frac{\sec^7(4x)}{12}+C$
+- $\frac{\sec^6(4x)}{12}+C$
+- $\frac{\sec^6(4x)}6+C$
+- $\frac{\sec^6(4x)}4+C$
+> خذ $u=\sec(4x)$ و$du=4\sec(4x)\tan(4x)\,dx$. يصير $\frac14\int u^5\,du=\frac{u^6}{24}$. || Let $u=\sec(4x)$ and $du=4\sec(4x)\tan(4x)\,dx$. It becomes $\frac14\int u^5\,du=\frac{u^6}{24}$.
+! خذ $\sec\tan$ مع بعض لـ $du$، فينقص الأس من $6$ إلى $5$ ثم يرجع $6$ بعد التكامل. || Keep $\sec\tan$ together for $du$, so the power drops from $6$ to $5$ and returns to $6$ after integrating.
+* خذ $\sec\tan$ مع بعض || Keep $\sec\tan$ together || \int\sec^5(4x)\,\h{\sec(4x)\tan(4x)\,dx}
+* عوّض $u=\sec(4x)$ || Let $u=\sec(4x)$ || \frac14\int u^5\,du=\frac{u^6}{24}
+* رجّع $x$ || Back to $x$ || \frac{\sec^6(4x)}{24}+C
+@8 8.2 1 parts@11:23 g:partsexp
+$\int\frac{5x}{e^{2x}}\,dx=$
+= $\frac{-5}4e^{-2x}(2x+1)+C$
+- $\frac54e^{-2x}(2x+1)+C$
+- $\frac{-5}2e^{-2x}(2x+1)+C$
+- $\frac{-5}4e^{2x}(2x+1)+C$
+- $\frac{-5}4e^{-2x}(2x-1)+C$
+> اكتبها $5xe^{-2x}$. **By parts**: $-\frac52xe^{-2x}+\frac52\int e^{-2x}dx=-\frac52xe^{-2x}-\frac54e^{-2x}$. طلّع $-\frac54e^{-2x}$ عامل مشترك. || Write it as $5xe^{-2x}$. **By parts**: $-\frac52xe^{-2x}+\frac52\int e^{-2x}dx=-\frac52xe^{-2x}-\frac54e^{-2x}$. Take $-\frac54e^{-2x}$ out as a common factor.
+! ارفع $e^{2x}$ فوق بأس سالب قبل ما تبدأ. || Move $e^{2x}$ up with a negative power before you start.
+* اختر $u$ و $dv$ || Choose $u$ and $dv$ || u=5x,\quad dv=e^{-2x}\,dx\;\Rightarrow\;du=5\,dx,\quad v=-\frac12e^{-2x}
+* القانون || The formula || -\frac52xe^{-2x}+\frac52\int e^{-2x}\,dx
+* كامل || Integrate || -\frac52xe^{-2x}-\frac54e^{-2x}
+* عامل مشترك || Common factor || -\frac54e^{-2x}(2x+1)+C
+@9 8.2 1 parts@7:36 g:partsinv
+$\int4\arccos x\,dx=$
+= $4x\arccos x-4\sqrt{1-x^2}+C$
+- $x\arccos x-\sqrt{1-x^2}+C$
+- $4\arcsin x+C$
+- $4x\arccos x+\sqrt{1-x^2}+C$
+- $x\arccos x-2\sqrt{1-x^2}+C$
+> **By parts** مع $u=\arccos x$ و$dv=4\,dx$: $4x\arccos x+\int\frac{4x}{\sqrt{1-x^2}}\,dx=4x\arccos x-4\sqrt{1-x^2}$. || **By parts** with $u=\arccos x$ and $dv=4\,dx$: $4x\arccos x+\int\frac{4x}{\sqrt{1-x^2}}\,dx=4x\arccos x-4\sqrt{1-x^2}$.
+! مشتقة $\arccos$ سالبة، وتكامل الجذر يعطي سالب ثاني. || The derivative of $\arccos$ is negative, and the root integral brings another minus.
+* اختر $u$ و $dv$ || Choose $u$ and $dv$ || u=\arccos x,\quad dv=4\,dx\;\Rightarrow\;du=\frac{-dx}{\sqrt{1-x^2}},\quad v=4x
+* القانون || The formula || 4x\arccos x+\int\frac{4x}{\sqrt{1-x^2}}\,dx
+* كامل || Integrate || 4x\arccos x-4\sqrt{1-x^2}+C
+@10 8.1 1 us@7:41 b:sub g:lntrig
+$\int(\cot x)\ln(\sin x)\,dx=$
+= $\frac12[\ln(\sin x)]^2+C$
+- $[\ln(\sin x)]^2+C$
+- $\frac12\ln(\sin x)+C$
+- $\ln(\sin x)+C$
+- $[\ln(\cos x)]^2+C$
+> خذ $u=\ln(\sin x)$ ومشتقتها $\cot x$ موجودة. يصير $\int u\,du=\frac{u^2}2$. || Let $u=\ln(\sin x)$; its derivative $\cot x$ is right there. It becomes $\int u\,du=\frac{u^2}2$.
+! لا تنسى النص من تكامل $u$. || Do not forget the half from integrating $u$.
+* خذ $u$ || Pick $u$ || u=\ln(\sin x),\qquad du=\frac{\cos x}{\sin x}\,dx=\h{\cot x\,dx}
+* عوّض وكامل || Substitute and integrate || \int u\,du=\frac{u^2}2=\frac12[\ln(\sin x)]^2+C
+@11 7.4 2 arc g:arcsq
+The arc length of the graph of the function $y=\frac23(x^2+1)^{3/2}$ over the interval $[0,1]$ is
+= $\frac53$
+- $\frac54$
+- $\frac23$
+- $\frac43$
+- $\frac45$
+? arc(lambda x:2*x*sq(x*x+1),0,1)
+> المشتقة $2x\sqrt{x^2+1}$، ومربعها زائد $1$ هو $4x^4+4x^2+1=(2x^2+1)^2$. الطول $\int_0^1(2x^2+1)\,dx=\frac53$. || The derivative is $2x\sqrt{x^2+1}$, and its square plus $1$ is $4x^4+4x^2+1=(2x^2+1)^2$. The length is $\int_0^1(2x^2+1)\,dx=\frac53$.
+! دايمًا دوّر على مربع كامل تحت الجذر. إذا ما طلع، راجع المشتقة. || Always look for a perfect square under the root. If there is none, check your derivative.
+* اشتق || Differentiate || y'=\frac23\cdot\frac32(x^2+1)^{1/2}\cdot2x=2x\sqrt{x^2+1}
+* ربّع وأضف $1$ || Square and add $1$ || 1+4x^2(x^2+1)=\h{(2x^2+1)^2}
+* الجذر يروح || The root goes away || L=\int_0^1(2x^2+1)\,dx=\frac23+1=\frac53
+d المطلوب طول الجزء الأحمر من $0$ إلى $1$. || We want the length of the red part from $0$ to $1$.
+@12 7.4 2 surf@7:07 b:surf g:surfx
+The area of the surface generated by revolving the curve $y=\frac13x^3$ on the interval $[0,3]$ about the $x$-axis is
+= $\frac\pi9(82\sqrt{82}-1)$
+- $\frac\pi3(82\sqrt{82}-1)$
+- $\frac\pi9(82\sqrt{82}+1)$
+- $\frac\pi9(26\sqrt{26}-1)$
+- $\frac\pi3(26\sqrt{26}-1)$
+? 2*pi*Q(lambda x:x**3/3*sq(1+x**4),0,3)
+> $y'=x^2$. المساحة $2\pi\int_0^3\frac{x^3}3\sqrt{1+x^4}\,dx$، ومع $u=1+x^4$ من $1$ إلى $82$ تطلع $\frac\pi9(82\sqrt{82}-1)$. || $y'=x^2$. The area is $2\pi\int_0^3\frac{x^3}3\sqrt{1+x^4}\,dx$, and with $u=1+x^4$ from $1$ to $82$ it gives $\frac\pi9(82\sqrt{82}-1)$.
+! $3^4+1=82$. الحد الجديد يحدد لك الخيارات. || $3^4+1=82$. The new limit already narrows the options.
+* اشتق || Differentiate || y'=x^2,\qquad1+(y')^2=1+x^4
+* حول محور $x$ نصف القطر $y$ || About the $x$-axis the radius is $y$ || S=2\pi\int_0^3\h{\frac{x^3}3}\sqrt{1+x^4}\,dx
+* عوّض || Substitute || u=1+x^4,\quad x^3\,dx=\frac14\,du,\quad u:1\to82
+* كامل || Integrate || \frac\pi6\int_1^{82}\sqrt u\,du=\frac\pi9\Big[u^{3/2}\Big]_1^{82}=\frac\pi9(82\sqrt{82}-1)
+d القوس الأحمر من $0$ إلى $3$ يلف حول محور $x$، ونصف القطر ارتفاع المنحنى. || The red arc from $0$ to $3$ turns about the $x$-axis, and the radius is the height of the curve.
+@13 7.3 1 shell g:shelly
+The volume of the solid formed by revolving the region bounded by the graphs of $y=x^2+1$, $y=0$, $x=0$, and $x=1$ about the $y$-axis is
+= $\frac{3\pi}2$
+- $\frac\pi2$
+- $\frac{5\pi}2$
+- $2\pi$
+- $\pi$
+? 2*pi*Q(lambda x:x*(x*x+1),0,1)
+> **Shell**: $2\pi\int_0^1x(x^2+1)\,dx=2\pi\left(\frac14+\frac12\right)=\frac{3\pi}2$. || **Shells**: $2\pi\int_0^1x(x^2+1)\,dx=2\pi\left(\frac14+\frac12\right)=\frac{3\pi}2$.
+! حول محور $y$ والدالة $y=f(x)$؟ shell على طول. || About the $y$-axis with $y=f(x)$? Go straight to shells.
+* نصف القطر والارتفاع || Radius and height || r=x,\qquad h=x^2+1
+* القانون || The formula || V=2\pi\int_0^1x(x^2+1)\,dx=2\pi\int_0^1(x^3+x)\,dx
+* كامل || Integrate || 2\pi\Big(\frac14+\frac12\Big)=\frac{3\pi}2
+d المنطقة من $0$ إلى $1$ تلف حول محور $y$. الشريحة بعدها $x$ وارتفاعها $x^2+1$. || The region from $0$ to $1$ turns about the $y$-axis. The slice is $x$ away and $x^2+1$ tall.
+@14 7.2 1 disk@5:06 g:diskx
+The volume of the solid formed by revolving the region bounded by the graphs of $y=\sqrt x$, $y=0$, $x=1$ and $x=4$, about the $x$-axis is:
+= $\frac{15\pi}2$
+- $\frac{13\pi}2$
+- $\frac{11\pi}2$
+- $\frac{9\pi}2$
+- $\frac{17\pi}2$
+? pi*Q(lambda x:x,1,4)
+> لاصقة في المحور فـ **disk**: $\pi\int_1^4(\sqrt x)^2\,dx=\pi\int_1^4x\,dx=\frac\pi2(16-1)=\frac{15\pi}2$. || It touches the axis, so a **disk**: $\pi\int_1^4(\sqrt x)^2\,dx=\pi\int_1^4x\,dx=\frac\pi2(16-1)=\frac{15\pi}2$.
+! التربيع يشيل الجذر، فلا تكامل $\sqrt x$. || Squaring removes the root, so do not integrate $\sqrt x$.
+* لاصقة في محور $x$، فقرص || It touches the $x$-axis, so a disk || R=\sqrt x
+* القانون || The formula || V=\pi\int_1^4\h{x}\,dx
+* كامل || Integrate || \frac\pi2\Big[x^2\Big]_1^4=\frac\pi2(16-1)=\frac{15\pi}2
+d الشريحة لاصقة في محور $x$، فتصير قرص نصف قطره $\sqrt x$. || The slice touches the $x$-axis, so it makes a disk of radius $\sqrt x$.

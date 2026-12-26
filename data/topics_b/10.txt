@@ -1,0 +1,36 @@
+@ 8.8 | Improper Integrals | تكاملات حدها مالا نهاية | 8.8 ## 8.8 | Improper Integrals | Improper Integrals | 8.8
+G تعرف إن التكامل improper ## Recognize an improper integral
+G تحوله لنهاية ## Turn it into a limit
+G تقول يتقارب أو يتباعد بالنظر ## Say converges or diverges at a glance
+Z تكامل حده $\infty$، أو دالته تنفجر داخل الفترة. نوقف عند $b$ ونشوف وش يصير لما $b$ تكبر. ## The integral has $\infty$ as a limit, or the function blows up in the interval. Stop at $b$ and see what happens as $b$ grows.
+Z طلع رقم؟ converges. ما وقف؟ diverges. ## A number comes out? It converges. It never settles? It diverges.
+P هذا السكشن جا في 221 و223 و233، وما جا في الأوراق من 241 لين 261. خله آخر شي، بس لا تتركه لو موجود في خطتك. ## This section was on the 221, 223 and 233 papers and on none from 241 to 261. Leave it for last, but do not skip it if it is in your plan.
+H الحد $\infty$ ## A limit of $\infty$
+F \int_a^\infty f(x)\,dx=\lim_{b\to\infty}\int_a^bf(x)\,dx
+E 233-13
+S By parts: $\left[-\frac x2e^{-2x}-\frac14e^{-2x}\right]_0^b$. ## By parts: $\left[-\frac x2e^{-2x}-\frac14e^{-2x}\right]_0^b$.
+S لما $b\to\infty$: $0+\frac14=\frac14$. ## As $b\to\infty$: $0+\frac14=\frac14$.
+H الدالة تنفجر عند طرف ## The function blows up at an end
+F \int_a^bf(x)\,dx=\lim_{c\to a^+}\int_c^bf(x)\,dx
+E 223-16
+S المقام يصفر عند $x=3$. ## The denominator is zero at $x=3$.
+S $\left[\ln|x+\sqrt{x^2-9}|\right]_3^5=\ln9-\ln3=\ln3$. ## $\left[\ln|x+\sqrt{x^2-9}|\right]_3^5=\ln9-\ln3=\ln3$.
+H قاعدة $p$ ## The $p$ rule
+T التكامل || يتقارب إذا ## Integral || Converges when
+T $\int_1^\infty\frac{dx}{x^p}$ || $p>1$ ## $\int_1^\infty\frac{dx}{x^p}$ || $p>1$
+T $\int_0^1\frac{dx}{x^p}$ || $p<1$ ## $\int_0^1\frac{dx}{x^p}$ || $p<1$
+E 233-14
+S زي $\frac1{\sqrt x}$، يعني $p=\frac12$. ## Like $\frac1{\sqrt x}$, so $p=\frac12$.
+S $p\le1$ فـ diverges. ## $p\le1$, so it diverges.
+W تعوض $\infty$ كأنها رقم بدون نهاية. ## Plugging in $\infty$ as if it were a number, with no limit.
+W ما تنتبه إن المقام يصفر داخل الفترة. ## Missing that the denominator is zero inside the interval.
+W تنسى الحد السفلي، مثل $-\frac14$ عند الصفر. ## Forgetting the lower limit, such as $-\frac14$ at zero.
+C أكتب النهاية ## I write the limit
+C أحفظ قاعدة $p$ ## I know the $p$ rule
+C أعرف $xe^{-x}\to0$ ## I know that $xe^{-x}\to0$
+D Improper integral || تكامل معتل: حده $\infty$ أو دالته تنفجر ## Improper integral || Has $\infty$ as a limit, or the function blows up
+D Converges to || يتقارب إلى رقم ## Converges to || Settles on a number
+D Diverges || يتباعد: ما يوقف عند رقم ## Diverges || Never settles on a number
+K $\int_1^\infty\frac{dx}{x^p}$ يتقارب إذا || $p>1$ ## $\int_1^\infty\frac{dx}{x^p}$ converges when || $p>1$
+K $\lim_{x\to\infty}xe^{-x}$ || $0$ ## $\lim_{x\to\infty}xe^{-x}$ || $0$
+K $\int_0^\infty e^{-x}\,dx$ || $1$ ## $\int_0^\infty e^{-x}\,dx$ || $1$

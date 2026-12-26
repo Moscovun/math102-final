@@ -18,7 +18,7 @@
 <meta name="apple-mobile-web-app-title" content="أبو سيف">
 <link rel="alternate" hreflang="en" href="en.html">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
-<script>try{var _s=JSON.parse(localStorage.getItem('math102_opt')||'{}');var _p=location.hash?0:{"a": ["major1.html", "major1-en.html"]}[_s.sec],_e=_s.lang==='en';if(_p){window._go=1;location.replace(_p[+_e])}else if(_e){window._go=1;location.replace('en.html'+location.hash)}if(_s.night)document.documentElement.dataset.mode='night';if(_s.big)document.documentElement.dataset.big=''}catch(e){}</script>
+<script>try{var _s=JSON.parse(localStorage.getItem('math102_opt')||'{}');var _p=location.hash?0:{"a": ["major1.html", "major1-en.html"], "b": ["major2.html", "major2-en.html"]}[_s.sec],_e=_s.lang==='en';if(_p){window._go=1;location.replace(_p[+_e])}else if(_e){window._go=1;location.replace('en.html'+location.hash)}if(_s.night)document.documentElement.dataset.mode='night';if(_s.big)document.documentElement.dataset.big=''}catch(e){}</script>
 <script>if(navigator.standalone||matchMedia('(display-mode: standalone)').matches){document.documentElement.dataset.app='';try{if(!window._go&&!sessionStorage.math102_open&&(JSON.parse(localStorage.getItem('math102_opt')||'{}').lang==='en')===(document.documentElement.lang==='en')){sessionStorage.math102_open=1;document.documentElement.dataset.splash=''}}catch(e){}}</script>
 <style>@font-face{font-family:Alexandria;font-weight:100 900;font-display:swap;src:url(vendor/alexandria/arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
 @font-face{font-family:Alexandria;font-weight:100 900;font-display:swap;src:url(vendor/alexandria/latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -36,6 +36,7 @@ a{color:var(--hi);text-underline-offset:4px}
 :focus-visible{outline:3px solid var(--pen);outline-offset:2px}main:focus{outline:none}
 .wrap{max-width:1080px;margin:0 auto;padding-inline:max(16px,3vw)}
 .katex{direction:ltr;unicode-bidi:isolate;font-size:1.13em}
+.nw{white-space:nowrap}
 .katex.nb{display:inline-block;white-space:nowrap}
 .ltr{direction:ltr;text-align:left}
 .fx{direction:ltr;overflow-x:auto;overflow-y:hidden;text-align:center;padding:14px 10px;margin:12px 0;background:var(--bg2);border-block:1px solid var(--line)}
@@ -353,7 +354,7 @@ details.ix summary{cursor:pointer;min-height:46px;display:flex;align-items:cente
 <script src="vendor/katex/katex.min.js"></script>
 <script>'use strict';
 // one page per exam: a = Major 1, b = Major 2, f = the final. SECS holds [key, name, Arabic page, English page]
-const EN=document.documentElement.lang==='en',SEC='f',MJ=SEC!=='f',NQ=MJ?14:20,SECS=[["a","ميجر 1","major1.html","major1-en.html"],["f","الفاينل","index.html","en.html"]],secUrl=k=>SECS.find(x=>x[0]===k)[EN?3:2]+'#home';
+const EN=document.documentElement.lang==='en',SEC='f',MJ=SEC!=='f',NQ=MJ?14:20,SECS=[["a","ميجر 1","major1.html","major1-en.html"],["b","ميجر 2","major2.html","major2-en.html"],["f","الفاينل","index.html","en.html"]],secUrl=k=>SECS.find(x=>x[0]===k)[EN?3:2]+'#home';
 const D=JSON.parse(document.getElementById('D').textContent),BK=JSON.parse(document.getElementById('B').textContent),VD=JSON.parse(document.getElementById('V').textContent),T=JSON.parse(document.getElementById('T').textContent);
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],main=$('#main');
 const byId=Object.fromEntries(D.map(q=>[q.id,q])),L='ABCDE';
@@ -379,7 +380,8 @@ function record(q,ok){S.a[q.id]=ok?1:0;let g=0;if(ok){S.sk++;P.best.sk=Math.max(
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),kc=new Map();
 function km(s,d){const k=(d?'D':'')+s;if(kc.has(k))return kc.get(k);let h;try{h=katex.renderToString(d?s:'\\displaystyle '+s,{displayMode:!!d,throwOnError:false,strict:'ignore',output:'html'});const nb=!d&&s.replace(/\\[a-zA-Z]+/g,'x').replace(/[{}^_\\ ]/g,'').length<27;h=h.replace('<span class="katex">','<span class="katex'+(nb?' nb':'')+'" role="math" aria-label="'+esc(s)+'">')}catch(e){h=esc(s)}kc.set(k,h);return h}
 const fxs=s=>s.split(',\\qquad').map(p=>`<div class="fx">${km(p,1)}</div>`).join('');
-const tx=s=>s.split('$').map((p,i)=>i%2?km(p):esc(p).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')).join('');
+// a full stop or "-axis" right after a short formula stays on its line
+const tx=s=>{const a=s.split('$');return a.map((p,i)=>{if(i%2){const h=km(p),m=/^(-axis|[.,;:!?)\u060c\u061b\u061f]+)(?!\*)/.exec(a[i+1]||'');if(!m||!h.includes('katex nb"'))return h;a[i+1]=a[i+1].slice(m[0].length);return '<span class="nw">'+h+esc(m[0])+'</span>'}return esc(p)}).join('').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')};
 const stem=q=>q.q.split('\n').flatMap(l=>l.split(/ {3}(?=\(?I)/)).map(l=>`<div>${tx(l)}</div>`).join('')+(q.img?`<img src="img/${q.img}.webp" alt="الرسمة المرفقة مع السؤال" loading="lazy">`:'');
 const plain=s=>s.replace(/\*\*/g,'');
 const n$=(n,one,two,few,many)=>n===1?one:n===2?two:(n%100>=3&&n%100<=10)?n+' '+few:n+' '+many;
@@ -455,6 +457,8 @@ const {sqrt,sin,cos,exp,log,abs,cosh,cbrt,PI:pi,E:e1}=Math,z0=()=>0;
 const disk=(c,R,k=0,r=0)=>({bar:[[c,k+r,c,k+R]],ell:[[c,k,'y',R],...(r?[[c,k,'y',r]]:[])]});
 // n rectangles of f on [a,b], height read at the fraction s of each base (0 left, .5 middle, 1 right)
 const rect=(f,a,b,n,s)=>{const h=(b-a)/n,c=[...Array(n).keys()].map(i=>[a+i*h,a+i*h+h,f(a+(i+s)*h)]);return {bars:c,pt:c.map(([p,q,y])=>[p+s*(q-p),y]),iv:[a,b]}};
+// a slice at x from b to t, turned about the vertical line x=k
+const shl=(x,b,t,k,s,q=-9)=>({bar:[[x,b,x,t]],ell:[[k,t,'x',abs(k-x)],[k,b,'x',abs(k-x)]],seg:[[x,t,k,t,s,0,q]]});
 const DW={
  '261f-3':{m:'area',w:[-3.2,3,-1.2,10],r:[[x=>2*x+5,x=>(x+1)**2,-2,2]],f:[[x=>(x+1)**2,-3,2.12],[x=>2*x+5,-2.8,2.4,'g']],bar:[[.4,1.96,.4,5.8]],pt:[[-2,1],[2,9]],tx:[[-2,'−2'],[2,'2']],l:[[-1.4,5.2,'y = 2x + 5','p'],[2.1,3.2,'y = (x + 1)²']]},
  '261f-4':{m:'disk',ky:2,w:[-1.9,1.9,-.3,3.6],r:[[x=>3-x*x,()=>2,-1,1]],f:[[x=>3-x*x,-1.75,1.75]],...disk(.4,.84,2),tx:[[-1,'−1'],[1,'1']],l:[[1.2,2.95,'y = 3 − x²'],[-1.5,2.2,'y = 2','p'],[.2,2.5,'R','s']]},
@@ -514,6 +518,7 @@ const DW={
  '251f-15':{t:['t','√(1 − t²)','1','t = sin θ']},
  '243f-15':{t:['eˣ','√(1 − e²ˣ)','1','eˣ = sin θ']},
  '223f-10':{t:['√(x² − 9)','3','x','x = 3 sec θ']},
+ // the second major
 };
 DW['231f-26']=DW['232f-11'];DW['231f-2']=DW['253f-2'];DW['222f-14']=DW['223f-10'];
 function max0(x){return x>0?x:0}
@@ -921,7 +926,7 @@ bank(){const F=V.bf||(V.bf={u:'',t:[],s:'',x:'',l:0});main.innerHTML=`<div class
  <p class="note" style="margin:0 0 10px">${LVN}</p><div class="frow" style="justify-content:space-between"><span id="fc" class="note"></span><button type="button" class="btn sm" id="fr">حلهم واحد واحد</button></div><div id="bl"></div></div>`;
  let cur=[];const go=()=>{const all=D.filter(q=>(F.u===''||q.u==F.u)&&(!F.t.length||F.t.includes(q.t))&&(!F.x||(q.q+q.o.join(' ')+q.s).toLowerCase().includes(F.x.toLowerCase()))&&(!F.s||(F.s==='n'?stat(q.id)===undefined:F.s==='w'?stat(q.id)===0:F.s==='s'?S.sv[q.id]:q.rep>1)));cur=F.l?all.filter(q=>q.lv===F.l):all;$('#fl').innerHTML=lvChips(all,F.l);$$('#fl [data-l]').forEach(b=>{if(F.l==b.dataset.l)b.disabled=false;b.onclick=()=>{F.l=+b.dataset.l;go()}});$('#fc').textContent=nq(cur.length);$$('[data-s]').forEach(c=>c.classList.toggle('on',c.dataset.s===F.s));qlist($('#bl'),cur)};
  $('#fu').value=F.u;$('#fx').value=F.x;$('#fu').onchange=e=>{F.u=e.target.value;go()};const tms=()=>{const n=F.t.length;$('#ft').textContent=!n?'كل الأترام':n<3?[...F.t].sort().reverse().join(' + '):n+(n>10?' ترم':' أترام');$('#fta').hidden=!n;$('#fts .frow').innerHTML=tmChips(F.t);$$('#fts .chip').forEach(b=>b.onclick=()=>{const t=b.dataset.tm;F.t=flip(F.t,t);tms();go();$(`#fts [data-tm="${t}"]`).focus()})};tms();$('#ft').onclick=()=>{const h=$('#fts').hidden=!$('#fts').hidden;$('#ft').setAttribute('aria-expanded',!h)};$('#fta').onclick=()=>{F.t=[];tms();go();$('#ft').focus()};let tm;$('#fx').oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>{F.x=e.target.value.trim();go()},200)};$$('[data-s]').forEach(c=>c.onclick=()=>{F.s=c.dataset.s;go()});$('#fr').onclick=()=>start(cur,{t:'بنك الأسئلة'});go()},
-olds(t){if(!t){main.innerHTML=`<div class="wrap">${ph('الأولدات حسب الترم','كل فاينل لحاله بنفس ترتيب أسئلته.')}<div class="tiles">${TERMS.map(t=>{const l=D.filter(q=>q.t===t);return `<a class="tile" href="#olds/${t}"><div><h3>${termName(t)}</h3><div class="cx">${nq(l.length)}${l[0].nk?' · الورقة بدون علامة الجواب':''}${t==='222'?' · الورقة محلولة بخط اليد':''}</div></div>${pct(l)}</a>`}).join('')}</div></div>`;return}
+olds(t){if(!t){main.innerHTML=`<div class="wrap">${ph('الأولدات حسب الترم','كل فاينل لحاله بنفس ترتيب أسئلته.')}<div class="tiles">${TERMS.map(t=>{const l=D.filter(q=>q.t===t);return `<a class="tile" href="#olds/${t}"><div><h3>${termName(t)}</h3><div class="cx">${nq(l.length)}${l[0].nk?' · الورقة بدون علامة الجواب':''}${t==='222'&&SEC==='f'?' · الورقة محلولة بخط اليد':''}</div></div>${pct(l)}</a>`}).join('')}</div></div>`;return}
  const l=D.filter(q=>q.t===t).sort((a,b)=>a.n-b.n);if(!l.length)return V.olds();const b=P.best['old'+t],m=mins(t);main.innerHTML=`<div class="wrap">${ph(termName(t),nq(l.length)+(b?' · أفضل نتيجة لك '+b+'%':''))}<div class="frow"><button type="button" class="btn solid" id="ox">اختبرني فيه بوقت (${m} دقيقة)</button><button type="button" class="btn" id="oy">حله سؤال سؤال</button><a class="btn nt" href="#olds">كل الأترام</a></div><div class="frow" id="oz" style="margin-top:14px"></div><div id="ol"></div></div>`;
  $('#ox').onclick=()=>start(l,{m:'mock',t:termName(t),sec:m*60,key:'old'+t});$('#oy').onclick=()=>start(l,{t:termName(t)});lvList($('#oz'),$('#ol'),l)},
 steps(id){const l=D.filter(q=>q.st).sort((a,b)=>b.t-a.t||a.n-b.n),f=l.find(q=>q.id===id);main.innerHTML=`<div class="wrap">${ph('الحل خطوة بخطوة',nq(l.length)+' حلها ينكتب قدامك سطر سطر. اضغط الزر تحت أي سؤال.')}<div class="frow" id="sz"></div><div id="sl"></div></div>`;lvList($('#sz'),$('#sl'),f?[f,...l.filter(q=>q!==f)]:l);if(f)see($('#sl .q'))},

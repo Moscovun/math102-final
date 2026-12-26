@@ -1,0 +1,225 @@
+@1 7.3 1 shell g:shelly
+The volume of the solid formed by revolving the region bounded by the graphs of $y=x^2+1$, $y=0$, $x=0$ and $x=1$ about the $y$-axis is:
+(Hint: The Shell Method is preferable in this question)
+= $\frac{3\pi}2$
+- $\frac{5\pi}2$
+- $\frac\pi2$
+- $\frac{7\pi}2$
+- $\frac{9\pi}2$
+~ 241-13
+@2 8.1 2 us@3:53 b:log g:expfrac
+$\int_0^1\frac2{e^{-x}+1}\,dx=$
+= $2\ln\left(\frac{e+1}2\right)$
+- $\ln\left(\frac{e+1}2\right)$
+- $2\ln\left(\frac{e-1}2\right)$
+- $\ln\left(\frac{e-1}2\right)$
+- $2\ln\left(\frac{e+2}2\right)$
+> اضرب فوق وتحت في $e^x$: $\int_0^1\frac{2e^x}{1+e^x}\,dx=2\left[\ln(1+e^x)\right]_0^1=2\ln\frac{e+1}2$. || Multiply top and bottom by $e^x$: $\int_0^1\frac{2e^x}{1+e^x}\,dx=2\left[\ln(1+e^x)\right]_0^1=2\ln\frac{e+1}2$.
+! عند الصفر $\ln(1+1)=\ln2$ مو صفر. || At zero $\ln(1+1)=\ln2$, not zero.
+* اضرب في $e^x$ || Multiply by $e^x$ || \frac2{e^{-x}+1}\cdot\h{\frac{e^x}{e^x}}=\frac{2e^x}{1+e^x}
+* كامل || Integrate || 2\Big[\ln(1+e^x)\Big]_0^1
+* عوض || Substitute || 2\ln(1+e)-2\ln2=2\ln\Big(\frac{e+1}2\Big)
+@3 8.2 1 parts@7:36 g:partsinv
+$\int\arctan x\,dx=$
+= $x\arctan x-\frac12\ln(1+x^2)+C$
+- $x\arctan x+\frac12\ln(1+x^2)+C$
+- $x^2\arctan x-\frac12\ln(1+x^2)+C$
+- $x\arctan x-\frac12\ln(1+x)+C$
+- $x\arctan x-\frac12\ln(x^2)+C$
+> **By parts** مع $dv=dx$: $x\arctan x-\int\frac x{1+x^2}\,dx=x\arctan x-\frac12\ln(1+x^2)$. || **By parts** with $dv=dx$: $x\arctan x-\int\frac x{1+x^2}\,dx=x\arctan x-\frac12\ln(1+x^2)$.
+! دالة لحالها ما تعرف تكاملها؟ خذها $u$ و$dv=dx$. || A lone function you cannot integrate? Make it $u$ with $dv=dx$.
+* اختر $u$ و $dv$ || Choose $u$ and $dv$ || u=\arctan x,\quad dv=dx\;\Rightarrow\;du=\frac{dx}{1+x^2},\quad v=x
+* القانون || The formula || x\arctan x-\int\frac x{1+x^2}\,dx
+* كامل || Integrate || x\arctan x-\frac12\ln(1+x^2)+C
+@4 8.3 1 trig@8:34 g:oddpow
+If $\int\sin^3x\cos^4x\,dx=-\frac15(\cos x)^m+\frac17(\cos x)^n+C$, then $m+n=$
+= $12$
+- $14$
+- $13$
+- $11$
+- $10$
+? 5+7
+> $\sin$ فردي، فـ $u=\cos x$: $-\int(1-u^2)u^4\,du=-\frac{u^5}5+\frac{u^7}7$. فـ $m=5$ و$n=7$. || $\sin$ has the odd power, so $u=\cos x$: $-\int(1-u^2)u^4\,du=-\frac{u^5}5+\frac{u^7}7$. So $m=5$ and $n=7$.
+! تقدر تعرفها بالنظر: المقام في كل حد هو نفس الأس. || You can see it by eye: the denominator of each term equals its power.
+* خذ $\sin x$ وحدة || Take one $\sin x$ || \int(1-\cos^2x)\cos^4x\,\h{\sin x\,dx}
+* عوّض $u=\cos x$ || Let $u=\cos x$ || -\int(u^4-u^6)\,du=-\frac{u^5}5+\frac{u^7}7
+* قارن || Compare || m=5,\quad n=7\;\Rightarrow\;5+7=12
+@5 8.3 2 trig@0:00 g:prodsum
+$\int_0^{\pi/2}\sin8x\cos7x\,dx=$
+= $\frac8{15}$
+- $-\frac8{15}$
+- $\frac35$
+- $-\frac3{15}$
+- $\frac23$
+? Q(lambda x:sin(8*x)*cos(7*x),0,pi/2,pi/4)
+> $\sin8x\cos7x=\frac12(\sin x+\sin15x)$. التكامل $\frac12\left[-\cos x-\frac{\cos15x}{15}\right]_0^{\pi/2}=\frac12\left(1+\frac1{15}\right)=\frac8{15}$. || $\sin8x\cos7x=\frac12(\sin x+\sin15x)$. The integral is $\frac12\left[-\cos x-\frac{\cos15x}{15}\right]_0^{\pi/2}=\frac12\left(1+\frac1{15}\right)=\frac8{15}$.
+! $\cos\frac{15\pi}2=0$ لأن $15$ فردي، فكل شي عند $\frac\pi2$ صفر. || $\cos\frac{15\pi}2=0$ because $15$ is odd, so everything at $\frac\pi2$ is zero.
+* قانون الضرب || The product formula || \sin8x\cos7x=\frac12(\h{\sin x+\sin15x})
+* كامل || Integrate || \frac12\Big[-\cos x-\frac{\cos15x}{15}\Big]_0^{\pi/2}
+* عوض || Substitute || \frac12\Big(1+\frac1{15}\Big)=\frac8{15}
+@6 7.4 2 surf@20:15 b:surf g:surfy
+The area of the surface formed by revolving the graph of $f(x)=x^2$ on the interval $[0,\sqrt2]$ about the $y$-axis is:
+= $\frac{13\pi}3$
+- $\frac{14\pi}3$
+- $\frac{16\pi}3$
+- $\frac{11\pi}3$
+- $\frac{10\pi}3$
+? 2*pi*Q(lambda x:x*sq(1+4*x*x),0,sq(2))
+> حول محور $y$ نصف القطر $x$: $2\pi\int_0^{\sqrt2}x\sqrt{1+4x^2}\,dx$. مع $u=1+4x^2$ من $1$ إلى $9$: $\frac\pi4\cdot\frac23(27-1)=\frac{13\pi}3$. || About the $y$-axis the radius is $x$: $2\pi\int_0^{\sqrt2}x\sqrt{1+4x^2}\,dx$. With $u=1+4x^2$ from $1$ to $9$: $\frac\pi4\cdot\frac23(27-1)=\frac{13\pi}3$.
+! $9^{3/2}=27$، أرقام نظيفة. هذا دليل إنك ماشي صح. || $9^{3/2}=27$. Clean numbers are a sign you are on track.
+* اشتق || Differentiate || f'(x)=2x,\qquad1+(f')^2=1+4x^2
+* نصف القطر $x$ || The radius is $x$ || S=2\pi\int_0^{\sqrt2}\h{x}\sqrt{1+4x^2}\,dx
+* عوّض || Substitute || u=1+4x^2,\quad x\,dx=\frac18\,du,\quad u:1\to9
+* كامل || Integrate || \frac\pi4\cdot\frac23\Big[u^{3/2}\Big]_1^9=\frac\pi6(27-1)=\frac{13\pi}3
+d القوس الأحمر من $0$ إلى $\sqrt2$ يلف حول محور $y$ ويعطي شكل صحن. نصف القطر هو $x$. || The red arc from $0$ to $\sqrt2$ turns about the $y$-axis into a bowl. The radius is $x$.
+@7 8.2 1 parts@22:16 g:partslog
+$\int\frac{\ln x}{x^3}\,dx=$
+= $\frac{-\ln x}{2x^2}-\frac1{4x^2}+C$
+- $\frac{\ln x}{2x^2}+\frac1{4x^2}+C$
+- $\frac{-\ln x}{2x^2}-\frac1{2x^2}+C$
+- $\frac{-\ln x}{x^2}-\frac1{4x^2}+C$
+- $\frac{-\ln x}{2x^2}+\frac1{4x^2}+C$
+> **By parts** مع $u=\ln x$ و$v=-\frac1{2x^2}$: $-\frac{\ln x}{2x^2}+\frac12\int\frac{dx}{x^3}=-\frac{\ln x}{2x^2}-\frac1{4x^2}$. || **By parts** with $u=\ln x$ and $v=-\frac1{2x^2}$: $-\frac{\ln x}{2x^2}+\frac12\int\frac{dx}{x^3}=-\frac{\ln x}{2x^2}-\frac1{4x^2}$.
+! $\int x^{-3}dx=-\frac1{2x^2}$، فالسالب يجي مرتين بحدين مختلفين. || $\int x^{-3}dx=-\frac1{2x^2}$, so a minus appears in both terms.
+* اختر $u$ و $dv$ || Choose $u$ and $dv$ || u=\ln x,\quad dv=x^{-3}\,dx\;\Rightarrow\;du=\frac{dx}x,\quad v=-\frac1{2x^2}
+* القانون || The formula || -\frac{\ln x}{2x^2}+\frac12\int\frac{dx}{x^3}
+* كامل || Integrate || -\frac{\ln x}{2x^2}-\frac1{4x^2}+C
+@8 8.4 2 tsub@0:00 bi@15:19 g:tsubsec
+$\int\frac{dx}{\sqrt{x^2-25}}=$
+= $\ln|x+\sqrt{x^2-25}|+C$
+- $\ln|x-\sqrt{x^2-25}|+C$
+- $\ln\left|\frac x5+\sqrt{x^2-25}\right|+C$
+- $\ln\left|\frac x5-\sqrt{x^2-25}\right|+C$
+- $\ln\left|x-\frac{\sqrt{x^2-25}}5\right|+C$
+> مع $x=5\sec\theta$ يصير $\int\sec\theta\,d\theta=\ln|\sec\theta+\tan\theta|=\ln\left|\frac x5+\frac{\sqrt{x^2-25}}5\right|$. الـ $\ln5$ تدخل في $C$. || With $x=5\sec\theta$ it becomes $\int\sec\theta\,d\theta=\ln|\sec\theta+\tan\theta|=\ln\left|\frac x5+\frac{\sqrt{x^2-25}}5\right|$. The $\ln5$ goes into $C$.
+! الـ $5$ تنقسم على الاثنين، فتطلع برا كثابت. الخيار اللي فيه $\frac x5$ لحالها غلط. || The $5$ divides both terms, so it comes out as a constant. The option with $\frac x5$ alone is wrong.
+* عوّض || Substitute || x=5\sec\theta,\quad dx=5\sec\theta\tan\theta\,d\theta,\quad\sqrt{x^2-25}=5\tan\theta
+* بسّط || Simplify || \int\frac{5\sec\theta\tan\theta}{5\tan\theta}\,d\theta=\int\sec\theta\,d\theta=\ln|\sec\theta+\tan\theta|
+* رجّع من المثلث || Back from the triangle || \ln\left|\frac{x+\sqrt{x^2-25}}{\h5}\right|=\ln|x+\sqrt{x^2-25}|-\ln5
+d المثلث من $x=5\sec\theta$: الوتر $x$ والمجاور $5$. || The triangle from $x=5\sec\theta$: hypotenuse $x$ and adjacent $5$.
+@9 8.5 2 pf@18:56 g:pfrep
+$\int\frac{5x^2+20x+6}{x^3+2x^2+x}\,dx=$
+= $\ln\left|\frac{x^6}{x+1}\right|-\frac9{x+1}+C$
+- $\ln\left|\frac{x^5}{x+1}\right|-\frac9{x+1}+C$
+- $\ln\left|\frac{x^4}{x+1}\right|-\frac8{x+1}+C$
+- $6\ln|x|-\frac8{(x+1)^2}+C$
+- $\ln\left|\frac{x^6}{x+1}\right|-\frac8{(x+1)^2}+C$
+> $A=6$ و$C=9$ و$B=-1$. التكامل $6\ln|x|-\ln|x+1|-\frac9{x+1}=\ln\left|\frac{x^6}{x+1}\right|-\frac9{x+1}$. || $A=6$, $C=9$ and $B=-1$. The integral is $6\ln|x|-\ln|x+1|-\frac9{x+1}=\ln\left|\frac{x^6}{x+1}\right|-\frac9{x+1}$.
+! $6\ln|x|=\ln x^6$. دخّل الأرقام أسس عشان تطابق الخيارات. || $6\ln|x|=\ln x^6$. Move the numbers in as powers to match the options.
+* فكّك || Split || 5x^2+20x+6=A(x+1)^2+Bx(x+1)+Cx
+* عوض $x=0$ ثم $x=-1$ || Put $x=0$, then $x=-1$ || A=6,\qquad5-20+6=-C\Rightarrow C=9
+* معامل $x^2$ || Coefficient of $x^2$ || A+B=5\;\Rightarrow\;B=-1
+* كامل || Integrate || 6\ln|x|-\ln|x+1|-\frac9{x+1}+C
+@10 8.5 2 pf@26:37 g:pfconst
+If $\frac{6x}{x^3-8}=\frac A{x-2}+\frac{Bx+C}{x^2+2x+4}$, then $A+B+C=$
+= $2$
+- $3$
+- $1$
+- $-1$
+- $0$
+? 1-1+2
+> عند $x=2$: $12=12A$ فـ $A=1$. معامل $x^2$: $A+B=0$ فـ $B=-1$. الثابت: $4A-2C=0$ فـ $C=2$. المجموع $2$. || At $x=2$: $12=12A$, so $A=1$. The $x^2$ coefficient: $A+B=0$, so $B=-1$. The constant: $4A-2C=0$, so $C=2$. The sum is $2$.
+! فرق مكعبين: $x^3-8=(x-2)(x^2+2x+4)$، والتربيعي ما يتحلل. || Difference of cubes: $x^3-8=(x-2)(x^2+2x+4)$, and the quadratic does not factor.
+* اضرب بالمقام || Multiply by the denominator || 6x=A(x^2+2x+4)+(Bx+C)(x-2)
+* عوض $x=2$ || Put $x=2$ || 12=12A\;\Rightarrow\;A=1
+* قارن المعاملات || Compare coefficients || A+B=0\Rightarrow B=-1,\qquad4A-2C=0\Rightarrow C=2
+* المجموع || The sum || 1-1+2=2
+@11 8.7 3 ~log@0:38 g:weier
+$\int_0^{\pi/2}\frac{d\theta}{1+\sin\theta+\cos\theta}=$
+= $\ln2$
+- $\ln3$
+- $2\ln2$
+- $2\ln3$
+- $\ln5$
+~ 243-13
+@12 8.3 2 trig@27:22 bi@15:19 b:sectan g:tansec
+If $\int\sec^43x\tan^33x\,dx=\frac{\tan^43x}A+\frac{\tan^63x}B+C$, then $A+B=$
+= $30$
+- $6$
+- $28$
+- $26$
+- $32$
+? 12+18
+> $\sec$ زوجي، فـ $u=\tan3x$ و$du=3\sec^23x\,dx$: $\frac13\int u^3(1+u^2)\,du=\frac{u^4}{12}+\frac{u^6}{18}$. المجموع $12+18=30$. || $\sec$ has an even power, so $u=\tan3x$ and $du=3\sec^23x\,dx$: $\frac13\int u^3(1+u^2)\,du=\frac{u^4}{12}+\frac{u^6}{18}$. The sum is $12+18=30$.
+! لا تنسى $\frac13$ من الـ $3x$: المقامات $12$ و$18$ مو $4$ و$6$. || Do not forget $\frac13$ from the $3x$: the denominators are $12$ and $18$, not $4$ and $6$.
+* خذ $\sec^2$ لـ $du$ || Keep $\sec^2$ for $du$ || \int\tan^3(3x)(1+\tan^2(3x))\,\h{\sec^2(3x)\,dx}
+* عوّض $u=\tan3x$ || Let $u=\tan3x$ || \frac13\int(u^3+u^5)\,du=\frac{u^4}{12}+\frac{u^6}{18}
+* المجموع || The sum || 12+18=30
+@13 7.2 2 disk@3:08 g:diskline
+The volume of the solid generated by revolving the region bounded by the graphs of the equations $y=x$, $y=3$ and $x=0$ about the line $y=4$ is
+= $18\pi$
+- $17\pi$
+- $16\pi$
+- $19\pi$
+- $20\pi$
+? pi*Q(lambda x:(4-x)**2-1,0,3)
+> **Washer** من $y=4$: البعيد $R=4-x$ والقريب $r=4-3=1$. $\pi\int_0^3\left((4-x)^2-1\right)dx=\pi(21-3)=18\pi$. || **Washer** from $y=4$: far $R=4-x$, near $r=4-3=1$. $\pi\int_0^3\left((4-x)^2-1\right)dx=\pi(21-3)=18\pi$.
+! المحور فوق المنطقة، فالمنحنى اللي تحت هو البعيد. || The axis is above the region, so the lower curve is the far one.
+* البعيد والقريب || Far and near || R=4-\h{x},\qquad r=4-3=1
+* القانون || The formula || V=\pi\int_0^3\big((4-x)^2-1\big)dx
+* كامل || Integrate || \pi\Big[-\frac{(4-x)^3}3-x\Big]_0^3
+* عوض || Substitute || \pi\Big(-\frac13-3+\frac{64}3\Big)=18\pi
+d المثلث بين $y=x$ و$y=3$، والمحور فوقه عند $y=4$. بينهم فراغ ارتفاعه $1$. || The triangle between $y=x$ and $y=3$, with the axis above it at $y=4$. The gap between them is $1$.
+@14 7.2 2 cross b:cross g:xsec
+The base of a solid is the region bounded by the graphs of $y=x+1$ and $y=x^2-1$. If the cross sections of the solid perpendicular to the $x$-axis are squares, then the volume of the solid is equal to:
+= $\int_{-1}^2(x^4-2x^3-3x^2+4x+4)\,dx$
+- $\int_{-2}^1(x^4-2x^3-3x^2+4x+4)\,dx$
+- $\int_{-1}^2(x^4+2x^3+3x^2+4x+4)\,dx$
+- $\int_{-1}^{-2}(x^4+2x^3+3x^2+4x+4)\,dx$
+- $\int_{-1}^2(x^4-2x^3-3x^2-4x+4)\,dx$
+? 1
+> ضلع المربع $s=(x+1)-(x^2-1)=2+x-x^2$، ومساحته $s^2=x^4-2x^3-3x^2+4x+4$. الحدود من التقاطع: $-1$ إلى $2$. || The side of the square is $s=(x+1)-(x^2-1)=2+x-x^2$, and its area is $s^2=x^4-2x^3-3x^2+4x+4$. The limits come from where they meet: $-1$ to $2$.
+! المقاطع مو دوران، فما فيه $\pi$. || Cross sections are not a rotation, so there is no $\pi$.
+* وين يتقاطعون؟ || Where do they meet? || x+1=x^2-1\;\Rightarrow\;x=-1,\;2
+* ضلع المربع || The side of the square || s=(x+1)-(x^2-1)=2+x-x^2
+* ربّع || Square it || A(x)=s^2=(2+x-x^2)^2=x^4-2x^3-3x^2+4x+4
+* القانون || The formula || V=\int_{-1}^2A(x)\,dx
+d القاعدة بين الخط والبارابولا. الخط الأصفر ضلعه $s$، وفوقه واقف مربع مساحته $s^2$. || The base lies between the line and the parabola. The yellow line has length $s$, and a square of area $s^2$ stands on it.
+@15 7.4 2 arc g:arcsq
+The arc length of the graph of $y=\frac{x^3}6+\frac1{2x}$ on the interval $\left[\frac12,2\right]$ is:
+= $\frac{33}{16}$
+- $\frac{31}{16}$
+- $\frac{29}{16}$
+- $\frac{27}{16}$
+- $\frac{35}{16}$
+? arc(lambda x:x*x/2-1/(2*x*x),.5,2)
+> المشتقة $\frac{x^2}2-\frac1{2x^2}$، ومربعها زائد $1$ هو $\left(\frac{x^2}2+\frac1{2x^2}\right)^2$. الطول $\left[\frac{x^3}6-\frac1{2x}\right]_{1/2}^2=\frac{33}{16}$. || The derivative is $\frac{x^2}2-\frac1{2x^2}$, and its square plus $1$ is $\left(\frac{x^2}2+\frac1{2x^2}\right)^2$. The length is $\left[\frac{x^3}6-\frac1{2x}\right]_{1/2}^2=\frac{33}{16}$.
+! نفس الدالة بس الإشارة اللي بالنص تنقلب. عوض الحدود على طول. || The same function with the middle sign flipped. Just put in the limits.
+* اشتق || Differentiate || y'=\frac{x^2}2-\frac1{2x^2}
+* ربّع وأضف $1$ || Square and add $1$ || 1+\frac{x^4}4-\h{\frac12}+\frac1{4x^4}=\Big(\frac{x^2}2+\frac1{2x^2}\Big)^2
+* كامل || Integrate || L=\Big[\frac{x^3}6-\frac1{2x}\Big]_{1/2}^2
+* عوض || Substitute || \Big(\frac43-\frac14\Big)-\Big(\frac1{48}-1\Big)=\frac{33}{16}
+d المطلوب طول الجزء الأحمر من $\frac12$ إلى $2$. || We want the length of the red part from $\frac12$ to $2$.
+@16 8.2 2 parts@0:00 g:partsroot
+If $\int\sin\sqrt x\,dx=a\sqrt x\cos\sqrt x+b\sin\sqrt x+C$, then $a+b=$
+= $0$
+- $4$
+- $1$
+- $-1$
+- $-4$
+? -2+2
+> خذ $t=\sqrt x$ و$dx=2t\,dt$: $2\int t\sin t\,dt=-2t\cos t+2\sin t$. فـ $a=-2$ و$b=2$. || Let $t=\sqrt x$ with $dx=2t\,dt$: $2\int t\sin t\,dt=-2t\cos t+2\sin t$. So $a=-2$ and $b=2$.
+! الجذر داخل $\sin$؟ عوّض أول، بعدين by parts. || A root inside $\sin$? Substitute first, then by parts.
+* عوّض $t=\sqrt x$ || Let $t=\sqrt x$ || x=t^2,\quad dx=\h{2t\,dt}\;\Rightarrow\;2\int t\sin t\,dt
+* **By parts** || **By parts** || 2\Big(-t\cos t+\int\cos t\,dt\Big)=-2t\cos t+2\sin t
+* قارن || Compare || a=-2,\quad b=2\;\Rightarrow\;-2+2=0
+@17 8.4 3 csq@18:50 tsub@1:15 g:csqsub
+$\int\frac x{\sqrt{4x-x^2}}\,dx=$
+= $2\arcsin\left(\frac{x-2}2\right)-\sqrt{4x-x^2}+C$
+- $\arcsin\left(\frac{x-2}2\right)-\sqrt{4x-x^2}+C$
+- $\arccos\left(\frac{x-2}2\right)-\sqrt{4x-x^2}+C$
+- $2\arcsin\left(\frac{x-2}2\right)+\sqrt{4x-x^2}+C$
+- $2\arccos\left(\frac{x-2}2\right)-\sqrt{4x-x^2}+C$
+~ 252-12
+@18 8.5 2 pf@12:04 g:pfhidden
+$\int\frac{\sec^2x}{\tan^2x+5\tan x+6}\,dx=$
+= $\ln\left|\frac{\tan x+2}{\tan x+3}\right|+C$
+- $\ln\left|\frac{\tan x-2}{\tan x+3}\right|+C$
+- $\ln\left|\frac{\tan x+2}{\tan x-3}\right|+C$
+- $\ln\left|\frac{\tan x-2}{\tan x-3}\right|+C$
+- $\frac{\tan x+2}{\tan x+3}+C$
+> خذ $u=\tan x$: يصير $\int\frac{du}{(u+2)(u+3)}=\int\left(\frac1{u+2}-\frac1{u+3}\right)du$. || Let $u=\tan x$: it becomes $\int\frac{du}{(u+2)(u+3)}=\int\left(\frac1{u+2}-\frac1{u+3}\right)du$.
+! شفت $\sec^2x$ فوق وكل المقام $\tan x$؟ التعويض أول. || A $\sec^2x$ on top and only $\tan x$ below? Substitute first.
+* عوّض $u=\tan x$ || Let $u=\tan x$ || \int\frac{\h{\sec^2x\,dx}}{\tan^2x+5\tan x+6}=\int\frac{du}{(u+2)(u+3)}
+* كسور جزئية || Partial fractions || \frac1{(u+2)(u+3)}=\frac1{u+2}-\frac1{u+3}
+* كامل ورجّع || Integrate and go back || \ln\left|\frac{\tan x+2}{\tan x+3}\right|+C

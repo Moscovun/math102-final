@@ -1,0 +1,53 @@
+@ 8.5 | Partial Fractions | الكسور الجزئية | 8.5 ## 8.5 | Partial Fractions | Partial Fractions | 8.5
+G تكتب شكل التفكيك الصح ## Write the right form of the split
+G تطلع الثوابت بالتعويض ## Find the constants by substituting
+G تحل السؤال اللي يطلب $A+B+C$ بس ## Answer questions that only ask for $A+B+C$
+Z كسر كبير ما نعرف نكامله؟ نفككه لكسور صغيرة كل واحد نعرفه. ## Cannot integrate a big fraction? Split it into small ones that you can.
+Z لازم درجة البسط أصغر من المقام. إذا لا، اقسم أول. ## The numerator's degree must be lower than the denominator's. If not, divide first.
+H شكل التفكيك ## The form of the split
+T العامل في المقام || الكسر حقه || التكامل ## Factor below || Its fraction || Its integral
+T $x-a$ || $\frac A{x-a}$ || $\ln$ ## $x-a$ || $\frac A{x-a}$ || $\ln$
+T $(x-a)^2$ || $\frac A{x-a}+\frac B{(x-a)^2}$ || $\ln$ ثم $-\frac B{x-a}$ ## $(x-a)^2$ || $\frac A{x-a}+\frac B{(x-a)^2}$ || $\ln$, then $-\frac B{x-a}$
+T $x^2+a^2$ || $\frac{Bx+C}{x^2+a^2}$ || $\ln$ و $\arctan$ ## $x^2+a^2$ || $\frac{Bx+C}{x^2+a^2}$ || $\ln$ and $\arctan$
+H الثوابت ## The constants
+S اضرب الطرفين بالمقام. ## Multiply both sides by the denominator.
+S عوض $x$ برقم يصفّر عامل، يطلع ثابت على طول. ## Put in a value of $x$ that makes a factor zero; a constant drops out.
+S الباقي من معامل $x^2$ (أكبر أس). ## Get the rest from the $x^2$ coefficient (the highest power).
+E 243-9
+S $x=0$: $A=2$. و $x=-1$: $C=-9$. ## $x=0$: $A=2$. And $x=-1$: $C=-9$.
+S معامل $x^2$: $A+B=1$ فـ $B=-1$. المجموع $-8$. ## The $x^2$ coefficient: $A+B=1$, so $B=-1$. The sum is $-8$.
+H عوامل خطية مختلفة ## Different linear factors
+E 251-1
+S $x^2+3x-4=(x+4)(x-1)$. ## $x^2+3x-4=(x+4)(x-1)$.
+S $\ln\left|\frac{x-1}{x+4}\right|+C$. ## $\ln\left|\frac{x-1}{x+4}\right|+C$.
+H عامل مكرر ## A repeated factor
+E 233-11
+S $x^3+2x^2+x=x(x+1)^2$. ## $x^3+2x^2+x=x(x+1)^2$.
+S $A=-1$ و $B=2$ و $C=1$: $-\ln|x|+2\ln|x+1|-\frac1{x+1}+C$. ## $A=-1$, $B=2$ and $C=1$: $-\ln|x|+2\ln|x+1|-\frac1{x+1}+C$.
+H عامل تربيعي ## A quadratic factor
+P افصل $\frac{Bx+C}{x^2+a^2}$ لكسرين: الأول $\ln$ والثاني $\arctan$. ## Break $\frac{Bx+C}{x^2+a^2}$ into two: the first is a $\ln$, the second an $\arctan$.
+E 261-12
+S $A=4$ و $B=-4$ و $C=1$. ## $A=4$, $B=-4$ and $C=1$.
+S $4\ln|x|-2\ln(x^2+4)+\frac12\tan^{-1}\frac x2+C$. ## $4\ln|x|-2\ln(x^2+4)+\frac12\tan^{-1}\frac x2+C$.
+H مخبية ورا تعويض ## Hidden behind a substitution
+P كل شي بـ $e^x$ أو $\tan x$ أو $\cos x$ ومشتقته فوق؟ خذه $u$ أول. ## Is everything in $e^x$, $\tan x$ or $\cos x$ with its derivative on top? Make it $u$ first.
+E 243-3
+S $u=e^x$: $\int\frac{du}{(u-1)(u+4)}$. ## $u=e^x$: $\int\frac{du}{(u-1)(u+4)}$.
+S $\frac15\ln\left|\frac{e^x-1}{e^x+4}\right|+C$. ## $\frac15\ln\left|\frac{e^x-1}{e^x+4}\right|+C$.
+W تحط $\frac C{x^2+4}$ بدل $\frac{Bx+C}{x^2+4}$. ## Writing $\frac C{x^2+4}$ instead of $\frac{Bx+C}{x^2+4}$.
+W تكامل $\frac1{(x+1)^2}$ وتكتب $\ln$. الصح $-\frac1{x+1}$. ## Integrating $\frac1{(x+1)^2}$ as a $\ln$. It is $-\frac1{x+1}$.
+W تنسى تقسم: $\int\frac{dx}{3x+1}=\frac13\ln|3x+1|$. ## Forgetting to divide: $\int\frac{dx}{3x+1}=\frac13\ln|3x+1|$.
+W تحل التكامل كامل والسؤال يبي $A+B+C$ بس. ## Doing the whole integral when only $A+B+C$ is asked.
+C أكتب شكل التفكيك لكل نوع ## I can write the split for each type
+C أطلع الثوابت بالتعويض ## I can find the constants by substituting
+C أشوف التعويض المخبي ## I spot a hidden substitution
+D Partial fractions || كسور جزئية ## Partial fractions || Small fractions that add up to the big one
+D Decompose || يفكك ## Decompose || Split into parts
+D Linear factor || عامل خطي مثل $x-2$ ## Linear factor || Such as $x-2$
+D Repeated factor || عامل مكرر مثل $(x+1)^2$ ## Repeated factor || Such as $(x+1)^2$
+D Irreducible quadratic || تربيعي ما يتحلل مثل $x^2+4$ ## Irreducible quadratic || One that does not factor, such as $x^2+4$
+K فوق $x^2+a^2$ نحط || $Bx+C$ ## Over $x^2+a^2$ we put || $Bx+C$
+K فوق $(x-a)^2$ نحط || كسرين: $\frac A{x-a}+\frac B{(x-a)^2}$ ## For $(x-a)^2$ we write || Two fractions: $\frac A{x-a}+\frac B{(x-a)^2}$
+K $\int\frac{dx}{(x+1)^2}$ || $-\frac1{x+1}$ ## $\int\frac{dx}{(x+1)^2}$ || $-\frac1{x+1}$
+K $\int\frac{dx}{x^2+a^2}$ || $\frac1a\arctan\frac xa$ ## $\int\frac{dx}{x^2+a^2}$ || $\frac1a\arctan\frac xa$
+K $x^3-8$ || $(x-2)(x^2+2x+4)$ ## $x^3-8$ || $(x-2)(x^2+2x+4)$

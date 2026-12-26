@@ -1,0 +1,61 @@
+@ 8.2 | Integration by Parts | التكامل بالأجزاء | 8.2 ## 8.2 | Integration by Parts | Integration by Parts | 8.2
+G تختار $u$ صح من أول مرة ## Choose the right $u$ the first time
+G تستخدم الجدول وتوفر وقت ## Use the table to save time
+G تحل أسئلة $f''$ بدون دالة ## Solve $f''$ questions without a formula
+Z لما تلقى ضرب شيئين ما لهم علاقة، مثل $x$ و $\sin x$، التعويض ما ينفع. هنا by parts. ## When you see a product of two unrelated things, such as $x$ and $\sin x$, substitution does not help. Use by parts.
+Z الفكرة: ننقل المشتقة من واحد للثاني عشان يصير السؤال أسهل. ## The idea: move the derivative from one to the other so the integral gets easier.
+H القانون ## The formula
+F \int u\,dv=uv-\int v\,du
+H مين يكون $u$؟ ## Which one is $u$?
+P خذ أول واحد يجيك من هذا الترتيب (LIATE). الباقي $dv$. ## Take the first one you meet in this order (LIATE). The rest is $dv$.
+T الترتيب || مثال ## Order || Example
+T لوغاريتم || $\ln x$ ## Logarithm || $\ln x$
+T معكوس مثلثي || $\arcsin x$ ## Inverse trig || $\arcsin x$
+T جبري || $x^2$ ## Algebraic || $x^2$
+T مثلثي || $\sin x$ ## Trig || $\sin x$
+T أسي || $e^x$ ## Exponential || $e^x$
+E 243-5
+S $u=\ln(3x)$ و $v=\frac{x^6}6$. ## $u=\ln(3x)$ and $v=\frac{x^6}6$.
+S $\frac{x^6}6\ln(3x)-\frac{x^6}{36}+C$. ## $\frac{x^6}6\ln(3x)-\frac{x^6}{36}+C$.
+H دالة لحالها ## A function on its own
+P $\ln x$ و $\arctan x$ و $\arcsin x$: خذها $u$ و $dv=dx$. ## $\ln x$, $\arctan x$ and $\arcsin x$: make it $u$ with $dv=dx$.
+E 231-3
+S $x\arctan x-\int\frac x{1+x^2}\,dx$. ## $x\arctan x-\int\frac x{1+x^2}\,dx$.
+S $x\arctan x-\frac12\ln(1+x^2)+C$. ## $x\arctan x-\frac12\ln(1+x^2)+C$.
+H الجدول ## The table
+P عندك $x^n$ مع $\sin$ أو $\cos$ أو $e^x$؟ اشتق $x^n$ لين تصفر، وكامل الثاني، واضرب قطري بإشارات $+,-,+$. ## Is it $x^n$ with $\sin$, $\cos$ or $e^x$? Differentiate $x^n$ down to zero, integrate the other, and multiply diagonally with signs $+,-,+$.
+E 261-6
+S المشتقات $x^2,\;2x,\;2,\;0$. ## The derivatives: $x^2,\;2x,\;2,\;0$.
+S التكاملات $\frac14\sin4x,\;-\frac1{16}\cos4x,\;-\frac1{64}\sin4x$. ## The integrals: $\frac14\sin4x,\;-\frac1{16}\cos4x,\;-\frac1{64}\sin4x$.
+S $\frac14x^2\sin4x+\frac18x\cos4x-\frac1{32}\sin4x+C$. ## $\frac14x^2\sin4x+\frac18x\cos4x-\frac1{32}\sin4x+C$.
+H عوّض أول ثم by parts ## Substitute first, then by parts
+P فيه جذر داخل الدالة مثل $\sin\sqrt x$؟ خذ $t=\sqrt x$ و $dx=2t\,dt$. ## A root inside the function, such as $\sin\sqrt x$? Let $t=\sqrt x$ with $dx=2t\,dt$.
+E 222-14
+S $y=\sqrt{2x}$ و $dx=y\,dy$: $\int_0^4ye^y\,dy$. ## $y=\sqrt{2x}$ and $dx=y\,dy$: $\int_0^4ye^y\,dy$.
+S $\left[ye^y-e^y\right]_0^4=3e^4+1$. ## $\left[ye^y-e^y\right]_0^4=3e^4+1$.
+H أسئلة $f''$ ## Questions with $f''$
+P by parts مرتين، وكل مرة تنزل مشتقة من $f$. الأطراف غالبًا تصفر. ## By parts twice, taking one derivative off $f$ each time. The boundary terms are often zero.
+E 261-7
+S أول مرة: $x^2-x$ تصفر عند الطرفين. ## First time: $x^2-x$ is zero at both ends.
+S ثاني مرة: $-\left(f(1)+f(0)\right)+2\int_0^1f\,dx=-3+8=5$. ## Second time: $-\left(f(1)+f(0)\right)+2\int_0^1f\,dx=-3+8=5$.
+H مقام مربع مثل $(2x+1)^2$ ## A squared denominator such as $(2x+1)^2$
+P خذ المقام مع $dv$ والبسط كله $u$. القوس يختصر. ## Put the denominator in $dv$ and the whole numerator in $u$. The bracket cancels.
+E 251-11
+S $u=xe^{2x}$ و $du=(2x+1)e^{2x}\,dx$. ## $u=xe^{2x}$ and $du=(2x+1)e^{2x}\,dx$.
+S $\frac{e^{2x}}{4(2x+1)}+C$. ## $\frac{e^{2x}}{4(2x+1)}+C$.
+W تختار $dv=\ln x\,dx$. ما تعرف تكاملها مباشرة. ## Choosing $dv=\ln x\,dx$. You cannot integrate it directly.
+W السالب في $-\int v\,du$ مع سالب $v$. اكتبهم كلهم قبل ما تبسط. ## The minus in $-\int v\,du$ meeting a negative $v$. Write every sign before simplifying.
+W تنسى الحد السفلي: $\cos0=1$ و $e^0=1$ مو صفر. ## Forgetting the lower limit: $\cos0=1$ and $e^0=1$ are not zero.
+C أختار $u$ بترتيب LIATE ## I choose $u$ with LIATE
+C أسوي الجدول بالإشارات الصح ## I do the table with the right signs
+C أحل سؤال $f''$ ## I can solve an $f''$ question
+D By parts || بالأجزاء ## By parts || Splitting a product to integrate it
+D Boundary term || الطرف: $uv$ بين الحدين ## Boundary term || $uv$ between the limits
+D Second derivative || المشتقة الثانية ## Second derivative || The derivative of the derivative
+D Continuous || متصلة ## Continuous || No breaks in the graph
+K by parts || $uv-\int v\,du$ ## By parts || $uv-\int v\,du$
+K $\int\ln x\,dx$ || $x\ln x-x$ ## $\int\ln x\,dx$ || $x\ln x-x$
+K $\int xe^x\,dx$ || $xe^x-e^x$ ## $\int xe^x\,dx$ || $xe^x-e^x$
+K $\int\arcsin x\,dx$ || $x\arcsin x+\sqrt{1-x^2}$ ## $\int\arcsin x\,dx$ || $x\arcsin x+\sqrt{1-x^2}$
+K $\int\arctan x\,dx$ || $x\arctan x-\frac12\ln(1+x^2)$ ## $\int\arctan x\,dx$ || $x\arctan x-\frac12\ln(1+x^2)$
+K ترتيب اختيار $u$ || LIATE ## The order for choosing $u$ || LIATE

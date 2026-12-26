@@ -1,0 +1,50 @@
+@ 7.3 | Volume: The Shell Method | الحجم: Shell | 7.3 ## 7.3 | Volume: The Shell Method | Volume: The Shell Method | 7.3
+G تختار shell أو washer على طول ## Pick shells or washers right away
+G تطلع نصف القطر لأي محور عمودي ## Find the radius for any vertical axis
+G تعرف متى تكامل بـ $dy$ ## Know when to use $dy$
+Z بدل ما نقطع المجسم أقراص، نقشره أسطوانات زي طبقات البصل. ## Instead of cutting the solid into disks, peel it into thin tubes, like layers of an onion.
+Z افرد الأسطوانة تصير ورقة: طولها $2\pi r$ وارتفاعها $h$ وسماكتها $dx$. ## Unroll one tube and you get a sheet: length $2\pi r$, height $h$, thickness $dx$.
+H القانون ## The formula
+F V=2\pi\int_a^b(\text{radius})(\text{height})\,dx
+S نصف القطر = المسافة من المحور للشريحة. ## Radius = distance from the axis to the slice.
+S الارتفاع = فوق ناقص تحت. ## Height = top minus bottom.
+S الحدود دايمًا من المنطقة نفسها، مو من صورتها الثانية. ## The limits come from the region itself, not from its mirror image.
+E 243-2
+S $r=x$ و $h=\sqrt x$. ## $r=x$ and $h=\sqrt x$.
+S $2\pi\int_0^4x^{3/2}\,dx=\frac{128\pi}5$. ## $2\pi\int_0^4x^{3/2}\,dx=\frac{128\pi}5$.
+H متى shell؟ ## When to use shells
+T الدوران حول || والدالة $y=f(x)$ || استخدم ## Turning about || With $y=f(x)$ || Use
+T محور $x$ أو $y=k$ || شريحة عمودية على المحور || Disk / Washer ## The $x$-axis or $y=k$ || Slice at a right angle to the axis || Disk / Washer
+T محور $y$ أو $x=k$ || شريحة موازية للمحور || Shell ## The $y$-axis or $x=k$ || Slice parallel to the axis || Shell
+H محور مثل $x=k$ ## An axis such as $x=k$
+T المحور || نصف القطر ## Axis || Radius
+T محور $y$ || $x$ ## The $y$-axis || $x$
+T $x=k$ يمين المنطقة || $k-x$ ## $x=k$ to the right || $k-x$
+T $x=-k$ يسار المنطقة || $x+k$ ## $x=-k$ to the left || $x+k$
+E 233-2
+S المحور $x=4$ يمين، فـ $r=4-x$ و $h=3x-x^2$. ## The axis $x=4$ is to the right, so $r=4-x$ and $h=3x-x^2$.
+S $2\pi\int_0^3(4-x)(3x-x^2)\,dx=\frac{45\pi}2$. ## $2\pi\int_0^3(4-x)(3x-x^2)\,dx=\frac{45\pi}2$.
+H شرايح نايمة: $dy$ ## Flat slices: $dy$
+P المنحنى $x=$ شي فيه $y$ والدوران حول محور $x$ أو $y=k$؟ shell بـ $dy$. نصف القطر $y$ والطول يمين ناقص يسار. ## The curve is $x=$ something in $y$ and it turns about the $x$-axis or $y=k$? Use shells with $dy$. The radius is $y$ and the length is right minus left.
+E 221-1
+S التقاطع عند $y=0$ و $y=3$، والطول $3y-y^2$. ## They meet at $y=0$ and $y=3$, and the length is $3y-y^2$.
+S $2\pi\int_0^3y(3y-y^2)\,dy=\frac{27}2\pi$. ## $2\pi\int_0^3y(3y-y^2)\,dy=\frac{27}2\pi$.
+H Shell مع by parts ## Shells with by parts
+E 242-1
+S $2\pi\int_0^{\pi/2}x\sin x\,dx$. ## $2\pi\int_0^{\pi/2}x\sin x\,dx$.
+S $2\pi\left[-x\cos x+\sin x\right]_0^{\pi/2}=2\pi$. ## $2\pi\left[-x\cos x+\sin x\right]_0^{\pi/2}=2\pi$.
+W تنسى نصف القطر، فيطلع مساحة مضروبة في $2\pi$. ## Forgetting the radius, which gives an area times $2\pi$.
+W تربّع. في shell ما فيه تربيع أبدًا، ولا $\pi$ لحالها: دايمًا $2\pi$. ## Squaring. Shells never square, and it is always $2\pi$, never $\pi$ alone.
+W المنطقة بين المنحنى و $y=8$: الارتفاع $8-x^3$ مو $x^3$. ## The region between the curve and $y=8$: the height is $8-x^3$, not $x^3$.
+C أعرف متى shell أسهل ## I know when shells are easier
+C أطلع نصف القطر من $x=4$ ومن $x=-1$ ## I can find the radius from $x=4$ and from $x=-1$
+C أسوي shell بـ $dy$ ## I can set up shells with $dy$
+D Shell || أسطوانة رفيعة ## Shell || A thin tube
+D Radius || نصف القطر: بعد الشريحة عن المحور ## Radius || How far the slice is from the axis
+D Height || ارتفاع الشريحة ## Height || How tall the slice is
+D Shell method is preferable || يعني استخدم shell ## Shell method is preferable || Use shells here
+D About the line || حول الخط ## About the line || The line you turn around
+K قانون shell || $2\pi\int rh\,dx$ ## The shell formula || $2\pi\int rh\,dx$
+K المحور $x=4$ يمين المنطقة: $r=$ || $4-x$ ## The axis $x=4$ is to the right: $r=$ || $4-x$
+K المحور $x=-1$ يسار المنطقة: $r=$ || $x+1$ ## The axis $x=-1$ is to the left: $r=$ || $x+1$
+K حول محور $y$ و $y=f(x)$ || Shell ## About the $y$-axis with $y=f(x)$ || Shells

@@ -1,0 +1,45 @@
+@ 8.1 | Basic Integration Rules | القواعد الأساسية والحيل | 8.1 ## 8.1 | Basic Integration Rules | Basic Integration Rules and Tricks | 8.1
+G تعرف القاعدة من شكل السؤال ## Tell which rule to use from the look of it
+G تجهز الكسر قبل ما تكامل ## Get a fraction ready before you integrate
+G تشوف $\ln$ المخبية ## Spot a hidden $\ln$
+Z السكشن ما فيه قانون جديد. فيه حيل ترجع السؤال لشي تعرفه. ## There is no new formula here, only tricks that turn a question into something you know.
+Z قبل أي طريقة صعبة اسأل: هل مشتقة شي موجودة في السؤال؟ ## Before any hard method, ask: is the derivative of something already in the question?
+H الترتيب اللي تفكر فيه ## The order to think in
+S مشتقة اللي داخل موجودة؟ تعويض $u$. ## Is the derivative of the inside there? Substitute $u$.
+S مشتقة المقام فوق؟ الجواب $\ln$. ## Is the derivative of the denominator on top? The answer is a $\ln$.
+S درجة البسط أكبر أو تساوي المقام؟ اقسم. ## Is the numerator's degree equal or higher? Divide.
+S فيه $e^{-x}$ في المقام؟ اضرب فوق وتحت في $e^x$. ## An $e^{-x}$ in the denominator? Multiply top and bottom by $e^x$.
+S المقام مثل $1-\cos x$؟ اضرب في المرافق. ## A denominator like $1-\cos x$? Multiply by the conjugate.
+H $\ln$ دالة مثلثية ## $\ln$ of a trig function
+P خذها $u$. مشتقتها موجودة جنبها غالبًا. ## Make it $u$. Its derivative is usually right next to it.
+F \int\cot x\,\ln(\sin x)\,dx=\frac12[\ln(\sin x)]^2+C
+E 251-8
+S $u=\ln(\cos x)$ و $du=-\tan x\,dx$. ## $u=\ln(\cos x)$ and $du=-\tan x\,dx$.
+S $-\int u\,du=-\frac12[\ln(\cos x)]^2+C$. ## $-\int u\,du=-\frac12[\ln(\cos x)]^2+C$.
+H اضرب في $e^x$ ## Multiply by $e^x$
+E 261-5
+S $\frac4{3-e^{-x}}\cdot\frac{e^x}{e^x}=\frac{4e^x}{3e^x-1}$. ## $\frac4{3-e^{-x}}\cdot\frac{e^x}{e^x}=\frac{4e^x}{3e^x-1}$.
+S $u=3e^x-1$: $\frac43\ln|3e^x-1|+C$. ## $u=3e^x-1$: $\frac43\ln|3e^x-1|+C$.
+H اقسم أول ## Divide first
+E 233-5
+S $\frac{x^2-x}{x^2+x+1}=1-\frac{2x+1}{x^2+x+1}$. ## $\frac{x^2-x}{x^2+x+1}=1-\frac{2x+1}{x^2+x+1}$.
+S $\left[x-\ln(x^2+x+1)\right]_0^1=1-\ln3$. ## $\left[x-\ln(x^2+x+1)\right]_0^1=1-\ln3$.
+H اضرب في المرافق ## Multiply by the conjugate
+E 252-8
+S $\frac{\cos\theta+1}{\cos^2\theta-1}=-\csc\theta\cot\theta-\csc^2\theta$. ## $\frac{\cos\theta+1}{\cos^2\theta-1}=-\csc\theta\cot\theta-\csc^2\theta$.
+S الجواب $\csc\theta+\cot\theta+C$. ## The answer is $\csc\theta+\cot\theta+C$.
+W تنسى الثابت: $\frac13$ أو $-\frac12$ من $du$. ## Forgetting the constant from $du$, such as $\frac13$ or $-\frac12$.
+W تروح لكسور جزئية أو trig sub والسؤال تعويض بسيط. ## Going for partial fractions or trig substitution when a simple substitution does it.
+W $\frac1n\ln|u|=\ln|\sqrt[n]u|$: الخيارات تجي بهذا الشكل. ## $\frac1n\ln|u|=\ln|\sqrt[n]u|$: options are sometimes written this way.
+C أشوف المشتقة الموجودة في السؤال ## I spot the derivative inside the question
+C أقسم لما الدرجتين متساوية ## I divide when the degrees are equal
+C أتذكر حيلة $e^x$ ## I remember the $e^x$ trick
+D Conjugate || المرافق: نفسه بإشارة معكوسة ## Conjugate || The same expression with the middle sign flipped
+D Numerator || البسط ## Numerator || The top of a fraction
+D Denominator || المقام ## Denominator || The bottom of a fraction
+D Average value || متوسط الدالة (من 5.4) ## Average value || The mean height of a function (from 5.4)
+K $\int\frac{f'}f\,dx$ || $\ln|f|$ ## $\int\frac{f'}f\,dx$ || $\ln|f|$
+K فيه $e^{-x}$ في المقام || اضرب في $e^x$ ## An $e^{-x}$ in the denominator || Multiply by $e^x$
+K $\int\tan x\,dx$ || $-\ln|\cos x|$ ## $\int\tan x\,dx$ || $-\ln|\cos x|$
+K $\int\cot x\,dx$ || $\ln|\sin x|$ ## $\int\cot x\,dx$ || $\ln|\sin x|$
+K درجة البسط $\ge$ المقام || اقسم أول ## Numerator degree $\ge$ denominator degree || Divide first

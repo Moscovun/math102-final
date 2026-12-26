@@ -1,0 +1,58 @@
+@ 7.2 | Volume: Disk and Washer | الحجم: Disk و Washer | 7.2 ## 7.2 | Volume: Disk and Washer | Volume: Disk and Washer | 7.2
+G تعرف متى قرص كامل ومتى حلقة ## Know when it is a full disk and when it is a ring
+G تطلع $R$ و $r$ لأي محور ## Find $R$ and $r$ for any axis
+G تحسب حجم المقاطع المعروفة ## Find a volume from known cross sections
+Z تلف منطقة حول خط فيطلع مجسم. نقطعه شرايح رفيعة، كل شريحة قرص، ونجمعها بالتكامل. ## Turn a region about a line and you get a solid. Cut it into thin slices, each one a disk, and add them with an integral.
+Z مساحة القرص $\pi R^2$. إذا فيه فراغ بالنص تطرح منه الفتحة $\pi r^2$. ## A disk has area $\pi R^2$. If there is a hole in the middle, subtract the hole $\pi r^2$.
+Z ارسم المنطقة والمحور قبل أي شي. الرسمة تقول لك فيه فراغ ولا لا. ## Sketch the region and the axis first. The sketch tells you whether there is a gap.
+H المنطقة لاصقة في المحور: Disk ## The region touches the axis: Disk
+F V=\pi\int_a^bR^2\,dx
+P $R$ هو المسافة من محور الدوران لين المنحنى. حول محور $x$ يكون $R=f(x)$. ## $R$ is the distance from the axis of rotation to the curve. About the $x$-axis it is $R=f(x)$.
+E 253-1
+S $R=\sqrt{25-x^2}$، والتربيع يشيل الجذر. ## $R=\sqrt{25-x^2}$, and squaring removes the root.
+S $\pi\int_0^3(25-x^2)\,dx=\pi(75-9)=66\pi$. ## $\pi\int_0^3(25-x^2)\,dx=\pi(75-9)=66\pi$.
+H فيه فراغ: Washer ## There is a gap: Washer
+F V=\pi\int_a^b\left(R^2-r^2\right)dx
+P $R$ البعيد عن المحور و $r$ القريب. ربّع كل واحد لحاله، بعدين اطرح. ## $R$ is the far one and $r$ the near one. Square each on its own, then subtract.
+E 251-9
+S يتقاطعون عند $0$ و $2$، و $4x-x^2$ فوق. ## They meet at $0$ and $2$, with $4x-x^2$ on top.
+S $\pi\int_0^2\left((4x-x^2)^2-x^4\right)dx=\pi\int_0^2(16x^2-8x^3)\,dx=\frac{32\pi}3$. ## $\pi\int_0^2\left((4x-x^2)^2-x^4\right)dx=\pi\int_0^2(16x^2-8x^3)\,dx=\frac{32\pi}3$.
+H محور ثاني مثل $y=k$ ## Another axis such as $y=k$
+P كل نصف قطر تحسبه من الخط: $|k-y|$. إذا الخط فوق المنطقة، فالمنحنى اللي تحت هو البعيد. ## Measure each radius from the line: $|k-y|$. If the line is above the region, the lower curve is the far one.
+T المحور || $R$ البعيد || $r$ القريب ## Axis || $R$ far || $r$ near
+T محور $x$ || اللي فوق || اللي تحت ## The $x$-axis || Top curve || Bottom curve
+T خط فوق المنطقة $y=k$ || $k-$ اللي تحت || $k-$ اللي فوق ## A line above, $y=k$ || $k-$ bottom curve || $k-$ top curve
+T خط تحت المنطقة $y=-k$ || $k+$ اللي فوق || $k+$ اللي تحت ## A line below, $y=-k$ || $k+$ top curve || $k+$ bottom curve
+E 252-9
+S من $y=4$: $R=4$ و $r=4-\sqrt{1-x}$. ## From $y=4$: $R=4$ and $r=4-\sqrt{1-x}$.
+S $\pi\int_0^1\left(8\sqrt{1-x}-(1-x)\right)dx=\pi\left(\frac{16}3-\frac12\right)=\frac{29\pi}6$. ## $\pi\int_0^1\left(8\sqrt{1-x}-(1-x)\right)dx=\pi\left(\frac{16}3-\frac12\right)=\frac{29\pi}6$.
+H أجزاء متساوية بالحجم ## Parts of equal volume
+P تكرر في 242 و223 و222. احسب الحجم الكامل، اقسمه، ثم حل على الحد. ## It came up in terms 242, 223 and 222. Find the whole volume, divide it, then solve for the limit.
+E 242-6
+S الحجم من $1$ إلى $t$: $\frac\pi2(t^2-1)$، والكامل $12\pi$. ## The volume from $1$ to $t$: $\frac\pi2(t^2-1)$, and the whole is $12\pi$.
+S $a^2-1=8$ و $b^2-1=16$، فـ $a^2+b^2=9+17=26$. ## $a^2-1=8$ and $b^2-1=16$, so $a^2+b^2=9+17=26$.
+H مقاطع معروفة (مو دوران) ## Known cross sections (no rotation)
+F V=\int_a^bA(x)\,dx
+T شكل المقطع || المساحة ## Cross section || Area
+T مربع || $s^2$ ## Square || $s^2$
+T نص دائرة || $\frac\pi8s^2$ ## Semicircle || $\frac\pi8s^2$
+T مثلث متساوي الأضلاع || $\frac{\sqrt3}4s^2$ ## Equilateral triangle || $\frac{\sqrt3}4s^2$
+E 222-13
+S الضلع $s=1-x^3$. ## The side is $s=1-x^3$.
+S $\int_0^1(1-x^3)^2\,dx=1-\frac12+\frac17=\frac9{14}$. ## $\int_0^1(1-x^3)^2\,dx=1-\frac12+\frac17=\frac9{14}$.
+W $(R-r)^2$ بدل $R^2-r^2$. أشهر غلطة في السكشن. ## $(R-r)^2$ instead of $R^2-r^2$. The most common mistake in this section.
+W تنسى $\pi$، أو تحطها في مقاطع مربعة وهي ما فيها دوران. ## Forgetting $\pi$, or adding it to square sections where nothing turns.
+W المنحنيين يتبادلون مين فوق داخل الفترة، مثل 232 سؤال 1. اقسم التكامل. ## The curves swap places inside the interval, as in term 232 question 1. Split the integral.
+C أرسم وأشوف فيه فراغ ولا لا ## I sketch and see whether there is a gap
+C أطلع $R$ و $r$ من خط مثل $y=4$ ## I can find $R$ and $r$ from a line such as $y=4$
+C أفرق بين الدوران والمقاطع ## I can tell a rotation from cross sections
+D Solid || مجسم ## Solid || A 3D shape
+D Revolve about || يلف حول ## Revolve about || Turn around a line
+D Washer || حلقة: قرص فيه فتحة ## Washer || A ring: a disk with a hole
+D Cross section || مقطع: شكل الشريحة ## Cross section || The shape you see when you cut
+D Perpendicular || عمودي ## Perpendicular || At a right angle
+D Three parts of equal volume || ثلاث أجزاء حجمها متساوي ## Three parts of equal volume || Three pieces with the same volume
+K Disk || $\pi\int R^2\,dx$ ## Disk || $\pi\int R^2\,dx$
+K Washer || $\pi\int(R^2-r^2)\,dx$ ## Washer || $\pi\int(R^2-r^2)\,dx$
+K المقاطع المربعة || $\int s^2\,dx$ بدون $\pi$ ## Square cross sections || $\int s^2\,dx$, with no $\pi$
+K المحور فوق المنطقة: مين البعيد؟ || المنحنى اللي تحت ## The axis is above the region: which curve is far? || The lower one

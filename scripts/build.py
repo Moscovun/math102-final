@@ -6,7 +6,7 @@ from qparse import load
 GROUPS="""241-16 251-20|251-11 231-23 223-12|232-20 243-7 231-5 241-7 252-7|261-15 253-7 251-7|261-8 253-2 231-2|261-14 251-8 231-22 252-8 222-21|243-8 223-6|241-4 231-15
 253-3 231-12|253-14 251-14|252-3 222-15 243-3 221-16|232-17 251-5 223-2|252-6 241-8 231-20|243-6 223-4|232-7 251-1 222-17 253-5|232-15 251-4 222-22|221-18 233-10|252-13 221-28
 252-10 222-18|241-1 221-1|223-17 222-27|231-18 222-13|243-19 231-1|231-4 243-4|241-10 252-4|241-20 223-22|221-27 222-24|233-3 221-3|253-19 222-3 231-7 232-12|253-6 221-22|241-15 252-15|232-3 251-19|232-11 231-26|232-8 253-1"""
-NOKEYS={'f':{'241'},'a':{'232'},'b':{'232'}}  # paper without a printed "(correct)" mark: answers worked out and checked
+NOKEYS={'f':{'241'},'a':{'232'},'b':set()}  # paper without a printed "(correct)" mark: answers worked out and checked
 # in data/topics_a and data/topics_b one line holds both languages: arabic ## english
 def read_topics(d,en=None):
     topics=[]
@@ -36,7 +36,7 @@ def english(s,ui):
     rx=re.compile('|'.join(re.escape(k) for k in sorted(ui,key=len,reverse=True)))
     return rx.sub(lambda m:(hit.add(m[0]),ui[m[0]])[1],s)
 # what the pages of the two majors say where the final's pages talk about finals
-MAJ=[l.rstrip('\n').split(' => ') for l in open('src/major.txt',encoding='utf8') if l[0]!='#' and l.strip()];assert all(len(x)==3 for x in MAJ),[x for x in MAJ if len(x)!=3];mhit=set()
+MAJ=[l.rstrip('\n').split(' => ') for l in open('src/major.txt',encoding='utf8') if l[0]!='#' and l.strip()];assert all(len(x)==3 for x in MAJ),[x for x in MAJ if len(x)!=3];assert all(len({y[-1:]==' ' for y in x})==1 for x in MAJ),'a space at the end was lost';mhit=set()
 def major(s,S,ui):
     m={a:(b,c) for a,b,c in MAJ};n={'a':'1','b':'2'}[S];ui.update({b.replace('{N}',n):c.replace('{N}',n) for b,c in m.values()})
     return re.sub('|'.join(re.escape(k) for k in sorted(m,key=len,reverse=True)),lambda x:(mhit.add(x[0]),m[x[0]][0].replace('{N}',n))[1],s)

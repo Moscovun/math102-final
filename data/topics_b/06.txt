@@ -1,0 +1,59 @@
+@ 8.3 | Trigonometric Integrals | تكاملات مثلثية | 8.3 ## 8.3 | Trigonometric Integrals | Trigonometric Integrals | 8.3
+G تعرف الطريقة من الأسس ## Tell the method from the powers
+G تحوّل $\tan^2$ و $\sin^2$ بسرعة ## Change $\tan^2$ and $\sin^2$ quickly
+G تحل ضرب زاويتين مختلفتين ## Handle products with two different angles
+Z كل أسئلة السكشن أسس لـ $\sin$ و $\cos$ أو $\tan$ و $\sec$. الأسس تقول لك وش تسوي. ## Every question here is powers of $\sin$ and $\cos$, or of $\tan$ and $\sec$. The powers tell you what to do.
+Z الفكرة: خل وحدة على جنب تصير $du$، وحوّل الباقي للدالة الثانية. ## The idea: put one aside to become $du$ and turn the rest into the other function.
+H $\sin$ و $\cos$: فيه أس فردي ## $\sin$ and $\cos$: one power is odd
+P خذ وحدة من الفردي لـ $du$، والباقي بـ $\sin^2x+\cos^2x=1$. الثاني يصير $u$. ## Take one from the odd power for $du$ and change the rest with $\sin^2x+\cos^2x=1$. The other function becomes $u$.
+E 253-7
+S $\cos$ فردي: $\int\sin^2x(1-\sin^2x)\cos x\,dx$. ## $\cos$ is odd: $\int\sin^2x(1-\sin^2x)\cos x\,dx$.
+S $\frac{\sin^3x}3-\frac{\sin^5x}5+C$. ## $\frac{\sin^3x}3-\frac{\sin^5x}5+C$.
+H الاثنين زوجي: نص الزاوية ## Both even: half-angle
+F \sin^2x=\frac{1-\cos2x}2,\qquad\cos^2x=\frac{1+\cos2x}2
+E 232-8
+S $\sin^4x=\frac14(1-\cos2x)^2=\frac38-\frac12\cos2x+\frac18\cos4x$. ## $\sin^4x=\frac14(1-\cos2x)^2=\frac38-\frac12\cos2x+\frac18\cos4x$.
+S $\frac38x-\frac14\sin2x+\frac1{32}\sin4x+C$. ## $\frac38x-\frac14\sin2x+\frac1{32}\sin4x+C$.
+H $\tan$ و $\sec$ ## $\tan$ and $\sec$
+F \tan^2x=\sec^2x-1,\qquad\cot^2x=\csc^2x-1
+T الحالة || خذ لـ $du$ || $u$ ## Case || Keep for $du$ || $u$
+T $\sec$ زوجي || $\sec^2x$ || $\tan x$ ## Even $\sec$ || $\sec^2x$ || $\tan x$
+T $\tan$ فردي ومعه $\sec$ || $\sec x\tan x$ || $\sec x$ ## Odd $\tan$ with a $\sec$ || $\sec x\tan x$ || $\sec x$
+T $\tan^n$ لحاله || حوّل $\tan^2$ وحدة || كرر ## $\tan^n$ alone || Change one $\tan^2$ || Repeat
+E 252-6
+S $\sec$ زوجي: $\int\tan^5x(1+\tan^2x)\sec^2x\,dx$. ## $\sec$ is even: $\int\tan^5x(1+\tan^2x)\sec^2x\,dx$.
+S $\frac18\tan^8x+\frac16\tan^6x+C$. ## $\frac18\tan^8x+\frac16\tan^6x+C$.
+E 233-7
+S $\tan$ فردي: $\frac13\int(u^2-1)u^2\,du$ مع $u=\sec3t$. ## $\tan$ is odd: $\frac13\int(u^2-1)u^2\,du$ with $u=\sec3t$.
+S $\frac{\sec^5(3t)}{15}-\frac{\sec^3(3t)}9+C$. ## $\frac{\sec^5(3t)}{15}-\frac{\sec^3(3t)}9+C$.
+E 222-7
+S $\tan^4x=\tan^2x\sec^2x-\sec^2x+1$. ## $\tan^4x=\tan^2x\sec^2x-\sec^2x+1$.
+S $\frac13\tan^3x-\tan x+x+C$. ## $\frac13\tan^3x-\tan x+x+C$.
+H كسر فيه $\sec$ أو $\tan$ ## A fraction with $\sec$ or $\tan$
+P حوّل كل شي لـ $\sin$ و $\cos$، وشف الأسس من جديد. ## Turn everything into $\sin$ and $\cos$, then look at the powers again.
+E 232-9
+S $\frac{\tan^2x}{\sec^5x}=\sin^2x\cos^3x$. ## $\frac{\tan^2x}{\sec^5x}=\sin^2x\cos^3x$.
+S $\frac13\sin^3x-\frac15\sin^5x+C$. ## $\frac13\sin^3x-\frac15\sin^5x+C$.
+H زاويتين مختلفتين ## Two different angles
+F \sin A\sin B=\tfrac12[\cos(A-B)-\cos(A+B)]
+F \cos A\cos B=\tfrac12[\cos(A-B)+\cos(A+B)]
+F \sin A\cos B=\tfrac12[\sin(A-B)+\sin(A+B)]
+E 261-9
+S $\sin x\sin3x=\frac12(\cos2x-\cos4x)$. ## $\sin x\sin3x=\frac12(\cos2x-\cos4x)$.
+S $\frac12\left[\frac12\sin2x-\frac14\sin4x\right]_0^{\pi/4}=\frac14$. ## $\frac12\left[\frac12\sin2x-\frac14\sin4x\right]_0^{\pi/4}=\frac14$.
+W $\cos2\theta$ في السؤال تعطي $-\frac12$ برا. لا تنساها. ## A $\cos2\theta$ in the question gives $-\frac12$ outside. Do not forget it.
+W تكامل $\tan^2x$ كأنها $x^2$. لازم تحوّل أول. ## Integrating $\tan^2x$ as if it were $x^2$. Change it first.
+W $\sin(3x-4x)=-\sin x$: السالب يقلب الجواب. ## $\sin(3x-4x)=-\sin x$: the minus flips the answer.
+C أعرف الطريقة من الأسس ## I know the method from the powers
+C أحفظ نص الزاوية ## I know the half-angle formulas
+C أحفظ قوانين الضرب الثلاثة ## I know the three product formulas
+D Odd power || أس فردي ## Odd power || 1, 3, 5, …
+D Even power || أس زوجي ## Even power || 2, 4, 6, …
+D Half-angle formula || قانون نص الزاوية ## Half-angle formula || Turns a square into a double angle
+D Identity || متطابقة ## Identity || An equation that is always true
+K $\sin^2x$ || $\frac{1-\cos2x}2$ ## $\sin^2x$ || $\frac{1-\cos2x}2$
+K $\cos^2x$ || $\frac{1+\cos2x}2$ ## $\cos^2x$ || $\frac{1+\cos2x}2$
+K $\tan^2x$ || $\sec^2x-1$ ## $\tan^2x$ || $\sec^2x-1$
+K $\sin A\sin B$ || $\frac12[\cos(A-B)-\cos(A+B)]$ ## $\sin A\sin B$ || $\frac12[\cos(A-B)-\cos(A+B)]$
+K $\sec$ زوجي: $u=$ || $\tan x$ ## Even $\sec$: $u=$ || $\tan x$
+K $\int_0^{\pi/2}\cos^3x\,dx$ || $\frac23$ ## $\int_0^{\pi/2}\cos^3x\,dx$ || $\frac23$

@@ -1,5 +1,5 @@
 # final wording in src/app.js and src/index.html => wording on the pages of a major ({N} is 1 or 2) => its English
-فاينل  => ميجر  => Major
+فاينل  => ميجر  => Major 
  من كل فاينل =>  من كل ترم =>  from every term
 ورقة فاينل  => ورقة ميجر {N}  => Major {N} sheet: 
 الفاينل 20 سؤال، وكل رقم يجي عليه غالبًا نفس الموضوع. كل دائرة تحت سؤال من فاينل سابق: اضغطها، حل السؤال، وتتظلل لك. => ميجر {N} فيه 14 سؤال، وكل رقم يجي عليه غالبًا نفس الموضوع. كل دائرة تحت سؤال من ورقة سابقة: اضغطها، حل السؤال، وتتظلل لك. => Major {N} has 14 questions, and each number usually comes from the same topic. Every bubble below is a question from a past paper: click it, solve it, and it fills in.
@@ -34,7 +34,7 @@
 مراجعة تفاعلية لفاينل MATH 102: شرح من الصفر لكل سكشن و{{NQ}} سؤال من الفاينلات السابقة بالحل. => مراجعة تفاعلية لميجر {N} في MATH 102: شرح من الصفر لكل سكشن و{{NQ}} سؤال من الأترام السابقة بالحل. => Interactive review for MATH 102 Major {N}: a lesson from zero for every section and {{NQ}} solved questions from past papers.
 صف لكل رقم في الفاينل => صف لكل رقم في الورقة => One row per question
 هنا رقم السؤال وموضوعه المعتاد. كل دائرة سؤال من فاينل سابق، والرقم نفسه يحلّه لك من كل الأترام. => هنا رقم السؤال وموضوعه المعتاد. كل دائرة سؤال من ترم سابق، والرقم نفسه يحلّه لك من كل الأترام. => The question number and its usual topic. Each bubble is a question from a past term, and the number itself opens that question from every term.
-الورقة هي الرئيسية. الشرح يعلمك السكاشن، والأسئلة فيها كل الأولدات، والتدريب للتحديات، والحفظ للقوانين. => الورقة هي الرئيسية. الشرح يعلمك السكاشن، والأسئلة فيها كل الأولدات، والتدريب للتحديات، والحفظ للقوانين.  => Sheet is the home page. Learn teaches the sections, Questions holds every past paper, Practice has the challenges, and Memorize has the formulas.
+الورقة هي الرئيسية. الشرح يعلمك السكاشن، والأسئلة فيها كل الأولدات، والتدريب للتحديات، والحفظ للقوانين. => الورقة هي الرئيسية. الشرح يعلمك السكاشن، والأسئلة فيها كل الأولدات، والتدريب للتحديات، والحفظ للقوانين. => Sheet is the home page. Learn teaches the sections, Questions holds every past paper, Practice has the challenges, and Memorize has the formulas.
 اختر سكشن: تلقى شرحه، وأمثلة من الفاينلات، والفخاخ، ثم تدريب عليه. => اختر سكشن: تلقى شرحه، وأمثلة من الأولدات، والفخاخ، ثم تدريب عليه. => Pick a section for its lesson, examples from past papers, the traps, and then practice.
 أي سؤال تغلط فيه يروح لصفحة أخطائي، واللي عليه نجمة يروح للمحفوظة. ومن هنا بعد كل فاينل لحاله. => أي سؤال تغلط فيه يروح لصفحة أخطائي، واللي عليه نجمة يروح للمحفوظة. ومن هنا بعد كل ترم لحاله. => Any question you miss goes to your mistakes page, and starred ones go to the saved page. Each term on its own is here too.
 اختر من أي فاينلات يجيك، وحل بوقت مثل الاختبار. النتيجة تطلع بعد التسليم. => اختر من أي أترام يجيك، وحل بوقت مثل الاختبار. النتيجة تطلع بعد التسليم. => Pick which terms it draws from and solve against the clock like the real exam. The result comes after you submit.

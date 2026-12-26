@@ -1,0 +1,42 @@
+@ 8.7 | Rational Functions of Sine and Cosine | كسور فيها sin و cos | 8.7 ## 8.7 | Rational Functions of Sine and Cosine | Fractions with sin and cos | 8.7
+G تعوّض $u=\tan\frac x2$ بدون ما تفكر ## Substitute $u=\tan\frac x2$ without thinking
+G تغيّر الحدود ## Change the limits
+G تعرف وش يطلع: $\ln$ أو $\arctan$ ## Know what comes out: a $\ln$ or an $\arctan$
+Z كسر مثل $\frac1{1+\sin x+\cos x}$ ما ينفع معه شي من اللي قبل. فيه تعويض واحد يحولها كلها لكسر عادي. ## A fraction such as $\frac1{1+\sin x+\cos x}$ does not yield to anything before this. One substitution turns it into an ordinary fraction.
+Z يجي منه سؤال واحد تقريبًا كل ترم، وغالبًا آخر الورقة. ## About one question comes from it each term, usually late in the paper.
+H التعويض (احفظه) ## The substitution (memorize it)
+F u=\tan\frac x2
+F \sin x=\frac{2u}{1+u^2},\qquad\cos x=\frac{1-u^2}{1+u^2},\qquad dx=\frac{2\,du}{1+u^2}
+H الخطوات ## The steps
+S حط الثلاثة مكانهم. ## Put all three in.
+S اضرب فوق وتحت في $1+u^2$، فيختفي الكسر الصغير. ## Multiply top and bottom by $1+u^2$; the small fractions vanish.
+S اجمع حدود $u^2$. إذا راحت يطلع $\ln$ بسيط. ## Collect the $u^2$ terms. If they cancel you get a simple $\ln$.
+S غيّر الحدود، أو رجّع $u=\tan\frac x2$. ## Change the limits, or put $u=\tan\frac x2$ back.
+T $x$ || $0$ || $\frac\pi3$ || $\frac\pi2$ ## $x$ || $0$ || $\frac\pi3$ || $\frac\pi2$
+T $u=\tan\frac x2$ || $0$ || $\frac1{\sqrt3}$ || $1$ ## $u=\tan\frac x2$ || $0$ || $\frac1{\sqrt3}$ || $1$
+H يطلع $\ln$ ## It gives a $\ln$
+E 243-13
+S المقام: $1+u^2+2u+1-u^2=2+2u$. ## The denominator: $1+u^2+2u+1-u^2=2+2u$.
+S $\int_0^1\frac{du}{1+u}=\ln2$. ## $\int_0^1\frac{du}{1+u}=\ln2$.
+H يطلع $\arctan$ ## It gives an $\arctan$
+P إذا فيه $\cos$ بس، ما يبقى حد $u$ لحاله، فيطلع $\arctan$. ## With only $\cos$ there is no plain $u$ term left, so you get an $\arctan$.
+E 241-1
+S $\int_0^1\frac{2\,du}{1+5u^2}$. ## $\int_0^1\frac{2\,du}{1+5u^2}$.
+S $\frac2{\sqrt5}\arctan\sqrt5$. ## $\frac2{\sqrt5}\arctan\sqrt5$.
+H تحتاج كسور جزئية ## It needs partial fractions
+E 222-18
+S $\int_{-3}^0\frac{du}{(u-1)(u-2)}$. ## $\int_{-3}^0\frac{du}{(u-1)(u-2)}$.
+S $\left[\ln\left|\frac{u-2}{u-1}\right|\right]_{-3}^0=\ln\frac85$. ## $\left[\ln\left|\frac{u-2}{u-1}\right|\right]_{-3}^0=\ln\frac85$.
+W تنسى الـ $2$ في $dx=\frac{2\,du}{1+u^2}$. ## Forgetting the $2$ in $dx=\frac{2\,du}{1+u^2}$.
+W تعكس: $\sin$ فوقها $2u$، و $\cos$ فوقها $1-u^2$. ## Mixing them up: $\sin$ has $2u$ on top and $\cos$ has $1-u^2$.
+W تترك الحدود بـ $x$. ## Leaving the limits in terms of $x$.
+C أحفظ الثلاثة بدون ما أشوف ## I know all three by heart
+C أضرب في $1+u^2$ وأبسط ## I multiply by $1+u^2$ and simplify
+C أغيّر الحدود ## I change the limits
+D Rational function || كسر فوقه وتحته كثيرات حدود ## Rational function || One polynomial over another
+D Hint || تلميح ## Hint || A clue in the question
+D Using the substitution || باستخدام التعويض ## Using the substitution || Replace the variable this way
+K $u=\tan\frac x2$: $\sin x=$ || $\frac{2u}{1+u^2}$ ## $u=\tan\frac x2$: $\sin x=$ || $\frac{2u}{1+u^2}$
+K $u=\tan\frac x2$: $\cos x=$ || $\frac{1-u^2}{1+u^2}$ ## $u=\tan\frac x2$: $\cos x=$ || $\frac{1-u^2}{1+u^2}$
+K $u=\tan\frac x2$: $dx=$ || $\frac{2\,du}{1+u^2}$ ## $u=\tan\frac x2$: $dx=$ || $\frac{2\,du}{1+u^2}$
+K $\int_0^{\pi/2}\frac{dx}{1+\sin x+\cos x}$ || $\ln2$ ## $\int_0^{\pi/2}\frac{dx}{1+\sin x+\cos x}$ || $\ln2$

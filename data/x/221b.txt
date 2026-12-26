@@ -1,0 +1,233 @@
+@1 7.3 3 shell g:shellx
+The volume of the solid obtained by rotating about the $x$-axis, the region bounded by $x+y=3$, $x=4-(y-1)^2$ is
+= $\frac{27}2\pi$
+- $\frac{81}4\pi$
+- $\frac{16}3\pi$
+- $\frac{13}4\pi$
+- $\frac{31}3\pi$
+? 2*pi*Q(lambda y:y*(3*y-y*y),0,3)
+> المنحنيات بـ $y$ والمحور أفقي، فـ **shell** بـ $dy$. الطول $4-(y-1)^2-(3-y)=3y-y^2$ ونصف القطر $y$: $2\pi\int_0^3(3y^2-y^3)\,dy=\frac{27}2\pi$. || The curves are in $y$ and the axis is horizontal, so use **shells** with $dy$. The length is $4-(y-1)^2-(3-y)=3y-y^2$ and the radius $y$: $2\pi\int_0^3(3y^2-y^3)\,dy=\frac{27}2\pi$.
+! الطول يمين ناقص يسار: البارابولا على اليمين. || The length is right minus left: the parabola is on the right.
+* وين يتقاطعون؟ || Where do they meet? || 3-y=4-(y-1)^2\;\Rightarrow\;y=0,\;3
+* نصف القطر والطول || Radius and length || r=y,\qquad h=4-(y-1)^2-(3-y)=\h{3y-y^2}
+* القانون || The formula || V=2\pi\int_0^3y(3y-y^2)\,dy
+* كامل || Integrate || 2\pi\Big[y^3-\frac{y^4}4\Big]_0^3=2\pi\Big(27-\frac{81}4\Big)=\frac{27}2\pi
+d الشريحة نايمة بين الخط (يسار) والبارابولا (يمين)، وبعدها عن محور $x$ هو $y$. || The slice lies flat between the line (left) and the parabola (right), and its distance from the $x$-axis is $y$.
+@2 8.1 1 avg@0:00 b:avg g:avgval
+The average value of $f(\theta)=\sec^2\left(\frac\theta2\right)$ over $\left[0,\frac\pi2\right]$ is equal to:
+= $\frac4\pi$
+- $\frac2\pi$
+- $2$
+- $4$
+- $\frac\pi2$
+? Q(lambda x:mp.sec(x/2)**2,0,pi/2)/(pi/2)
+> المتوسط من 5.4: $\frac1{\pi/2}\int_0^{\pi/2}\sec^2\frac\theta2\,d\theta=\frac2\pi\left[2\tan\frac\theta2\right]_0^{\pi/2}=\frac4\pi$. || The average value comes from 5.4: $\frac1{\pi/2}\int_0^{\pi/2}\sec^2\frac\theta2\,d\theta=\frac2\pi\left[2\tan\frac\theta2\right]_0^{\pi/2}=\frac4\pi$.
+! الـ $\frac\theta2$ داخل تعطي $2$ برا. || The $\frac\theta2$ inside gives a $2$ outside.
+* قانون المتوسط || The average formula || \frac1{\frac\pi2-0}\int_0^{\pi/2}\sec^2\frac\theta2\,d\theta
+* كامل || Integrate || \frac2\pi\Big[\h2\tan\frac\theta2\Big]_0^{\pi/2}
+* عوض || Substitute || \frac2\pi\cdot2(1-0)=\frac4\pi
+@3 8.4 2 tsub@8:52 g:rootcube
+$\int_0^1\frac{x^3}{\sqrt{4+x^2}}\,dx=$
+= $\frac{16}3-\frac73\sqrt5$
+- $\frac{8-\sqrt[3]7}3$
+- $10\sqrt5-\frac13$
+- $5\sqrt5-\frac83\sqrt7$
+- $0$
+> $u=4+x^2$ من $4$ إلى $5$: $\frac12\int_4^5\frac{u-4}{\sqrt u}\,du=\left[\frac{u^{3/2}}3-4\sqrt u\right]_4^5=\frac{5\sqrt5}3-4\sqrt5-\frac83+8=\frac{16}3-\frac73\sqrt5$. || $u=4+x^2$ from $4$ to $5$: $\frac12\int_4^5\frac{u-4}{\sqrt u}\,du=\left[\frac{u^{3/2}}3-4\sqrt u\right]_4^5=\frac{5\sqrt5}3-4\sqrt5-\frac83+8=\frac{16}3-\frac73\sqrt5$.
+! الجواب تقريبًا $0.12$: موجب وصغير. جرّب الخيارات بالحاسبة. || The answer is about $0.12$: positive and small. Test the options with a calculator.
+* عوّض || Substitute || u=4+x^2,\quad x\,dx=\frac12\,du,\quad x^2=\h{u-4},\quad u:4\to5
+* وزّع || Split || \frac12\int_4^5(u^{1/2}-4u^{-1/2})\,du=\Big[\frac13u^{3/2}-4u^{1/2}\Big]_4^5
+* عوض || Substitute || \Big(\frac{5\sqrt5}3-4\sqrt5\Big)-\Big(\frac83-8\Big)=\frac{16}3-\frac73\sqrt5
+@4 8.2 1 parts@1:51 g:partstrig
+$\int_0^{1/2}x\cos(\pi x)\,dx=$
+= $\frac1{2\pi}-\frac1{\pi^2}$
+- $\frac{1-\pi}2$
+- $\frac{\pi-1}3$
+- $\frac{2\pi-1}3$
+- $\frac{1+\pi}\pi$
+> **By parts** مع $v=\frac1\pi\sin(\pi x)$: $\left[\frac x\pi\sin(\pi x)+\frac1{\pi^2}\cos(\pi x)\right]_0^{1/2}=\frac1{2\pi}-\frac1{\pi^2}$. || **By parts** with $v=\frac1\pi\sin(\pi x)$: $\left[\frac x\pi\sin(\pi x)+\frac1{\pi^2}\cos(\pi x)\right]_0^{1/2}=\frac1{2\pi}-\frac1{\pi^2}$.
+! كل تكامل يقسم على $\pi$، فالثاني $\frac1{\pi^2}$. || Each integration divides by $\pi$, so the second gives $\frac1{\pi^2}$.
+* اختر $u$ و $dv$ || Choose $u$ and $dv$ || u=x,\quad dv=\cos(\pi x)\,dx\;\Rightarrow\;du=dx,\quad v=\frac1\pi\sin(\pi x)
+* القانون || The formula || \Big[\frac x\pi\sin(\pi x)\Big]_0^{1/2}-\frac1\pi\int_0^{1/2}\sin(\pi x)\,dx
+* كامل وعوض || Integrate and substitute || \frac1{2\pi}+\frac1{\pi^2}\Big[\cos(\pi x)\Big]_0^{1/2}=\frac1{2\pi}-\frac1{\pi^2}
+@5 8.2 2 parts@3:20 g:partslog
+$\int x\ln(1+x)\,dx=$
+= $\frac12(x^2-1)\ln(1+x)-\frac14x^2+\frac12x+C$
+- $x\ln(1+x)+x^2+\ln(1+x)+C$
+- $x^2\ln(x+1)-x\ln(1+x)+C$
+- $x\ln(1+x)-x^2-x+C$
+- $\frac12x^2\ln(x+1)-\frac12x^2+x+C$
+> **By parts**: $\frac{x^2}2\ln(1+x)-\frac12\int\frac{x^2}{1+x}\,dx$. اقسم: $\frac{x^2}{1+x}=x-1+\frac1{1+x}$. التكامل $\frac{x^2}2\ln(1+x)-\frac{x^2}4+\frac x2-\frac12\ln(1+x)$. || **By parts**: $\frac{x^2}2\ln(1+x)-\frac12\int\frac{x^2}{1+x}\,dx$. Divide: $\frac{x^2}{1+x}=x-1+\frac1{1+x}$. The integral is $\frac{x^2}2\ln(1+x)-\frac{x^2}4+\frac x2-\frac12\ln(1+x)$.
+! درجة البسط أكبر؟ اقسم قبل ما تكامل. والباقي $\frac1{x+1}$ مو $\frac1{x-1}$. || Is the numerator's degree higher? Divide before integrating. The remainder is $\frac1{x+1}$, not $\frac1{x-1}$.
+* اختر $u$ و $dv$ || Choose $u$ and $dv$ || u=\ln(1+x),\quad dv=x\,dx\;\Rightarrow\;du=\frac{dx}{1+x},\quad v=\frac{x^2}2
+* القانون || The formula || \frac{x^2}2\ln(1+x)-\frac12\int\frac{x^2}{1+x}\,dx
+* اقسم || Divide || \frac{x^2}{1+x}=\h{x-1+\frac1{1+x}}
+* كامل واجمع || Integrate and collect || \frac12(x^2-1)\ln(1+x)-\frac14x^2+\frac12x+C
+@6 8.3 1 tan3 b:sectan g:tansimple
+$\int\tan^3x\,dx=$
+= $\frac12\tan^2x-\ln|\sec x|+C$
+- $\frac14(\tan x)^4+C$
+- $\tan x\sec^2x+C$
+- $\ln|\sec x+\tan x|+C$
+- $\tan x-\ln|\tan x|+C$
+> $\tan^3x=\tan x(\sec^2x-1)$. التكامل $\frac{\tan^2x}2-\ln|\sec x|$. || $\tan^3x=\tan x(\sec^2x-1)$. The integral is $\frac{\tan^2x}2-\ln|\sec x|$.
+! $\int\tan x\,dx=\ln|\sec x|=-\ln|\cos x|$. الاثنين نفس الشي. || $\int\tan x\,dx=\ln|\sec x|=-\ln|\cos x|$. Both are the same.
+* حوّل $\tan^2$ || Change $\tan^2$ || \tan^3x=\tan x(\h{\sec^2x-1})=\tan x\sec^2x-\tan x
+* كامل || Integrate || \frac12\tan^2x-\ln|\sec x|+C
+@7 8.3 2 trig@0:00 bi@12:25 g:evenpow
+$\int_0^{\pi/4}\sqrt{1+\cos4x}\,dx=$
+= $\frac{\sqrt2}2$
+- $\sqrt2$
+- $2\sqrt2$
+- $2+\sqrt2$
+- $4+\sqrt2$
+> $1+\cos4x=2\cos^22x$، فالجذر $\sqrt2\cos2x$ (موجبة على الفترة). التكامل $\frac{\sqrt2}2\left[\sin2x\right]_0^{\pi/4}=\frac{\sqrt2}2$. || $1+\cos4x=2\cos^22x$, so the root is $\sqrt2\cos2x$ (positive on the interval). The integral is $\frac{\sqrt2}2\left[\sin2x\right]_0^{\pi/4}=\frac{\sqrt2}2$.
+! قانون نص الزاوية بالعكس يشيل الجذر. || The half-angle formula backwards removes the root.
+* نص الزاوية بالعكس || Half-angle backwards || 1+\cos4x=\h{2\cos^2(2x)}
+* الجذر || The root || \sqrt2\int_0^{\pi/4}\cos2x\,dx
+* كامل || Integrate || \frac{\sqrt2}2\Big[\sin2x\Big]_0^{\pi/4}=\frac{\sqrt2}2
+@8 8.3 1 trig@12:55 g:oddpow
+$\int\sin^6x\cos^3x\,dx=$
+= $\frac{(\sin x)^7}7-\frac{(\sin x)^9}9+C$
+- $-\frac{(\sin x)^7}7+\frac{(\sin x)^9}9+C$
+- $\frac{(\sin x)^5}5+\frac{(\sin x)^7}7-\frac{(\sin x)^9}9+C$
+- $\frac{(\sin x)^3}3+\frac{(\sin x)^6}6+C$
+- $\frac{(\sin x)^7}7-\frac{(\sin x)^9}9+\frac{(\sin x)^3}3+C$
+> $\cos$ فردي، فـ $u=\sin x$: $\int u^6(1-u^2)\,du=\frac{u^7}7-\frac{u^9}9$. || $\cos$ has the odd power, so $u=\sin x$: $\int u^6(1-u^2)\,du=\frac{u^7}7-\frac{u^9}9$.
+! أكبر أس ما يهم. اللي يهم مين الفردي. || The size of the power does not matter. What matters is which one is odd.
+* خذ $\cos x$ وحدة || Take one $\cos x$ || \int\sin^6x(1-\sin^2x)\,\h{\cos x\,dx}
+* عوّض $u=\sin x$ || Let $u=\sin x$ || \int(u^6-u^8)\,du=\frac{u^7}7-\frac{u^9}9
+* رجّع $x$ || Back to $x$ || \frac{(\sin x)^7}7-\frac{(\sin x)^9}9+C
+@9 8.4 3 tsub@0:00 bi@18:29 g:tsubsec
+$\int_{\sqrt2}^2\frac{dx}{x^3\sqrt{x^2-1}}=$
+= $\frac\pi{24}+\frac{\sqrt3}8-\frac14$
+- $0$
+- $\frac\pi{13}-\frac{\sqrt3}8+1$
+- $\frac\pi2-2\sqrt2+\frac14$
+- $2\sqrt2\pi+\frac1{12}$
+> مع $x=\sec\theta$ الحدود من $\frac\pi4$ إلى $\frac\pi3$، ويصير $\int\cos^2\theta\,d\theta=\frac12\left[\theta+\frac12\sin2\theta\right]_{\pi/4}^{\pi/3}=\frac\pi{24}+\frac{\sqrt3}8-\frac14$. || With $x=\sec\theta$ the limits run from $\frac\pi4$ to $\frac\pi3$, and it becomes $\int\cos^2\theta\,d\theta=\frac12\left[\theta+\frac12\sin2\theta\right]_{\pi/4}^{\pi/3}=\frac\pi{24}+\frac{\sqrt3}8-\frac14$.
+! $\sin\frac{2\pi}3=\frac{\sqrt3}2$ و$\sin\frac\pi2=1$. || $\sin\frac{2\pi}3=\frac{\sqrt3}2$ and $\sin\frac\pi2=1$.
+* عوّض || Substitute || x=\sec\theta,\quad dx=\sec\theta\tan\theta\,d\theta,\quad\theta:\frac\pi4\to\frac\pi3
+* بسّط || Simplify || \int\frac{\sec\theta\tan\theta}{\sec^3\theta\tan\theta}\,d\theta=\int\cos^2\theta\,d\theta
+* نص الزاوية || Half-angle || \frac12\Big[\theta+\frac12\sin2\theta\Big]_{\pi/4}^{\pi/3}
+* عوض || Substitute || \frac12\Big(\frac\pi{12}+\frac{\sqrt3}4-\frac12\Big)=\frac\pi{24}+\frac{\sqrt3}8-\frac14
+d المثلث من $x=\sec\theta$: الوتر $x$ والمجاور $1$. || The triangle from $x=\sec\theta$: hypotenuse $x$ and adjacent $1$.
+@10 8.4 3 tsub@8:52 g:tsubtan
+$\int\frac{\sqrt{1+x^2}}x\,dx=$
+= $\ln\left|\frac{\sqrt{1+x^2}-1}x\right|+\sqrt{1+x^2}+C$
+- $\ln|x\sqrt{1+x^2}|-\frac1x+C$
+- $\frac1x-\sqrt{1+x^2}+\frac12\ln(1+x^2)+C$
+- $\ln\left|\frac1x-\sqrt{1+x^2}\right|+x+C$
+- $\frac{\sqrt{1+x^2}}x+\ln\left|\frac{1+\sqrt{x^2+1}}x\right|+C$
+> مع $x=\tan\theta$ يصير $\int\frac{\sec^3\theta}{\tan\theta}\,d\theta=\int(\csc\theta+\sec\theta\tan\theta)\,d\theta=\ln|\csc\theta-\cot\theta|+\sec\theta$. || With $x=\tan\theta$ it becomes $\int\frac{\sec^3\theta}{\tan\theta}\,d\theta=\int(\csc\theta+\sec\theta\tan\theta)\,d\theta=\ln|\csc\theta-\cot\theta|+\sec\theta$.
+! $\ln|\csc\theta-\cot\theta|=-\ln|\csc\theta+\cot\theta|$. الشكلين صح. || $\ln|\csc\theta-\cot\theta|=-\ln|\csc\theta+\cot\theta|$. Both forms are right.
+* عوّض || Substitute || x=\tan\theta,\quad dx=\sec^2\theta\,d\theta,\quad\sqrt{1+x^2}=\sec\theta
+* قسّم $\sec^2=1+\tan^2$ || Split $\sec^2=1+\tan^2$ || \int\frac{\sec\theta(\h{1+\tan^2\theta})}{\tan\theta}\,d\theta=\int(\csc\theta+\sec\theta\tan\theta)\,d\theta
+* كامل || Integrate || \ln|\csc\theta-\cot\theta|+\sec\theta
+* رجّع من المثلث || Back from the triangle || \ln\left|\frac{\sqrt{1+x^2}-1}x\right|+\sqrt{1+x^2}+C
+d المثلث من $x=\tan\theta$: المقابل $x$ والمجاور $1$. || The triangle from $x=\tan\theta$: opposite $x$ and adjacent $1$.
+@11 7.3 2 shell g:shellline
+The volume of the solid obtained by rotating the region, in the first quadrant, bounded by $y=x$, $y=\frac{2x}{1+x^3}$ about $x=-1$, is given by:
+= $2\pi\int_0^1(x+1)\left(\frac{2x}{1+x^3}-x\right)dx$
+- $2\pi\int_{-1}^1(x+1)\left(x-\frac{2x}{1+x^3}\right)dx$
+- $2\pi\int_0^1(x-1)\left(\frac{2x}{1+x^3}+x\right)dx$
+- $\pi\int_0^2(x+1)\left(\frac{2x}{1+x^3}-x\right)dx$
+- $\pi\int_{-1}^1(-x-1)\left(\frac{2x}{1+x^3}-x\right)dx$
+? 1
+> **Shell**: المحور $x=-1$ يسار المنطقة، فنصف القطر $x+1$. الارتفاع $\frac{2x}{1+x^3}-x$ والتقاطع عند $0$ و$1$. || **Shells**: the axis $x=-1$ is to the left, so the radius is $x+1$. The height is $\frac{2x}{1+x^3}-x$ and the curves meet at $0$ and $1$.
+! نصف القطر $x-(-1)=x+1$. || The radius is $x-(-1)=x+1$.
+* وين يتقاطعون؟ || Where do they meet? || x=\frac{2x}{1+x^3}\;\Rightarrow\;x+x^4=2x\;\Rightarrow\;x=0,\;1
+* نصف القطر || The radius || r=x-(-1)=\h{x+1}
+* الارتفاع || The height || h=\frac{2x}{1+x^3}-x
+* القانون || The formula || V=2\pi\int_0^1(x+1)\Big(\frac{2x}{1+x^3}-x\Big)dx
+d المحور يسار المنطقة عند $x=-1$. من المحور لين الشريحة $x+1$. || The axis is to the left of the region at $x=-1$. From the axis to the slice is $x+1$.
+@12 8.5 2 pf@26:37 g:pfconst
+If the fraction $\frac{10}{x^3+9x-x^2-9}$ can be decomposed into two subfractions: $\frac A{x+K}$ and $\frac{Bx+C}{x^2+9}$, then $K+A+B+C=$
+= $-2$
+- $0$
+- $1$
+- $-1$
+- $2$
+? -1+1-1-1
+> المقام بالتجميع $(x-1)(x^2+9)$، فـ $K=-1$. عند $x=1$: $10=10A$ فـ $A=1$. ثم $B=-1$ و$C=-1$. المجموع $-2$. || By grouping, the denominator is $(x-1)(x^2+9)$, so $K=-1$. At $x=1$: $10=10A$, so $A=1$. Then $B=-1$ and $C=-1$. The sum is $-2$.
+! $x+K=x-1$ فـ $K$ سالب. || $x+K=x-1$, so $K$ is negative.
+* حلل بالتجميع || Factor by grouping || x^2(x-1)+9(x-1)=(x-1)(x^2+9)\;\Rightarrow\;K=-1
+* عوض $x=1$ || Put $x=1$ || 10=10A\;\Rightarrow\;A=1
+* قارن المعاملات || Compare coefficients || A+B=0\Rightarrow B=-1,\qquad9A-C=10\Rightarrow C=-1
+* المجموع || The sum || -1+1-1-1=-2
+@13 8.5 2 pf@18:56 g:pfrep
+$\int\frac{x^2+1}{(x-3)(x-2)^2}\,dx=$
+= $10\ln|x-3|-9\ln|x-2|+\frac5{x-2}+C$
+- $9\ln|x-3|+10\ln|x-2|-\frac5{x-2}+C$
+- $\frac9{10}\ln\left|\frac{x-3}{x-2}\right|+\frac5{(x-2)^2}+C$
+- $\frac{10}9\ln|x-2|+5\ln|x-3|+\frac1{(x-2)^2}+C$
+- $\frac9{10}\ln|x-3|+\frac{10}9\ln|x-2|+\frac5{(x-2)^2}+C$
+> عند $x=3$: $A=10$. عند $x=2$: $5=-C$ فـ $C=-5$. و$A+B=1$ فـ $B=-9$. تكامل الأخير $\frac{-5}{(x-2)^2}$ يعطي $+\frac5{x-2}$. || At $x=3$: $A=10$. At $x=2$: $5=-C$, so $C=-5$. And $A+B=1$, so $B=-9$. The last part $\frac{-5}{(x-2)^2}$ integrates to $+\frac5{x-2}$.
+! السالب مع السالب يطلع موجب في الحد الأخير. || Minus times minus gives a plus in the last term.
+* فكّك || Split || x^2+1=A(x-2)^2+B(x-3)(x-2)+C(x-3)
+* عوض $x=3$ ثم $x=2$ || Put $x=3$, then $x=2$ || A=10,\qquad5=-C\Rightarrow C=-5
+* معامل $x^2$ || Coefficient of $x^2$ || A+B=1\;\Rightarrow\;B=-9
+* كامل || Integrate || 10\ln|x-3|-9\ln|x-2|+\frac5{x-2}+C
+@14 8.5 2 pf@26:37 g:pfrepquad
+$\int\frac{x^2+x+1}{(x^2+1)^2}\,dx=$
+= $\tan^{-1}(x)-\frac1{2(x^2+1)}+C$
+- $\tan^{-1}(x^2+1)-\ln|x|+C$
+- $2\tan^{-1}(x)-\frac12\ln(x^2+1)+C$
+- $\tan^{-1}(x^2+x+1)-\frac12(x^2+1)+C$
+- $\frac12\tan^{-1}(x^2+1)-\ln|x^2+x+1|+C$
+> قسّم البسط: $\frac{(x^2+1)+x}{(x^2+1)^2}=\frac1{x^2+1}+\frac x{(x^2+1)^2}$. الأول $\tan^{-1}x$ والثاني $-\frac1{2(x^2+1)}$. || Split the numerator: $\frac{(x^2+1)+x}{(x^2+1)^2}=\frac1{x^2+1}+\frac x{(x^2+1)^2}$. The first gives $\tan^{-1}x$ and the second $-\frac1{2(x^2+1)}$.
+! شف البسط أول: $x^2+1$ موجودة جواه. || Look at the numerator first: $x^2+1$ is inside it.
+* قسّم البسط || Split the numerator || \frac{(\h{x^2+1})+x}{(x^2+1)^2}=\frac1{x^2+1}+\frac x{(x^2+1)^2}
+* الثاني مع $u=x^2+1$ || The second with $u=x^2+1$ || \int\frac x{(x^2+1)^2}\,dx=\frac12\int\frac{du}{u^2}=-\frac1{2u}
+* اجمع || Put together || \tan^{-1}(x)-\frac1{2(x^2+1)}+C
+@15 8.8 2 imp@7:33 us@3:53 g:impinf
+$\int_1^\infty\frac{e^{-\sqrt x}}{\sqrt x}\,dx$ converges to:
+= $\frac2e$
+- $\sqrt e$
+- $\frac12e$
+- $\sqrt2e$
+- $2\sqrt e$
+? 2*Q(lambda u:exp(-u),1,mp.inf)
+> خذ $u=\sqrt x$ و$\frac{dx}{\sqrt x}=2\,du$: $2\int_1^\infty e^{-u}\,du=2e^{-1}=\frac2e$. || Let $u=\sqrt x$ with $\frac{dx}{\sqrt x}=2\,du$: $2\int_1^\infty e^{-u}\,du=2e^{-1}=\frac2e$.
+! عند $\infty$ الـ $e^{-u}\to0$، ويبقى الطرف السفلي بس. || At $\infty$, $e^{-u}\to0$, so only the lower limit is left.
+* عوّض || Substitute || u=\sqrt x,\qquad\frac{dx}{\sqrt x}=\h{2\,du}
+* حطها نهاية || Write it as a limit || \lim_{b\to\infty}2\Big[-e^{-u}\Big]_1^b
+* النهاية || The limit || 2(0+e^{-1})=\frac2e
+@16 8.8 2 imp@0:00 trig@15:47 b:imp-inf,sincos g:impinf
+The Improper Integral $\int_0^\infty\sin^2x\,dx$
+= Diverges to $+\infty$
+- Diverges to $-\infty$
+- Converges to $\frac1{\sqrt3}$
+- Converges to $\frac13$
+- Diverges to $\pm\frac13$
+? 1
+> $\int_0^b\sin^2x\,dx=\frac b2-\frac{\sin2b}4$. الأول يكبر بدون حد والثاني محصور، فيروح لـ $+\infty$. || $\int_0^b\sin^2x\,dx=\frac b2-\frac{\sin2b}4$. The first term grows without bound and the second stays bounded, so it goes to $+\infty$.
+! الدالة ما تروح للصفر أصلًا، فالمساحة ما تتوقف. || The function does not even go to zero, so the area never stops growing.
+* نص الزاوية || Half-angle || \int_0^b\frac{1-\cos2x}2\,dx=\frac b2-\frac{\sin2b}4
+* النهاية || The limit || \lim_{b\to\infty}\Big(\h{\frac b2}-\frac{\sin2b}4\Big)=+\infty
+@17 8.8 2 imp@2:53 inv@14:56 b:imp-inf,invtrig g:impinf
+$\int_0^\infty\frac{e^x}{e^{2x}+3}\,dx=$
+= $\frac\pi{3\sqrt3}$
+- $\frac{2\pi}{3\sqrt3}$
+- $\infty$
+- $3\pi\sqrt e$
+- $\frac32\pi\sqrt e$
+? Q(lambda u:1/(u*u+3),1,mp.inf)
+> خذ $u=e^x$ من $1$ إلى $\infty$: $\int_1^\infty\frac{du}{u^2+3}=\frac1{\sqrt3}\left(\frac\pi2-\frac\pi6\right)=\frac\pi{3\sqrt3}$. || Let $u=e^x$ from $1$ to $\infty$: $\int_1^\infty\frac{du}{u^2+3}=\frac1{\sqrt3}\left(\frac\pi2-\frac\pi6\right)=\frac\pi{3\sqrt3}$.
+! الحد السفلي $e^0=1$ مو صفر. و$\tan^{-1}\frac1{\sqrt3}=\frac\pi6$. || The lower limit is $e^0=1$, not zero. And $\tan^{-1}\frac1{\sqrt3}=\frac\pi6$.
+* عوّض $u=e^x$ || Let $u=e^x$ || \int_{\h1}^\infty\frac{du}{u^2+3}
+* كامل || Integrate || \lim_{b\to\infty}\frac1{\sqrt3}\Big[\tan^{-1}\frac u{\sqrt3}\Big]_1^b
+* النهاية || The limit || \frac1{\sqrt3}\Big(\frac\pi2-\frac\pi6\Big)=\frac\pi{3\sqrt3}
+@18 8.2 3 parts@7:36 g:partsroot
+$\int\tan^{-1}(\sqrt x)\,dx=$
+= $x\tan^{-1}(\sqrt x)-\sqrt x+\tan^{-1}(\sqrt x)+C$
+- $x\tan^{-1}x-\sqrt x+x+C$
+- $(1+\tan^{-1}(\sqrt x))\,x+\frac1x+C$
+- $\tan^{-1}(x)-x\sqrt x+C$
+- $\sqrt x\tan^{-1}(\sqrt x)-\sqrt x+C$
+> خذ $t=\sqrt x$: $\int2t\tan^{-1}t\,dt=t^2\tan^{-1}t-\int\frac{t^2}{1+t^2}\,dt=t^2\tan^{-1}t-t+\tan^{-1}t$. رجّع $t=\sqrt x$. || Let $t=\sqrt x$: $\int2t\tan^{-1}t\,dt=t^2\tan^{-1}t-\int\frac{t^2}{1+t^2}\,dt=t^2\tan^{-1}t-t+\tan^{-1}t$. Then put $t=\sqrt x$ back.
+! $\frac{t^2}{1+t^2}=1-\frac1{1+t^2}$، منها يجي $\tan^{-1}$ الثاني. || $\frac{t^2}{1+t^2}=1-\frac1{1+t^2}$, and that is where the second $\tan^{-1}$ comes from.
+* عوّض $t=\sqrt x$ || Let $t=\sqrt x$ || dx=2t\,dt\;\Rightarrow\;\int2t\tan^{-1}t\,dt
+* **By parts** || **By parts** || t^2\tan^{-1}t-\int\frac{t^2}{1+t^2}\,dt
+* اقسم وكامل || Divide and integrate || t^2\tan^{-1}t-\int\Big(\h{1-\frac1{1+t^2}}\Big)dt=t^2\tan^{-1}t-t+\tan^{-1}t
+* رجّع $x$ || Back to $x$ || x\tan^{-1}(\sqrt x)-\sqrt x+\tan^{-1}(\sqrt x)+C

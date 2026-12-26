@@ -1,0 +1,57 @@
+@ 8.4 | Trigonometric Substitution | التعويض المثلثي | 8.4 ## 8.4 | Trigonometric Substitution | Trigonometric Substitution | 8.4
+G تختار التعويض من شكل الجذر ## Choose the substitution from the root
+G ترسم المثلث وترجع لـ $x$ ## Draw the triangle and go back to $x$
+G تكمل المربع لما يحتاج ## Complete the square when needed
+Z جذر مثل $\sqrt{16-x^2}$ يضايقنا. لو حطينا $x=4\sin\theta$ يصير $4\cos\theta$ ويختفي الجذر. ## A root like $\sqrt{16-x^2}$ is in the way. Let $x=4\sin\theta$ and it becomes $4\cos\theta$: no root left.
+Z السبب متطابقات فيثاغورس: $1-\sin^2=\cos^2$ و $1+\tan^2=\sec^2$. ## It works because of the Pythagorean identities: $1-\sin^2=\cos^2$ and $1+\tan^2=\sec^2$.
+H اختر من الشكل ## Choose by the form
+T الشكل || التعويض || الجذر يصير ## Form || Substitution || The root becomes
+T $\sqrt{a^2-x^2}$ || $x=a\sin\theta$ || $a\cos\theta$ ## $\sqrt{a^2-x^2}$ || $x=a\sin\theta$ || $a\cos\theta$
+T $\sqrt{a^2+x^2}$ || $x=a\tan\theta$ || $a\sec\theta$ ## $\sqrt{a^2+x^2}$ || $x=a\tan\theta$ || $a\sec\theta$
+T $\sqrt{x^2-a^2}$ || $x=a\sec\theta$ || $a\tan\theta$ ## $\sqrt{x^2-a^2}$ || $x=a\sec\theta$ || $a\tan\theta$
+H الخطوات ## The steps
+S عوض $x$ و $dx$ والجذر. ثلاثتهم. ## Replace $x$, $dx$ and the root. All three.
+S بسّط لين يصير تكامل مثلثي من 8.3. ## Simplify to a trig integral from 8.3.
+S محدود؟ غيّر الحدود وخلاص. غير محدود؟ ارسم المثلث وارجع لـ $x$. ## Definite? Change the limits and you are done. Indefinite? Draw the triangle and return to $x$.
+H $a^2-x^2$ ## $a^2-x^2$
+E 251-5
+S $x=4\sin\theta$: $\frac14\int\csc^2\theta\,d\theta=-\frac14\cot\theta$. ## $x=4\sin\theta$: $\frac14\int\csc^2\theta\,d\theta=-\frac14\cot\theta$.
+S من المثلث: $-\frac{\sqrt{16-x^2}}{4x}+C$. ## From the triangle: $-\frac{\sqrt{16-x^2}}{4x}+C$.
+H $a^2+x^2$ ## $a^2+x^2$
+E 261-10
+S $x=3\tan\theta$: $\frac13\int\csc\theta\,d\theta$. ## $x=3\tan\theta$: $\frac13\int\csc\theta\,d\theta$.
+S $-\frac13\ln\left|\frac{\sqrt{x^2+9}+3}x\right|+C$. ## $-\frac13\ln\left|\frac{\sqrt{x^2+9}+3}x\right|+C$.
+H $x^2-a^2$ ## $x^2-a^2$
+E 242-9
+S $x=2\sec\theta$، والحدود من $0$ إلى $\frac\pi3$. ## $x=2\sec\theta$, and the limits run from $0$ to $\frac\pi3$.
+S $\int_0^{\pi/3}(\sec\theta-\cos\theta)\,d\theta=\ln(2+\sqrt3)-\frac{\sqrt3}2$. ## $\int_0^{\pi/3}(\sec\theta-\cos\theta)\,d\theta=\ln(2+\sqrt3)-\frac{\sqrt3}2$.
+H شكل يتكرر: أس $\frac32$ ## A form that repeats: power $\frac32$
+F \int\frac{dx}{(a^2-x^2)^{3/2}}=\frac x{a^2\sqrt{a^2-x^2}}+C
+F \int\frac{dx}{(x^2+a^2)^{3/2}}=\frac x{a^2\sqrt{x^2+a^2}}+C
+P حفظهم يحل لك 243 و241 و232 و222 على طول. ## Knowing these solves terms 243, 241, 232 and 222 right away.
+H أكمل المربع أول ## Complete the square first
+P فيه حد $x$ تحت الجذر؟ خله $(x-h)^2$ ثم عوّض. ## Is there an $x$ term under the root? Make it $(x-h)^2$, then substitute.
+E 252-12
+S $4x-x^2=4-(x-2)^2$، و $x-2=2\sin\theta$. ## $4x-x^2=4-(x-2)^2$, and $x-2=2\sin\theta$.
+S $2\arcsin\frac{x-2}2-\sqrt{4x-x^2}+C$. ## $2\arcsin\frac{x-2}2-\sqrt{4x-x^2}+C$.
+H متى ما تحتاجه؟ ## When you do not need it
+P فوق أس فردي مثل $x$ أو $x^3$؟ $u=$ اللي تحت الجذر أسرع. ## An odd power such as $x$ or $x^3$ on top? Letting $u=$ the inside of the root is faster.
+E 251-14
+S $u=4+x^2$ و $x^2=u-4$. ## $u=4+x^2$ and $x^2=u-4$.
+S $(x^2-8)\frac{\sqrt{4+x^2}}{12}+C$. ## $(x^2-8)\frac{\sqrt{4+x^2}}{12}+C$.
+W تنسى $dx$: $x=4\sin\theta$ يعطي $dx=4\cos\theta\,d\theta$. ## Forgetting $dx$: $x=4\sin\theta$ gives $dx=4\cos\theta\,d\theta$.
+W $a^2=5$ يعني $a=\sqrt5$ مو $5$. ## $a^2=5$ means $a=\sqrt5$, not $5$.
+W توقف عند $\theta$ في تكامل غير محدود. لازم ترجع لـ $x$. ## Stopping at $\theta$ in an indefinite integral. You must return to $x$.
+C أختار بين $\sin$ و $\tan$ و $\sec$ ## I can choose between $\sin$, $\tan$ and $\sec$
+C أرسم المثلث وأقرأ منه ## I can draw the triangle and read it
+C أكمل المربع ## I can complete the square
+D Trigonometric substitution || تعويض مثلثي ## Trigonometric substitution || Replacing the variable with a trig function
+D Hypotenuse || الوتر ## Hypotenuse || The longest side
+D Opposite || المقابل للزاوية ## Opposite || The side across from the angle
+D Adjacent || المجاور للزاوية ## Adjacent || The side next to the angle
+D Complete the square || أكمل المربع ## Complete the square || Write it as a square plus a number
+K $\sqrt{a^2-x^2}$ || $x=a\sin\theta$ ## $\sqrt{a^2-x^2}$ || $x=a\sin\theta$
+K $\sqrt{a^2+x^2}$ || $x=a\tan\theta$ ## $\sqrt{a^2+x^2}$ || $x=a\tan\theta$
+K $\sqrt{x^2-a^2}$ || $x=a\sec\theta$ ## $\sqrt{x^2-a^2}$ || $x=a\sec\theta$
+K $\int\frac{dx}{(x^2+1)^{3/2}}$ || $\frac x{\sqrt{x^2+1}}$ ## $\int\frac{dx}{(x^2+1)^{3/2}}$ || $\frac x{\sqrt{x^2+1}}$
+K $\sin2\theta$ || $2\sin\theta\cos\theta$ ## $\sin2\theta$ || $2\sin\theta\cos\theta$
