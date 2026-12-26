@@ -1,0 +1,173 @@
+@1 5.2 2 sig@10:14 rs@45:06 g:upper
+The upper sum (in terms of $n$, the number of subintervals) for the region bounded by the graph of the function $f(x)=7x^2$ and the $x$-axis on the interval $[0,3]$ is:
+= $63+\frac{189}{2n}+\frac{63}{2n^2}$
+- $63-\frac{189}{2n}+\frac{63}{2n^2}$
+- $63+\frac{189}{2n}-\frac{63}{2n^2}$
+- $189+\frac{63}{2n}+\frac{63}{2n^2}$
+- $189-\frac{63}{2n}-\frac{63}{2n^2}$
+? rs(lambda x:7*x*x,0,3,7,1)
+> الدالة تزيد، فالأكبر عند اليمين $x_i=\frac{3i}n$: $\frac{189}{n^3}\cdot\frac{n(n+1)(2n+1)}6=63+\frac{189}{2n}+\frac{63}{2n^2}$. || The function increases, so the largest is on the right $x_i=\frac{3i}n$: $\frac{189}{n^3}\cdot\frac{n(n+1)(2n+1)}6=63+\frac{189}{2n}+\frac{63}{2n^2}$.
+! تختار بسرعة: أول رقم هو التكامل $\int_0^37x^2=63$، ولأنه upper لازم اللي بعده يزيد. || Quick choice: the first number is the integral $\int_0^37x^2=63$, and for an upper sum the rest must add to it.
+* تزيد، فالأكبر يمين || Increasing, so the largest is on the right || \Delta x=\frac3n,\quad x_i=\h{\frac{3i}n}
+* المجموع || The sum || S(n)=\sum_{i=1}^n7\cdot\frac{9i^2}{n^2}\cdot\frac3n=\frac{189}{n^3}\cdot\h{\frac{n(n+1)(2n+1)}6}
+* وزّع || Expand || \frac{63(2n^2+3n+1)}{2n^2}=63+\frac{189}{2n}+\frac{63}{2n^2}
+d الدالة تزيد، فالمستطيلات من الطرف اليمين وتطلع فوق المنحنى. رسمناها على $n=4$. || The function increases, so the rectangles use the right end and stick out above the curve. Drawn for $n=4$.
+@2 5.2 1 mid@1:18 g:mid
+Use the midpoint and $4$ rectangles to find an approximation of the area of the region bounded by the graph of the function $f(x)=16-x^2$ and the $x$-axis over the interval $[0,4]$, then the approximated area is
+= $43$
+- $45$
+- $47$
+- $49$
+- $41$
+? rs(lambda x:16-x*x,0,4,4,.5)
+> $\Delta x=1$ والمنتصفات $\frac12,\frac32,\frac52,\frac72$ ومجموع مربعاتها $21$: $4\cdot16-21=43$. || $\Delta x=1$, the midpoints are $\frac12,\frac32,\frac52,\frac72$ and their squares add to $21$: $4\cdot16-21=43$.
+* المنتصفات || The midpoints || c=\h{\frac12,\ \frac32,\ \frac52,\ \frac72}
+* مجموع المربعات || The sum of squares || \frac{1+9+25+49}4=21
+* كل ارتفاع $16-c^2$ || Each height is $16-c^2$ || 1\cdot(4\cdot16-21)=43
+d أربع مستطيلات، وارتفاع كل واحد من منتصف قاعدته. || Four rectangles, each with its height read at the middle of the base.
+@3 5.3 2 basic@1:10:16 sig@10:14 g:limsum
+$\lim_{n\to\infty}\frac1{n^3}(1^2+2^2+3^2+\cdots+n^2)=$
+= $\frac13$
+- $\frac14$
+- $\frac12$
+- $\frac15$
+- $\frac16$
+? Q(lambda x:x*x,0,1)
+> وزّع $\frac1{n^3}=\frac1{n^2}\cdot\frac1n$: $\sum\left(\frac in\right)^2\frac1n\to\int_0^1x^2\,dx=\frac13$. || Split $\frac1{n^3}=\frac1{n^2}\cdot\frac1n$: $\sum\left(\frac in\right)^2\frac1n\to\int_0^1x^2\,dx=\frac13$.
+* اكتبها مجموع || Write it as a sum || \frac1{n^3}\sum_{i=1}^ni^2=\sum_{i=1}^n\Big(\frac in\Big)^2\h{\frac1n}
+* هذي Riemann sum على $[0,1]$ || This is a Riemann sum on $[0,1]$ || \int_0^1x^2\,dx=\frac13
+@4 5.3 2 geom basic@1:51:42 b:area-int
+$\int_0^2[\![x]\!]\,dx=$
+(Hint: find the area under the curve over $[0,2]$)
+= $1$
+- $2$
+- $\frac32$
+- $\frac12$
+- $3$
+? 0+1
+> $[\![x]\!]$ أكبر عدد صحيح $\le x$: من $0$ إلى $1$ قيمتها $0$، ومن $1$ إلى $2$ قيمتها $1$. المساحة مستطيل $1\times1$. || $[\![x]\!]$ is the greatest integer $\le x$: from $0$ to $1$ it is $0$, and from $1$ to $2$ it is $1$. The area is a $1\times1$ rectangle.
+* وش قيمتها في كل قطعة؟ || What is it on each piece? || [\![x]\!]=0\ (0\le x<1),\qquad[\![x]\!]=\h1\ (1\le x<2)
+* قسّم || Split || \int_0^10\,dx+\int_1^21\,dx=0+1=1
+d الدالة درج: صفر ثم واحد. المساحة مربع واحد. || The function is a staircase: zero, then one. The area is one square.
+@5 5.4 1 avg@9:18 b:avg g:avg
+The average value of the function $f(x)=\frac{4(x^2+1)}{x^2}$ over $[1,3]$ is equal to:
+= $\frac{16}3$
+- $\frac{14}3$
+- $\frac{13}3$
+- $\frac{11}3$
+- $\frac{17}3$
+? Q(lambda x:4*(x*x+1)/x**2,1,3)/2
+> بسّط أول: $4+4x^{-2}$. المتوسط $\frac12\left[4x-\frac4x\right]_1^3=\frac12\left(12-\frac43-0\right)=\frac{16}3$. || Simplify first: $4+4x^{-2}$. The average is $\frac12\left[4x-\frac4x\right]_1^3=\frac12\left(12-\frac43-0\right)=\frac{16}3$.
+* اقسم كل حد على $x^2$ || Divide each term by $x^2$ || \frac{4(x^2+1)}{x^2}=4+\frac4{x^2}
+* قانون المتوسط، والطول $2$ || The average formula, with length $2$ || \h{\frac12}\int_1^3\Big(4+\frac4{x^2}\Big)dx=\frac12\Big[4x-\frac4x\Big]_1^3
+* عوّض || Substitute || \frac12\Big(12-\frac43-(4-4)\Big)=\frac{16}3
+@6 5.4 2 ftc1@5:01 b:ftc2 g:ftc
+If $F(x)=\int_0^{2x}\cos t^4\,dt$, then $F'\left(\frac{\sqrt[4]{\frac\pi3}}2\right)=$
+= $1$
+- $2$
+- $4$
+- $8$
+- $16$
+? 2*cos(pi/3)
+> $F'(x)=2\cos\left((2x)^4\right)$. عند النقطة $2x=\sqrt[4]{\frac\pi3}$ فـ $(2x)^4=\frac\pi3$: $2\cos\frac\pi3=1$. || $F'(x)=2\cos\left((2x)^4\right)$. At this point $2x=\sqrt[4]{\frac\pi3}$, so $(2x)^4=\frac\pi3$: $2\cos\frac\pi3=1$.
+* حط $2x$ مكان $t$ واضرب في مشتقته || Put $2x$ in place of $t$ and multiply by its derivative || F'(x)=\cos\big((2x)^4\big)\cdot\h2
+* الـ$2$ تروح مع اللي في المقام || The $2$ cancels the one below || 2x=\sqrt[4]{\frac\pi3}\;\Rightarrow\;(2x)^4=\frac\pi3
+* عوّض || Substitute || 2\cos\frac\pi3=2\cdot\frac12=1
+@7 5.4 2 basic@2:21:52 b:ftc1 g:dist
+Let the velocity function $v(t)=\cos t$ in feet per second, be given for a particle moving along a straight line, where $t$ is the time in seconds. The total distance (in feet) that the particle travels over the interval $[0,2\pi]$ is equal to
+= $4$
+- $3$
+- $2$
+- $0$
+- $1$
+? Q(lambda t:abs(cos(t)),0,2*pi,pi/2,3*pi/2)
+> المسافة $\int_0^{2\pi}|\cos t|\,dt$. كل ربع موجة مساحته $1$ وفيه أربع أرباع: $4$. || The distance is $\int_0^{2\pi}|\cos t|\,dt$. Each quarter wave has area $1$ and there are four: $4$.
+! بدون مطلق يطلع $0$، وهذا displacement مو المسافة. || Without the absolute value you get $0$, which is displacement, not distance.
+* المسافة تحتاج المطلق || Distance needs the absolute value || \int_0^{2\pi}\h{|}\cos t\h{|}\,dt
+* ربع موجة وحدة || One quarter wave || \int_0^{\pi/2}\cos t\,dt=\Big[\sin t\Big]_0^{\pi/2}=1
+* فيه أربع أرباع || There are four quarters || 4\cdot1=4
+d الأخضر قدام والأحمر لورا، وكل ربع مساحته $1$. || Green is forward, red is back, and each quarter has area $1$.
+@8 7.1 1 area@4:17 g:areax
+The area of the region bounded by the graphs of the functions $f(x)=x^2+2x$ and $g(x)=x+2$ is equal to
+= $\frac92$
+- $\frac72$
+- $\frac52$
+- $\frac32$
+- $\frac{11}2$
+? Q(lambda x:2-x-x*x,-2,1)
+> التقاطع $x^2+x-2=0\Rightarrow x=-2,1$، والخط فوق: $\int_{-2}^1(2-x-x^2)\,dx=\frac76+\frac{10}3=\frac92$. || They meet where $x^2+x-2=0\Rightarrow x=-2,1$, and the line is on top: $\int_{-2}^1(2-x-x^2)\,dx=\frac76+\frac{10}3=\frac92$.
+* التقاطع || The intersection || x^2+2x=x+2\;\Rightarrow\;(x+2)(x-1)=0\;\Rightarrow\;x=\h{-2,1}
+* عند $x=0$ الخط $2$ والمنحنى $0$ || At $x=0$ the line is $2$ and the curve is $0$ || \int_{-2}^1\big((x+2)-(x^2+2x)\big)\,dx
+* كامل وعوّض || Integrate and substitute || \Big[2x-\frac{x^2}2-\frac{x^3}3\Big]_{-2}^1=\frac76-\Big(-\frac{10}3\Big)=\frac92
+d الخط فوق والمنحنى تحت، من $-2$ إلى $1$. || The line is on top and the curve below, from $-2$ to $1$.
+@9 5.5 2 evenodd defi@0:00 b:even g:odd0
+$\int_{-3}^3(x^3+4x^2-3x-6)\,dx=$
+= $36$
+- $25$
+- $16$
+- $9$
+- $49$
+> الفردي ($x^3$ و$-3x$) يروح على فترة متماثلة. يبقى الزوجي: $2\int_0^3(4x^2-6)\,dx=2(36-18)=36$. || The odd parts ($x^3$ and $-3x$) vanish on a symmetric interval. The even part stays: $2\int_0^3(4x^2-6)\,dx=2(36-18)=36$.
+* اشطب الفردي || Strike out the odd terms || \int_{-3}^3(\x{x^3}+4x^2-\x{3x}-6)\,dx
+* الزوجي ضعف النص || The even part is twice the half || 2\int_0^3(4x^2-6)\,dx
+* كامل || Integrate || 2\Big[\frac{4x^3}3-6x\Big]_0^3=2(36-18)=36
+@10 5.7 2 log@14:52 us@3:53 g:etan
+$\int e^{-x}\tan(e^{-x})\,dx=$
+= $\ln|\cos(e^{-x})|+C$
+- $\ln|\sin(e^{-x})|+C$
+- $\ln|\csc(e^{-x})|+C$
+- $\ln|\sec(e^{-x})|+C$
+- $\ln|\tan(e^{-x})|+C$
+> $u=e^{-x}$ و$du=-e^{-x}\,dx$: $-\int\tan u\,du=-(-\ln|\cos u|)=\ln|\cos(e^{-x})|+C$. || $u=e^{-x}$ and $du=-e^{-x}\,dx$: $-\int\tan u\,du=-(-\ln|\cos u|)=\ln|\cos(e^{-x})|+C$.
+! سالبين: واحد من $du$ وواحد من تكامل $\tan$. اللي ينسى واحد يطلع له $\ln|\sec|$. || Two minus signs: one from $du$ and one from the integral of $\tan$. Miss one and you get $\ln|\sec|$.
+* عوّض، وانتبه للسالب || Substitute, and mind the minus || u=e^{-x},\qquad e^{-x}\,dx=\h{-}du
+* تكامل $\tan$ فيه سالب || The integral of $\tan$ has a minus || \h{-}\int\tan u\,du=-\big(\h-\ln|\cos u|\big)
+* سالب في سالب || Minus times minus || \ln|\cos(e^{-x})|+C
+@11 5.7 1 log@9:14 g:longdiv
+$\int\frac{2x^2+7x-3}{x-2}\,dx=$
+= $x^2+11x+19\ln|x-2|+C$
+- $x^2+11x-19\ln|x-2|+C$
+- $x^2-11x+19\ln|x-2|+C$
+- $x^2-19\ln|x-2|+C$
+- $x^2+11x+C$
+> القسمة: $2x+11+\frac{19}{x-2}$، والباقي هو البسط عند $x=2$: $8+14-3=19$. || Division: $2x+11+\frac{19}{x-2}$, and the remainder is the top at $x=2$: $8+14-3=19$.
+* قسمة مطولة || Long division || 2x^2+7x-3=(x-2)(2x+11)+\h{19}
+* وزّع || Split || \int\Big(2x+11+\frac{\h{19}}{x-2}\Big)dx
+* كامل || Integrate || x^2+11x+19\ln|x-2|+C
+@12 5.8 2 inv@19:49 csq@14:33 g:arcsq
+$\int\frac{2\,dx}{\sqrt{-x^2+4x}}=$
+= $2\arcsin\left(\frac{x-2}2\right)+C$
+- $\arcsin\left(\frac{x-2}2\right)+C$
+- $2\arcsin(x-2)+C$
+- $\arcsin(x-2)+C$
+- $2\arccos\left(\frac{x-2}2\right)+C$
+> كمّل المربع: $-x^2+4x=4-(x-2)^2$، فهي arcsin مع $a=2$، والـ$2$ برا تبقى. || Complete the square: $-x^2+4x=4-(x-2)^2$, an arcsin with $a=2$, and the $2$ outside stays.
+* كمّل المربع || Complete the square || -(x^2-4x+\h4)+\h4=4-(x-2)^2
+* شكل arcsin مع $a=2$ || An arcsin form with $a=2$ || 2\int\frac{dx}{\sqrt{\h2^2-(x-2)^2}}
+* الجواب || The answer || 2\arcsin\frac{x-2}2+C
+@13 5.9 2 hyp@5:11 hypid@0:56
+$\int\frac{\sinh x}{1+\sinh^2x}\,dx=$
+= $-\operatorname{sech}x+C$
+- $\operatorname{sech}x+C$
+- $-\operatorname{csch}x+C$
+- $\operatorname{csch}x+C$
+- $\cosh x+C$
+? 1
+> المتطابقة: $1+\sinh^2x=\cosh^2x$. فالكسر $\frac{\sinh x}{\cosh^2x}=\operatorname{sech}x\tanh x$، وتكامله $-\operatorname{sech}x$. || The identity: $1+\sinh^2x=\cosh^2x$. So the fraction is $\frac{\sinh x}{\cosh^2x}=\operatorname{sech}x\tanh x$, and its integral is $-\operatorname{sech}x$.
+* المتطابقة || The identity || 1+\sinh^2x=\h{\cosh^2x}
+* قسّم الكسر || Break up the fraction || \frac{\sinh x}{\cosh^2x}=\frac1{\cosh x}\cdot\frac{\sinh x}{\cosh x}=\operatorname{sech}x\tanh x
+* من القوانين، وفيه سالب || From the rules, with a minus || \int\operatorname{sech}x\tanh x\,dx=\h-\operatorname{sech}x+C
+@14 7.1 2 area@9:41 g:sincos
+The area of the region bounded by the graphs of the functions $f(x)=\sin x$ and $g(x)=\cos x$ over $[0,\pi]$ is equal to
+= $2\sqrt2$
+- $\sqrt2$
+- $3\sqrt2$
+- $2+2\sqrt2$
+- $2-\sqrt2$
+? Q(lambda x:abs(sin(x)-cos(x)),0,pi,pi/4)
+> يتقاطعون عند $\frac\pi4$. قبلها $\cos$ فوق: $\sqrt2-1$، وبعدها $\sin$ فوق: $1+\sqrt2$. المجموع $2\sqrt2$. || They meet at $\frac\pi4$. Before it $\cos$ is on top: $\sqrt2-1$, and after it $\sin$ is on top: $1+\sqrt2$. The total is $2\sqrt2$.
+* التقاطع || The intersection || \sin x=\cos x\;\Rightarrow\;\tan x=1\;\Rightarrow\;x=\h{\frac\pi4}
+* قبلها $\cos$ فوق || Before it $\cos$ is on top || \int_0^{\pi/4}(\cos x-\sin x)\,dx=\Big[\sin x+\cos x\Big]_0^{\pi/4}=\sqrt2-1
+* بعدها $\sin$ فوق || After it $\sin$ is on top || \int_{\pi/4}^\pi(\sin x-\cos x)\,dx=\Big[-\cos x-\sin x\Big]_{\pi/4}^\pi=1+\sqrt2
+* اجمع || Add || \sqrt2-\x1+\x1+\sqrt2=2\sqrt2
+d قبل $\frac\pi4$ الـ$\cos$ فوق، وبعدها الـ$\sin$ فوق، فنقسمها جزئين. || Before $\frac\pi4$ $\cos$ is on top and after it $\sin$ is, so split it in two.

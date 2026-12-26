@@ -1,0 +1,161 @@
+@1 5.2 1 rs@3:06 g:ends
+Use the left end points and $3$ rectangles to find an approximation of the area of the region between the graph of the function $f(x)=2x^2-x-1$ and the $x$-axis over the interval $[2,5]$
+= $46$
+- $47$
+- $49$
+- $51$
+- $45$
+? rs(lambda x:2*x*x-x-1,2,5,3,0)
+> $\Delta x=1$ والأطراف اليسار $2,3,4$: $f(2)+f(3)+f(4)=5+14+27=46$. || $\Delta x=1$ and the left ends are $2,3,4$: $f(2)+f(3)+f(4)=5+14+27=46$.
+* العرض || The width || \Delta x=\frac{5-2}3=1
+* الأطراف اليسار || The left ends || x=\h{2,\ 3,\ 4}
+* الارتفاعات واجمع || The heights, then add || 1\cdot(5+14+27)=46
+@2 5.2 2 sig@10:14 rs@45:06 g:lower
+The lower sum (in terms of $n$, the number of subintervals), for the region bounded by the graph of the function $f(x)=9-x^2$ on the interval $[0,2]$ is:
+= $\frac{46}3-\frac4n-\frac4{3n^2}$
+- $\frac{64}3-\frac4n+\frac4{3n^2}$
+- $\frac{46}3+\frac4n-\frac4{3n^2}$
+- $\frac{46}3-\frac4n+\frac4{3n^2}$
+- $\frac{46}3+\frac4n+\frac4{3n^2}$
+~ 252-11
+@3 5.3 1 rs@37:57 g:deflim
+On the interval $[0,\pi]$, $\lim_{\|\Delta\|\to0}\sum_{i=1}^n(2^{-c_i}\sin c_i)\Delta x_i$, where $c_i$ is any point in the $i$th sub interval, can be written as:
+= $\int_0^\pi2^{-x}\sin x\,dx$
+- $\int_\pi^02^{-x}\sin x\,dx$
+- $\int_0^{2^{-\pi}}\sin x\,dx$
+- $\int_0^\pi2^x\sin x\,dx$
+- $\int_0^\pi2^{-x}\cos x\,dx$
+? 1
+> هذا تعريف التكامل: $c_i$ تصير $x$، و$\Delta x_i$ تصير $dx$، والحدود هي الفترة. || This is the definition of the integral: $c_i$ becomes $x$, $\Delta x_i$ becomes $dx$, and the limits are the interval.
+* كل $c_i$ تصير $x$ || Every $c_i$ becomes $x$ || 2^{-c_i}\sin c_i\;\to\;\h{2^{-x}\sin x}
+* $\Delta x_i$ تصير $dx$ || $\Delta x_i$ becomes $dx$ || \lim_{\|\Delta\|\to0}\sum f(c_i)\Delta x_i=\int_a^bf(x)\,dx
+* الحدود هي الفترة || The limits are the interval || \int_0^\pi2^{-x}\sin x\,dx
+@4 5.3 1 geom basic@1:48:03 b:area-int g:circle
+$\int_1^34\,dx+\int_{-2}^2\sqrt{4-x^2}\,dx=$
+= $8+2\pi$
+- $4+2\pi$
+- $8+\pi$
+- $4+\pi$
+- $8-\pi$
+? 8+Q(lambda x:sq(4-x*x),-2,2)
+> الأول مستطيل $2\times4=8$، والثاني نص دائرة نصف قطرها $2$: $\frac12\pi\cdot4=2\pi$. || The first is a rectangle $2\times4=8$, the second a half circle of radius $2$: $\frac12\pi\cdot4=2\pi$.
+* مستطيل عرضه $2$ وارتفاعه $4$ || A rectangle of width $2$ and height $4$ || \int_1^34\,dx=2\cdot4=\h8
+* نص دائرة نصف قطرها $2$ || A half circle of radius $2$ || \int_{-2}^2\sqrt{4-x^2}\,dx=\frac12\pi(2)^2=\h{2\pi}
+* اجمع || Add || 8+2\pi
+@5 5.3 1 basic@1:51:42 b:area-int g:sign
+Possible values of $a$ and $b$ that make the statement $\int_a^b\cos x\,dx=0$ true, are:
+= $a=\pi,\ b=2\pi$
+- $a=0,\ b=\frac\pi2$
+- $a=\frac\pi2,\ b=\frac{3\pi}2$
+- $a=0,\ b=\frac{3\pi}2$
+- $a=\frac\pi2,\ b=2\pi$
+? 1 if [abs(sin(b)-sin(a))<1e-9 for a,b in((pi,2*pi),(0,pi/2),(pi/2,3*pi/2),(0,3*pi/2),(pi/2,2*pi))]==[1,0,0,0,0] else 1/0
+> التكامل هو $\sin b-\sin a$، فنبي $\sin a=\sin b$: $\sin\pi=\sin2\pi=0$. || The integral is $\sin b-\sin a$, so we want $\sin a=\sin b$: $\sin\pi=\sin2\pi=0$.
+* كامل || Integrate || \int_a^b\cos x\,dx=\h{\sin b-\sin a}
+* نبيهم متساويين || We want them equal || \sin2\pi-\sin\pi=0-0=0
+* الباقي مو صفر || The rest are not zero || 1,\quad-2,\quad-1,\quad-1
+d من $\pi$ إلى $\frac{3\pi}2$ سالب ومن $\frac{3\pi}2$ إلى $2\pi$ موجب بنفس القد، فيلغون بعض. || From $\pi$ to $\frac{3\pi}2$ it is negative, and from $\frac{3\pi}2$ to $2\pi$ positive by the same amount, so they cancel.
+@6 5.4 1 basic@1:59:13 g:abs
+$\int_0^2|2x-1|\,dx=$
+= $\frac52$
+- $\frac72$
+- $\frac92$
+- $\frac32$
+- $\frac{11}2$
+? Q(lambda x:abs(2*x-1),0,2,.5)
+> ينكسر عند $\frac12$: مثلث صغير $\frac14$ ومثلث كبير $\frac12\cdot\frac32\cdot3=\frac94$. المجموع $\frac52$. || It bends at $\frac12$: a small triangle $\frac14$ and a big one $\frac12\cdot\frac32\cdot3=\frac94$. The total is $\frac52$.
+* وين ينعدم؟ || Where is it zero? || 2x-1=0\;\Rightarrow\;x=\h{\frac12}
+* قسّم || Split || \int_0^{1/2}(1-2x)\,dx+\int_{1/2}^2(2x-1)\,dx
+* كامل || Integrate || \frac14+\frac94=\frac52
+d المطلق ينكسر عند $\frac12$: مثلث صغير يسار وكبير يمين. || The absolute value bends at $\frac12$: a small triangle on the left and a big one on the right.
+@7 5.4 1 ftc1@5:01 b:ftc2 g:ftc
+If $F(x)=\int_2^{x^2}\frac1{t^3}\,dt$, then $F'(2)=$
+= $\frac1{16}$
+- $\frac1{32}$
+- $\frac18$
+- $\frac14$
+- $\frac12$
+? mp.diff(lambda x:Q(lambda t:1/t**3,2,x*x),2)
+> $F'(x)=\frac1{(x^2)^3}\cdot2x=\frac2{x^5}$. عند $2$: $\frac2{32}=\frac1{16}$. || $F'(x)=\frac1{(x^2)^3}\cdot2x=\frac2{x^5}$. At $2$: $\frac2{32}=\frac1{16}$.
+* حط $x^2$ مكان $t$ واضرب في مشتقته || Put $x^2$ in place of $t$ and multiply by its derivative || F'(x)=\frac1{(x^2)^3}\cdot\h{2x}=\frac2{x^5}
+* عوّض || Substitute || F'(2)=\frac2{32}=\frac1{16}
+@8 7.1 1 area@4:17 g:areax
+The area of the region bounded by the graphs of the equations $y=-x^2+3x+1$ and $y=-x+1$ is
+= $\frac{32}3$
+- $\frac{31}3$
+- $11$
+- $\frac{34}3$
+- $\frac{35}3$
+? Q(lambda x:4*x-x*x,0,4)
+> التقاطع $4x-x^2=0\Rightarrow x=0,4$ والمنحنى فوق: $\int_0^4(4x-x^2)\,dx=32-\frac{64}3=\frac{32}3$. || They meet where $4x-x^2=0\Rightarrow x=0,4$ and the curve is on top: $\int_0^4(4x-x^2)\,dx=32-\frac{64}3=\frac{32}3$.
+* التقاطع || The intersection || -x^2+3x+\x1=-x+\x1\;\Rightarrow\;x(4-x)=0\;\Rightarrow\;x=\h{0,4}
+* فوق ناقص تحت || Top minus bottom || \int_0^4(4x-x^2)\,dx
+* كامل || Integrate || \Big[2x^2-\frac{x^3}3\Big]_0^4=32-\frac{64}3=\frac{32}3
+d المنحنى فوق والخط تحت، من $0$ إلى $4$. || The curve is on top and the line below, from $0$ to $4$.
+@9 5.9 2 hyp@5:11 hypdef@2:02 g:hypsub
+$\int_0^{\sqrt[3]{\ln2}}x^2\operatorname{sech}^2x^3\,dx=$
+= $\frac15$
+- $\frac25$
+- $\frac35$
+- $\frac75$
+- $\frac65$
+? mp.tanh(ln(2))/3
+> $u=x^3$ من $0$ إلى $\ln2$: $\frac13\tanh(\ln2)$. و$\tanh(\ln2)=\frac{2-\frac12}{2+\frac12}=\frac35$، فالجواب $\frac15$. || $u=x^3$ from $0$ to $\ln2$: $\frac13\tanh(\ln2)$. And $\tanh(\ln2)=\frac{2-\frac12}{2+\frac12}=\frac35$, so the answer is $\frac15$.
+* عوّض، والحدود تتكعب || Substitute; the limits get cubed || u=x^3,\quad x^2\,dx=\h{\frac{du}3}:\quad\frac13\int_0^{\ln2}\operatorname{sech}^2u\,du
+* من القوانين || From the rules || \frac13\Big[\tanh u\Big]_0^{\ln2}=\frac13\tanh(\ln2)
+* من التعريف || From the definition || \tanh(\ln2)=\frac{2-\frac12}{2+\frac12}=\h{\frac35}
+* اضرب || Multiply || \frac13\cdot\frac35=\frac15
+@10 5.8 2 inv@19:49 csq@0:00 g:arctsq
+$\int_{-2}^3\frac{dx}{x^2+4x+8}=$
+= $\frac12\arctan\frac52$
+- $\arctan\frac52$
+- $\arctan\frac32$
+- $\frac12\arctan\frac32$
+- $2\arctan\frac25$
+> كمّل المربع: $(x+2)^2+4$. arctan مع $a=2$: $\frac12\left[\arctan\frac{x+2}2\right]_{-2}^3=\frac12\arctan\frac52$. || Complete the square: $(x+2)^2+4$. An arctan with $a=2$: $\frac12\left[\arctan\frac{x+2}2\right]_{-2}^3=\frac12\arctan\frac52$.
+* كمّل المربع || Complete the square || x^2+4x+8=(x+2)^2+\h{2^2}
+* قانون arctan، ولا تنسى $\frac1a$ || The arctan rule, and do not forget $\frac1a$ || \h{\frac12}\Big[\arctan\frac{x+2}2\Big]_{-2}^3
+* عوّض || Substitute || \frac12\Big(\arctan\frac52-\x{\arctan0}\Big)
+@11 5.7 3 log@14:52 log@6:44
+$\int\frac{x(x-2)}{(x-1)^3}\,dx=$
+= $\ln|x-1|+\frac1{2(x-1)^2}+C$
+- $\ln|x-1|+\frac1{(x-1)^2}+C$
+- $\ln|x-1|+\frac2{(x-1)^2}+C$
+- $\ln|x|+\frac1{2(x-1)^2}+C$
+- $\ln|x|+\frac1{(x-1)^2}+C$
+> $x(x-2)=(x-1)^2-1$، فالكسر $\frac1{x-1}-\frac1{(x-1)^3}$. تكامله $\ln|x-1|+\frac1{2(x-1)^2}$. || $x(x-2)=(x-1)^2-1$, so the fraction is $\frac1{x-1}-\frac1{(x-1)^3}$. Its integral is $\ln|x-1|+\frac1{2(x-1)^2}$.
+* اكتب البسط بدلالة $x-1$ || Write the top in terms of $x-1$ || x^2-2x=\h{(x-1)^2-1}
+* وزّع || Split || \int\Big(\frac1{x-1}-\frac1{(x-1)^3}\Big)dx
+* كامل، والسالبين يصيرون موجب || Integrate; two minuses make a plus || \ln|x-1|\h+\frac1{2(x-1)^2}+C
+@12 5.7 1 log@14:52 log@2:21
+$\int\frac{\sec x\tan x}{\sec x-1}\,dx=$
+= $\ln|\sec x-1|+C$
+- $\ln|\tan x-1|+C$
+- $\ln|\sec x+1|+C$
+- $\ln|\tan x+1|+C$
+- $\ln|\sec x+\tan x|+C$
+> البسط هو مشتقة المقام بالضبط، فالجواب $\ln$ المقام. || The top is exactly the derivative of the bottom, so the answer is $\ln$ of the bottom.
+* سمّ المقام $u$ || Call the bottom $u$ || u=\sec x-1,\qquad du=\h{\sec x\tan x\,dx}
+* صارت $\ln$ || It becomes a $\ln$ || \int\frac{du}u=\ln|u|+C=\ln|\sec x-1|+C
+@13 5.5 1 evenodd us@2:24 b:even g:odd0
+$\int_{-\pi/2}^{\pi/2}(\sin4x+\cos4x)\,dx=$
+= $0$
+- $1$
+- $2$
+- $-2$
+- $-1$
+> $\sin4x$ فردية فتروح. و$2\int_0^{\pi/2}\cos4x\,dx=\frac12\sin2\pi=0$. المجموع $0$. || $\sin4x$ is odd, so it vanishes. And $2\int_0^{\pi/2}\cos4x\,dx=\frac12\sin2\pi=0$. The total is $0$.
+* الفردية تروح || The odd part vanishes || \int_{-\pi/2}^{\pi/2}\x{\sin4x}\,dx=0
+* الزوجية ضعف النص || The even part is twice the half || 2\int_0^{\pi/2}\cos4x\,dx=\frac12\Big[\sin4x\Big]_0^{\pi/2}
+* $\sin2\pi=0$ || $\sin2\pi=0$ || \frac12(0-0)=0
+@14 5.5 1 usd@0:00 us@5:47 g:rootin
+$\int_0^2\frac{x\,dx}{\sqrt{1+2x^2}}=$
+= $1$
+- $2$
+- $3$
+- $4$
+- $5$
+> $u=1+2x^2$ من $1$ إلى $9$ و$x\,dx=\frac{du}4$: $\frac14\left[2\sqrt u\right]_1^9=\frac12(3-1)=1$. || $u=1+2x^2$ from $1$ to $9$ and $x\,dx=\frac{du}4$: $\frac14\left[2\sqrt u\right]_1^9=\frac12(3-1)=1$.
+* عوّض وغيّر الحدود || Substitute and change the limits || u=1+2x^2,\quad x\,dx=\h{\frac{du}4},\quad1\to9
+* كامل || Integrate || \frac14\int_1^9u^{-1/2}\,du=\frac12\Big[\sqrt u\Big]_1^9
+* عوّض || Substitute || \frac12(3-1)=1

@@ -1,0 +1,171 @@
+@1 5.2 2 sig@10:14 rs@45:06 g:lower
+The lower sum (in terms of $n$, the number of subintervals) for the region bounded by the graph of $f(x)=4-x^2$ and the $x$-axis on the interval $[0,2]$ is
+= $\frac4{3n^2}(4n^2-3n-1)$
+- $\frac2{n^2}(4n^2-3n-1)$
+- $\frac3{4n^2}(4n^2+3n-1)$
+- $\frac4{3n^2}(4n^2+3n+1)$
+- $\frac3{4n^2}(4n^2-3n+1)$
+? rs(lambda x:4-x*x,0,2,7,1)
+> الدالة تنقص، فأصغر قيمة في كل قطعة عند الطرف **اليمين** $x_i=\frac{2i}n$. المجموع $\sum\left(4-\frac{4i^2}{n^2}\right)\frac2n=8-\frac{4(n+1)(2n+1)}{3n^2}=\frac4{3n^2}(4n^2-3n-1)$. || The function decreases, so the smallest value on each piece is at the **right** end $x_i=\frac{2i}n$. The sum is $\sum\left(4-\frac{4i^2}{n^2}\right)\frac2n=8-\frac{4(n+1)(2n+1)}{3n^2}=\frac4{3n^2}(4n^2-3n-1)$.
+! تأكد بسرعة: لما $n\to\infty$ لازم يطلع التكامل $\frac{16}3$، ولأنه lower يكون أصغر منه. || Quick check: as $n\to\infty$ it must give the integral $\frac{16}3$, and being a lower sum it must be smaller.
+* عرض القطعة والطرف اليمين || The width and the right end || \Delta x=\frac2n,\qquad x_i=\frac{2i}n
+* الدالة تنقص، فالأصغر على اليمين || It decreases, so the smallest is on the right || s(n)=\sum_{i=1}^n\Big(4-\frac{4i^2}{n^2}\Big)\frac2n
+* وزّع المجموع || Split the sum || \frac8n\cdot\h{n}-\frac8{n^3}\cdot\h{\frac{n(n+1)(2n+1)}6}
+* وحّد المقام || Common denominator || 8-\frac{4(2n^2+3n+1)}{3n^2}=\frac4{3n^2}(4n^2-3n-1)
+d الدالة تنقص، فأعلى المستطيل يلمس المنحنى عند الطرف اليمين وكل المستطيلات تحت المنحنى. رسمناها على $n=4$. || The function decreases, so each rectangle touches the curve at its right end and all of them stay under it. Drawn for $n=4$.
+@2 5.2 1 mid@1:18 g:mid
+Using the Midpoint rule with $2$ rectangles, the approximate area of the region bounded by the graph of $f(x)=\cos x$ and the $x$-axis over the interval $\left[-\frac\pi2,\frac\pi2\right]$ is equal to
+= $\frac\pi{\sqrt2}$
+- $\frac\pi2$
+- $\sqrt2\,\pi$
+- $2\pi$
+- $\pi$
+? rs(cos,-pi/2,pi/2,2,.5)
+> العرض $\Delta x=\frac\pi2$ والمنتصفات $-\frac\pi4$ و$\frac\pi4$، وعند الاثنين $\cos=\frac1{\sqrt2}$. المساحة $\frac\pi2\cdot\frac2{\sqrt2}=\frac\pi{\sqrt2}$. || The width is $\Delta x=\frac\pi2$ and the midpoints are $-\frac\pi4$ and $\frac\pi4$, both with $\cos=\frac1{\sqrt2}$. The area is $\frac\pi2\cdot\frac2{\sqrt2}=\frac\pi{\sqrt2}$.
+* عرض كل مستطيل || The width of each rectangle || \Delta x=\frac{\frac\pi2-(-\frac\pi2)}2=\h{\frac\pi2}
+* منتصف كل قطعة || The middle of each piece || c_1=-\frac\pi4,\qquad c_2=\frac\pi4
+* العرض في مجموع الارتفاعات || Width times the sum of heights || \frac\pi2\Big(\cos\frac{-\pi}4+\cos\frac\pi4\Big)=\frac\pi2\cdot\frac2{\sqrt2}=\frac\pi{\sqrt2}
+d مستطيلين، وارتفاع كل واحد من **منتصف** قاعدته (النقطة). || Two rectangles, and the height of each is read at the **middle** of its base (the dot).
+@3 5.3 2 basic@1:10:16 rs@37:57 g:limsum
+$\lim_{n\to\infty}\sum_{i=1}^n\left(\frac{i^4}{n^5}+\frac i{n^2}\right)=$
+(Hint: Recognize the sum as a Riemann sum for a function defined on $[0,1]$.)
+= $\frac7{10}$
+- $\frac35$
+- $\frac45$
+- $\frac9{10}$
+- $\frac15$
+? Q(lambda x:x**4+x,0,1)
+> طلّع $\frac1n$ عامل مشترك وخل $x=\frac in$: يصير $\int_0^1(x^4+x)\,dx=\frac15+\frac12=\frac7{10}$. || Take $\frac1n$ out and let $x=\frac in$: it becomes $\int_0^1(x^4+x)\,dx=\frac15+\frac12=\frac7{10}$.
+* طلّع $\frac1n$ لأنها $\Delta x$ || Take out $\frac1n$, which is $\Delta x$ || \sum_{i=1}^n\Big[\Big(\frac in\Big)^4+\frac in\Big]\h{\frac1n}
+* حط $x$ مكان $\frac in$ || Put $x$ in place of $\frac in$ || \int_0^1(\h{x}^4+\h{x})\,dx
+* كامل || Integrate || \Big[\frac{x^5}5+\frac{x^2}2\Big]_0^1=\frac15+\frac12=\frac7{10}
+@4 5.3 2 prop@1:44 evenodd b:props,even g:oddf
+Consider an **odd** continuous function $f$ such that $\int_{-3}^6f(x)\,dx=9$ and $\int_0^3f(x)\,dx=-3$, then $\int_0^6f(x)\,dx=$
+= $6$
+- $-6$
+- $12$
+- $-12$
+- $0$
+? 9-3
+> الدالة فردية فـ $\int_{-3}^0f=-\int_0^3f=3$. ومن الجمع: $\int_{-3}^6=\int_{-3}^0+\int_0^6\Rightarrow9=3+\int_0^6\Rightarrow6$. || The function is odd, so $\int_{-3}^0f=-\int_0^3f=3$. Adding intervals: $\int_{-3}^6=\int_{-3}^0+\int_0^6\Rightarrow9=3+\int_0^6\Rightarrow6$.
+* فردية: اليسار عكس اليمين || Odd: the left side is minus the right side || \int_{-3}^0f\,dx=-\int_0^3f\,dx=\h{3}
+* قسّم الفترة عند الصفر || Split the interval at zero || \int_{-3}^6f\,dx=\int_{-3}^0f\,dx+\int_0^6f\,dx
+* عوّض وحل || Substitute and solve || 9=3+\int_0^6f\,dx\;\Rightarrow\;\int_0^6f\,dx=6
+@5 5.4 1 avg@5:48 b:avg g:avg
+The average value of $f(x)=3x^2+8x$ on the interval $[-1,2]$ is equal to
+= $7$
+- $6$
+- $5$
+- $4$
+- $3$
+? Q(lambda x:3*x*x+8*x,-1,2)/3
+> المتوسط = التكامل على طول الفترة: $\frac13\int_{-1}^2(3x^2+8x)\,dx=\frac13\left[x^3+4x^2\right]_{-1}^2=\frac13(24-3)=7$. || The average is the integral over the length: $\frac13\int_{-1}^2(3x^2+8x)\,dx=\frac13\left[x^3+4x^2\right]_{-1}^2=\frac13(24-3)=7$.
+* القانون، والطول $3$ || The formula, with length $3$ || \frac1{b-a}\int_a^bf\,dx=\h{\frac13}\int_{-1}^2(3x^2+8x)\,dx
+* كامل || Integrate || \frac13\Big[x^3+4x^2\Big]_{-1}^2
+* عوّض || Substitute || \frac13\big(24-3\big)=7
+@6 5.4 1 ftc1@5:01 b:ftc2 g:ftc
+If $F(x)=\int_0^{\tan x}\sqrt{t+\sqrt t}\,dt$, then $F'\left(\frac\pi4\right)=$
+= $2\sqrt2$
+- $\sqrt2$
+- $\frac1{\sqrt2}$
+- $4\sqrt2$
+- $1$
+? mp.diff(lambda x:Q(lambda t:sq(t+sq(t)),0,mp.tan(x)),pi/4)
+> عوّض $\tan x$ مكان $t$ واضرب في مشتقتها: $F'(x)=\sqrt{\tan x+\sqrt{\tan x}}\cdot\sec^2x$. عند $\frac\pi4$: $\sqrt{1+1}\cdot2=2\sqrt2$. || Put $\tan x$ in place of $t$ and multiply by its derivative: $F'(x)=\sqrt{\tan x+\sqrt{\tan x}}\cdot\sec^2x$. At $\frac\pi4$: $\sqrt{1+1}\cdot2=2\sqrt2$.
+! لا تنسى $\sec^2x$، بدونها يطلع $\sqrt2$ وهي في الخيارات. || Do not forget $\sec^2x$; without it you get $\sqrt2$, which is one of the choices.
+* الحد العلوي مكان $t$ في مشتقته || The upper limit in place of $t$, times its derivative || F'(x)=\sqrt{\tan x+\sqrt{\tan x}}\cdot\h{\sec^2x}
+* عوّض: $\tan\frac\pi4=1$ || Substitute: $\tan\frac\pi4=1$ || \sqrt{1+\sqrt1}\cdot(\sqrt2)^2=2\sqrt2
+@7 5.5 2 us@13:38 usd@0:00 g:shift
+$\int_0^1x(1-x)^9\,dx=$
+= $\frac1{110}$
+- $\frac1{100}$
+- $\frac1{10}$
+- $\frac19$
+- $\frac1{101}$
+> خذ $u=1-x$ فيصير $x=1-u$، والحدود تنقلب وتتعدل مع السالب: $\int_0^1(1-u)u^9\,du=\frac1{10}-\frac1{11}=\frac1{110}$. || Take $u=1-x$, so $x=1-u$; the limits flip and the minus fixes them: $\int_0^1(1-u)u^9\,du=\frac1{10}-\frac1{11}=\frac1{110}$.
+* سمّ القوس الكبير $u$ || Call the big bracket $u$ || u=1-x,\quad x=1-u,\quad dx=-du
+* الحدود تتبدل والسالب يرجعها || The limits swap and the minus puts them back || \int_{\h{1}}^{\h{0}}(1-u)u^9(-du)=\int_0^1(u^9-u^{10})\,du
+* كامل || Integrate || \Big[\frac{u^{10}}{10}-\frac{u^{11}}{11}\Big]_0^1=\frac1{10}-\frac1{11}=\frac1{110}
+@8 7.1 2 area@9:41 area@1:08
+The area of the region bounded by the graphs of $f(x)=\sin x$ and $g(x)=\frac2\pi x$ on the interval $[0,\pi]$ is equal to
+= $\frac\pi2$
+- $\frac\pi4$
+- $\frac\pi3$
+- $\pi$
+- $2\pi$
+? Q(lambda x:abs(sin(x)-2*x/pi),0,pi,pi/2)
+> يتقاطعون عند $0$ و$\frac\pi2$، فالمساحة جزئين. قبل $\frac\pi2$ الـsin فوق: $1-\frac\pi4$. بعدها الخط فوق: $\frac{3\pi}4-1$. المجموع $\frac\pi2$. || They meet at $0$ and $\frac\pi2$, so there are two parts. Before $\frac\pi2$ the sine is on top: $1-\frac\pi4$. After it the line is on top: $\frac{3\pi}4-1$. The total is $\frac\pi2$.
+! اللي ما يقسم عند $\frac\pi2$ يخصم جزء من جزء. || Without splitting at $\frac\pi2$ one part is taken away from the other.
+* وين يتقاطعون؟ || Where do they meet? || \sin x=\frac2\pi x\;\Rightarrow\;x=0,\ \h{\frac\pi2}
+* أول جزء: $\sin$ فوق || First part: $\sin$ on top || \int_0^{\pi/2}\Big(\sin x-\frac2\pi x\Big)dx=1-\frac\pi4
+* ثاني جزء: الخط فوق || Second part: the line on top || \int_{\pi/2}^\pi\Big(\frac2\pi x-\sin x\Big)dx=\frac{3\pi}4-1
+* اجمع || Add || \x{1}-\frac\pi4+\frac{3\pi}4-\x{1}=\frac\pi2
+d جزئين: قبل $\frac\pi2$ المنحنى فوق الخط، وبعدها الخط فوق. || Two parts: before $\frac\pi2$ the curve is above the line, after it the line is above.
+@9 5.5 1 evenodd b:even g:odd0
+$\int_{-\pi/2}^{\pi/2}\sin(7x)\cos(3x)\,dx=$
+= $0$
+- $1$
+- $\pi$
+- $\frac\pi4$
+- $\frac\pi2$
+> $\sin$ فردية و$\cos$ زوجية، وحاصل ضربهم فردي. والفترة متماثلة حول الصفر، فالجواب $0$ بدون حساب. || $\sin$ is odd and $\cos$ is even, and their product is odd. The interval is symmetric about zero, so the answer is $0$ with no work.
+* شف الفترة: متماثلة || Look at the interval: symmetric || \Big[-\frac\pi2,\frac\pi2\Big]
+* جرب $-x$ || Try $-x$ || \sin(-7x)\cos(-3x)=\h{-}\sin(7x)\cos(3x)
+* فردية على فترة متماثلة || Odd on a symmetric interval || \int_{-a}^a\text{odd}\,dx=0
+@10 5.7 2 us@13:38 log@2:21 g:sqrtsub
+$\int_1^4\frac1{\sqrt x(1+\sqrt x)}\,dx=$
+= $2\ln\frac32$
+- $\ln\frac32$
+- $2\ln\frac23$
+- $\ln\frac23$
+- $\ln\frac43$
+> خذ $u=1+\sqrt x$ فـ $du=\frac{dx}{2\sqrt x}$، والحدود من $2$ إلى $3$: $2\int_2^3\frac{du}u=2\ln\frac32$. || Take $u=1+\sqrt x$, so $du=\frac{dx}{2\sqrt x}$ and the limits go from $2$ to $3$: $2\int_2^3\frac{du}u=2\ln\frac32$.
+* $u$ هو المقام اللي مشتقته موجودة || $u$ is the part whose derivative is there || u=1+\sqrt x,\qquad\h{\frac{dx}{\sqrt x}=2\,du}
+* غيّر الحدود || Change the limits || x=1\to u=2,\qquad x=4\to u=3
+* صارت $\ln$ || It is a $\ln$ now || 2\int_2^3\frac{du}u=2(\ln3-\ln2)=2\ln\frac32
+@11 5.7 1 log@9:14 g:longdiv
+$\int\frac{x^2+1}{x+1}\,dx=$
+= $\frac{x^2}2-x+2\ln|x+1|+C$
+- $\frac{x^2}2+x-2\ln|x+1|+C$
+- $\frac{x^2}4-x+2\ln|x+1|+C$
+- $\frac{x^2}2+x+2\ln|x+1|+C$
+- $\frac{x^2}2-x-2\ln|x+1|+C$
+> درجة البسط أكبر، فنقسم أول: $\frac{x^2+1}{x+1}=x-1+\frac2{x+1}$. ثم كامل كل حد. || The top has the higher degree, so divide first: $\frac{x^2+1}{x+1}=x-1+\frac2{x+1}$. Then integrate each term.
+* القسمة: طلّع $x+1$ من البسط || Division: find $x+1$ in the top || x^2+1=(x+1)(x-1)+\h{2}
+* صار أسهل || Now it is easy || \int\Big(x-1+\frac{\h2}{x+1}\Big)dx
+* كامل كل حد || Integrate each term || \frac{x^2}2-x+2\ln|x+1|+C
+@12 5.8 1 inv@1:25 inv@35:01 g:arcsin0
+$\int_0^{1/6}\frac3{\sqrt{1-9x^2}}\,dx=$
+= $\frac\pi6$
+- $\frac\pi3$
+- $\frac\pi{18}$
+- $\frac\pi9$
+- $\frac\pi2$
+> $9x^2=(3x)^2$ فـ $u=3x$ و$du=3\,dx$ موجودة: $\int_0^{1/2}\frac{du}{\sqrt{1-u^2}}=\arcsin\frac12=\frac\pi6$. || $9x^2=(3x)^2$, so $u=3x$ and $du=3\,dx$ is already there: $\int_0^{1/2}\frac{du}{\sqrt{1-u^2}}=\arcsin\frac12=\frac\pi6$.
+* رتبها على شكل arcsin || Make it look like arcsin || \sqrt{1-9x^2}=\sqrt{1-(\h{3x})^2}
+* عوّض وغيّر الحدود || Substitute and change the limits || u=3x,\ du=3\,dx:\quad\int_0^{1/2}\frac{du}{\sqrt{1-u^2}}
+* الزاوية اللي $\sin$ حقها نص || The angle whose $\sin$ is one half || \arcsin\frac12-\arcsin0=\frac\pi6
+@13 5.9 2 hyp@5:11 hypdef@2:02 g:tanh
+$\int_0^{\ln3}\tanh x\,dx=$
+= $\ln\frac53$
+- $\ln\frac35$
+- $\ln\frac34$
+- $\ln\frac43$
+- $\ln\frac54$
+> $\tanh x=\frac{\sinh x}{\cosh x}$ والبسط مشتقة المقام، فالجواب $\ln(\cosh x)$. و$\cosh(\ln3)=\frac{3+\frac13}2=\frac53$ و$\cosh0=1$. || $\tanh x=\frac{\sinh x}{\cosh x}$ and the top is the derivative of the bottom, so it is $\ln(\cosh x)$. And $\cosh(\ln3)=\frac{3+\frac13}2=\frac53$ and $\cosh0=1$.
+* اكتبها كسر: البسط مشتقة المقام || Write it as a fraction: the top is the derivative of the bottom || \int_0^{\ln3}\frac{\sinh x}{\cosh x}\,dx=\Big[\ln(\cosh x)\Big]_0^{\ln3}
+* احسب $\cosh$ من التعريف || Work out $\cosh$ from the definition || \cosh(\ln3)=\frac{e^{\ln3}+e^{-\ln3}}2=\frac{3+\frac13}2=\h{\frac53}
+* عوّض || Substitute || \ln\frac53-\x{\ln1}=\ln\frac53
+@14 7.1 1 area@4:17 g:y2y
+The area of the region bounded by the graphs of the functions $f(x)=x(2-x)$ and $g(x)=-x$ is equal to
+= $\frac92$
+- $4$
+- $3$
+- $\frac72$
+- $\frac52$
+? Q(lambda x:3*x-x*x,0,3)
+> التقاطع: $2x-x^2=-x\Rightarrow x=0,3$. الفرق $3x-x^2$. المساحة $\int_0^3(3x-x^2)\,dx=\frac{27}2-9=\frac92$. || They meet where $2x-x^2=-x\Rightarrow x=0,3$. The difference is $3x-x^2$. The area is $\int_0^3(3x-x^2)\,dx=\frac{27}2-9=\frac92$.
+* التقاطع || The intersection || 2x-x^2=-x\;\Rightarrow\;x(3-x)=0\;\Rightarrow\;x=\h{0,3}
+* المنحنى فوق والخط تحت || The curve is on top, the line below || (2x-x^2)-(-x)=3x-x^2
+* كامل || Integrate || \Big[\frac{3x^2}2-\frac{x^3}3\Big]_0^3=\frac{27}2-9=\frac92
+d المنحنى فوق والخط $y=-x$ تحت، من $0$ إلى $3$. || The curve is on top and the line $y=-x$ is below, from $0$ to $3$.

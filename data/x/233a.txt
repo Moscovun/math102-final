@@ -1,0 +1,175 @@
+@1 5.3 1 geom basic@1:48:03 b:area-int g:circle
+$\int_0^3\sqrt{9-x^2}\,dx=$
+= $\frac94\pi$
+- $\frac92\pi$
+- $9\pi$
+- $\frac98\pi$
+- $18\pi$
+? Q(lambda x:sq(9-x*x),0,3)
+> $y=\sqrt{9-x^2}$ نص الدائرة العلوي ونصف القطر $3$. من $0$ إلى $3$ ربع دائرة: $\frac14\pi\cdot9=\frac94\pi$. || $y=\sqrt{9-x^2}$ is the upper half of a circle of radius $3$. From $0$ to $3$ is a quarter: $\frac14\pi\cdot9=\frac94\pi$.
+* اعرف الشكل || Recognize the shape || y=\sqrt{9-x^2}\;\Rightarrow\;x^2+y^2=\h{3}^2
+* من $0$ إلى $3$ ربع بس || From $0$ to $3$ is only a quarter || \frac14\pi(3)^2=\frac94\pi
+d نصف القطر $3$، والحدود من $0$ إلى $3$ تعطي ربع الدائرة. || The radius is $3$, and the limits $0$ to $3$ give a quarter of the circle.
+@2 5.3 2 basic@1:51:42 b:area-int g:sign
+If $a$ and $b$ are the real numbers that maximize $\int_a^b(4-x^2)\,dx$, then $a+2b=$
+(Hint: Graph the function $f(x)=4-x^2$.)
+= $2$
+- $4$
+- $-4$
+- $0$
+- $-2$
+? -2+2*2
+> عشان التكامل أكبر ما يمكن، خذ كل الجزء اللي فوق المحور ولا تاخذ شي تحته: $4-x^2\ge0$ من $-2$ إلى $2$. $a+2b=-2+4=2$. || To make the integral as big as possible, take all of the part above the axis and nothing below: $4-x^2\ge0$ from $-2$ to $2$. $a+2b=-2+4=2$.
+* وين الدالة موجبة؟ || Where is the function positive? || 4-x^2\ge0\;\Rightarrow\;-2\le x\le2
+* أي زيادة برا تنقص || Anything outside takes away || a=\h{-2},\qquad b=\h2
+* المطلوب || What is asked || a+2b=-2+4=2
+d نبي كل الأخضر بس، وبرا $[-2,2]$ المنحنى تحت المحور وينقص من التكامل. || We want all the green only; outside $[-2,2]$ the curve is below the axis and takes away.
+@3 5.4 1 avg@9:18 b:avg g:avg
+The average value of the function $f(x)=\frac{4(x^2+1)}{x^2}$ over the interval $[1,4]$ is
+= $5$
+- $6$
+- $10$
+- $12$
+- $14$
+? Q(lambda x:4*(x*x+1)/x**2,1,4)/3
+> بسّط: $4+\frac4{x^2}$. المتوسط $\frac13\left[4x-\frac4x\right]_1^4=\frac13(16-1-0)=5$. || Simplify: $4+\frac4{x^2}$. The average is $\frac13\left[4x-\frac4x\right]_1^4=\frac13(16-1-0)=5$.
+* اقسم كل حد || Divide each term || \frac{4(x^2+1)}{x^2}=4+\frac4{x^2}
+* المتوسط، والطول $3$ || The average, with length $3$ || \h{\frac13}\Big[4x-\frac4x\Big]_1^4
+* عوّض || Substitute || \frac13\big((16-1)-(4-4)\big)=5
+@4 5.4 2 ftc1@0:00 b:ftc2 g:findc
+Let $f$ be a continuous function and $c$ be a positive real number such that $\int_c^xf(t)\,dt=x^2+2x-3$. Then $f(c)=$
+= $4$
+- $3$
+- $2$
+- $5$
+- $6$
+? 2*1+2
+> حط $x=c$: التكامل يصير صفر، فـ $c^2+2c-3=0\Rightarrow c=1$ (الموجب). اشتق الطرفين: $f(x)=2x+2$، و$f(1)=4$. || Put $x=c$: the integral becomes zero, so $c^2+2c-3=0\Rightarrow c=1$ (the positive one). Differentiate both sides: $f(x)=2x+2$, and $f(1)=4$.
+* حط $x=c$ || Put $x=c$ || \int_c^cf\,dt=\h0=c^2+2c-3=(c+3)(c-1)
+* الموجب || The positive one || c=\h1\qquad\x{c=-3}
+* اشتق الطرفين || Differentiate both sides || f(x)=2x+2
+* عوّض || Substitute || f(1)=4
+@5 5.5 2 us@13:38 usd@0:00 g:sqrtsub
+$\int_9^{16}\frac{10}{\sqrt x(1+\sqrt x)^2}\,dx=$
+= $1$
+- $2$
+- $3$
+- $4$
+- $0$
+> $u=1+\sqrt x$ و$\frac{dx}{\sqrt x}=2\,du$ من $4$ إلى $5$: $20\int_4^5\frac{du}{u^2}=20\left(\frac14-\frac15\right)=1$. || $u=1+\sqrt x$ and $\frac{dx}{\sqrt x}=2\,du$ from $4$ to $5$: $20\int_4^5\frac{du}{u^2}=20\left(\frac14-\frac15\right)=1$.
+* عوّض || Substitute || u=1+\sqrt x,\qquad\frac{dx}{\sqrt x}=\h{2\,du}
+* الحدود من $4$ إلى $5$ || The limits go from $4$ to $5$ || 20\int_4^5u^{-2}\,du=20\Big[\frac{-1}u\Big]_4^5
+* عوّض || Substitute || 20\Big(\frac14-\frac15\Big)=20\cdot\frac1{20}=1
+@6 5.5 2 us@13:38 us@7:41 g:shift
+$\int15x\sqrt{1-x}\,dx=$
+= $6(1-x)^{\frac52}-10(1-x)^{\frac32}+C$
+- $6(1-x)^{\frac52}-4(1-x)^{\frac32}+C$
+- $4(1-x)^{\frac52}-10(1-x)^{\frac32}+C$
+- $4(1-x)^{\frac52}-6(1-x)^{\frac32}+C$
+- $10(1-x)^{\frac52}-6(1-x)^{\frac32}+C$
+> $u=1-x$ فـ $x=1-u$ و$dx=-du$: $-15\int(u^{1/2}-u^{3/2})\,du=6u^{5/2}-10u^{3/2}+C$. || $u=1-x$, so $x=1-u$ and $dx=-du$: $-15\int(u^{1/2}-u^{3/2})\,du=6u^{5/2}-10u^{3/2}+C$.
+* عوّض || Substitute || u=1-x,\quad x=\h{1-u},\quad dx=-du
+* وزّع || Expand || -15\int(1-u)\sqrt u\,du=-15\int(u^{1/2}-u^{3/2})\,du
+* كامل || Integrate || -15\Big(\frac23u^{3/2}-\frac25u^{5/2}\Big)=6u^{5/2}-10u^{3/2}+C
+@7 5.7 2 log@14:52 log@6:44
+$\int_3^4\frac{3x}{(x-2)^2}\,dx=$
+= $3+3\ln2$
+- $2+3\ln2$
+- $2+2\ln2$
+- $3+\ln2$
+- $3+2\ln2$
+> $u=x-2$ فـ $x=u+2$ من $1$ إلى $2$: $3\int_1^2\left(\frac1u+\frac2{u^2}\right)du=3\left(\ln2+2-1\right)=3+3\ln2$. || $u=x-2$, so $x=u+2$ from $1$ to $2$: $3\int_1^2\left(\frac1u+\frac2{u^2}\right)du=3\left(\ln2+2-1\right)=3+3\ln2$.
+* عوّض المقام || Substitute the bottom || u=x-2,\quad x=\h{u+2},\quad1\to2
+* وزّع || Split || 3\int_1^2\frac{u+2}{u^2}\,du=3\int_1^2\Big(\frac1u+\frac2{u^2}\Big)du
+* كامل || Integrate || 3\Big[\ln u-\frac2u\Big]_1^2=3\big(\ln2-1+2\big)=3+3\ln2
+@8 5.7 2 log@14:52 usd@0:00 g:trigln
+$\int_0^\pi\left(1-\tan\frac\theta4\right)d\theta=$
+= $\pi-2\ln2$
+- $\pi-4\ln2$
+- $\pi-\ln2$
+- $\pi+2\ln2$
+- $\pi+3\ln2$
+? Q(lambda x:1-mp.tan(x/4),0,pi)
+> تكامل $\tan\frac\theta4$ هو $-4\ln\left|\cos\frac\theta4\right|$. فالناتج $\pi+4\ln\frac1{\sqrt2}=\pi-2\ln2$. || The integral of $\tan\frac\theta4$ is $-4\ln\left|\cos\frac\theta4\right|$. So the result is $\pi+4\ln\frac1{\sqrt2}=\pi-2\ln2$.
+* كامل، والـ$4$ تطلع من التعويض || Integrate; the $4$ comes from the substitution || \Big[\theta+\h4\ln\Big|\cos\frac\theta4\Big|\Big]_0^\pi
+* $\cos\frac\pi4=\frac1{\sqrt2}$ || $\cos\frac\pi4=\frac1{\sqrt2}$ || \pi+4\ln\frac1{\sqrt2}
+* $\ln\frac1{\sqrt2}$ هي سالب نص $\ln2$ || $\ln\frac1{\sqrt2}$ is minus half of $\ln2$ || \pi-4\cdot\frac12\ln2=\pi-2\ln2
+@9 5.8 2 inv@22:22 usd@0:00
+$\int_0^{1/\sqrt2}\frac{\cos^{-1}(x)}{\sqrt{1-x^2}}\,dx=$
+= $\frac{3\pi^2}{32}$
+- $-\frac{3\pi^2}{32}$
+- $\frac{3\pi^2}{16}$
+- $-\frac{3\pi^2}{16}$
+- $\frac{\pi^2}{32}$
+? Q(lambda x:mp.acos(x)/sq(1-x*x),0,1/sq(2))
+> $u=\cos^{-1}x$ و$du=\frac{-dx}{\sqrt{1-x^2}}$، والحدود من $\frac\pi2$ إلى $\frac\pi4$: $\int_{\pi/4}^{\pi/2}u\,du=\frac12\left(\frac{\pi^2}4-\frac{\pi^2}{16}\right)=\frac{3\pi^2}{32}$. || $u=\cos^{-1}x$ and $du=\frac{-dx}{\sqrt{1-x^2}}$, with limits from $\frac\pi2$ to $\frac\pi4$: $\int_{\pi/4}^{\pi/2}u\,du=\frac12\left(\frac{\pi^2}4-\frac{\pi^2}{16}\right)=\frac{3\pi^2}{32}$.
+* الباقي هو مشتقة $\cos^{-1}$ || The rest is the derivative of $\cos^{-1}$ || u=\cos^{-1}x,\qquad\frac{dx}{\sqrt{1-x^2}}=\h-du
+* السالب يقلب الحدود || The minus flips the limits || -\int_{\pi/2}^{\pi/4}u\,du=\int_{\h{\pi/4}}^{\h{\pi/2}}u\,du
+* كامل || Integrate || \frac12\Big(\frac{\pi^2}4-\frac{\pi^2}{16}\Big)=\frac{3\pi^2}{32}
+@10 5.8 3 inv@4:20 inv@35:01 g:arcsec
+$\int_3^{\sqrt3}\frac{dx}{x\sqrt{4x^2-9}}=$
+= $-\frac\pi{18}$
+- $\frac\pi9$
+- $\frac\pi6$
+- $\frac\pi{18}$
+- $-\frac\pi9$
+? Q(lambda x:1/(x*sq(4*x*x-9)),3,sq(3))
+> $u=2x$ و$a=3$: $\frac13\left[\sec^{-1}\frac{2x}3\right]_3^{\sqrt3}=\frac13\left(\frac\pi6-\frac\pi3\right)=-\frac\pi{18}$. || $u=2x$ and $a=3$: $\frac13\left[\sec^{-1}\frac{2x}3\right]_3^{\sqrt3}=\frac13\left(\frac\pi6-\frac\pi3\right)=-\frac\pi{18}$.
+! الحدود من الأكبر للأصغر ($3>\sqrt3$)، فالجواب سالب. || The limits go from bigger to smaller ($3>\sqrt3$), so the answer is negative.
+* شكل arcsec || An arcsec form || u=2x,\ a=3:\quad\int\frac{du}{u\sqrt{u^2-3^2}}=\h{\frac13}\sec^{-1}\frac u3
+* حط الحدود || Put in the limits || \frac13\Big(\sec^{-1}\frac2{\sqrt3}-\sec^{-1}2\Big)
+* $\sec\theta=2$ يعني $\cos\theta=\frac12$ || $\sec\theta=2$ means $\cos\theta=\frac12$ || \frac13\Big(\frac\pi6-\frac\pi3\Big)=-\frac\pi{18}
+@11 5.9 1 evenodd hypid@0:00 b:even g:odd0
+$\int_{-1}^1\operatorname{sech}^3x\tanh x\,dx=$
+= $0$
+- $\frac{2e^3-16}{3e^3}$
+- $\frac{2e^3+16}{3e^3}$
+- $\frac{3e^3+16}{2e^3}$
+- $\frac{3e^3-16}{2e^3}$
+? 0
+> $\operatorname{sech}$ زوجية و$\tanh$ فردية، فحاصل ضربهم فردي على فترة متماثلة: $0$. || $\operatorname{sech}$ is even and $\tanh$ is odd, so the product is odd on a symmetric interval: $0$.
+* شف الفترة || Look at the interval || [-1,1]
+* زوجي في فردي = فردي || Even times odd is odd || \operatorname{sech}^3(-x)\tanh(-x)=\h-\operatorname{sech}^3x\tanh x
+* بدون ما تكامل || No integration needed || \int_{-1}^1\text{odd}\,dx=0
+@12 7.1 2 area@7:24 area@2:16 g:dy
+The area of the region bounded by the graphs of $x=4-y^2$ and $x=y+2$ is equal to
+= $\frac92$
+- $\frac94$
+- $\frac72$
+- $\frac{15}4$
+- $\frac{15}2$
+? Q(lambda y:2-y-y*y,-2,1)
+> بـ $dy$: التقاطع $4-y^2=y+2\Rightarrow y=-2,1$، والـparabola يمين: $\int_{-2}^1(2-y-y^2)\,dy=\frac92$. || With $dy$: they meet where $4-y^2=y+2\Rightarrow y=-2,1$, and the parabola is on the right: $\int_{-2}^1(2-y-y^2)\,dy=\frac92$.
+* التقاطع || The intersection || y^2+y-2=0\;\Rightarrow\;(y+2)(y-1)=0\;\Rightarrow\;y=\h{-2,1}
+* يمين ناقص يسار || Right minus left || \int_{-2}^1\big((4-y^2)-(y+2)\big)\,dy
+* كامل || Integrate || \Big[2y-\frac{y^2}2-\frac{y^3}3\Big]_{-2}^1=\frac76+\frac{10}3=\frac92
+d الشريحة أفقية: يمينها الـparabola ويسارها الخط. || The slice is horizontal: the parabola is on its right and the line on its left.
+@13 7.2 2 disk@0:00 disk@5:06 g:washer
+The volume of the solid generated by revolving the region bounded by the graphs of $y=x^2$ and $y=2x-x^2$ about the $x$-axis is
+= $\frac\pi3$
+- $\frac\pi2$
+- $2\pi$
+- $6\pi$
+- $3\pi$
+? pi*Q(lambda x:(2*x-x*x)**2-x**4,0,1)
+> التقاطع عند $0$ و$1$. الخارجي $2x-x^2$ والداخلي $x^2$: $\pi\int_0^1\left((2x-x^2)^2-x^4\right)dx=\pi\int_0^1(4x^2-4x^3)\,dx=\frac\pi3$. || They meet at $0$ and $1$. The outer is $2x-x^2$ and the inner $x^2$: $\pi\int_0^1\left((2x-x^2)^2-x^4\right)dx=\pi\int_0^1(4x^2-4x^3)\,dx=\frac\pi3$.
+! washer: ربّع كل نصف قطر لحاله ثم اطرح، مو تربيع الفرق. || Washer: square each radius on its own and then subtract, not the square of the difference.
+* التقاطع || The intersection || x^2=2x-x^2\;\Rightarrow\;2x(x-1)=0\;\Rightarrow\;x=\h{0,1}
+* الخارجي والداخلي || The outer and the inner || R=2x-x^2,\qquad r=x^2
+* القانون، والـ$x^4$ تروح || The formula, and the $x^4$ goes || \pi\int_0^1\big(4x^2-4x^3+\x{x^4}-\x{x^4}\big)\,dx
+* كامل || Integrate || \pi\Big(\frac43-1\Big)=\frac\pi3
+d المنطقة تدور حول محور $x$ وفيها فراغ، فهي washer: $R$ للمنحنى اللي فوق و$r$ للي تحت. || The region turns about the $x$-axis with a hole, so it is a washer: $R$ to the top curve and $r$ to the bottom one.
+@14 7.2 2 disk@15:03 disk@11:21 g:washer
+The volume of the solid generated by revolving the region bounded by the graphs of $x=y^2$ and $x=4$ about the line $x=5$ is given by the integral:
+= $2\pi\int_0^2(24-10y^2+y^4)\,dy$
+- $2\pi\int_0^2(14-5y^2+y^4)\,dy$
+- $2\pi\int_0^2(y^4-1)\,dy$
+- $\pi\int_{-2}^2(y^2-4)\,dy$
+- $\pi\int_{-2}^2(5-y^2)^2\,dy$
+? 1
+> المحور $x=5$ عمودي فنكامل بـ $dy$ من $-2$ إلى $2$. $R=5-y^2$ و$r=5-4=1$: $\pi\int_{-2}^2\left((5-y^2)^2-1\right)dy=2\pi\int_0^2(24-10y^2+y^4)\,dy$. || The axis $x=5$ is vertical, so integrate with $dy$ from $-2$ to $2$. $R=5-y^2$ and $r=5-4=1$: $\pi\int_{-2}^2\left((5-y^2)^2-1\right)dy=2\pi\int_0^2(24-10y^2+y^4)\,dy$.
+! الخيار الأخير نسى يطرح الثقب $r=1$. || The last choice forgot to subtract the hole $r=1$.
+* المسافات من $x=5$ || Distances from $x=5$ || R=5-y^2,\qquad r=5-4=\h1
+* washer || Washer || \pi\int_{-2}^2\big((5-y^2)^2-1^2\big)\,dy
+* فك القوس || Expand || (25-10y^2+y^4)-1=24-10y^2+y^4
+* زوجية || Even || \h2\pi\int_0^2(24-10y^2+y^4)\,dy

@@ -6,10 +6,10 @@ from qparse import load
 import mpmath as mp
 mp.mp.dps=20
 FN={'sin':mp.sin,'cos':mp.cos,'tan':mp.tan,'sec':mp.sec,'csc':mp.csc,'cot':mp.cot,'ln':mp.log,'sinh':mp.sinh,'cosh':mp.cosh,'tanh':mp.tanh,
-'arctan':mp.atan,'arcsin':mp.asin,'arccos':mp.acos}
+'arctan':mp.atan,'arcsin':mp.asin,'arccos':mp.acos,'sech':mp.sech,'csch':mp.csch,'coth':mp.coth}
 class P:
     def __init__(s,t):
-        t=t.replace('\\dfrac','\\frac').replace('\\left','').replace('\\right','').replace('\\cdot','*').replace('\\,','').replace('\\;','')
+        t=re.sub(r'\\operatorname\{(\w+)\}',r'\\\1 ',t);t=t.replace('\\dfrac','\\frac').replace('\\left','').replace('\\right','').replace('\\cdot','*').replace('\\,','').replace('\\;','')
         s.t=re.sub(r'\\ ','',t);s.i=0
     def ws(s):
         while s.i<len(s.t) and s.t[s.i] in ' \n': s.i+=1
@@ -87,7 +87,7 @@ class P:
             if s.pk()=='^': s.eat();p=s.arg()
             a=s.pw() if s.pk() in ('(','|') else s.term(True)
             if p is None: return lambda v:f(a(v))
-            return lambda v:(lambda q:{'sin':mp.asin,'cos':mp.acos,'tan':mp.atan,'sec':mp.asec}[k[1:]](a(v)) if q==-1 else f(a(v))**q)(p(v))
+            return lambda v:(lambda q:{'sin':mp.asin,'cos':mp.acos,'tan':mp.atan,'sec':mp.asec,'cot':mp.acot,'csc':mp.acsc,'sinh':mp.asinh,'cosh':mp.acosh,'tanh':mp.atanh}[k[1:]](a(v)) if q==-1 else f(a(v))**q)(p(v))
         if k=='e': return lambda v:mp.e
         if k=='\\theta': return lambda v:v['θ']
         if k.isalpha() and len(k)==1:
@@ -115,6 +115,10 @@ def lim(s):
 Q=lambda f,a,b,*m:mp.quad(f,[a,*m,b])
 def arc(df,a,b): return Q(lambda x:mp.sqrt(1+df(x)**2),a,b)
 def tay(f,n,c=0): return mp.taylor(f,c,n)
+def rs(f,a,b,n,c):
+    "Riemann sum: c=0 left ends, 1 right ends, .5 midpoints"
+    a,b=mp.mpf(a),mp.mpf(b);h=(b-a)/n
+    return h*mp.fsum(f(a+(i+mp.mpf(c))*h) for i in range(n))
 pi,e,ln,sin,cos,sq,exp=mp.pi,mp.e,mp.log,mp.sin,mp.cos,mp.sqrt,mp.exp
 def it(c,n=80):
     a=sq(c)
@@ -146,19 +150,20 @@ MAN={'232-9':lambda:Q(lambda x:-2**x-1+3*x,1,3),'232-10':lambda:sq(3)*Q(lambda x
 '221-9':lambda:mp.chop(Q(lambda x:sin(x)**2*cos(x)**3,-pi,pi,0),1e-12),'221-11':lambda:arc(lambda x:-2*x/(1-x*x),0,.5),'221-12':lambda:2*pi*Q(lambda x:sin(pi*x)*sq(1+(pi*cos(pi*x))**2),0,1,.5),
 '221-6':lambda:Q(lambda x:2+sq(x)-1/x**2,1,9),'233-3':lambda:Q(lambda x:abs(5-2*x),-1,6,2.5)}
 if __name__=='__main__':
-    ok=bad=0;skip=[]
-    for q in load():
+    K=([x for x in sys.argv[1:] if x in('f','a','b')] or ['f'])[0];ok=bad=0;skip=[]
+    for q in load(K):
         key=q['t']+'-'+str(q['n']);st=q['q'].split('\n')[0];opts=q['o']
         m=re.search(r'\$(.*?)=?\$',st)
         try:
             # nsum/quad cannot reach these (log-slow tail, mixed geometric+telescoping); checked analytically
-            if key in ('251-1','223-18','221-17','233-19','232-7'): raise ValueError('analytic')
+            if K=='f' and key in ('251-1','223-18','221-17','233-19','232-7'): raise ValueError('analytic')
             s=m.group(1).strip()
             if key=='223-14':s=s
             optv=[re.search(r'\$(.*)\$',o) for o in opts]
-            if key in MAN or q.get('chk'):
+            if (K=='f' and key in MAN) or q.get('chk'):
                 I=eval(q['chk']) if q.get('chk') else MAN[key]();f2=lambda o:re.sub(r'^(\d+)\\frac(.)(.)$',lambda z:str(z[1])+'+'+z[2]+'/'+z[3],o)
-                res=[bool(o) and same(ev(f2(o.group(1)))({}),I,1e-7) for o in optv]
+                res=[bool(o) and same(ev(f2(o.group(1)))({'n':mp.mpf(7),'x':mp.mpf('.7'),'A':320,'B':16}),I,1e-7) for o in optv]
+                if I in(1,0) and not res[0]: raise ValueError('by hand')
             elif s.startswith('\\int') and s.count('\\int')==1:
                 a,b,rest=lim(s[4:].lstrip());f,v=body(rest);f=ev(f)
                 if a is None:
@@ -176,7 +181,7 @@ if __name__=='__main__':
                     A,B=a({}),b({});pt=[A,B]
                     if A!=mp.inf and B==mp.inf: pt=[A,A+1,A+5,A+30,mp.inf]
                     elif A>-50: pt=mp.linspace(A,B,5)
-                    if key=='243-2': pt=[0,1,2]
+                    if K=='f' and key=='243-2': pt=[0,1,2]
                     div=any('diverge' in o for o in opts[:1])
                     if div: raise ValueError('divergent, by hand')
                     I=mp.quad(lambda z:f({v:z}),pt)

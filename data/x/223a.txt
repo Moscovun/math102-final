@@ -1,0 +1,225 @@
+@1 5.9 2 hypid@8:12 hypdef@2:02 g:ecosh
+$\int_0^{\ln2}2e^{-x}\sinh x\,dx=$
+= $\ln2-\frac38$
+- $\ln2+\frac38$
+- $\frac38-\ln(3)$
+- $\ln2-1$
+- $e^2-\ln2$
+> بالتعريف: $2e^{-x}\cdot\frac{e^x-e^{-x}}2=1-e^{-2x}$. $\left[x+\frac12e^{-2x}\right]_0^{\ln2}=\ln2+\frac18-\frac12=\ln2-\frac38$. || By definition: $2e^{-x}\cdot\frac{e^x-e^{-x}}2=1-e^{-2x}$. $\left[x+\frac12e^{-2x}\right]_0^{\ln2}=\ln2+\frac18-\frac12=\ln2-\frac38$.
+* عوّض بالتعريف || Use the definition || \x2e^{-x}\cdot\frac{e^x-e^{-x}}{\x2}=1-e^{-2x}
+* كامل || Integrate || \Big[x+\frac12e^{-2x}\Big]_0^{\ln2}
+* $e^{-2\ln2}=\frac14$ || $e^{-2\ln2}=\frac14$ || \ln2+\frac18-\frac12=\ln2-\frac38
+@2 5.4 2 ftc1@0:00 b:ftc2 g:graph
+Let $g(x)=\int_0^xf(t)\,dt$, where $f$ is the function whose graph is shown in the figure.
+% 223a-2
+The largest open interval, on which $g$ is decreasing, is
+= $(0,4)$
+- $(0,2)\cup(7,8)$
+- $(4,5)\cup(7,8)$
+- $(2,5)$
+- $(5,7)$
+? 1
+> $g'(x)=f(x)$، فـ $g$ تنقص لما $f$ **سالبة** (تحت المحور)، وهذا من $0$ إلى $4$. || $g'(x)=f(x)$, so $g$ decreases where $f$ is **negative** (below the axis), which is from $0$ to $4$.
+! لا تخلط: السؤال مو وين $f$ تنزل، السؤال وين $f$ تحت المحور. || Do not mix them up: the question is not where $f$ goes down, but where $f$ is below the axis.
+* المشتقة هي $f$ نفسها || The derivative is $f$ itself || g'(x)=\h{f(x)}
+* تنقص يعني مشتقتها سالبة || Decreasing means a negative derivative || g'(x)<0\iff f(x)<0
+* من الرسمة || From the graph || f(x)<0\ \text{on}\ (0,4)
+@3 5.4 2 avg@0:00 b:avg g:mvt
+The value(s) of $c$ guaranteed by the Mean Value Theorem for integrals for $f(x)=5-\frac1x$ over $[1,4]$ is (are)
+= $\frac3{\ln4}$
+- $\frac4{\ln3}$ and $\frac2{\ln3}$
+- $\frac1{\ln4}$
+- $\ln\left(\frac32\right)$
+- $1$ and $4$
+? 1
+> المتوسط $5-\frac{\ln4}3$. ساوِها بـ $5-\frac1c$: $c=\frac3{\ln4}\approx2.16$ وهي داخل $[1,4]$. || The average is $5-\frac{\ln4}3$. Set it equal to $5-\frac1c$: $c=\frac3{\ln4}\approx2.16$, inside $[1,4]$.
+* المتوسط || The average || \frac13\Big[5x-\ln x\Big]_1^4=5-\h{\frac{\ln4}3}
+* ساوِ $f(c)$ به || Set $f(c)$ equal to it || \x5-\frac1c=\x5-\frac{\ln4}3
+* اقلب || Flip || c=\frac3{\ln4}\approx2.16\in[1,4]
+@4 5.5 2 us@13:38 usd@0:00 g:sqrtsub
+$\int_1^9\frac1{\sqrt x(1+\sqrt x)^2}\,dx=$
+= $\frac12$
+- $\frac13$
+- $\frac19$
+- $1$
+- $3$
+~ 231-10
+@5 5.5 2 us@2:24 basic@37:13
+$\int\frac{\csc^2x}{\cot^3x}\,dx=$
+= $\frac12\sec^2x+C$
+- $2\csc^2x+C$
+- $\cot^2x+C$
+- $2\sin^2x+C$
+- $\tan^2x+C$
+> $u=\cot x$ و$du=-\csc^2x\,dx$: $-\int u^{-3}\,du=\frac1{2u^2}=\frac12\tan^2x$. و$\tan^2x=\sec^2x-1$ فالفرق ثابت يدخل في $C$. || $u=\cot x$ and $du=-\csc^2x\,dx$: $-\int u^{-3}\,du=\frac1{2u^2}=\frac12\tan^2x$. And $\tan^2x=\sec^2x-1$, so the difference is a constant that goes into $C$.
+! يطلع لك $\frac12\tan^2x$ وما تلقاه في الخيارات. لا تخاف، نفسه $\frac12\sec^2x$ مع ثابت ثاني. || You get $\frac12\tan^2x$ and do not find it among the choices. It is the same as $\frac12\sec^2x$ with a different constant.
+* عوّض || Substitute || u=\cot x,\qquad\csc^2x\,dx=\h-du
+* كامل || Integrate || -\int u^{-3}\,du=\frac1{2u^2}=\frac12\tan^2x
+* المتطابقة || The identity || \frac12\tan^2x=\frac12\sec^2x\x{-\frac12}\;\Rightarrow\;\frac12\sec^2x+C
+@6 7.1 2 area@1:08 inv@1:25 g:areax
+The area of the region enclosed by $y=\frac2{\sqrt{4-x^2}}$, $y=\frac{-2}{\sqrt{4-x^2}}$, $x=-1$ and $x=1$ equals to
+= $\frac{4\pi}3$
+- $\frac45$
+- $4\pi$
+- $\frac{2\pi}3$
+- $\frac{4\sqrt3}2$
+? Q(lambda x:4/sq(4-x*x),-1,1)
+> فوق ناقص تحت $=\frac4{\sqrt{4-x^2}}$. $\int_{-1}^1\frac{4\,dx}{\sqrt{4-x^2}}=8\left[\arcsin\frac x2\right]_0^1=8\cdot\frac\pi6=\frac{4\pi}3$. || Top minus bottom $=\frac4{\sqrt{4-x^2}}$. $\int_{-1}^1\frac{4\,dx}{\sqrt{4-x^2}}=8\left[\arcsin\frac x2\right]_0^1=8\cdot\frac\pi6=\frac{4\pi}3$.
+* فوق ناقص تحت || Top minus bottom || \frac2{\sqrt{4-x^2}}-\frac{-2}{\sqrt{4-x^2}}=\frac{\h4}{\sqrt{4-x^2}}
+* زوجية وشكل arcsin || Even, and an arcsin form || \h2\cdot4\Big[\arcsin\frac x2\Big]_0^1
+* $\arcsin\frac12=\frac\pi6$ || $\arcsin\frac12=\frac\pi6$ || 8\cdot\frac\pi6=\frac{4\pi}3
+d منحنيين متماثلين فوق وتحت المحور، والشريحة من التحتاني للفوقاني. || Two mirror curves above and below the axis; the slice goes from the lower to the upper.
+@7 5.8 2 inv@19:49 csq@0:00 g:arctsq
+$\int_{-2}^3\frac{2\,dx}{x^2+4x+8}=$
+= $\tan^{-1}\left(\frac52\right)$
+- $\ln\left(\frac32\right)$
+- $\tan^{-1}\left(\frac32\right)$
+- $\tan^{-1}\left(\frac12\right)$
+- $2\cot^{-1}\left(\frac32\right)$
+? Q(lambda x:2/(x*x+4*x+8),-2,3)
+> $x^2+4x+8=(x+2)^2+4$: $2\cdot\frac12\left[\tan^{-1}\frac{x+2}2\right]_{-2}^3=\tan^{-1}\frac52$. || $x^2+4x+8=(x+2)^2+4$: $2\cdot\frac12\left[\tan^{-1}\frac{x+2}2\right]_{-2}^3=\tan^{-1}\frac52$.
+* كمّل المربع || Complete the square || x^2+4x+8=(x+2)^2+\h{2^2}
+* قانون arctan، والـ$2$ تختصر || The arctan rule; the $2$ cancels || \x2\cdot\frac1{\x2}\Big[\tan^{-1}\frac{x+2}2\Big]_{-2}^3
+* عوّض || Substitute || \tan^{-1}\frac52-\x{\tan^{-1}0}
+@8 7.1 2 area@7:24 area@2:16 g:dy
+The area of the enclosed region between $x=4-y^2$ and $x=y-2$ is
+= $\frac{125}6$
+- $\frac{25}3$
+- $\frac{149}5$
+- $\frac{65}6$
+- $\frac{27}6$
+? Q(lambda y:6-y-y*y,-3,2)
+> بـ $dy$: $4-y^2=y-2\Rightarrow y=-3,2$. $\int_{-3}^2(6-y-y^2)\,dy=\frac{22}3+\frac{27}2=\frac{125}6$. || With $dy$: $4-y^2=y-2\Rightarrow y=-3,2$. $\int_{-3}^2(6-y-y^2)\,dy=\frac{22}3+\frac{27}2=\frac{125}6$.
+* التقاطع || The intersection || y^2+y-6=0\;\Rightarrow\;(y+3)(y-2)=0\;\Rightarrow\;y=\h{-3,2}
+* يمين ناقص يسار || Right minus left || \int_{-3}^2\big((4-y^2)-(y-2)\big)\,dy
+* كامل || Integrate || \Big[6y-\frac{y^2}2-\frac{y^3}3\Big]_{-3}^2=\frac{22}3-\Big(-\frac{27}2\Big)=\frac{125}6
+d الشريحة أفقية: يمينها الـparabola ويسارها الخط، من $-3$ إلى $2$. || The slice is horizontal: the parabola is on its right and the line on its left, from $-3$ to $2$.
+@9 7.1 3 area@4:17 g:halves
+Let $R$ be the region bounded by the parabola $y=2x-x^2$ and $x$-axis. If the line $y=mx$ divides the region $R$ into two regions of equal area, then $m=$
+= $2-\sqrt[3]4$
+- $1-\sqrt[3]2$
+- $4-\sqrt[3]2$
+- $2-\sqrt3$
+- $1-\sqrt3$
+? 2-mp.cbrt(4)
+> مساحة $R$ كلها $\frac43$. الخط يقطع المنحنى عند $x=2-m$، والمساحة فوقه $\int_0^{2-m}\left((2-m)x-x^2\right)dx=\frac{(2-m)^3}6$. ساوِها بـ $\frac23$: $(2-m)^3=4$. || The whole area of $R$ is $\frac43$. The line meets the curve at $x=2-m$, and the area above it is $\int_0^{2-m}\left((2-m)x-x^2\right)dx=\frac{(2-m)^3}6$. Set it equal to $\frac23$: $(2-m)^3=4$.
+* مساحة $R$ كلها || The whole area of $R$ || \int_0^2(2x-x^2)\,dx=4-\frac83=\h{\frac43}
+* وين يقطعها الخط؟ || Where does the line cut it? || 2x-x^2=mx\;\Rightarrow\;x=\h{2-m}
+* المساحة بين المنحنى والخط || The area between the curve and the line || \int_0^{2-m}\big((2-m)x-x^2\big)\,dx=\frac{(2-m)^3}2-\frac{(2-m)^3}3=\frac{(2-m)^3}6
+* لازم نص الكل || It must be half of the whole || \frac{(2-m)^3}6=\frac23\;\Rightarrow\;(2-m)^3=4\;\Rightarrow\;m=2-\sqrt[3]4
+d الأخضر بين المنحنى والخط هو نص المساحة، والباقي تحت الخط النص الثاني. || The green between the curve and the line is half the area; the part under the line is the other half.
+@10 7.1 2 area@9:41 g:symarea
+The area of the region bounded by the graphs of $f(x)=2\sin x$ and $g(x)=\tan x$ over the interval $\left[-\frac\pi3,\frac\pi3\right]$ is
+= $2(1-\ln2)$
+- $2\ln2-1$
+- $\frac{\ln2}2$
+- $2$
+- $\frac12$
+? 2*Q(lambda x:2*sin(x)-mp.tan(x),0,pi/3)
+> الدالتين فرديتين فالمنطقتين متساويتين: $2\int_0^{\pi/3}(2\sin x-\tan x)\,dx=2\left[-2\cos x+\ln|\cos x|\right]_0^{\pi/3}=2(1-\ln2)$. || Both functions are odd, so the two regions are equal: $2\int_0^{\pi/3}(2\sin x-\tan x)\,dx=2\left[-2\cos x+\ln|\cos x|\right]_0^{\pi/3}=2(1-\ln2)$.
+* فرديتين: ضعف اليمين || Both odd: twice the right side || \h2\int_0^{\pi/3}(2\sin x-\tan x)\,dx
+* كامل || Integrate || 2\Big[-2\cos x+\ln|\cos x|\Big]_0^{\pi/3}
+* $\cos\frac\pi3=\frac12$ || $\cos\frac\pi3=\frac12$ || 2\Big(-1+\ln\frac12+2\Big)=2(1-\ln2)
+d منطقتين متساويتين: على اليمين $2\sin x$ فوق، وعلى اليسار $\tan x$ فوق. || Two equal regions: on the right $2\sin x$ is on top, on the left $\tan x$ is.
+@11 5.7 2 avg@0:00 log@8:01 b:avg,log g:avg
+If the average value of $f(x)=\frac{2\ln x}x$ over $[1,b]$ is $\frac1{e-1}$ then $b=$
+= $e$
+- $2e$
+- $\frac1e$
+- $\frac2e$
+- $1+e$
+? E
+> $\int_1^b\frac{2\ln x}x\,dx=(\ln b)^2$. المتوسط $\frac{(\ln b)^2}{b-1}=\frac1{e-1}$، و$b=e$ يحققها. || $\int_1^b\frac{2\ln x}x\,dx=(\ln b)^2$. The average is $\frac{(\ln b)^2}{b-1}=\frac1{e-1}$, and $b=e$ works.
+* عوّض $u=\ln x$ || Substitute $u=\ln x$ || \int_1^b\frac{2\ln x}x\,dx=\Big[(\ln x)^2\Big]_1^b=\h{(\ln b)^2}
+* قانون المتوسط || The average formula || \frac{(\ln b)^2}{b-1}=\frac1{e-1}
+* جرب $b=e$ || Try $b=e$ || \frac{1^2}{e-1}=\frac1{e-1}\quad\checkmark
+@12 5.7 1 log@0:00 basic@22:13 g:logeq
+If $\int_1^b\frac2t\,dt=\int_{1/e}^b\frac1t\,dt$, then $b=$
+= $e$
+- $\frac1e$
+- $\frac12$
+- $2$
+- $2e$
+? E
+> $2\ln b=\ln b-\ln\frac1e=\ln b+1\Rightarrow\ln b=1\Rightarrow b=e$. || $2\ln b=\ln b-\ln\frac1e=\ln b+1\Rightarrow\ln b=1\Rightarrow b=e$.
+* كامل الطرفين || Integrate both sides || 2\ln b=\ln b-\ln\frac1e
+* $\ln\frac1e=-1$ || $\ln\frac1e=-1$ || 2\ln b=\ln b\h{+1}
+* حل || Solve || \ln b=1\;\Rightarrow\;b=e
+@13 5.3 2 prop@1:44 evenodd b:props,even g:oddf
+Let $f$ be an odd continuous function. If $\int_0^1f(x)\,dx=2$ and $\int_{-1}^3f(x)\,dx=4$, then $\int_{-3}^1f(x)\,dx=$
+= $-4$
+- $4$
+- $2$
+- $-2$
+- $0$
+? -4
+> فردية فـ $\int_{-1}^1f=0$، إذن $\int_1^3f=4$. واليسار عكسه: $\int_{-3}^{-1}f=-4$. فالمطلوب $-4+0=-4$. || Odd, so $\int_{-1}^1f=0$, which means $\int_1^3f=4$. The left side is the opposite: $\int_{-3}^{-1}f=-4$. So the answer is $-4+0=-4$.
+* الجزء المتماثل صفر || The symmetric part is zero || \int_{-1}^3f=\x{\int_{-1}^1f}+\int_1^3f\;\Rightarrow\;\int_1^3f=\h4
+* فردية: اليسار عكسه || Odd: the left is its opposite || \int_{-3}^{-1}f=\h{-4}
+* اجمع || Add || \int_{-3}^1f=-4+\x{\int_{-1}^1f}=-4
+@14 5.3 2 rs@37:57 geom b:def-int,area-int g:circle
+$\lim_{\|\Delta\|\to0}\sum_{i=1}^n\sqrt{4-c_i^2}\,\Delta x_i$, on $[0,2]$ equals to
+= $\pi$
+- $\frac\pi2$
+- $\frac\pi4$
+- $2\pi$
+- $4\pi$
+? Q(lambda x:sq(4-x*x),0,2)
+> تعريف التكامل: $\int_0^2\sqrt{4-x^2}\,dx$، وهذا ربع دائرة نصف قطرها $2$: $\frac14\pi\cdot4=\pi$. || The definition of the integral: $\int_0^2\sqrt{4-x^2}\,dx$, a quarter of a circle of radius $2$: $\frac14\pi\cdot4=\pi$.
+* حوّلها تكامل || Turn it into an integral || \int_0^2\sqrt{4-\h x^2}\,dx
+* ربع دائرة نصف قطرها $2$ || A quarter circle of radius $2$ || \frac14\pi(2)^2=\pi
+d ربع دائرة نصف قطرها $2$. || A quarter of a circle of radius $2$.
+@15 5.2 2 sig@12:29 sig@13:56 b:sums g:sigma
+$\sum_{i=1}^n\left(\frac{2i^3-3i}{n^4}\right)-\frac1n+\frac1{n^2}+\frac3{2n^3}=$
+= $\frac12$
+- $\frac14$
+- $\frac13$
+- $\frac18$
+- $1$
+? sum((2*mp.mpf(i)**3-3*i)/7**4 for i in range(1,8))-mp.mpf(1)/7+mp.mpf(1)/49+mp.mpf(3)/(2*343)
+> $\frac2{n^4}\cdot\frac{n^2(n+1)^2}4=\frac12+\frac1n+\frac1{2n^2}$ و$\frac3{n^4}\cdot\frac{n(n+1)}2=\frac3{2n^2}+\frac3{2n^3}$. لما تجمع كل شي يتشطب ويبقى $\frac12$. || $\frac2{n^4}\cdot\frac{n^2(n+1)^2}4=\frac12+\frac1n+\frac1{2n^2}$ and $\frac3{n^4}\cdot\frac{n(n+1)}2=\frac3{2n^2}+\frac3{2n^3}$. When you add, everything cancels except $\frac12$.
+! حيلة: الجواب رقم ما فيه $n$، فجرب $n=1$: $2-3-1+1+\frac32=\frac12$. || Trick: the answer has no $n$ in it, so try $n=1$: $2-3-1+1+\frac32=\frac12$.
+* مجموع المكعبات || The sum of cubes || \frac2{n^4}\cdot\h{\frac{n^2(n+1)^2}4}=\frac12+\frac1n+\frac1{2n^2}
+* مجموع $i$ || The sum of $i$ || \frac3{n^4}\cdot\h{\frac{n(n+1)}2}=\frac3{2n^2}+\frac3{2n^3}
+* اطرح وضيف الباقي || Subtract and add the rest || \frac12+\x{\frac1n}+\x{\frac1{2n^2}}-\x{\frac3{2n^2}}-\x{\frac3{2n^3}}-\x{\frac1n}+\x{\frac1{n^2}}+\x{\frac3{2n^3}}=\frac12
+@16 5.3 2 geom basic@1:51:42 b:area-int,props g:graph
+If the graph of $f$ is shown in the figure,
+% 223a-16
+then $\int_{-4}^6\left(f(x)+\frac\pi5\right)dx=$
+= $3$
+- $2$
+- $1$
+- $0$
+- $-4$
+? -1-2*pi+4+10*pi/5
+> $\int_{-4}^6f=-1-2\pi+4=3-2\pi$ (مثلث تحت، نص دائرة تحت، مثلث فوق). والثابت $\frac\pi5\cdot10=2\pi$. المجموع $3$. || $\int_{-4}^6f=-1-2\pi+4=3-2\pi$ (a triangle below, a half circle below, a triangle above). The constant gives $\frac\pi5\cdot10=2\pi$. The total is $3$.
+* مساحات الرسمة || The areas in the figure || \int_{-4}^6f\,dx=-1-2\pi+4=\h{3-2\pi}
+* الثابت في طول الفترة || The constant times the length || \int_{-4}^6\frac\pi5\,dx=\frac\pi5\cdot10=\h{2\pi}
+* اجمع || Add || 3-\x{2\pi}+\x{2\pi}=3
+@17 5.2 2 rs@3:06 g:ends
+An approximation, for the area between the graph of $f(x)=|\sin x|$, the $x$-axis, $x=-\frac{3\pi}4$ and $x=\frac\pi2$ using the left endpoints and $5$ rectangles (of equal widths), is
+= $\frac\pi8(3\sqrt2+2)$
+- $\frac\pi4(3\sqrt2+2)$
+- $\frac{3\pi}2(3\sqrt2-1)$
+- $(3\sqrt2+\pi)$
+- $\frac\pi4(2\sqrt2+1)$
+? rs(lambda x:abs(sin(x)),-3*pi/4,pi/2,5,0)
+> $\Delta x=\frac\pi4$ والأطراف اليسار $-\frac{3\pi}4,-\frac\pi2,-\frac\pi4,0,\frac\pi4$. القيم $\frac{\sqrt2}2,1,\frac{\sqrt2}2,0,\frac{\sqrt2}2$: $\frac\pi4\left(1+\frac{3\sqrt2}2\right)=\frac\pi8(3\sqrt2+2)$. || $\Delta x=\frac\pi4$ and the left ends are $-\frac{3\pi}4,-\frac\pi2,-\frac\pi4,0,\frac\pi4$. The values are $\frac{\sqrt2}2,1,\frac{\sqrt2}2,0,\frac{\sqrt2}2$: $\frac\pi4\left(1+\frac{3\sqrt2}2\right)=\frac\pi8(3\sqrt2+2)$.
+* العرض || The width || \Delta x=\frac{\frac\pi2+\frac{3\pi}4}5=\h{\frac\pi4}
+* الأطراف اليسار || The left ends || -\frac{3\pi}4,\ -\frac\pi2,\ -\frac\pi4,\ 0,\ \frac\pi4
+* الارتفاعات موجبة بسبب المطلق || The heights are positive because of the absolute value || \frac{\sqrt2}2+1+\frac{\sqrt2}2+0+\frac{\sqrt2}2=1+\frac{3\sqrt2}2
+* اضرب في العرض || Multiply by the width || \frac\pi4\cdot\frac{2+3\sqrt2}2=\frac\pi8(3\sqrt2+2)
+@18 5.2 2 sig@3:39 rs@30:44 g:upper
+The upper sum, for the region bounded by the graph of $f(x)=6-2x$ on $[1,2]$ in terms of the number of sub-intervals $n$, is
+= $3+\frac1n$
+- $3-\frac1n$
+- $3-\frac3n$
+- $3+\frac3n$
+- $3+\frac2{3n}$
+? rs(lambda x:6-2*x,1,2,7,0)
+> الدالة تنقص، فالأكبر عند الطرف **اليسار** $x_{i-1}=1+\frac{i-1}n$: $\sum\left(4-\frac{2(i-1)}n\right)\frac1n=4-\frac{n-1}n=3+\frac1n$. || The function decreases, so the largest is at the **left** end $x_{i-1}=1+\frac{i-1}n$: $\sum\left(4-\frac{2(i-1)}n\right)\frac1n=4-\frac{n-1}n=3+\frac1n$.
+! upper لدالة تنقص = اليسار. لو أخذت اليمين يطلع $3-\frac1n$. || An upper sum of a decreasing function uses the left end. The right end gives $3-\frac1n$.
+* تنقص، فالأكبر يسار || It decreases, so the largest is on the left || \Delta x=\frac1n,\quad x_{i-1}=\h{1+\frac{i-1}n}
+* المجموع || The sum || \sum_{i=1}^n\Big(4-\frac{2(i-1)}n\Big)\frac1n
+* $0+1+\cdots+(n-1)$ || $0+1+\cdots+(n-1)$ || 4-\frac2{n^2}\cdot\h{\frac{n(n-1)}2}
+* بسّط || Simplify || 4-1+\frac1n=3+\frac1n

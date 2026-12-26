@@ -1,0 +1,36 @@
+@ 5.9 | Hyperbolic Functions | الدوال الزائدية | 5.9 ## 5.9 | Hyperbolic Functions | Hyperbolic Functions | 5.9
+G تحول أي دالة زائدية لـ $e^x$ ## Turn any hyperbolic function into $e^x$
+G تكاملها وتعوض $\ln2$ وأخواتها ## Integrate them and substitute $\ln2$ and friends
+Z $\sinh$ و $\cosh$ مجرد أسماء لخلطات من $e^x$ و $e^{-x}$. إذا علقت ارجع للتعريف. ## $\sinh$ and $\cosh$ are just names for mixes of $e^x$ and $e^{-x}$. If you get stuck, go back to the definition.
+Z قوانينها تشبه المثلثات بس مع فروق إشارة بسيطة. ## Their rules look like the trig ones with small sign changes.
+H التعريف ## The definition
+F \sinh x=\frac{e^x-e^{-x}}2,\qquad\cosh x=\frac{e^x+e^{-x}}2,\qquad\tanh x=\frac{\sinh x}{\cosh x}
+P مع $\ln$: $e^{\ln2}=2$ و $e^{-\ln2}=\frac12$. فـ $\cosh(\ln2)=\frac{2+\frac12}2=\frac54$ و $\sinh(\ln2)=\frac34$. ## With $\ln$: $e^{\ln2}=2$ and $e^{-\ln2}=\frac12$. So $\cosh(\ln2)=\frac{2+\frac12}2=\frac54$ and $\sinh(\ln2)=\frac34$.
+H التكاملات ## The integrals
+F \int\sinh u\,du=\cosh u+C,\qquad\int\cosh u\,du=\sinh u+C,\qquad\int\tanh u\,du=\ln(\cosh u)+C
+F \int\operatorname{sech}^2u\,du=\tanh u+C,\qquad\int\operatorname{sech}u\tanh u\,du=-\operatorname{sech}u+C
+E 222-10
+S $\int\tanh x\,dx=\ln(\cosh x)$. ## $\int\tanh x\,dx=\ln(\cosh x)$.
+S $\cosh(\ln2)=\frac54$ و $\cosh0=1$. ## $\cosh(\ln2)=\frac54$ and $\cosh0=1$.
+S الجواب $\ln\frac54$. ## The answer is $\ln\frac54$.
+H فيه $e^x$ مضروبة: ارجع للتعريف ## Multiplied by $e^x$: go back to the definition
+E 223-1
+S $2e^{-x}\sinh x=1-e^{-2x}$. ## $2e^{-x}\sinh x=1-e^{-2x}$.
+S الأصل $x+\frac12e^{-2x}$. ## The antiderivative is $x+\frac12e^{-2x}$.
+S من $0$ إلى $\ln2$: $\ln2+\frac18-\frac12=\ln2-\frac38$. ## From $0$ to $\ln2$: $\ln2+\frac18-\frac12=\ln2-\frac38$.
+H المتطابقات ## The identities
+F \cosh^2x-\sinh^2x=1,\qquad\tanh^2x+\operatorname{sech}^2x=1
+F \cosh^2x=\frac{1+\cosh2x}2,\qquad\sinh^2x=\frac{\cosh2x-1}2
+W تكتب $\cosh^2x+\sinh^2x=1$. لا، بالطرح. ## Writing $\cosh^2x+\sinh^2x=1$. No, it is a difference.
+W تحط سالب مع $\int\sinh$. ما فيه سالب، هذي مو $\sin$. ## Putting a minus with $\int\sinh$. There is none; this is not $\sin$.
+W فترة متماثلة مع $\sinh$ أو $\tanh$: شيك الفردية أول، ممكن الجواب $0$. ## A symmetric interval with $\sinh$ or $\tanh$: check for odd first, the answer may be $0$.
+C أحسب $\sinh(\ln a)$ بسرعة ## I can work out $\sinh(\ln a)$ quickly
+C أحفظ التكاملات الخمسة ## I know the five integrals
+D Hyperbolic function || دالة زائدية، مبنية من $e^x$ و $e^{-x}$ ## Hyperbolic function || A function built from $e^x$ and $e^{-x}$
+D sech, csch, coth || مقلوب $\cosh$ و $\sinh$ و $\tanh$ ## sech, csch, coth || The reciprocals of $\cosh$, $\sinh$ and $\tanh$
+K $\cosh^2x-\sinh^2x$ || $1$
+K $\int\tanh x\,dx$ || $\ln(\cosh x)+C$
+K $\int\operatorname{sech}^2x\,dx$ || $\tanh x+C$
+K $\int\operatorname{sech}x\tanh x\,dx$ || $-\operatorname{sech}x+C$
+K $\cosh(\ln2)$ || $\frac54$
+K $\sinh(\ln2)$ || $\frac34$

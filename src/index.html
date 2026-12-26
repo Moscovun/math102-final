@@ -16,10 +16,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="أبو سيف">
-<link rel="alternate" hreflang="en" href="en.html">
+<link rel="alternate" hreflang="en" href="__OTHER__">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
-<script>if(navigator.standalone||matchMedia('(display-mode: standalone)').matches){document.documentElement.dataset.app='';try{if(!sessionStorage.math102_open&&(JSON.parse(localStorage.getItem('math102_opt')||'{}').lang==='en')===(document.documentElement.lang==='en')){sessionStorage.math102_open=1;document.documentElement.dataset.splash=''}}catch(e){}}</script>
-<script>try{var _s=JSON.parse(localStorage.getItem('math102_opt')||'{}');if(_s.lang==='en')location.replace('en.html'+location.hash);if(_s.night)document.documentElement.dataset.mode='night';if(_s.big)document.documentElement.dataset.big=''}catch(e){}</script>
+<script>try{var _s=JSON.parse(localStorage.getItem('math102_opt')||'{}');/*GO*/if(_s.night)document.documentElement.dataset.mode='night';if(_s.big)document.documentElement.dataset.big=''}catch(e){}</script>
+<script>if(navigator.standalone||matchMedia('(display-mode: standalone)').matches){document.documentElement.dataset.app='';try{if(!window._go&&!sessionStorage.math102_open&&(JSON.parse(localStorage.getItem('math102_opt')||'{}').lang==='en')===(document.documentElement.lang==='en')){sessionStorage.math102_open=1;document.documentElement.dataset.splash=''}}catch(e){}}</script>
 <style>/*CSS*/</style>
 </head>
 <body>
@@ -28,6 +28,7 @@
 <header class="top"><div class="wrap">
 <a class="ib bk" id="bk" href="#home" aria-label="رجوع"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
 <a class="brand" href="#home"><svg class="lg" role="img" aria-label="أبو سيف"><use href="#lg"/></svg><span>MATH 102</span></a>
+<button type="button" class="secb" id="secb" aria-haspopup="dialog" title="بدّل الاختبار">{{SN}}<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <nav class="tabs" id="tabs" aria-label="أقسام الموقع">
 <a href="#home" data-g="home"><svg class="ai" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="9" cy="8.500" r="1.200"/><circle cx="9" cy="12.500" r="1.200"/><circle cx="9" cy="16.500" r="1.200"/><path d="M12.500 8.500H16M12.500 12.500H16M12.500 16.500H16"/></svg><i></i>الورقة</a>
 <a href="#topics" data-g="learn"><svg class="ai" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3 5v13.500c4-.5 7 0 9 1.500 2-1.500 5-2 9-1.500V5c-4-.5-7 0-9 1.500ZM12 6.500V20"/></svg><i></i>الشرح</a>
@@ -36,7 +37,7 @@
 <a href="#cram" data-g="mem"><svg class="ai" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.500 2.500 5 13.500h6l-1 8 9-11.500h-6.200Z"/></svg><i></i>الحفظ</a>
 </nav>
 <div class="tools"><span class="stk cold" id="stk"></span>
-<a class="ib" id="lang" href="en.html" lang="en" title="English version" aria-label="English version">EN</a>
+<a class="ib" id="lang" href="__OTHER__" lang="en" title="English version" aria-label="English version">EN</a>
 <button type="button" class="ib" id="optBig" aria-pressed="false" aria-label="خط أكبر" title="خط أكبر">Aa</button>
 <button type="button" class="ib" id="optNight" aria-pressed="false" aria-label="الوضع الليلي" title="الوضع الليلي"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M17 12.2A7.5 7.5 0 0 1 7.8 3 7.5 7.5 0 1 0 17 12.2Z" fill="currentColor"/></svg></button></div>
 </div></header>

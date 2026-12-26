@@ -1,0 +1,51 @@
+@ 5.4 | Fundamental Theorem of Calculus | النظرية الأساسية والمتوسط | 5.4 ## 5.4 | Fundamental Theorem of Calculus | The Fundamental Theorem and Averages | 5.4
+G تكامل بالتعويض في الحدود، حتى مع المطلق ## Evaluate an integral at its limits, even with an absolute value
+G تشتق تكامل حدوده فيها $x$ ## Differentiate an integral whose limits contain $x$
+G تطلع المتوسط و $c$ من نظرية القيمة المتوسطة ## Find the average value and the $c$ of the Mean Value Theorem
+G تفرق بين displacement و total distance ## Tell displacement from total distance
+Z النظرية تقول إن التكامل والاشتقاق **عكس بعض**. فبدل المستطيلات: طلع الأصل $F$ وعوض. ## The theorem says integration and differentiation **undo each other**. So instead of rectangles: find an antiderivative $F$ and substitute.
+Z هذا السكشن يجي منه سؤالين إلى ثلاث في كل ترم، وأغلبها محفوظة. ## Every term has two or three questions from this section, mostly standard ones.
+H الجزء الأول ## The first part
+F \int_a^bf(x)\,dx=F(b)-F(a)
+P مع **المطلق** ما تقدر تكامل مباشرة. طلع وين اللي داخله صفر، واقسم عنده، واقلب إشارة الجزء السالب. ## With an **absolute value** you cannot integrate straight away. Find where the inside is zero, split there, and flip the sign of the negative part.
+E 231-1
+S $2x-5=0$ عند $x=\frac52$. ## $2x-5=0$ at $x=\frac52$.
+S مثلثين متساويين، كل واحد $\frac12\cdot\frac52\cdot5=\frac{25}4$. ## Two equal triangles, each $\frac12\cdot\frac52\cdot5=\frac{25}4$.
+S المجموع $\frac{25}2$. ## The total is $\frac{25}2$.
+H الجزء الثاني: مشتقة التكامل ## The second part: the derivative of an integral
+F \frac d{dx}\int_a^{g(x)}f(t)\,dt=f(g(x))\cdot g'(x)
+F \frac d{dx}\int_{h(x)}^{g(x)}f(t)\,dt=f(g(x))\,g'(x)-f(h(x))\,h'(x)
+P عوض الحد مكان $t$، واضرب في مشتقته. فوق ناقص تحت. والحد الثابت ما له دور. ## Put the limit in place of $t$ and multiply by its derivative. Upper minus lower. A constant limit does nothing.
+E 261-6
+S فوق: $\sin(x^2)\cdot1$. ## Upper: $\sin(x^2)\cdot1$.
+S تحت: $\sin(4x)\cdot\frac1{\sqrt x}$. ## Lower: $\sin(4x)\cdot\frac1{\sqrt x}$.
+S عند $4$: $\sin16-\frac12\sin16=\frac12\sin16$. ## At $4$: $\sin16-\frac12\sin16=\frac12\sin16$.
+H المتوسط ونظرية القيمة المتوسطة ## Average value and the Mean Value Theorem
+F f_{\text{avg}}=\frac1{b-a}\int_a^bf(x)\,dx,\qquad f(c)=f_{\text{avg}}
+E 261-5
+S المتوسط $\frac13\int_0^3(2-e^x)\,dx=\frac{7-e^3}3$. ## The average is $\frac13\int_0^3(2-e^x)\,dx=\frac{7-e^3}3$.
+S ساوِ $2-e^c$ بهذا الرقم. ## Set $2-e^c$ equal to that number.
+S $e^c=\frac{e^3-1}3$ فـ $c=\ln\frac{e^3-1}3$. ## $e^c=\frac{e^3-1}3$, so $c=\ln\frac{e^3-1}3$.
+H السرعة والمسافة ## Velocity and distance
+F \text{displacement}=\int_a^bv\,dt,\qquad\text{total distance}=\int_a^b|v|\,dt
+E 231-11
+S $v=(t-4)(t+3)$ تغير إشارتها عند $t=4$. ## $v=(t-4)(t+3)$ changes sign at $t=4$.
+S قبلها سالبة: اعكسها، $\frac{45}2$. بعدها موجبة: $\frac{23}6$. ## Before it negative: flip it, $\frac{45}2$. After it positive: $\frac{23}6$.
+S المجموع $\frac{79}3$. ## The total is $\frac{79}3$.
+W تنسى مشتقة الحد في الجزء الثاني. ## Forgetting the derivative of the limit in the second part.
+W تعطي المتوسط والسؤال يبي $c$، أو العكس. ## Giving the average when the question wants $c$, or the other way round.
+W تكامل $|v|$ بدون ما تقسم عند تغير الإشارة. ## Integrating $|v|$ without splitting where the sign changes.
+W المتغير في الحد **السفلي**: لا تنسى السالب. ## The variable is in the **lower** limit: do not forget the minus.
+C أشتق تكامل حدوده الاثنين فيهم $x$ ## I can differentiate an integral with $x$ in both limits
+C أقسم المطلق صح ## I split an absolute value correctly
+C أفرق المتوسط عن $c$ ## I can tell the average from $c$
+D Antiderivative || الأصل: دالة مشتقتها هي $f$ ## Antiderivative || A function whose derivative is $f$
+D Average value || متوسط ارتفاع الدالة على الفترة ## Average value || The mean height of the function on the interval
+D Mean Value Theorem || نظرية القيمة المتوسطة: فيه $c$ الدالة عنده تساوي المتوسط ## Mean Value Theorem || There is a $c$ where the function equals its average
+D Displacement || الإزاحة: الفرق بين البداية والنهاية ## Displacement || The change from start to finish
+D Total distance || كل المسافة اللي مشاها ## Total distance || All the ground covered
+K $\frac d{dx}\int_a^{g(x)}f(t)\,dt$ || $f(g(x))\,g'(x)$
+K متوسط $f$ على $[a,b]$ || $\frac1{b-a}\int_a^bf\,dx$ ## The average of $f$ on $[a,b]$ || $\frac1{b-a}\int_a^bf\,dx$
+K $\frac d{dx}\int_x^bf(t)\,dt$ || $-f(x)$
+K Total distance || $\int_a^b|v(t)|\,dt$
+K $F(x)=\int_0^xf$ متى تنقص؟ || لما $f$ سالبة ## When does $F(x)=\int_0^xf$ decrease? || When $f$ is negative

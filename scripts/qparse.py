@@ -8,8 +8,9 @@ def load_x(k):
             l=l.rstrip('\n');c=l[:2]
             if not l.strip() or l[0]=='#': continue
             if l[0]=='@':
-                h=l[1:].split();b=[x[2:].split(',') for x in h if x[:2]=='b:']
-                q={'t':t,'n':int(h[0]),'s':h[1],'q':[],'o':[],'x':'','w':'','lv':int(h[2]),'vm':[x for x in h[3:] if x[:2]!='b:'],'bk':b[0] if b else None,'st':[],'en':{}};out.append(q)
+                h=l[1:].split();b=[x[2:].split(',') for x in h if x[:2]=='b:'];g=[x[2:] for x in h if x[:2]=='g:']
+                q={'t':t,'n':int(h[0]),'s':h[1],'q':[],'o':[],'x':'','w':'','lv':int(h[2]),'vm':[x for x in h[3:] if x[:2] not in('b:','g:')],'bk':b[0] if b else None,'st':[],'en':{}};out.append(q)
+                if g: q['gn']=g[0]
             elif c=='% ': q['img']=l[2:].strip()
             elif c=='= ' : q['o'].insert(0,l[2:].strip())
             elif c=='- ' and q['o']: q['o'].append(l[2:].strip())
@@ -22,6 +23,13 @@ def load_x(k):
             elif c=='~ ': q['st']=l[2:].strip()
             else:
                 assert not q['o'],(fn,ln,l);q['q'].append(l)
+    ix={(q['t'],q['n']):q for q in out}
+    for q in out:                                  # "~ 252-11" and no explanation: the same question as in another term
+        if isinstance(q['st'],str) and not q['x']:
+            t,n=q['st'].split('-');o=ix[t,int(n)];assert o['x'],(q['t'],q['n'],'copies a copy')
+            q['x'],q['w'],q['en']=o['x'],o['w'],o['en']
+            if 'chk' in o: q.setdefault('chk',o['chk'])
+            if 'dwt' in o: q['dwt']=o['dwt'];q['dwk']=o['t']+k+'-'+str(o['n'])
     return out
 def load(k='f'):
     out=load_x(k)

@@ -1,0 +1,171 @@
+@1 5.2 1 rs@15:38 rs@30:44 g:grid
+The graph of $y=f(x)$ is shown below. Using rectangles of width $1$, the **upper sum** for the region bounded by the graph of $f$ and the $x$-axis on the interval $[1,5]$ is equal to
+(Note: $f(4)=2$)
+% 261a-1
+= $16$
+- $11$
+- $15$
+- $10$
+- $17$
+? 5+5+4+2
+> في كل قطعة خذ **أعلى** قيمة: $[1,2]\to5$، $[2,3]\to5$، $[3,4]\to4$، $[4,5]\to2$. المجموع $16$. || On each piece take the **highest** value: $[1,2]\to5$, $[2,3]\to5$, $[3,4]\to4$, $[4,5]\to2$. The sum is $16$.
+! القمة عند $x=2$ تنحسب مرتين، لأنها طرف لقطعتين. || The peak at $x=2$ is used twice, because it is an end of two pieces.
+* المنحنى يطلع إلى $x=2$ ثم ينزل || The curve rises to $x=2$ and then falls || f(2)=5,\quad f(3)=4,\quad f(4)=2
+* أعلى قيمة في كل قطعة || The highest value on each piece || \h{5},\quad\h{5},\quad\h{4},\quad\h{2}
+* العرض $1$ || The width is $1$ || 1\cdot(5+5+4+2)=16
+@2 5.2 1 mid@1:18 g:mid
+Using the **Midpoint Rule** with $n=3$, the approximate area of the region bounded by the graph of $f(x)=\ln x$ and the $x$-axis over the interval $[1,7]$ is equal to
+= $2\ln(48)$
+- $\ln(48)$
+- $2\ln(105)$
+- $2\ln(15)$
+- $\ln(105)$
+? rs(ln,1,7,3,.5)
+> $\Delta x=2$ والمنتصفات $2,4,6$: $2(\ln2+\ln4+\ln6)=2\ln48$. || $\Delta x=2$ and the midpoints are $2,4,6$: $2(\ln2+\ln4+\ln6)=2\ln48$.
+! $105=3\cdot5\cdot7$ هي الأطراف اليمين، فخ. || $105=3\cdot5\cdot7$ comes from the right ends, a trap.
+* العرض والمنتصفات || The width and the midpoints || \Delta x=\frac{7-1}3=2,\qquad c=\h{2,\ 4,\ 6}
+* اجمع الـ$\ln$ بضرب اللي داخلها || Add the $\ln$ by multiplying the insides || 2(\ln2+\ln4+\ln6)=2\ln(2\cdot4\cdot6)
+* الجواب || The answer || 2\ln48
+@3 5.8 3 inv@2:51 inv@22:22
+$\int_0^{\pi/4}\frac1{\sin^2x+4\cos^2x}\,dx=$
+= $\frac12\tan^{-1}\left(\frac12\right)$
+- $2\tan^{-1}(2)$
+- $\tan^{-1}(2)$
+- $2\tan^{-1}\left(\frac12\right)$
+- $\tan^{-1}\left(\frac12\right)$
+? mp.atan(.5)/2
+> اقسم فوق وتحت على $\cos^2x$: $\int\frac{\sec^2x}{\tan^2x+4}\,dx$، ثم $u=\tan x$ من $0$ إلى $1$: $\int_0^1\frac{du}{u^2+4}=\frac12\tan^{-1}\frac12$. || Divide top and bottom by $\cos^2x$: $\int\frac{\sec^2x}{\tan^2x+4}\,dx$, then $u=\tan x$ from $0$ to $1$: $\int_0^1\frac{du}{u^2+4}=\frac12\tan^{-1}\frac12$.
+* اقسم على $\cos^2x$ || Divide by $\cos^2x$ || \frac{1/\cos^2x}{(\sin^2x+4\cos^2x)/\cos^2x}=\frac{\h{\sec^2x}}{\tan^2x+4}
+* البسط مشتقة $\tan$ || The top is the derivative of $\tan$ || u=\tan x:\quad\int_0^1\frac{du}{u^2+\h2^2}
+* قانون arctan || The arctan rule || \h{\frac12}\Big[\tan^{-1}\frac u2\Big]_0^1=\frac12\tan^{-1}\frac12
+@4 5.3 1 geom basic@1:51:42 b:area-int g:graph
+If the graph of $y=f(x)$ consists of line segments, as shown below, then $\int_4^{10}f(x)\,dx=$
+% 261a-4
+= $-2$
+- $-6$
+- $6$
+- $-10$
+- $12$
+? 2-4
+> فوق المحور من $4$ إلى $6$: مثلث $\frac12\cdot2\cdot2=2$. تحت المحور من $6$ إلى $10$: مثلث $\frac12\cdot4\cdot2=4$ وينحسب سالب. $2-4=-2$. || Above the axis from $4$ to $6$: a triangle $\frac12\cdot2\cdot2=2$. Below it from $6$ to $10$: a triangle $\frac12\cdot4\cdot2=4$, counted negative. $2-4=-2$.
+! اللي ياخذ المساحة كلها موجبة يطلع له $6$. || Counting all the area as positive gives $6$.
+* المثلث اللي فوق || The triangle above || \int_4^6f\,dx=\frac12\cdot2\cdot2=2
+* المثلث اللي تحت سالب || The triangle below is negative || \int_6^{10}f\,dx=\h-\frac12\cdot4\cdot2=-4
+* اجمع || Add || 2-4=-2
+@5 5.4 2 avg@0:00 b:avg g:mvt
+The value of $c$ guaranteed by the Mean Value Theorem for integrals for the function $f(x)=2-e^x$ over the interval $[0,3]$ is
+= $\ln\left(\frac{e^3-1}3\right)$
+- $\frac{7-e^3}3$
+- $\ln(e^3-5)$
+- $\ln(e^3-4)$
+- $3-\ln(3)$
+? ln((exp(3)-1)/3)
+> المتوسط $\frac13\int_0^3(2-e^x)\,dx=\frac{7-e^3}3$. ساوِها بـ $2-e^c$: $e^c=\frac{e^3-1}3$ فـ $c=\ln\frac{e^3-1}3$. || The average is $\frac13\int_0^3(2-e^x)\,dx=\frac{7-e^3}3$. Set it equal to $2-e^c$: $e^c=\frac{e^3-1}3$, so $c=\ln\frac{e^3-1}3$.
+! $\frac{7-e^3}3$ هي المتوسط مو $c$. || $\frac{7-e^3}3$ is the average, not $c$.
+* المتوسط || The average || \frac13\Big[2x-e^x\Big]_0^3=\frac13(6-e^3+1)=\h{\frac{7-e^3}3}
+* ساوِ $f(c)$ بالمتوسط || Set $f(c)$ equal to the average || 2-e^c=\frac{7-e^3}3\;\Rightarrow\;e^c=2-\frac{7-e^3}3=\frac{e^3-1}3
+* خذ $\ln$ || Take $\ln$ || c=\ln\frac{e^3-1}3\approx1.85
+@6 5.4 2 ftc1@7:50 b:ftc2 g:ftc2
+If $F(x)=\int_{2\sqrt x}^x\sin(t^2)\,dt$, then $F'(4)=$
+= $\frac12\sin(16)$
+- $0$
+- $\cos(16)$
+- $\sin(16)$
+- $\frac12\cos(16)$
+? mp.diff(lambda x:Q(lambda t:sin(t*t),2*sq(x),x),4)
+> الحدين فيهم $x$: فوق ناقص تحت. $F'(x)=\sin(x^2)-\sin(4x)\cdot\frac1{\sqrt x}$. عند $4$: $\sin16-\frac12\sin16=\frac12\sin16$. || Both limits have $x$: upper minus lower. $F'(x)=\sin(x^2)-\sin(4x)\cdot\frac1{\sqrt x}$. At $4$: $\sin16-\frac12\sin16=\frac12\sin16$.
+* الحد العلوي في مشتقته || The upper limit times its derivative || \sin(x^2)\cdot1
+* ناقص السفلي في مشتقته || Minus the lower one times its derivative || \h-\sin\big((2\sqrt x)^2\big)\cdot\h{\frac1{\sqrt x}}
+* عوّض $x=4$ || Substitute $x=4$ || \sin16-\frac12\sin16=\frac12\sin16
+@7 5.5 3 us@13:38 us@7:41 g:shift
+$\int3x^2\sqrt{3x-1}\,dx=$
+= $\frac2{63}(3x-1)^{7/2}+\frac4{45}(3x-1)^{5/2}+\frac2{27}(3x-1)^{3/2}+C$
+- $\frac19(3x-1)^{5/2}+\frac29(3x-1)^{3/2}+\frac19(3x-1)^{1/2}+C$
+- $\frac27(3x-1)^{7/2}+\frac45(3x-1)^{5/2}+\frac23(3x-1)^{3/2}+C$
+- $\frac2{63}(3x-1)^{7/2}+\frac45(3x-1)^{5/2}+\frac23(3x-1)^{3/2}+C$
+- $\frac19(3x-1)^{7/2}+\frac29(3x-1)^{5/2}+\frac19(3x-1)^{3/2}+C$
+> $u=3x-1$ فـ $x=\frac{u+1}3$ و$dx=\frac{du}3$. يصير $\frac19\int(u^2+2u+1)\sqrt u\,du$، ثم كامل كل حد. || $u=3x-1$, so $x=\frac{u+1}3$ and $dx=\frac{du}3$. It becomes $\frac19\int(u^2+2u+1)\sqrt u\,du$, then integrate each term.
+* عوّض وطلّع $x$ || Substitute and solve for $x$ || u=3x-1,\quad x=\h{\frac{u+1}3},\quad dx=\frac{du}3
+* ركّبها || Put it together || \int3\cdot\frac{(u+1)^2}9\sqrt u\,\frac{du}3=\frac19\int(u^{5/2}+2u^{3/2}+u^{1/2})\,du
+* كامل || Integrate || \frac19\Big(\frac27u^{7/2}+\frac45u^{5/2}+\frac23u^{3/2}\Big)
+* اضرب في $\frac19$ || Multiply by $\frac19$ || \frac2{63}u^{7/2}+\frac4{45}u^{5/2}+\frac2{27}u^{3/2}+C
+@8 5.5 1 usd@0:00 us@2:24
+$\int_{\pi/12}^{\pi/4}\csc(2x)\cot(2x)\,dx=$
+= $\frac12$
+- $\frac12-\frac1{\sqrt3}$
+- $-\frac12$
+- $-\frac12+\frac1{\sqrt3}$
+- $-1$
+? Q(lambda x:mp.csc(2*x)*mp.cot(2*x),pi/12,pi/4)
+> $u=2x$ من $\frac\pi6$ إلى $\frac\pi2$: $-\frac12\left[\csc u\right]_{\pi/6}^{\pi/2}=-\frac12(1-2)=\frac12$. || $u=2x$ from $\frac\pi6$ to $\frac\pi2$: $-\frac12\left[\csc u\right]_{\pi/6}^{\pi/2}=-\frac12(1-2)=\frac12$.
+* عوّض وغيّر الحدود || Substitute and change the limits || u=2x:\quad\h{\frac12}\int_{\pi/6}^{\pi/2}\csc u\cot u\,du
+* من القوانين، وفيه سالب || From the rules, with a minus || \h-\frac12\Big[\csc u\Big]_{\pi/6}^{\pi/2}
+* $\csc\frac\pi2=1$ و$\csc\frac\pi6=2$ || $\csc\frac\pi2=1$ and $\csc\frac\pi6=2$ || -\frac12(1-2)=\frac12
+@9 5.7 1 log@14:52 usd@0:00 g:trigln
+$\int_0^{\pi/2}\tan\left(\frac x3\right)dx=$
+= $3\ln\left(\frac2{\sqrt3}\right)$
+- $3\ln(2)$
+- $\frac13\ln\left(\frac2{\sqrt3}\right)$
+- $\frac13\ln(2)$
+- $\ln\left(\frac{\sqrt3}2\right)$
+? Q(lambda x:mp.tan(x/3),0,pi/2)
+> $u=\frac x3$ من $0$ إلى $\frac\pi6$: $3\left[\ln|\sec u|\right]_0^{\pi/6}=3\ln\frac2{\sqrt3}$. || $u=\frac x3$ from $0$ to $\frac\pi6$: $3\left[\ln|\sec u|\right]_0^{\pi/6}=3\ln\frac2{\sqrt3}$.
+* عوّض وغيّر الحدود || Substitute and change the limits || u=\frac x3,\quad dx=\h3\,du,\quad0\to\frac\pi6
+* تكامل $\tan$ || The integral of $\tan$ || 3\Big[\ln|\sec u|\Big]_0^{\pi/6}
+* $\sec\frac\pi6=\frac2{\sqrt3}$ || $\sec\frac\pi6=\frac2{\sqrt3}$ || 3\ln\frac2{\sqrt3}-\x{3\ln1}
+@10 5.7 1 log@9:14 g:longdiv
+$\int\frac{3x^2+x+27}{x^2+9}\,dx=$
+= $3x+\ln\sqrt{x^2+9}+C$
+- $3x+\ln(x^2+9)+C$
+- $3x+\frac13\tan^{-1}\left(\frac x3\right)+C$
+- $3x+\tan^{-1}\left(\frac x3\right)+C$
+- $\left(x^3+\frac12x^2+27x\right)\ln(x^2+9)+C$
+> $3x^2+27=3(x^2+9)$، فالكسر $3+\frac x{x^2+9}$. تكامله $3x+\frac12\ln(x^2+9)=3x+\ln\sqrt{x^2+9}$. || $3x^2+27=3(x^2+9)$, so the fraction is $3+\frac x{x^2+9}$. Its integral is $3x+\frac12\ln(x^2+9)=3x+\ln\sqrt{x^2+9}$.
+* لاحظ البسط || Look at the top || 3x^2+x+27=\h3(x^2+9)+x
+* وزّع || Split || \int\Big(3+\frac x{x^2+9}\Big)dx
+* الثاني $\ln$ مع نص || The second is a $\ln$ with a half || 3x+\h{\frac12}\ln(x^2+9)+C
+* النص يدخل جذر || The half goes in as a root || 3x+\ln\sqrt{x^2+9}+C
+@11 5.8 2 inv@19:49 csq@14:33 g:arcsq
+$\int_{5/2}^{15/4}\frac1{\sqrt{5x-x^2}}\,dx=$
+= $\frac\pi6$
+- $\frac\pi3$
+- $\frac{2\pi}3$
+- $\frac\pi4$
+- $\frac\pi2$
+> $5x-x^2=\frac{25}4-\left(x-\frac52\right)^2$، فهي arcsin مع $a=\frac52$: $\arcsin\frac{x-5/2}{5/2}$. عند $\frac{15}4$: $\arcsin\frac12=\frac\pi6$. || $5x-x^2=\frac{25}4-\left(x-\frac52\right)^2$, an arcsin with $a=\frac52$: $\arcsin\frac{x-5/2}{5/2}$. At $\frac{15}4$: $\arcsin\frac12=\frac\pi6$.
+* كمّل المربع || Complete the square || 5x-x^2=\h{\frac{25}4}-\Big(x-\frac52\Big)^2
+* arcsin مع $a=\frac52$ || An arcsin with $a=\frac52$ || \Big[\arcsin\frac{x-\frac52}{\frac52}\Big]_{5/2}^{15/4}
+* عوّض: البسط $\frac54$ || Substitute: the top is $\frac54$ || \arcsin\frac12-\arcsin0=\frac\pi6
+@12 5.9 3 hyp@5:11 hypdef@2:02 g:hypsub
+$\int_2^{2-\ln4}\sinh^2\left(1-\frac x2\right)\cosh\left(1-\frac x2\right)dx=$
+= $-\frac9{32}$
+- $-\frac{27}{32}$
+- $-\frac{125}{96}$
+- $-\frac9{64}$
+- $-\frac38$
+? -2*mp.sinh(ln(2))**3/3
+> $u=\sinh\left(1-\frac x2\right)$ و$du=-\frac12\cosh\left(1-\frac x2\right)dx$. الحدود من $0$ إلى $\sinh(\ln2)=\frac34$: $-2\cdot\frac{(3/4)^3}3=-\frac9{32}$. || $u=\sinh\left(1-\frac x2\right)$ and $du=-\frac12\cosh\left(1-\frac x2\right)dx$. The limits go from $0$ to $\sinh(\ln2)=\frac34$: $-2\cdot\frac{(3/4)^3}3=-\frac9{32}$.
+* الـ$\cosh$ هي مشتقة الـ$\sinh$ || The $\cosh$ is the derivative of the $\sinh$ || u=\sinh\Big(1-\frac x2\Big),\qquad\cosh\Big(1-\frac x2\Big)dx=\h{-2}\,du
+* الحدود: $\frac{\ln4}2=\ln2$ || The limits: $\frac{\ln4}2=\ln2$ || x=2\to0,\qquad x=2-\ln4\to\sinh(\ln2)=\frac{2-\frac12}2=\h{\frac34}
+* كامل || Integrate || -2\int_0^{3/4}u^2\,du=-\frac23\cdot\frac{27}{64}=-\frac9{32}
+@13 7.1 2 area@4:17 inv@2:51 g:areax
+The area of the region bounded by the graphs of $f(x)=\frac1{1+x^2}$ and $g(x)=\frac12x^2$ is equal to
+= $\frac\pi2-\frac13$
+- $\frac\pi2-\frac16$
+- $\frac\pi4-\frac16$
+- $\frac\pi4-\frac13$
+- $\frac\pi4-\frac23$
+? Q(lambda x:1/(1+x*x)-x*x/2,-1,1)
+> التقاطع $x^4+x^2-2=0\Rightarrow x^2=1\Rightarrow x=\pm1$. $2\int_0^1\left(\frac1{1+x^2}-\frac{x^2}2\right)dx=2\left(\frac\pi4-\frac16\right)=\frac\pi2-\frac13$. || They meet where $x^4+x^2-2=0\Rightarrow x^2=1\Rightarrow x=\pm1$. $2\int_0^1\left(\frac1{1+x^2}-\frac{x^2}2\right)dx=2\left(\frac\pi4-\frac16\right)=\frac\pi2-\frac13$.
+* التقاطع || The intersection || \frac1{1+x^2}=\frac{x^2}2\;\Rightarrow\;(x^2-1)\x{(x^2+2)}=0\;\Rightarrow\;x=\h{\pm1}
+* زوجية: ضعف النص || Even: twice the half || 2\int_0^1\Big(\frac1{1+x^2}-\frac{x^2}2\Big)dx
+* كامل || Integrate || 2\Big[\arctan x-\frac{x^3}6\Big]_0^1=2\Big(\frac\pi4-\frac16\Big)=\frac\pi2-\frac13
+d الجرس فوق والـparabola تحت، بين $-1$ و$1$. || The bell curve is on top and the parabola below, between $-1$ and $1$.
+@14 7.1 2 area@9:41 g:sincos
+The area of the region bounded by the graphs of $f(x)=\sin x$, $g(x)=\cos x$, $x=0$, and $x=\pi$ is equal to
+= $2\sqrt2$
+- $2\sqrt2-2$
+- $2$
+- $2\sqrt2-1$
+- $2\sqrt2+2$
+~ 243-14

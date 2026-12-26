@@ -1,0 +1,41 @@
+@ 5.7 | The Natural Logarithm: Integration | تكاملات الـ ln | 5.7 ## 5.7 | The Natural Logarithm: Integration | Integrals with ln | 5.7
+G تعرف الكسر اللي جوابه $\ln$ ## Recognize the fractions that give $\ln$
+G تسوي قسمة مطولة لما يلزم ## Do a long division when it is needed
+G تحفظ تكامل $\tan$ و $\cot$ و $\sec$ و $\csc$ ## Know the integrals of $\tan$, $\cot$, $\sec$ and $\csc$
+Z قانون القوى ما ينفع مع $\frac1x$ لأن المقام يصير صفر. تكامله هو $\ln|x|$. ## The power rule fails for $\frac1x$, because it divides by zero. Its integral is $\ln|x|$.
+Z القاعدة كلها جملة وحدة: إذا البسط **مشتقة** المقام، الجواب $\ln$ المقام. ## The whole rule is one sentence: if the top is the **derivative** of the bottom, the answer is $\ln$ of the bottom.
+H القانون ## The rule
+F \int\frac{u'}u\,dx=\ln|u|+C
+P إذا البسط ناقصه ثابت، اضرب فيه واقسم عليه. $\frac x{x^2+9}$ ينقصها $2$ فالجواب $\frac12\ln(x^2+9)$. ## If the top is off by a constant, multiply and divide by it. $\frac x{x^2+9}$ is missing a $2$, so the answer is $\frac12\ln(x^2+9)$.
+H درجة البسط أكبر أو تساوي: اقسم أول ## Top degree at least the bottom's: divide first
+E 222-14
+S $\frac{x^2+2}{x+1}=x-1+\frac3{x+1}$. ## $\frac{x^2+2}{x+1}=x-1+\frac3{x+1}$.
+S الأصل $\frac{x^2}2-x+3\ln|x+1|$. ## The antiderivative is $\frac{x^2}2-x+3\ln|x+1|$.
+S من $0$ إلى $3$: $\frac32+3\ln4$. ## From $0$ to $3$: $\frac32+3\ln4$.
+H فيه $\ln x$ ومعه $\frac1x$ ## A $\ln x$ together with $\frac1x$
+P خذ $u=\ln x$ و $\frac{dx}x=du$. الحدود $1\to0$ و $e\to1$. ## Take $u=\ln x$ and $\frac{dx}x=du$. The limits go $1\to0$ and $e\to1$.
+E 222-12
+S $u=\ln x^2=2\ln x$، فـ $\frac{dx}x=\frac{du}2$. ## $u=\ln x^2=2\ln x$, so $\frac{dx}x=\frac{du}2$.
+S الحدود من $2$ إلى $4$: $\frac12\int_2^4u^{-3}\,du$. ## The limits go from $2$ to $4$: $\frac12\int_2^4u^{-3}\,du$.
+S $\frac14\left(\frac14-\frac1{16}\right)=\frac3{64}$. ## $\frac14\left(\frac14-\frac1{16}\right)=\frac3{64}$.
+H المثلثات ## The trig integrals
+F \int\tan u\,du=-\ln|\cos u|+C,\qquad\int\cot u\,du=\ln|\sin u|+C
+F \int\sec u\,du=\ln|\sec u+\tan u|+C,\qquad\int\csc u\,du=-\ln|\csc u+\cot u|+C
+E 231-8
+S المتوسط: $\frac12\int_0^2\sec\frac{\pi x}6\,dx$، و $u=\frac{\pi x}6$. ## The average: $\frac12\int_0^2\sec\frac{\pi x}6\,dx$, with $u=\frac{\pi x}6$.
+S $\frac3\pi\left[\ln|\sec u+\tan u|\right]_0^{\pi/3}$. ## $\frac3\pi\left[\ln|\sec u+\tan u|\right]_0^{\pi/3}$.
+S $\frac3\pi\ln(2+\sqrt3)$. ## $\frac3\pi\ln(2+\sqrt3)$.
+W المقام تربيع أو أس ثاني؟ الجواب مو $\ln$. $\int\frac{dx}{x^2}=-\frac1x$. ## Is the bottom squared or to some other power? Then it is not a $\ln$. $\int\frac{dx}{x^2}=-\frac1x$.
+W تنسى سالب $\tan$ وسالب $\csc$. ## Forgetting the minus of $\tan$ and of $\csc$.
+W الخيار مكتوب بشكل ثاني: $\frac12\ln a=\ln\sqrt a$ و $-\ln\cos x=\ln\sec x$. ## The choice is written differently: $\frac12\ln a=\ln\sqrt a$ and $-\ln\cos x=\ln\sec x$.
+C أقسم قبل ما أكامل إذا البسط أكبر ## I divide before integrating when the top is bigger
+C أحفظ الأربع تكاملات المثلثية ## I know the four trig integrals
+C أبسط قوانين اللوغاريتم ## I can simplify with the log laws
+D Natural logarithm || اللوغاريتم الطبيعي $\ln$، أساسه $e$ ## Natural logarithm || The logarithm $\ln$ to base $e$
+D Long division || قسمة مطولة ## Long division || Dividing one polynomial by another
+D Remainder || الباقي من القسمة ## Remainder || What is left after the division
+K $\int\tan x\,dx$ || $-\ln|\cos x|+C$
+K $\int\cot x\,dx$ || $\ln|\sin x|+C$
+K $\int\sec x\,dx$ || $\ln|\sec x+\tan x|+C$
+K $\int\csc x\,dx$ || $-\ln|\csc x+\cot x|+C$
+K $\int\frac{dx}{x\ln x}$ || $\ln|\ln x|+C$

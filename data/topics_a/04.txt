@@ -1,0 +1,46 @@
+@ 5.5 | Integration by Substitution | التعويض | 5.5 ## 5.5 | Integration by Substitution | Substitution | 5.5
+G تختار $u$ صح من أول مرة ## Pick the right $u$ the first time
+G تغير الحدود مع المتغير ## Change the limits along with the variable
+G تعرف التكاملات اللي جوابها صفر بالنظر ## Spot integrals that are zero at a glance
+Z التعويض هو عكس **chain rule**. تدور على شي مشتقته موجودة جنبه. ## Substitution is the **chain rule** backwards. You look for something whose derivative sits next to it.
+Z تسمي الجزء المعقد $u$، وتحول كل شي حتى $dx$. إذا بقى أي $x$ فالشغل ما خلص. ## You call the complicated part $u$ and convert everything, even $dx$. If any $x$ is left, you are not done.
+H وش تختار $u$؟ ## What should $u$ be?
+B اللي داخل القوس أو تحت الجذر أو في الأس. ## Whatever is inside the bracket, under the root or in the exponent.
+B اللي مشتقته موجودة في السؤال (ما يهم الثابت). ## Something whose derivative is in the question (a constant does not matter).
+B فيه $\sqrt x$ مع $\frac1{\sqrt x}$؟ خذ $u=1+\sqrt x$ و $\frac{dx}{\sqrt x}=2\,du$. ## A $\sqrt x$ together with $\frac1{\sqrt x}$? Take $u=1+\sqrt x$ and $\frac{dx}{\sqrt x}=2\,du$.
+H تكامل محدود: غير الحدود ## Definite integral: change the limits
+F \int_a^bf(g(x))\,g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du
+E 233-5
+S $u=1+\sqrt x$، والحدود $9\to4$ و $16\to5$. ## $u=1+\sqrt x$, and the limits go $9\to4$ and $16\to5$.
+S $20\int_4^5u^{-2}\,du$. ## $20\int_4^5u^{-2}\,du$.
+S $20\left(\frac14-\frac15\right)=1$. ## $20\left(\frac14-\frac15\right)=1$.
+H إذا بقى $x$: طلعه من $u$ ## If an $x$ is left: get it from $u$
+P مثل $\int x\sqrt{x+6}\,dx$. خذ $u=x+6$ ثم $x=u-6$، ووزع. ## Like $\int x\sqrt{x+6}\,dx$. Take $u=x+6$, then $x=u-6$, and expand.
+E 233-6
+S $u=1-x$ فـ $x=1-u$ و $dx=-du$. ## $u=1-x$, so $x=1-u$ and $dx=-du$.
+S $-15\int(1-u)\sqrt u\,du=-15\int(u^{1/2}-u^{3/2})\,du$. ## $-15\int(1-u)\sqrt u\,du=-15\int(u^{1/2}-u^{3/2})\,du$.
+S $6(1-x)^{5/2}-10(1-x)^{3/2}+C$. ## $6(1-x)^{5/2}-10(1-x)^{3/2}+C$.
+H الزوجية والفردية ## Even and odd
+F f\text{ odd}:\ \int_{-a}^af\,dx=0,\qquad f\text{ even}:\ \int_{-a}^af\,dx=2\int_0^af\,dx
+T الدالة || النوع ## Function || Type
+T $x^2,\ x^4,\ \cos x,\ |x|,\ \cosh x$ || زوجية ## $x^2,\ x^4,\ \cos x,\ |x|,\ \cosh x$ || even
+T $x,\ x^3,\ \sin x,\ \tan x,\ \sinh x$ || فردية ## $x,\ x^3,\ \sin x,\ \tan x,\ \sinh x$ || odd
+P فردي في زوجي = فردي. وفردي في فردي = زوجي. ## Odd times even is odd. Odd times odd is even.
+E 232-12
+S الفترة متماثلة: $\left[-\frac\pi4,\frac\pi4\right]$. ## The interval is symmetric: $\left[-\frac\pi4,\frac\pi4\right]$.
+S $x^3$ فردية، و $x^4\tan x$ فردية. ## $x^3$ is odd, and $x^4\tan x$ is odd.
+S الجواب $0$ بدون حساب. ## The answer is $0$ with no work.
+W غيرت لـ $u$ ونسيت تغير الحدود. ## Changing to $u$ but keeping the old limits.
+W تنسى السالب من $u=1-x$. ## Forgetting the minus from $u=1-x$.
+W جوابك ما تلقاه في الخيارات؟ خذ عامل مشترك، أو جرب متطابقة: الفرق ممكن يكون ثابت. ## Cannot find your answer among the choices? Factor it, or try an identity: the difference may be a constant.
+C أختار $u$ وأطلع $dx$ ## I can choose $u$ and get $dx$
+C أغير الحدود ## I change the limits
+C أشيك الفردية قبل ما أكامل ## I check for odd functions before integrating
+D Substitution || التعويض: تبدّل جزء من التكامل بـ $u$ ## Substitution || Replacing part of the integral by $u$
+D Change of variables || تغيير المتغير، نفس التعويض ## Change of variables || Another name for substitution
+D Even function || دالة زوجية: $f(-x)=f(x)$ ## Even function || $f(-x)=f(x)$
+D Odd function || دالة فردية: $f(-x)=-f(x)$ ## Odd function || $f(-x)=-f(x)$
+K دالة فردية: $\int_{-a}^af\,dx$ || $0$ ## An odd function: $\int_{-a}^af\,dx$ || $0$
+K دالة زوجية: $\int_{-a}^af\,dx$ || $2\int_0^af\,dx$ ## An even function: $\int_{-a}^af\,dx$ || $2\int_0^af\,dx$
+K $u=1+\sqrt x$: وش يصير $\frac{dx}{\sqrt x}$؟ || $2\,du$ ## $u=1+\sqrt x$: what does $\frac{dx}{\sqrt x}$ become? || $2\,du$
+K $\int\cos(kx)\,dx$ || $\frac1k\sin(kx)+C$

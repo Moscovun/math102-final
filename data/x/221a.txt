@@ -1,0 +1,230 @@
+@1 5.4 1 basic@1:59:13 g:abs
+$\int_0^{3\pi/2}|\sin x|\,dx=$
+= $3$
+- $1$
+- $2$
+- $-1$
+- $-2$
+? Q(lambda x:abs(sin(x)),0,3*pi/2,pi)
+> $\sin$ سالبة بعد $\pi$ فنقسم: $\int_0^\pi\sin x\,dx=2$ و$-\int_\pi^{3\pi/2}\sin x\,dx=1$. المجموع $3$. || $\sin$ is negative after $\pi$, so split: $\int_0^\pi\sin x\,dx=2$ and $-\int_\pi^{3\pi/2}\sin x\,dx=1$. The total is $3$.
+* وين تتغير الإشارة؟ || Where does the sign change? || \sin x=0\;\Rightarrow\;x=\h\pi
+* قسّم واعكس الثاني || Split and flip the second || \int_0^\pi\sin x\,dx\h-\int_\pi^{3\pi/2}\sin x\,dx
+* كامل || Integrate || 2+1=3
+d كل ربع موجة مساحته $1$، وعندنا ثلاث أرباع كلها فوق المحور بسبب المطلق. || Each quarter wave has area $1$, and there are three, all above the axis because of the absolute value.
+@2 5.7 2 log@6:44 basic@8:34 g:longdiv
+$\int_1^2\frac{(x-1)^3}{x^2}\,dx=$
+= $-2+3\ln2$
+- $\ln9$
+- $\frac32+\ln2$
+- $2\ln3-\sqrt2$
+- $1-2\ln2$
+? Q(lambda x:(x-1)**3/x**2,1,2)
+> فك المكعب ووزّع على $x^2$: $x-3+\frac3x-\frac1{x^2}$. $\left[\frac{x^2}2-3x+3\ln x+\frac1x\right]_1^2=-2+3\ln2$. || Expand the cube and divide by $x^2$: $x-3+\frac3x-\frac1{x^2}$. $\left[\frac{x^2}2-3x+3\ln x+\frac1x\right]_1^2=-2+3\ln2$.
+* فك المكعب || Expand the cube || (x-1)^3=x^3-3x^2+3x-1
+* اقسم كل حد على $x^2$ || Divide each term by $x^2$ || \int_1^2\Big(x-3+\frac3x-\frac1{x^2}\Big)dx
+* كامل || Integrate || \Big[\frac{x^2}2-3x+3\ln x+\frac1x\Big]_1^2
+* عوّض || Substitute || \Big(2-6+3\ln2+\frac12\Big)-\Big(\frac12-3+1\Big)=-2+3\ln2
+@3 5.5 1 us@2:24
+$\int\frac{\cos\left(\frac\pi x\right)}{x^2}\,dx=$
+= $-\frac1\pi\sin\left(\frac\pi x\right)+C$
+- $\sin\left(\frac\pi x\right)+C$
+- $-\frac1\pi\sin(\pi x)+C$
+- $-\frac1x\sin(\pi x)+C$
+- $-\frac x\pi\sin\left(\frac\pi x\right)+C$
+> $u=\frac\pi x$ و$du=-\frac\pi{x^2}\,dx$: $-\frac1\pi\int\cos u\,du=-\frac1\pi\sin\frac\pi x+C$. || $u=\frac\pi x$ and $du=-\frac\pi{x^2}\,dx$: $-\frac1\pi\int\cos u\,du=-\frac1\pi\sin\frac\pi x+C$.
+* اللي داخل $\cos$ هو $u$ || The inside of $\cos$ is $u$ || u=\frac\pi x,\qquad\frac{dx}{x^2}=\h{-\frac{du}\pi}
+* كامل || Integrate || -\frac1\pi\int\cos u\,du=-\frac1\pi\sin u
+* ارجع لـ$x$ || Back to $x$ || -\frac1\pi\sin\frac\pi x+C
+@4 5.5 3 usd@0:00 evenodd b:sub,even g:symm
+If $\int_0^4e^{(x-2)^4}\,dx=k$, then the value of $\int_0^4xe^{(x-2)^4}\,dx=$
+= $2k$
+- $k$
+- $k^4$
+- $k^2$
+- $4k^2$
+? 1
+> $u=x-2$ فـ $x=u+2$ والحدود $-2$ إلى $2$: $\int_{-2}^2ue^{u^4}\,du+2\int_{-2}^2e^{u^4}\,du$. الأول فردي فيروح، والثاني $2k$. || $u=x-2$, so $x=u+2$ and the limits are $-2$ to $2$: $\int_{-2}^2ue^{u^4}\,du+2\int_{-2}^2e^{u^4}\,du$. The first is odd and vanishes, the second is $2k$.
+* انقل المركز للصفر || Move the centre to zero || u=x-2,\quad x=\h{u+2},\quad-2\to2
+* وزّع || Split || \int_{-2}^2\x{ue^{u^4}}\,du+\h2\int_{-2}^2e^{u^4}\,du
+* الأول فردي، والثاني هو $k$ || The first is odd, the second is $k$ || 0+2k=2k
+@5 5.4 3 ftc1@5:01 b:ftc2 g:findc
+If $x\sin(\pi x)=\int_0^{x^2}f(t)\,dt$, where $f$ is a continuous function, then $f(4)=$
+= $\frac\pi2$
+- $2$
+- $\frac23\pi$
+- $2\pi$
+- $\frac32\pi$
+? pi/2
+> اشتق الطرفين: $\sin\pi x+\pi x\cos\pi x=2xf(x^2)$. نبي $x^2=4$ فـ $x=2$: $0+2\pi=4f(4)\Rightarrow f(4)=\frac\pi2$. || Differentiate both sides: $\sin\pi x+\pi x\cos\pi x=2xf(x^2)$. We want $x^2=4$, so $x=2$: $0+2\pi=4f(4)\Rightarrow f(4)=\frac\pi2$.
+! عشان تطلع $f(4)$ حط $x=2$ مو $x=4$. || To get $f(4)$ put $x=2$, not $x=4$.
+* اشتق اليسار: ضرب || Differentiate the left: a product || \sin\pi x+\pi x\cos\pi x
+* اشتق اليمين || Differentiate the right || f(x^2)\cdot\h{2x}
+* نبي $x^2=4$ || We want $x^2=4$ || x=\h2:\quad0+2\pi=4f(4)
+* حل || Solve || f(4)=\frac\pi2
+@6 5.5 2 us@13:38 usd@6:48 g:shift
+$\int_1^5\frac{x\,dx}{\sqrt{2x-1}}=$
+= $\frac{16}3$
+- $\frac83$
+- $\frac{13}3$
+- $\frac{14}3$
+- $\frac{11}3$
+? Q(lambda x:x/sq(2*x-1),1,5)
+> $u=\sqrt{2x-1}$ فـ $x=\frac{u^2+1}2$ و$dx=u\,du$ من $1$ إلى $3$: $\frac12\int_1^3(u^2+1)\,du=\frac12\left(12-\frac43\right)=\frac{16}3$. || $u=\sqrt{2x-1}$, so $x=\frac{u^2+1}2$ and $dx=u\,du$ from $1$ to $3$: $\frac12\int_1^3(u^2+1)\,du=\frac12\left(12-\frac43\right)=\frac{16}3$.
+* خذ الجذر كله $u$ || Take the whole root as $u$ || u^2=2x-1,\quad x=\h{\frac{u^2+1}2},\quad dx=u\,du
+* الـ$u$ تختصر || The $u$ cancels || \int_1^3\frac{u^2+1}{2\x u}\,\x u\,du=\frac12\int_1^3(u^2+1)\,du
+* كامل || Integrate || \frac12\Big[\frac{u^3}3+u\Big]_1^3=\frac12\Big(12-\frac43\Big)=\frac{16}3
+@7 5.4 3 ftc1@1:24 b:ftc2
+The curve $y=\int_1^x\frac{t^2+1}{\sqrt t}\,dt$ concave up on the interval:
+= $(1,\infty)$
+- $\left(\frac12,\infty\right)$
+- $(0,\sqrt3)$
+- $(-\infty,\sqrt3)$
+- $(0,1)$
+? 1
+> $y'=\frac{x^2+1}{\sqrt x}=x^{3/2}+x^{-1/2}$، و$y''=\frac{3x^2-1}{2x^{3/2}}>0$ لما $x>\frac1{\sqrt3}\approx0.577$. الفترة الوحيدة اللي كلها بعد $0.577$ هي $(1,\infty)$. || $y'=\frac{x^2+1}{\sqrt x}=x^{3/2}+x^{-1/2}$, and $y''=\frac{3x^2-1}{2x^{3/2}}>0$ when $x>\frac1{\sqrt3}\approx0.577$. The only interval that lies entirely past $0.577$ is $(1,\infty)$.
+! $\frac12$ أصغر من $0.577$، فأول $\left(\frac12,\infty\right)$ مو concave up. || $\frac12$ is less than $0.577$, so the start of $\left(\frac12,\infty\right)$ is not concave up.
+* أول مشتقة من النظرية || The first derivative from the theorem || y'=\frac{x^2+1}{\sqrt x}=x^{3/2}+x^{-1/2}
+* الثانية || The second || y''=\frac32x^{1/2}-\frac12x^{-3/2}=\frac{\h{3x^2-1}}{2x^{3/2}}
+* متى موجبة؟ || When is it positive? || 3x^2>1\;\Rightarrow\;x>\frac1{\sqrt3}\approx\h{0.577}
+* أي خيار كله بعدها؟ || Which choice lies fully past it? || (1,\infty)
+@8 5.4 2 ftc1@3:25 ftc1@7:50 b:ftc2 g:ftc2
+$\frac d{dx}\left[\int_{1-3x}^1\frac{u^3}{1+u^2}\,du\right]=$
+= $\frac{3(1-3x)^3}{1+(1-3x)^2}$
+- $\frac{3x^3}{1+x^2}$
+- $\frac{-3(1-3x)^3}{1+(1-3x)^2}$
+- $\frac{(1-3x)^3}{1+(1-3x)^2}$
+- $\frac12$
+? mp.diff(lambda x:Q(lambda t:t**3/(1+t*t),1-3*x,1),mp.mpf('.7'))
+> المتغير في الحد **السفلي** فنحط سالب، ومشتقة $1-3x$ هي $-3$: السالبين يعطون $+3$. || The variable is in the **lower** limit, so there is a minus, and the derivative of $1-3x$ is $-3$: the two minuses give $+3$.
+* سالب لأنه الحد السفلي || A minus because it is the lower limit || \h-\frac{(1-3x)^3}{1+(1-3x)^2}\cdot(1-3x)'
+* مشتقة الحد || The derivative of the limit || (1-3x)'=\h{-3}
+* سالب في سالب || Minus times minus || \frac{3(1-3x)^3}{1+(1-3x)^2}
+@9 5.3 2 rs@45:06 basic@1:10:16 g:limsum
+$\lim_{n\to\infty}\frac3n\sum_{i=1}^n\left[\left(\frac{3i}n\right)^3-6\left(\frac{3i}n\right)\right]=$
+= $-\frac{27}4$
+- $\frac{27}4$
+- $\frac{29}4$
+- $-\frac{29}4$
+- $-\frac{26}4$
+? Q(lambda x:x**3-6*x,0,3)
+> $\Delta x=\frac3n$ و$x=\frac{3i}n$ من $0$ إلى $3$: $\int_0^3(x^3-6x)\,dx=\frac{81}4-27=-\frac{27}4$. || $\Delta x=\frac3n$ and $x=\frac{3i}n$ from $0$ to $3$: $\int_0^3(x^3-6x)\,dx=\frac{81}4-27=-\frac{27}4$.
+* العرض من اللي برا || The width is outside || \Delta x=\h{\frac3n}\;\Rightarrow\;b-a=3
+* حط $x$ مكان $\frac{3i}n$ || Put $x$ in place of $\frac{3i}n$ || \int_0^3(\h x^3-6\h x)\,dx
+* كامل || Integrate || \Big[\frac{x^4}4-3x^2\Big]_0^3=\frac{81}4-27=-\frac{27}4
+@10 5.3 2 geom basic@1:48:03 b:area-int g:circle
+$\int_0^5\left(x-\sqrt{25-x^2}\right)dx=$
+= $\frac{50-25\pi}4$
+- $\frac{40-25\pi}4$
+- $\frac{25-25\pi}2$
+- $\frac{25-50\pi}2$
+- $\frac{50+\pi}4$
+? Q(lambda x:x-sq(25-x*x),0,5)
+> مثلث ناقص ربع دائرة: $\frac12\cdot5\cdot5-\frac14\pi\cdot25=\frac{25}2-\frac{25\pi}4=\frac{50-25\pi}4$. || A triangle minus a quarter circle: $\frac12\cdot5\cdot5-\frac14\pi\cdot25=\frac{25}2-\frac{25\pi}4=\frac{50-25\pi}4$.
+* $x$ مثلث || $x$ is a triangle || \int_0^5x\,dx=\frac12\cdot5\cdot5=\h{\frac{25}2}
+* الجذر ربع دائرة نصف قطرها $5$ || The root is a quarter circle of radius $5$ || \frac14\pi(5)^2=\h{\frac{25\pi}4}
+* اطرح ووحّد المقام || Subtract over one denominator || \frac{25}2-\frac{25\pi}4=\frac{50-25\pi}4
+@11 5.3 2 rs@45:06 rs@37:57 b:def-int g:deflim
+$\int_1^3\sqrt{4+x^2}\,dx=$
+= $\lim_{n\to\infty}\sum_{i=1}^n\left(\sqrt{4+\left(1+\frac{2i}n\right)^2}\right)\frac2n$
+- $\lim_{n\to\infty}\sum_{i=1}^n\left(\sqrt{4+\frac{4i^2}{n^2}}\right)\frac2n$
+- $\lim_{n\to\infty}\sum_{i=1}^n\left(\sqrt{4+\left(1+\frac in\right)^2}\right)\frac1n$
+- $\lim_{n\to\infty}\sum_{i=1}^n\left(\sqrt{4+\left(1-\frac{2i}n\right)^2}\right)\frac2n$
+- $\lim_{n\to\infty}\sum_{i=1}^n\left(\sqrt{4+\left(1+\frac{2i}n\right)}\right)\frac2n$
+? 1
+> $\Delta x=\frac{3-1}n=\frac2n$ و$x_i=1+\frac{2i}n$. عوّض $x_i$ مكان $x$ مع التربيع. || $\Delta x=\frac{3-1}n=\frac2n$ and $x_i=1+\frac{2i}n$. Put $x_i$ in place of $x$, keeping the square.
+* العرض || The width || \Delta x=\frac{3-1}n=\h{\frac2n}
+* نقطة القطعة || The point on each piece || x_i=a+i\Delta x=\h{1+\frac{2i}n}
+* عوّض، ولا تنسى التربيع || Substitute, and do not forget the square || \sum_{i=1}^n\sqrt{4+\Big(1+\frac{2i}n\Big)^{\h2}}\cdot\frac2n
+@12 5.2 1 rs@3:06 rs@15:38 g:ends
+If $U$ and $L$ are upper and lower sums for $f(x)=x^2$, $0\le x\le2$, with $n=4$ then $\frac{U+L}2=$
+= $\frac{11}4$
+- $\frac{15}4$
+- $\frac74$
+- $\frac{13}4$
+- $3$
+? (rs(lambda x:x*x,0,2,4,0)+rs(lambda x:x*x,0,2,4,1))/2
+> $\Delta x=\frac12$. $L$ من اليسار: $\frac12\left(0+\frac14+1+\frac94\right)=\frac74$، و$U$ من اليمين: $\frac12\left(\frac14+1+\frac94+4\right)=\frac{15}4$. المتوسط $\frac{11}4$. || $\Delta x=\frac12$. $L$ from the left: $\frac12\left(0+\frac14+1+\frac94\right)=\frac74$, and $U$ from the right: $\frac12\left(\frac14+1+\frac94+4\right)=\frac{15}4$. The average is $\frac{11}4$.
+* تزيد: الأصغر يسار || Increasing: the smallest is on the left || L=\frac12\Big(0+\frac14+1+\frac94\Big)=\h{\frac74}
+* والأكبر يمين || And the largest on the right || U=\frac12\Big(\frac14+1+\frac94+4\Big)=\h{\frac{15}4}
+* المتوسط || The average || \frac12\Big(\frac74+\frac{15}4\Big)=\frac{11}4
+@13 7.1 3 area@7:24 g:halves
+Find the number $b$ such that the line $y=b$ divides the region bounded by the curves $y=x^2$ and $y=4$ into two equal halves.
+= $2\sqrt[3]2$
+- $2$
+- $2\sqrt[3]4$
+- $4$
+- $8$
+? 2*mp.cbrt(2)
+> كامل بـ $dy$ (نص المنطقة يكفي): $\int_0^b\sqrt y\,dy=\int_b^4\sqrt y\,dy\Rightarrow b^{3/2}=8-b^{3/2}\Rightarrow b^{3/2}=4\Rightarrow b=4^{2/3}=2\sqrt[3]2$. || Integrate with $dy$ (half the region is enough): $\int_0^b\sqrt y\,dy=\int_b^4\sqrt y\,dy\Rightarrow b^{3/2}=8-b^{3/2}\Rightarrow b^{3/2}=4\Rightarrow b=4^{2/3}=2\sqrt[3]2$.
+* الخط أفقي، فأسهل بـ $dy$ || The line is horizontal, so $dy$ is easier || x=\sqrt y:\quad\int_0^b\sqrt y\,dy=\int_b^4\sqrt y\,dy
+* كامل الطرفين || Integrate both sides || \x{\frac23}b^{3/2}=\x{\frac23}\big(8-b^{3/2}\big)
+* حل || Solve || 2b^{3/2}=8\;\Rightarrow\;b^{3/2}=\h4
+* ارفع للأس $\frac23$ || Raise to the power $\frac23$ || b=4^{2/3}=\sqrt[3]{16}=2\sqrt[3]2
+d الخط $y=b$ يقسم المنطقة نصين متساويين. $b$ أعلى من النص لأن المنطقة أعرض فوق. || The line $y=b$ cuts the region into equal halves. $b$ is above the middle because the region is wider at the top.
+@14 7.1 2 area@4:17 g:absarea
+Find the area of the region enclosed by the curves $y=x^2$ and $y=2-|x|$
+= $\frac73$
+- $\frac{13}3$
+- $\frac53$
+- $\frac76$
+- $\frac56$
+? Q(lambda x:2-abs(x)-x*x,-1,1,0)
+> متماثلة: على اليمين $2-x=x^2\Rightarrow x=1$. $2\int_0^1(2-x-x^2)\,dx=2\cdot\frac76=\frac73$. || Symmetric: on the right $2-x=x^2\Rightarrow x=1$. $2\int_0^1(2-x-x^2)\,dx=2\cdot\frac76=\frac73$.
+* الاثنين زوجيين: ضعف اليمين || Both even: twice the right side || x\ge0:\quad x^2=2-x\;\Rightarrow\;x=\h1
+* فوق ناقص تحت || Top minus bottom || \h2\int_0^1(2-x-x^2)\,dx
+* كامل || Integrate || 2\Big(2-\frac12-\frac13\Big)=\frac73
+d متماثلة حول محور $y$، فنحسب اليمين ونضاعفه. || Symmetric about the $y$-axis, so work out the right side and double it.
+@15 7.2 2 disk@0:00 disk@7:45 g:washer
+Find the volume of the solid obtained by rotating the region bounded by the curves $y=x^2$ and $x=y^2$ about the line $y=1$.
+= $\frac{11}{30}\pi$
+- $\frac\pi3$
+- $\frac\pi6$
+- $\frac{13}{30}\pi$
+- $\frac\pi2$
+? pi*Q(lambda x:(1-x*x)**2-(1-sq(x))**2,0,1)
+> المحور $y=1$ فوق المنطقة. $R=1-x^2$ (الأبعد) و$r=1-\sqrt x$: $\pi\int_0^1\left((1-x^2)^2-(1-\sqrt x)^2\right)dx=\frac{11\pi}{30}$. || The axis $y=1$ is above the region. $R=1-x^2$ (the farther) and $r=1-\sqrt x$: $\pi\int_0^1\left((1-x^2)^2-(1-\sqrt x)^2\right)dx=\frac{11\pi}{30}$.
+* المسافات من $y=1$ || Distances from $y=1$ || R=1-x^2,\qquad r=1-\sqrt x
+* washer || Washer || \pi\int_0^1\big((1-x^2)^2-(1-\sqrt x)^2\big)\,dx
+* فك الأقواس || Expand || \pi\int_0^1(x^4-2x^2-x+2\sqrt x)\,dx
+* كامل || Integrate || \pi\Big(\frac15-\frac23-\frac12+\frac43\Big)=\frac{11\pi}{30}
+d المحور فوق المنطقة، فالمنحنى الأبعد $x^2$ يعطي $R$ والأقرب $\sqrt x$ يعطي $r$. || The axis is above the region, so the farther curve $x^2$ gives $R$ and the nearer one $\sqrt x$ gives $r$.
+@16 7.2 3 disk@15:03 disk@11:21 g:washer
+The volume of the solid obtained by rotating the region bounded by the curves $y=\ln x$, $y=-1$, $y=1$ and $x=0$ about $x=-1$ is given by
+= $\pi\int_{-1}^1(e^{2y}+2e^y)\,dy$
+- $\pi\int_{-1}^1[(1+e^y)^2-e^{2y}]\,dy$
+- $2\pi\int_0^1(e^{2y}+2e^y)\,dy$
+- $2\pi\int_0^1[(1+\ln x)^2-1]\,dx$
+- $\pi\int_{-1}^1[(1+\ln x)^2-e^x]\,dx$
+? 1
+> المحور عمودي فنكامل بـ $dy$، و$x=e^y$. $R=e^y+1$ و$r=0-(-1)=1$: $\pi\int_{-1}^1\left((e^y+1)^2-1\right)dy=\pi\int_{-1}^1(e^{2y}+2e^y)\,dy$. || The axis is vertical, so integrate with $dy$, and $x=e^y$. $R=e^y+1$ and $r=0-(-1)=1$: $\pi\int_{-1}^1\left((e^y+1)^2-1\right)dy=\pi\int_{-1}^1(e^{2y}+2e^y)\,dy$.
+! الورقة الأصلية ما ذكرت $x=0$ مع الحدود، وهو مفهوم من جواب المفتاح (نصف القطر الداخلي $1$)، فأضفناه عشان السؤال يكون كامل. || The original paper leaves out $x=0$ from the list of boundaries. The key's answer implies it (inner radius $1$), so we added it to make the question complete.
+* المحور عمودي، فنحتاج $x$ بدلالة $y$ || The axis is vertical, so we need $x$ in terms of $y$ || y=\ln x\;\Rightarrow\;x=\h{e^y}
+* المسافات من $x=-1$ || Distances from $x=-1$ || R=e^y+1,\qquad r=0-(-1)=\h1
+* washer || Washer || \pi\int_{-1}^1\big((e^y+1)^2-1\big)\,dy
+* فك القوس || Expand || \pi\int_{-1}^1(e^{2y}+2e^y+\x1-\x1)\,dy
+@17 7.2 2 disk@5:06 g:diskline
+The volume of the solid obtained by rotating the region bounded by the curves $y=6-x^2$ and $y=2$ about $y=2$ is
+= $2\pi\int_0^2(4-x^2)^2\,dx$
+- $\pi\int_{-2}^2[(6-x^2)^2-4]\,dx$
+- $2\pi\int_0^2[(4-x^2)^2-4]\,dx$
+- $2\pi\int_0^2(x^2+4)^2\,dx$
+- $\pi\int_{-2}^2(x^2-4)\,dx$
+? 1
+> المنطقة ملاصقة للمحور $y=2$، فهي disk: $R=6-x^2-2=4-x^2$ من $-2$ إلى $2$. زوجية: $2\pi\int_0^2(4-x^2)^2\,dx$. || The region touches the axis $y=2$, so it is a disk: $R=6-x^2-2=4-x^2$ from $-2$ to $2$. Even: $2\pi\int_0^2(4-x^2)^2\,dx$.
+* التقاطع || The intersection || 6-x^2=2\;\Rightarrow\;x=\h{\pm2}
+* نصف القطر من المحور || The radius from the axis || R=(6-x^2)-2=4-x^2
+* disk، وزوجية || A disk, and even || \pi\int_{-2}^2(4-x^2)^2\,dx=\h2\pi\int_0^2(4-x^2)^2\,dx
+@18 7.2 2 disk@5:06 g:diskline
+The volume of the solid obtained by rotating the region bounded by the curves $x=\sqrt y$, $x=0$ and $y=1$ about $y=1$ is
+= $\frac{8\pi}{15}$
+- $\frac{11\pi}{15}$
+- $\frac{13\pi}{15}$
+- $\frac7{13}\pi$
+- $\frac35\pi$
+? pi*Q(lambda x:(1-x*x)**2,0,1)
+> $x=\sqrt y$ هي $y=x^2$. المنطقة بين المنحنى و$y=1$ وملاصقة للمحور: $R=1-x^2$. $\pi\int_0^1(1-x^2)^2\,dx=\pi\left(1-\frac23+\frac15\right)=\frac{8\pi}{15}$. || $x=\sqrt y$ is $y=x^2$. The region lies between the curve and $y=1$ and touches the axis: $R=1-x^2$. $\pi\int_0^1(1-x^2)^2\,dx=\pi\left(1-\frac23+\frac15\right)=\frac{8\pi}{15}$.
+* اكتبها $y=$ || Write it as $y=$ || x=\sqrt y\;\Rightarrow\;y=x^2,\quad0\le x\le1
+* نصف القطر من $y=1$ || The radius from $y=1$ || R=\h{1-x^2}
+* disk || Disk || \pi\int_0^1(1-2x^2+x^4)\,dx
+* كامل || Integrate || \pi\Big(1-\frac23+\frac15\Big)=\frac{8\pi}{15}
+d نصف القطر من المحور $y=1$ نازل إلى المنحنى. || The radius goes from the axis $y=1$ down to the curve.

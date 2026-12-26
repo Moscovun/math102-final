@@ -1,0 +1,45 @@
+@ 5.8 | Inverse Trig: Integration | معكوس المثلثات | 5.8 ## 5.8 | Inverse Trig: Integration | Inverse Trig Integrals | 5.8
+G تعرف الأشكال الثلاثة من نظرة ## Recognize the three forms at a glance
+G تكمّل المربع عشان توصل لها ## Complete the square to reach them
+G تقسم البسط بين $\ln$ أو جذر وبين arctan أو arcsin ## Split the top between a $\ln$ or a root and an arctan or arcsin
+Z عندك ثلاث أشكال بس. كل السؤال إنك تخلي اللي قدامك يشبه واحد منها. ## There are only three forms. The whole job is to make what you have look like one of them.
+Z فيها **ثابت تربيع** $a^2$ و**شي تربيع** $u^2$. طلع $a$ و $u$ وخلصت. ## They contain a **constant squared** $a^2$ and **something squared** $u^2$. Find $a$ and $u$ and you are done.
+H الأشكال الثلاثة ## The three forms
+F \int\frac{du}{\sqrt{a^2-u^2}}=\arcsin\frac ua+C,\qquad\int\frac{du}{a^2+u^2}=\frac1a\arctan\frac ua+C
+F \int\frac{du}{u\sqrt{u^2-a^2}}=\frac1a\operatorname{arcsec}\frac{|u|}a+C
+P الـ $\frac1a$ مع arctan و arcsec بس. مع arcsin ما فيه. ## The $\frac1a$ comes with arctan and arcsec only. There is none with arcsin.
+E 232-15
+S $x^4=(x^2)^2$، فخذ $u=x^2$ و $a=5$. ## $x^4=(x^2)^2$, so take $u=x^2$ and $a=5$.
+S $x\,dx=\frac{du}2$. ## $x\,dx=\frac{du}2$.
+S $\frac12\cdot\frac15\arctan\frac{x^2}5+C$. ## $\frac12\cdot\frac15\arctan\frac{x^2}5+C$.
+H تكملة المربع ## Completing the square
+P فيه $x^2$ و $x$ مع بعض؟ كمّل المربع: خذ نص معامل $x$ وربعه. ## An $x^2$ and an $x$ together? Complete the square: take half the coefficient of $x$ and square it.
+E 223-7
+S $x^2+4x+8=(x+2)^2+4$. ## $x^2+4x+8=(x+2)^2+4$.
+S $u=x+2$ و $a=2$: $2\cdot\frac12\arctan\frac{x+2}2$. ## $u=x+2$ and $a=2$: $2\cdot\frac12\arctan\frac{x+2}2$.
+S من $-2$ إلى $3$: $\arctan\frac52$. ## From $-2$ to $3$: $\arctan\frac52$.
+E 261-11
+S $5x-x^2=\frac{25}4-\left(x-\frac52\right)^2$. ## $5x-x^2=\frac{25}4-\left(x-\frac52\right)^2$.
+S arcsin مع $a=\frac52$. ## An arcsin with $a=\frac52$.
+S $\arcsin\frac12-\arcsin0=\frac\pi6$. ## $\arcsin\frac12-\arcsin0=\frac\pi6$.
+H البسط فيه $x$ وثابت: اقسمه ## A top with an $x$ and a constant: split it
+P مثل $\frac{2x-3}{\sqrt{4x-x^2}}$. خل البسط (مشتقة اللي تحت) زائد ثابت. الأول جذر أو $\ln$، والثاني arcsin أو arctan. ## Like $\frac{2x-3}{\sqrt{4x-x^2}}$. Write the top as (the derivative of the inside) plus a constant. The first gives a root or a $\ln$, the second an arcsin or arctan.
+H زوايا لازم تعرفها ## Angles you must know
+T القيمة || $\frac12$ || $\frac1{\sqrt2}$ || $\frac{\sqrt3}2$ || $1$ ## Value || $\frac12$ || $\frac1{\sqrt2}$ || $\frac{\sqrt3}2$ || $1$
+T $\arcsin$ || $\frac\pi6$ || $\frac\pi4$ || $\frac\pi3$ || $\frac\pi2$
+T القيمة || $0$ || $\frac1{\sqrt3}$ || $1$ || $\sqrt3$ ## Value || $0$ || $\frac1{\sqrt3}$ || $1$ || $\sqrt3$
+T $\arctan$ || $0$ || $\frac\pi6$ || $\frac\pi4$ || $\frac\pi3$
+W تنسى $\frac1a$ في arctan. ## Forgetting the $\frac1a$ in arctan.
+W تنسى الثابت من $u=2x$ أو $u=3x$. ## Forgetting the constant that comes from $u=2x$ or $u=3x$.
+W معامل $x^2$ سالب؟ طلع السالب برا قبل ما تكمل المربع. ## Is the coefficient of $x^2$ negative? Take the minus out before completing the square.
+C أحفظ الأشكال الثلاثة ## I know the three forms
+C أكمّل المربع بسرعة ## I can complete the square quickly
+C أعرف متى $\ln$ ومتى arctan ## I know when it is a $\ln$ and when an arctan
+D Inverse trigonometric || معكوس الدوال المثلثية ## Inverse trigonometric || The functions that undo sin, cos and tan
+D Completing the square || تكملة المربع ## Completing the square || Writing a quadratic as a square plus a constant
+D arcsin, sin⁻¹ || نفس الشي، طريقتين للكتابة ## arcsin, sin⁻¹ || The same thing written two ways
+K $\int\frac{du}{a^2+u^2}$ || $\frac1a\arctan\frac ua+C$
+K $\int\frac{du}{\sqrt{a^2-u^2}}$ || $\arcsin\frac ua+C$
+K $\int\frac{du}{u\sqrt{u^2-a^2}}$ || $\frac1a\operatorname{arcsec}\frac{|u|}a+C$
+K $\arctan\sqrt3$ || $\frac\pi3$
+K $\arcsin\frac12$ || $\frac\pi6$

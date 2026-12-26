@@ -1,0 +1,176 @@
+@1 5.3 1 geom basic@1:48:03 b:area-int g:abs
+$\int_{-1}^1(1-|x|)\,dx=$
+= $1$
+- $2$
+- $3$
+- $4$
+- $8$
+? Q(lambda x:1-abs(x),-1,1,0)
+> الرسمة مثلث قاعدته $2$ وارتفاعه $1$: المساحة $\frac12\cdot2\cdot1=1$. || The graph is a triangle with base $2$ and height $1$: the area is $\frac12\cdot2\cdot1=1$.
+* الدالة زوجية، فخذ اليمين وضاعفه || The function is even, so take the right side and double it || \int_{-1}^1(1-|x|)\,dx=\h{2}\int_0^1(1-x)\,dx
+* كامل || Integrate || 2\Big[x-\frac{x^2}2\Big]_0^1=2\cdot\frac12=1
+d مثلث قاعدته من $-1$ إلى $1$ وارتفاعه $1$. || A triangle with base from $-1$ to $1$ and height $1$.
+@2 5.4 2 avg@0:00 b:avg g:mvt
+The value of $c$ guaranteed by the Mean Value Theorem for integrals for the function $f(x)=\sqrt x$ over the interval $[1,4]$ is
+= $\frac{196}{81}$
+- $\frac{144}{81}$
+- $\frac{196}9$
+- $\frac{144}9$
+- $\frac{49}9$
+? (Q(sq,1,4)/3)**2
+> النظرية تقول فيه $c$ قيمة الدالة عنده تساوي المتوسط. المتوسط $\frac13\int_1^4\sqrt x\,dx=\frac13\cdot\frac{14}3=\frac{14}9$، و$\sqrt c=\frac{14}9\Rightarrow c=\frac{196}{81}$. || The theorem says there is a $c$ where the function equals its average. The average is $\frac13\int_1^4\sqrt x\,dx=\frac13\cdot\frac{14}3=\frac{14}9$, and $\sqrt c=\frac{14}9\Rightarrow c=\frac{196}{81}$.
+* أول شي المتوسط || First the average || \frac1{4-1}\int_1^4\sqrt x\,dx=\frac13\cdot\frac23\Big[x^{3/2}\Big]_1^4=\frac29(8-1)=\h{\frac{14}9}
+* ساوِ الدالة عند $c$ بالمتوسط || Set the function at $c$ equal to the average || \sqrt c=\frac{14}9
+* ربّع، وتأكد إنها داخل الفترة || Square it, and check it is inside the interval || c=\frac{196}{81}\approx2.4\in[1,4]
+@3 5.4 2 ftc1@5:01 b:ftc2 g:ftc
+If $F(x)=\int_0^{x^3}\sin t^2\,dt$, then $\sqrt[3]{\frac6\pi}\,F'\left(\sqrt[6]{\frac\pi6}\right)=$
+= $\frac32$
+- $\frac12$
+- $3$
+- $2$
+- $1$
+? mp.cbrt(6/pi)*3*(pi/6)**(mp.mpf(1)/3)*sin(pi/6)
+> $F'(x)=\sin(x^6)\cdot3x^2$. عند $x=\sqrt[6]{\frac\pi6}$ يكون $x^6=\frac\pi6$ و$x^2=\sqrt[3]{\frac\pi6}$، والجذر التكعيبي يختصر مع اللي برا: $3\cdot\frac12=\frac32$. || $F'(x)=\sin(x^6)\cdot3x^2$. At $x=\sqrt[6]{\frac\pi6}$ we have $x^6=\frac\pi6$ and $x^2=\sqrt[3]{\frac\pi6}$, and the cube root cancels the one outside: $3\cdot\frac12=\frac32$.
+* حط $x^3$ مكان $t$ واضرب في مشتقته || Put $x^3$ in place of $t$ and multiply by its derivative || F'(x)=\sin\big((x^3)^2\big)\cdot\h{3x^2}=3x^2\sin(x^6)
+* عوّض $x=\sqrt[6]{\frac\pi6}$ || Substitute $x=\sqrt[6]{\frac\pi6}$ || x^6=\frac\pi6,\qquad x^2=\sqrt[3]{\frac\pi6}
+* الجذور تختصر || The roots cancel || \x{\sqrt[3]{\frac6\pi}}\cdot3\,\x{\sqrt[3]{\frac\pi6}}\cdot\sin\frac\pi6=3\cdot\frac12=\frac32
+@4 5.5 1 us@5:47
+$\int\frac{x^3}{\sqrt{1+x^4}}\,dx=$
+= $\frac12\sqrt{1+x^4}+C$
+- $\sqrt{1+x^4}+C$
+- $\frac14\sqrt{1+x^4}+C$
+- $\frac12\ln(1+x^4)+C$
+- $2\sqrt{1+x^4}+C$
+> $u=1+x^4$ و$du=4x^3\,dx$: $\frac14\int u^{-1/2}\,du=\frac14\cdot2\sqrt u=\frac12\sqrt{1+x^4}+C$. || $u=1+x^4$ and $du=4x^3\,dx$: $\frac14\int u^{-1/2}\,du=\frac14\cdot2\sqrt u=\frac12\sqrt{1+x^4}+C$.
+* اللي تحت الجذر هو $u$ || What is under the root is $u$ || u=1+x^4,\qquad x^3\,dx=\h{\frac{du}4}
+* عوّض || Substitute || \frac14\int u^{-1/2}\,du=\frac14\cdot2u^{1/2}
+* ارجع لـ$x$ || Back to $x$ || \frac12\sqrt{1+x^4}+C
+@5 5.7 2 log@13:04 log@9:14 g:longdiv
+$\int\frac{x^3-4x^2-4x+20}{x^2-5}\,dx=$
+= $\frac{x^2}2-4x+\frac12\ln|x^2-5|+C$
+- $x^2-2x+\frac12\ln|x^2-5|+C$
+- $\frac{x^2}2+4x+\frac12\ln|x^2-5|+C$
+- $x^2+2x+\frac12\ln|x^2-5|+C$
+- $\frac{x^2}2-4x-\frac12\ln|x^2-5|+C$
+> القسمة تعطي $x-4+\frac x{x^2-5}$. الأخير $\ln$ مع نص لأن مشتقة المقام $2x$. || The division gives $x-4+\frac x{x^2-5}$. The last one is a $\ln$ with a half because the derivative of the bottom is $2x$.
+* قسمة مطولة || Long division || x^3-4x^2-4x+20=(x^2-5)(x-4)+\h{x}
+* وزّع || Split || \int\Big(x-4+\frac{\h x}{x^2-5}\Big)dx
+* البسط نص مشتقة المقام || The top is half the derivative of the bottom || \int\frac x{x^2-5}\,dx=\h{\frac12}\ln|x^2-5|
+* الجواب || The answer || \frac{x^2}2-4x+\frac12\ln|x^2-5|+C
+@6 5.8 3 inv@19:49 csq@18:50 g:arcsq
+$\int\frac{dx}{\sqrt{-2x^2+8x+4}}=$
+= $\frac{\sqrt2}2\arcsin\left[\frac{\sqrt6}6(x-2)\right]+C$
+- $\sqrt2\arcsin\left[\frac{\sqrt6}6(x-2)\right]+C$
+- $\frac{\sqrt2}2\arcsin\left[\frac{\sqrt6}6(x+2)\right]+C$
+- $\sqrt2\arcsin\left[\frac{\sqrt6}6(x+2)\right]+C$
+- $\frac{\sqrt2}2\arcsin(x-2)+C$
+> طلّع $2$: $-2x^2+8x+4=2\left(6-(x-2)^2\right)$. يطلع $\frac1{\sqrt2}\arcsin\frac{x-2}{\sqrt6}$، وبعد إنطاق الجذور: $\frac{\sqrt2}2\arcsin\left[\frac{\sqrt6}6(x-2)\right]+C$. || Take $2$ out: $-2x^2+8x+4=2\left(6-(x-2)^2\right)$. It gives $\frac1{\sqrt2}\arcsin\frac{x-2}{\sqrt6}$, and after clearing the roots: $\frac{\sqrt2}2\arcsin\left[\frac{\sqrt6}6(x-2)\right]+C$.
+* طلّع $-2$ من الـ$x$ || Take $-2$ out of the $x$ terms || -2x^2+8x+4=-2(x^2-4x)+4
+* كمّل المربع || Complete the square || -2(x^2-4x+\h4)+\h8+4=2\big(6-(x-2)^2\big)
+* الـ$2$ تطلع برا بجذرها || The $2$ comes out as a root || \frac1{\sqrt2}\int\frac{dx}{\sqrt{(\h{\sqrt6})^2-(x-2)^2}}=\frac1{\sqrt2}\arcsin\frac{x-2}{\sqrt6}
+* خلص الجذور من المقام || Clear the roots from the bottom || \frac{\sqrt2}2\arcsin\Big[\frac{\sqrt6}6(x-2)\Big]+C
+@7 5.9 2 hypid@8:12 hypdef@2:02 g:ecosh
+$\int_0^{\ln2}2e^{-x}\cosh x\,dx=$
+= $\frac38+\ln2$
+- $\frac14+\ln2$
+- $\frac18+\ln2$
+- $\frac38+\ln3$
+- $\frac18+\ln3$
+> بدّل $\cosh x$ بتعريفها: $2e^{-x}\cdot\frac{e^x+e^{-x}}2=1+e^{-2x}$. التكامل $\left[x-\frac12e^{-2x}\right]_0^{\ln2}=\ln2-\frac18+\frac12=\frac38+\ln2$. || Replace $\cosh x$ by its definition: $2e^{-x}\cdot\frac{e^x+e^{-x}}2=1+e^{-2x}$. The integral is $\left[x-\frac12e^{-2x}\right]_0^{\ln2}=\ln2-\frac18+\frac12=\frac38+\ln2$.
+! فيها $e^x$ وhyperbolic مع بعض؟ ارجع للتعريف على طول. || An $e^x$ next to a hyperbolic function? Go straight to the definition.
+* عوّض بالتعريف || Use the definition || \x{2}e^{-x}\cdot\frac{e^x+e^{-x}}{\x{2}}=1+e^{-2x}
+* كامل || Integrate || \Big[x-\frac12e^{-2x}\Big]_0^{\ln2}
+* $e^{-2\ln2}=\frac14$ || $e^{-2\ln2}=\frac14$ || \ln2-\frac12\cdot\h{\frac14}+\frac12=\frac38+\ln2
+@8 7.1 1 area@1:08 g:areax
+The area of the region bounded by the graphs of the equations $f(x)=\frac1{9x^2}$, $y=1$, $x=1$ and $x=2$ is
+= $\frac{17}{18}$
+- $\frac{15}{16}$
+- $\frac{18}{17}$
+- $\frac{16}{15}$
+- $1$
+? Q(lambda x:1-1/(9*x*x),1,2)
+> على $[1,2]$ الخط $y=1$ فوق لأن $\frac1{9x^2}\le\frac19$. $\int_1^2\left(1-\frac1{9x^2}\right)dx=1-\frac19\cdot\frac12=\frac{17}{18}$. || On $[1,2]$ the line $y=1$ is on top because $\frac1{9x^2}\le\frac19$. $\int_1^2\left(1-\frac1{9x^2}\right)dx=1-\frac19\cdot\frac12=\frac{17}{18}$.
+* مين فوق؟ || Which is on top? || \frac1{9x^2}\le\frac19<1\;\Rightarrow\;\h{y=1}
+* فوق ناقص تحت || Top minus bottom || \int_1^2\Big(1-\frac1{9x^2}\Big)dx=\Big[x+\frac1{9x}\Big]_1^2
+* عوّض || Substitute || \Big(2+\frac1{18}\Big)-\Big(1+\frac19\Big)=\frac{17}{18}
+d الخط $y=1$ فوق والمنحنى قريب من الصفر، من $1$ إلى $2$. || The line $y=1$ is on top and the curve is close to zero, from $1$ to $2$.
+@9 7.1 2 area@9:41 g:cubic
+The area of the region bounded by the graphs of the functions $f(x)=x^3+2$ and $g(x)=x+2$ is
+= $\frac12$
+- $\frac14$
+- $1$
+- $2$
+- $4$
+? Q(lambda x:abs(x**3-x),-1,1,0)
+> التقاطع $x^3=x\Rightarrow x=-1,0,1$. منطقتين متساويتين بالتماثل: $2\int_0^1(x-x^3)\,dx=2\cdot\frac14=\frac12$. || They meet where $x^3=x\Rightarrow x=-1,0,1$. Two equal regions by symmetry: $2\int_0^1(x-x^3)\,dx=2\cdot\frac14=\frac12$.
+! لو كاملت من $-1$ إلى $1$ مرة وحدة يطلع $0$. || Integrating from $-1$ to $1$ in one go gives $0$.
+* ثلاث نقاط تقاطع || Three meeting points || x^3+2=x+2\;\Rightarrow\;x(x^2-1)=0\;\Rightarrow\;x=\h{-1,0,1}
+* منطقتين متساويتين || Two equal regions || A=\h2\int_0^1(x-x^3)\,dx
+* كامل || Integrate || 2\Big[\frac{x^2}2-\frac{x^4}4\Big]_0^1=2\cdot\frac14=\frac12
+d منطقتين متساويتين: على اليسار المنحنى فوق، وعلى اليمين الخط فوق. || Two equal regions: on the left the curve is on top, on the right the line is.
+@10 5.3 2 prop@6:37 prop@1:44 b:props g:limits
+If $\int_{-3}^3f(x)\,dx+\int_3^6f(x)\,dx-\int_a^bf(x)\,dx=\int_{-1}^6f(x)\,dx$, for any integrable function $f(x)$, then $b-a=$
+= $2$
+- $-2$
+- $-1$
+- $1$
+- $0$
+? -1+3
+> أول اثنين يتصلون: $\int_{-3}^6$. فاللي نطرحه هو $\int_{-3}^6-\int_{-1}^6=\int_{-3}^{-1}$، يعني $a=-3$ و$b=-1$ و$b-a=2$. || The first two join: $\int_{-3}^6$. So what we take away is $\int_{-3}^6-\int_{-1}^6=\int_{-3}^{-1}$, meaning $a=-3$ and $b=-1$, so $b-a=2$.
+* الأولين ورا بعض || The first two follow each other || \int_{-3}^{\x3}+\int_{\x3}^6=\int_{-3}^6
+* انقل || Move terms || \int_a^b=\int_{-3}^6-\int_{-1}^6=\int_{\h{-3}}^{\h{-1}}
+* اطرح || Subtract || b-a=-1-(-3)=2
+@11 5.2 2 sig@10:14 rs@45:06 g:upper
+The upper sum (in terms of $n$, the number of subintervals) for the region bounded by the graph of the function $f(x)=5x^2$ and the $x$-axis on the interval $[0,1]$ is
+= $\frac53+\frac5{2n}+\frac5{6n^2}$
+- $\frac56+\frac5{2n}+\frac5{6n^2}$
+- $\frac53+\frac5{3n}+\frac5{6n^2}$
+- $\frac53+\frac5{2n}+\frac5{3n^2}$
+- $\frac53+\frac5{2n}+\frac5{2n^2}$
+? rs(lambda x:5*x*x,0,1,7,1)
+> الدالة تزيد، فالأكبر عند الطرف اليمين $x_i=\frac in$: $\frac5{n^3}\cdot\frac{n(n+1)(2n+1)}6=\frac53+\frac5{2n}+\frac5{6n^2}$. || The function increases, so the largest is at the right end $x_i=\frac in$: $\frac5{n^3}\cdot\frac{n(n+1)(2n+1)}6=\frac53+\frac5{2n}+\frac5{6n^2}$.
+* تزيد، فالأكبر يمين || Increasing, so the largest is on the right || \Delta x=\frac1n,\quad x_i=\h{\frac in}
+* المجموع || The sum || S(n)=\sum_{i=1}^n5\cdot\frac{i^2}{n^2}\cdot\frac1n=\frac5{n^3}\cdot\h{\frac{n(n+1)(2n+1)}6}
+* وزّع || Expand || \frac{5(2n^2+3n+1)}{6n^2}=\frac53+\frac5{2n}+\frac5{6n^2}
+d الدالة تزيد، فأعلى المستطيل عند الطرف اليمين والمستطيلات تغطي أكثر من المساحة. رسمناها على $n=4$. || The function increases, so each height is read at the right end and the rectangles cover more than the area. Drawn for $n=4$.
+@12 5.2 1 mid@1:18 g:mid
+Use the midpoint rule and $4$ rectangles to find an approximation of the area of the region bounded by the graph of the function $f(x)=x^2+4x$ and the $x$-axis over the interval $[0,4]$. The approximated area is
+= $53$
+- $54$
+- $55$
+- $56$
+- $57$
+? rs(lambda x:x*x+4*x,0,4,4,.5)
+> $\Delta x=1$ والمنتصفات $\frac12,\frac32,\frac52,\frac72$. مجموع مربعاتها $21$ ومجموعها $8$: $21+4\cdot8=53$. || $\Delta x=1$ and the midpoints are $\frac12,\frac32,\frac52,\frac72$. Their squares add to $21$ and they add to $8$: $21+4\cdot8=53$.
+* العرض والمنتصفات || The width and the midpoints || \Delta x=1,\qquad c=\h{\frac12,\ \frac32,\ \frac52,\ \frac72}
+* مجموع المربعات || The sum of squares || \frac{1+9+25+49}4=21
+* الباقي $4c$ || Then the $4c$ part || 4\Big(\frac12+\frac32+\frac52+\frac72\Big)=32
+* اجمع || Add || 1\cdot(21+32)=53
+@13 5.4 2 basic@2:21:52 b:ftc1 g:dist
+Let the velocity function $v(t)=t^2-t-12$ in feet per second, be given for a particle moving along a straight line, where $t$ is the time in seconds. The total distance (in feet) that the particle travels over the interval $[0,5]$ is equal to
+= $\frac{77}2$
+- $\frac{75}2$
+- $\frac{73}2$
+- $\frac{79}2$
+- $\frac{71}2$
+? Q(lambda t:abs(t*t-t-12),0,5,4)
+> المسافة = تكامل $|v|$. $v=(t-4)(t+3)$ سالبة قبل $4$ وموجبة بعدها: $\frac{104}3+\frac{23}6=\frac{77}2$. || Distance is the integral of $|v|$. $v=(t-4)(t+3)$ is negative before $4$ and positive after: $\frac{104}3+\frac{23}6=\frac{77}2$.
+! total distance غير displacement: لازم المطلق، وإلا الرجعة تنقص من المجموع. || Total distance is not displacement: you need the absolute value, or going back is subtracted.
+* متى يغير اتجاهه؟ || When does it turn? || t^2-t-12=(t-4)(t+3)=0\;\Rightarrow\;t=\h4
+* قسّم واعكس الجزء السالب || Split, and flip the negative part || \h{-}\int_0^4(t^2-t-12)\,dt+\int_4^5(t^2-t-12)\,dt
+* الجزء الأول || The first part || -\Big(\frac{64}3-8-48\Big)=\frac{104}3
+* الجزء الثاني || The second part || \frac{61}3-\frac92-12=\frac{23}6
+* اجمع || Add || \frac{208}6+\frac{23}6=\frac{77}2
+d الأحمر قبل $t=4$ يعني يرجع لورا، والأخضر قدام. المسافة تجمع الاثنين موجبين. || Red before $t=4$ means it moves back, green is forward. The distance adds both as positive.
+@14 5.7 3 log@14:52 g:seclog
+$\int\frac{\sec(2\ln t)+\tan(2\ln t)}t\,dt=$
+= $-\frac12\ln|1-\sin(2\ln t)|+C$
+- $\ln|1-\sin(2\ln t)|+C$
+- $\frac12\ln|1-\sin(2\ln t)|+C$
+- $-\ln|1-\sin(2\ln t)|+C$
+- $\frac14\ln|1-\sin(2\ln t)|+C$
+> $u=2\ln t$ و$\frac{dt}t=\frac{du}2$. و$\sec u+\tan u=\frac{1+\sin u}{\cos u}=\frac{\cos u}{1-\sin u}$، وهذا تكامله $-\ln|1-\sin u|$. || $u=2\ln t$ and $\frac{dt}t=\frac{du}2$. And $\sec u+\tan u=\frac{1+\sin u}{\cos u}=\frac{\cos u}{1-\sin u}$, whose integral is $-\ln|1-\sin u|$.
+* عوّض اللي داخل || Substitute the inside || u=2\ln t,\quad\frac{dt}t=\h{\frac{du}2}:\quad\frac12\int(\sec u+\tan u)\,du
+* حوّلها لـ$\sin$ و$\cos$ || Turn it into $\sin$ and $\cos$ || \sec u+\tan u=\frac{1+\sin u}{\cos u}
+* اضرب في المرافق $1-\sin u$ || Multiply by the conjugate $1-\sin u$ || \frac{1-\sin^2u}{\cos u(1-\sin u)}=\h{\frac{\cos u}{1-\sin u}}
+* البسط سالب مشتقة المقام || The top is minus the derivative of the bottom || \frac12\cdot\big(-\ln|1-\sin u|\big)=-\frac12\ln|1-\sin(2\ln t)|+C

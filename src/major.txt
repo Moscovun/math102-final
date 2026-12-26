@@ -1,0 +1,47 @@
+# final wording in src/app.js and src/index.html => wording on the pages of a major ({N} is 1 or 2) => its English
+فاينل  => ميجر  => Major
+ من كل فاينل =>  من كل ترم =>  from every term
+ورقة فاينل  => ورقة ميجر {N}  => Major {N} sheet: 
+الفاينل 20 سؤال، وكل رقم يجي عليه غالبًا نفس الموضوع. كل دائرة تحت سؤال من فاينل سابق: اضغطها، حل السؤال، وتتظلل لك. => ميجر {N} فيه 14 سؤال، وكل رقم يجي عليه غالبًا نفس الموضوع. كل دائرة تحت سؤال من ورقة سابقة: اضغطها، حل السؤال، وتتظلل لك. => Major {N} has 14 questions, and each number usually comes from the same topic. Every bubble below is a question from a past paper: click it, solve it, and it fills in.
+حل 20 سؤال ما حليتها => حل 14 سؤال ما حليتها => Solve 14 new questions
+ فاينلات في الموقع، مو ضمان. اضغط رقم السؤال عشان تحله من كل الأترام ورا بعض. =>  أترام في الموقع، مو ضمان. اضغط رقم السؤال عشان تحله من كلها ورا بعض. =>  terms on this site, not a guarantee. Click a question number to solve it from all of them in a row.
+الفاينلات الأقدم => أترام أقدم => Older terms
+ترتيب مواضيعها يختلف، و232 وقبلها كانت 28 سؤال. => ترتيب مواضيعها يختلف، و232 وقبلها كانت 18 سؤال. => Their topics come in a different order, and 232 and earlier had 18 questions.
+ من الفاينلات =>  من الأترام السابقة =>  from past papers
+كل سكشن: شرح من الصفر، أمثلة من الفاينلات، الفخاخ، ثم تدريب. الدوائر أسئلته. => كل سكشن: شرح من الصفر، أمثلة من الأولدات، الفخاخ، ثم تدريب. الدوائر أسئلته. => Each section has a lesson from zero, examples from past papers, the traps, then practice. The bubbles are its questions.
+سكاشن الفاينل => سكاشن ميجر {N} => Major {N} sections
+من مادة الاختبارين الأول والثاني، وتجي في الفاينل بعد. => مادة سابقة. => Earlier material.
+ · في آخر الفاينلات يجي عادة في  =>  · في آخر الأترام يجي عادة في  =>  · on recent papers it is usually 
+تدريب: أسئلة الفاينلات => تدريب: أسئلة الأولدات => Practice: past questions
+كل أسئلة الفاينلات. جاوب ويطلع لك الحل وصورة السؤال من الورقة. => كل أسئلة ميجر {N}. جاوب ويطلع لك الحل وصورة السؤال من الورقة. => Every Major {N} question. Answer it to see the solution and the question on the original paper.
+كل فاينل لحاله بنفس ترتيب أسئلته. => كل ورقة لحالها بنفس ترتيب أسئلتها. => Each paper on its own, with its questions in the original order.
+20 سؤال بنفس توزيع الفاينلات الأخيرة: كل رقم يجي من نفس مواضيعه. الجواب يطلع بعد التسليم. => 14 سؤال بنفس توزيع الأترام الأخيرة: كل رقم يجي من نفس مواضيعه. الجواب يطلع بعد التسليم. => 14 questions laid out like the recent papers: each number comes from its usual topics. Answers appear after you submit.
+120 دقيقة (زي الاختبار) => 90 دقيقة (زي الاختبار) => 90 minutes (like the exam)
+>90 دقيقة< => >60 دقيقة< => >60 minutes<
+من أي فاينل؟ => من أي ترم؟ => From which terms?
+فاينل واحد: تجيك ورقته كاملة بنفس ترتيبها ( => ترم واحد: تجيك ورقته كاملة بنفس ترتيبها ( => One term: you get the full paper in its original order (
+20 سؤال مخلوطة من الفاينلات اللي اخترتها. => 14 سؤال مخلوطة من الأترام اللي اخترتها. => 14 questions mixed from the terms you picked.
+ وقتها الأصلي 180 دقيقة بدل 120. =>  وقتها الأصلي 120 دقيقة بدل 90. =>  Its original time was 120 minutes, not 90.
+أسئلة تنحل بالنظر بس: نهايات متتابعات، وتتقارب ولا تتباعد، وأسئلة I, II, III. الخطأ ينقص 3 ثواني. => الأسئلة السهلة بس: قانون واحد أو خطوتين. الخطأ ينقص 3 ثواني. => Only the easy questions: one rule or two steps. A mistake costs 3 seconds.
+تتقارب ولا تتباعد؟ جاوب بالنظر قبل يخلص الوقت. => الأسئلة السهلة ورا بعض قبل يخلص الوقت. => The easy questions, one after another, before time runs out.
+طبّقها على أسئلة الفاينلات => طبّقها على الأولدات => Use it on past questions
+ورقة الفاينل => ورقة ميجر {N} => Major {N} sheet
+خطة المادة تطلب حفظها بالاسم للفاينل. غطّها، اكتبها من راسك، ثم اضغط الصف وتأكد. => غطّها، اكتبها من راسك، ثم اضغط الصف وتأكد. => Cover them, write them from memory, then tap a row to check.
+شف ورقة الفاينل => شف الورقة الرئيسية => Look at the main sheet
+حل فاينل كامل بوقت => حل ورقة كاملة بوقت => Solve a full paper with a timer
+فاينل 243 => ميجر 243 => Major 243
+أفكار جت في أكثر من فاينل. => أفكار جت في أكثر من ترم. => Ideas that came up in more than one term.
+مراجعة تفاعلية لفاينل MATH 102: شرح من الصفر لكل سكشن و{{NQ}} سؤال من الفاينلات السابقة بالحل. => مراجعة تفاعلية لميجر {N} في MATH 102: شرح من الصفر لكل سكشن و{{NQ}} سؤال من الأترام السابقة بالحل. => Interactive review for MATH 102 Major {N}: a lesson from zero for every section and {{NQ}} solved questions from past papers.
+صف لكل رقم في الفاينل => صف لكل رقم في الورقة => One row per question
+هنا رقم السؤال وموضوعه المعتاد. كل دائرة سؤال من فاينل سابق، والرقم نفسه يحلّه لك من كل الأترام. => هنا رقم السؤال وموضوعه المعتاد. كل دائرة سؤال من ترم سابق، والرقم نفسه يحلّه لك من كل الأترام. => The question number and its usual topic. Each bubble is a question from a past term, and the number itself opens that question from every term.
+الورقة هي الرئيسية. الشرح يعلمك السكاشن، والأسئلة فيها كل الأولدات، والتدريب للتحديات، والحفظ للقوانين. => الورقة هي الرئيسية. الشرح يعلمك السكاشن، والأسئلة فيها كل الأولدات، والتدريب للتحديات، والحفظ للقوانين.  => Sheet is the home page. Learn teaches the sections, Questions holds every past paper, Practice has the challenges, and Memorize has the formulas.
+اختر سكشن: تلقى شرحه، وأمثلة من الفاينلات، والفخاخ، ثم تدريب عليه. => اختر سكشن: تلقى شرحه، وأمثلة من الأولدات، والفخاخ، ثم تدريب عليه. => Pick a section for its lesson, examples from past papers, the traps, and then practice.
+أي سؤال تغلط فيه يروح لصفحة أخطائي، واللي عليه نجمة يروح للمحفوظة. ومن هنا بعد كل فاينل لحاله. => أي سؤال تغلط فيه يروح لصفحة أخطائي، واللي عليه نجمة يروح للمحفوظة. ومن هنا بعد كل ترم لحاله. => Any question you miss goes to your mistakes page, and starred ones go to the saved page. Each term on its own is here too.
+اختر من أي فاينلات يجيك، وحل بوقت مثل الاختبار. النتيجة تطلع بعد التسليم. => اختر من أي أترام يجيك، وحل بوقت مثل الاختبار. النتيجة تطلع بعد التسليم. => Pick which terms it draws from and solve against the clock like the real exam. The result comes after you submit.
+ملخص آخر ليلة، وكيف تختار اختبار التقارب، وقوانين وبطاقات وقاموس، وخطة مذاكرة إذا ما تدري من وين تبدأ. => ملخص آخر ليلة، وقوانين وبطاقات وقاموس، وخطة مذاكرة إذا ما تدري من وين تبدأ. => A last-night summary, formulas, cards and a glossary, and a study plan if you do not know where to start.
+شيل فاينل من اختبارك => شيل ترم من اختبارك => Take a term out of your exam
+أسئلته تتبدل بأسئلة من نفس المواضيع من فاينلات ثانية. وقتك وباقي أجوبتك ما تتأثر. => أسئلته تتبدل بأسئلة من نفس المواضيع من أترام ثانية. وقتك وباقي أجوبتك ما تتأثر. => Its questions are swapped for questions on the same topics from other terms. Your time and your other answers stay as they are.
+خلّ فاينل واحد على الأقل. => خلّ ترم واحد على الأقل. => Keep at least one term.
+>شيل فاينل< => >شيل ترم< => >Remove a term<
+>ضيف فاينل< => >ضيف ترم< => >Add a term<
+ضيف فاينل لاختبارك => ضيف ترم لاختبارك => Add a term to your exam

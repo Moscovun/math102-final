@@ -1,0 +1,178 @@
+@1 5.2 1 rs@3:06 g:ends
+Use the right end points and $3$ rectangles to find an approximation of the area of the region between the graph of the function $f(x)=2x^2-x-1$ and the $x$-axis over the interval $[2,5]$
+= $85$
+- $86$
+- $87$
+- $88$
+- $84$
+? rs(lambda x:2*x*x-x-1,2,5,3,1)
+> $\Delta x=1$ والأطراف اليمين $3,4,5$: $f(3)+f(4)+f(5)=14+27+44=85$. || $\Delta x=1$ and the right ends are $3,4,5$: $f(3)+f(4)+f(5)=14+27+44=85$.
+* عرض كل مستطيل || The width of each rectangle || \Delta x=\frac{5-2}3=1
+* الأطراف اليمين || The right ends || x=\h{3,\ 4,\ 5}
+* الارتفاعات || The heights || f(3)=14,\quad f(4)=27,\quad f(5)=44
+* اجمع في العرض || Add and multiply by the width || 1\cdot(14+27+44)=85
+@2 5.7 1 log@9:14 g:longdiv
+$\int\frac{x^2-3x+2}{x+1}\,dx=$
+= $\frac{x^2}2-4x+6\ln|x+1|+C$
+- $x^2-2x+6\ln|x+1|+C$
+- $\frac{x^2}2+4x-6\ln|x+1|+C$
+- $\frac{x^2}2+4x+3\ln|x+1|+C$
+- $\frac{x^2}2-4x-3\ln|x+1|+C$
+> قسمة مطولة: $\frac{x^2-3x+2}{x+1}=x-4+\frac6{x+1}$. الباقي هو قيمة البسط عند $x=-1$: $1+3+2=6$. || Long division: $\frac{x^2-3x+2}{x+1}=x-4+\frac6{x+1}$. The remainder is the top at $x=-1$: $1+3+2=6$.
+* درجة البسط أكبر فنقسم || The top has the higher degree, so divide || x^2-3x+2=(x+1)(x-4)+\h{6}
+* اكتبها حدود || Write it as terms || \int\Big(x-4+\frac{\h6}{x+1}\Big)dx
+* كامل || Integrate || \frac{x^2}2-4x+6\ln|x+1|+C
+@3 5.3 1 basic@1:32:21 g:nonuni
+If the interval $[0,8]$ is partitioned at $x_0=0$, $x_1=1$, $x_2=3$, $x_3=7$ and $x_4=8$ with $c_1=1$, $c_2=2$, $c_3=5$ and $c_4=8$ ($c_i$ is the sample point in the $i$th subinterval), then the Riemann sum of $f(x)=x^2+3x$ on $[0,8]$ is equal to
+= $272$
+- $274$
+- $276$
+- $278$
+- $270$
+? (lambda f:f(1)*1+f(2)*2+f(5)*4+f(8)*1)(lambda x:x*x+3*x)
+> القطع مو متساوية: العرض $1,2,4,1$. المجموع $f(1)\cdot1+f(2)\cdot2+f(5)\cdot4+f(8)\cdot1=4+20+160+88=272$. || The pieces are not equal: the widths are $1,2,4,1$. The sum is $f(1)\cdot1+f(2)\cdot2+f(5)\cdot4+f(8)\cdot1=4+20+160+88=272$.
+! لا تفترض العرض واحد، احسب $x_i-x_{i-1}$ لكل قطعة. || Do not assume one width: work out $x_i-x_{i-1}$ for each piece.
+* عرض كل قطعة لحاله || The width of each piece || \Delta x=\h{1,\ 2,\ 4,\ 1}
+* الارتفاع عند كل $c$ || The height at each $c$ || f(1)=4,\quad f(2)=10,\quad f(5)=40,\quad f(8)=88
+* ارتفاع في عرض واجمع || Height times width, then add || 4\cdot1+10\cdot2+40\cdot4+88\cdot1=272
+@4 5.4 1 avg@0:00 b:avg g:avg
+The average value of the function $f(x)=\sin x$ over the interval $[0,\pi]$ is
+= $\frac2\pi$
+- $-\frac2\pi$
+- $\frac1\pi$
+- $-\frac1\pi$
+- $0$
+? Q(sin,0,pi)/pi
+> $\frac1\pi\int_0^\pi\sin x\,dx=\frac1\pi\left[-\cos x\right]_0^\pi=\frac1\pi(1+1)=\frac2\pi$. || $\frac1\pi\int_0^\pi\sin x\,dx=\frac1\pi\left[-\cos x\right]_0^\pi=\frac1\pi(1+1)=\frac2\pi$.
+* قانون المتوسط || The average formula || \h{\frac1{\pi-0}}\int_0^\pi\sin x\,dx
+* كامل || Integrate || \frac1\pi\Big[-\cos x\Big]_0^\pi
+* عوّض: $\cos\pi=-1$ || Substitute: $\cos\pi=-1$ || \frac1\pi\big(1-(-1)\big)=\frac2\pi
+@5 5.3 2 basic@1:51:42 prop@1:44 b:area-int g:sign
+Possible values of $a$ and $b$ such that $\int_a^b\sin x\,dx<0$ are:
+= $a=\frac\pi2,\ b=2\pi$
+- $a=0,\ b=\frac\pi2$
+- $a=\frac\pi2,\ b=\frac{3\pi}2$
+- $a=0,\ b=\frac{3\pi}2$
+- $a=\frac\pi2,\ b=\pi$
+? 1 if [cos(a)-cos(b)<-1e-9 for a,b in((pi/2,2*pi),(0,pi/2),(pi/2,3*pi/2),(0,3*pi/2),(pi/2,pi))]==[1,0,0,0,0] else 1/0
+> فكّر مساحات: كل ربع موجة مساحته $1$. من $\frac\pi2$ إلى $\pi$ موجب $1$، ومن $\pi$ إلى $2\pi$ سالب $2$. المجموع $-1<0$. || Think of areas: each quarter wave has area $1$. From $\frac\pi2$ to $\pi$ it is plus $1$, and from $\pi$ to $2\pi$ it is minus $2$. The total is $-1<0$.
+* التكامل || The integral || \int_a^b\sin x\,dx=\cos a-\cos b
+* جرب أول خيار || Try the right choice || \cos\frac\pi2-\cos2\pi=0-1=\h{-1}<0
+* الباقي صفر أو موجب || The others are zero or positive || \cos0-\cos\frac\pi2=1,\quad\cos\frac\pi2-\cos\frac{3\pi}2=0,\quad\cos0-\cos\frac{3\pi}2=1
+d الأخضر فوق المحور موجب، والأحمر تحته سالب. الأحمر ضعف الأخضر فالمجموع سالب. || Green is above the axis and positive, red is below and negative. Red is twice the green, so the total is negative.
+@6 5.4 1 basic@1:59:13 g:abs
+$\int_0^5|2x-5|\,dx=$
+= $\frac{25}2$
+- $\frac{23}2$
+- $\frac{21}2$
+- $\frac{19}2$
+- $\frac{27}2$
+? Q(lambda x:abs(2*x-5),0,5,2.5)
+> المطلق ينكسر عند $x=\frac52$. الرسمة مثلثين متساويين، قاعدة كل واحد $\frac52$ وارتفاعه $5$: $2\cdot\frac12\cdot\frac52\cdot5=\frac{25}2$. || The absolute value bends at $x=\frac52$. The graph is two equal triangles with base $\frac52$ and height $5$: $2\cdot\frac12\cdot\frac52\cdot5=\frac{25}2$.
+! بدون تقسيم يطلع $0$. || Without splitting you get $0$.
+* وين ينعدم اللي داخل المطلق؟ || Where is the inside zero? || 2x-5=0\;\Rightarrow\;x=\h{\frac52}
+* قسّم واعكس الإشارة في الأول || Split, and flip the sign in the first part || \int_0^{5/2}(5-2x)\,dx+\int_{5/2}^5(2x-5)\,dx
+* كامل || Integrate || \frac{25}4+\frac{25}4=\frac{25}2
+d المطلق ينكسر عند $\frac52$ ويعطي مثلثين متساويين. || The absolute value bends at $\frac52$ and gives two equal triangles.
+@7 5.4 1 ftc1@5:01 b:ftc2 g:ftc
+If $F(x)=\int_0^{\sin x}\sqrt t\,dt$, then $F'\left(\frac\pi6\right)=$
+= $\frac{\sqrt6}4$
+- $\frac{\sqrt6}2$
+- $\frac{\sqrt6}3$
+- $\frac{\sqrt3}2$
+- $\frac{\sqrt2}2$
+? mp.diff(lambda x:Q(sq,0,sin(x)),pi/6)
+> $F'(x)=\sqrt{\sin x}\cdot\cos x$. عند $\frac\pi6$: $\sqrt{\frac12}\cdot\frac{\sqrt3}2=\frac{\sqrt6}4$. || $F'(x)=\sqrt{\sin x}\cdot\cos x$. At $\frac\pi6$: $\sqrt{\frac12}\cdot\frac{\sqrt3}2=\frac{\sqrt6}4$.
+* الحد العلوي مكان $t$ في مشتقته || The upper limit in place of $t$, times its derivative || F'(x)=\sqrt{\sin x}\cdot\h{\cos x}
+* عوّض || Substitute || \sqrt{\frac12}\cdot\frac{\sqrt3}2=\frac{\sqrt3}{2\sqrt2}
+* بسّط الجذر || Tidy the root || \frac{\sqrt3}{2\sqrt2}\cdot\frac{\sqrt2}{\sqrt2}=\frac{\sqrt6}4
+@8 7.1 2 area@7:24 area@2:16 g:dy
+The area of the region bounded by the graphs of the equations $x=y^2$, and $x=y+2$ is
+= $\frac92$
+- $\frac72$
+- $\frac52$
+- $\frac32$
+- $\frac{11}2$
+? Q(lambda y:y+2-y*y,-1,2)
+> أسهل بـ $dy$: يمين ناقص يسار. التقاطع $y^2=y+2\Rightarrow y=-1,2$. $\int_{-1}^2(y+2-y^2)\,dy=\frac92$. || Easier with $dy$: right minus left. They meet where $y^2=y+2\Rightarrow y=-1,2$. $\int_{-1}^2(y+2-y^2)\,dy=\frac92$.
+! لو كاملت بـ $dx$ لازم تقسمها جزئين. || With $dx$ you would have to split it into two parts.
+* المعادلات جاهزة $x=$، فنكامل بـ $dy$ || The equations are already $x=$, so integrate with $dy$ || y^2=y+2\;\Rightarrow\;(y-2)(y+1)=0\;\Rightarrow\;y=\h{-1,2}
+* يمين ناقص يسار || Right minus left || \int_{-1}^2\big((y+2)-y^2\big)\,dy
+* كامل وعوّض || Integrate and substitute || \Big[\frac{y^2}2+2y-\frac{y^3}3\Big]_{-1}^2=\frac{10}3-\Big(-\frac76\Big)=\frac92
+d الشريحة أفقية: يمينها الخط ويسارها المنحنى، من $y=-1$ إلى $y=2$. || The slice is horizontal: the line is on its right and the curve on its left, from $y=-1$ to $y=2$.
+@9 5.9 1 hyp@2:34 hyp@0:00
+$\int_{1/2}^1\operatorname{sech}^2(2x-1)\,dx=$
+= $\frac12\tanh1$
+- $\tanh1$
+- $\frac12\operatorname{sech}1$
+- $\operatorname{sech}1$
+- $\frac12\coth1$
+? Q(lambda x:mp.sech(2*x-1)**2,.5,1)
+> تكامل $\operatorname{sech}^2$ هو $\tanh$. مع $u=2x-1$ يطلع نص، والحدود من $0$ إلى $1$: $\frac12(\tanh1-\tanh0)=\frac12\tanh1$. || The integral of $\operatorname{sech}^2$ is $\tanh$. With $u=2x-1$ a half comes out, and the limits go from $0$ to $1$: $\frac12(\tanh1-\tanh0)=\frac12\tanh1$.
+* عوّض وغيّر الحدود || Substitute and change the limits || u=2x-1,\ dx=\h{\frac{du}2}:\quad\frac12\int_0^1\operatorname{sech}^2u\,du
+* من القوانين || From the rules || \frac12\Big[\tanh u\Big]_0^1
+* $\tanh0=0$ || $\tanh0=0$ || \frac12\tanh1
+@10 7.1 1 area1@0:00
+The area of the region bounded by the graphs of $f(x)=\frac{-4}{x^3}$, $y=0$, $x=-3$, and $x=-1$ is
+= $\frac{16}9$
+- $\frac{25}9$
+- $\frac9{16}$
+- $\frac9{25}$
+- $\frac94$
+? Q(lambda x:-4/x**3,-3,-1)
+> على $[-3,-1]$ الـ$x$ سالبة فـ $\frac{-4}{x^3}$ موجبة. $\int_{-3}^{-1}-4x^{-3}\,dx=\left[\frac2{x^2}\right]_{-3}^{-1}=2-\frac29=\frac{16}9$. || On $[-3,-1]$ the $x$ is negative, so $\frac{-4}{x^3}$ is positive. $\int_{-3}^{-1}-4x^{-3}\,dx=\left[\frac2{x^2}\right]_{-3}^{-1}=2-\frac29=\frac{16}9$.
+* الدالة فوق المحور هنا || The function is above the axis here || x<0\;\Rightarrow\;\frac{-4}{x^3}>0
+* زد الأس واحد واقسم عليه || Add one to the power and divide by it || \int-4x^{-3}\,dx=\frac{-4x^{-2}}{-2}=\h{\frac2{x^2}}
+* عوّض || Substitute || \frac2{1}-\frac2{9}=\frac{16}9
+d المنحنى فوق المحور على اليسار، ونأخذ من $-3$ إلى $-1$. || The curve is above the axis on the left, and we take $-3$ to $-1$.
+@11 5.2 2 sig@10:14 rs@45:06 g:lower
+The lower sum (in terms of $n$, which is the number of equal subintervals), for the region bounded by the graph of the function $f(x)=9-x^2$ and the $x$-axis on the interval $[0,2]$ is:
+= $\frac{46}3-\frac4n-\frac4{3n^2}$
+- $\frac{46}3+\frac4n-\frac4{3n^2}$
+- $\frac{46}3+\frac4n+\frac2{3n^2}$
+- $\frac{46}3-\frac4n+\frac2{3n^2}$
+- $\frac{23}3+\frac4n+\frac2{3n^2}$
+? rs(lambda x:9-x*x,0,2,7,1)
+> الدالة تنقص، فالأصغر عند الطرف اليمين $x_i=\frac{2i}n$: $\sum\left(9-\frac{4i^2}{n^2}\right)\frac2n=18-\frac{4(2n^2+3n+1)}{3n^2}=\frac{46}3-\frac4n-\frac4{3n^2}$. || The function decreases, so the smallest is at the right end $x_i=\frac{2i}n$: $\sum\left(9-\frac{4i^2}{n^2}\right)\frac2n=18-\frac{4(2n^2+3n+1)}{3n^2}=\frac{46}3-\frac4n-\frac4{3n^2}$.
+! lower لدالة تنقص = الطرف اليمين. لو تزيد يصير اليسار. || A lower sum of a decreasing function uses the right end. For an increasing one it is the left.
+* العرض والطرف اليمين || The width and the right end || \Delta x=\frac2n,\qquad x_i=\frac{2i}n
+* الدالة تنقص: الأصغر يمين || It decreases: the smallest is on the right || s(n)=\sum_{i=1}^n\Big(9-\frac{4i^2}{n^2}\Big)\frac2n
+* قوانين المجموع || The sum formulas || \frac{18}n\cdot\h{n}-\frac8{n^3}\cdot\h{\frac{n(n+1)(2n+1)}6}
+* وزّع || Expand || 18-\frac83-\frac4n-\frac4{3n^2}=\frac{46}3-\frac4n-\frac4{3n^2}
+d كل المستطيلات تحت المنحنى لأن الارتفاع من الطرف اليمين. رسمناها على $n=4$. || All rectangles stay under the curve because the height is read at the right end. Drawn for $n=4$.
+@12 5.7 2 log@14:52 usd@0:00 g:csc
+$\int_{\pi/8}^{\pi/4}(\csc2\theta-\cot2\theta)\,d\theta=$
+= $\frac12\ln\left(1+\frac{\sqrt2}2\right)$
+- $\ln\left(1+\frac{\sqrt2}2\right)$
+- $\frac12\ln(1+\sqrt2)$
+- $\ln(1+\sqrt2)$
+- $\frac12\ln\left(1+\frac{\sqrt2}4\right)$
+? Q(lambda x:mp.csc(2*x)-mp.cot(2*x),pi/8,pi/4)
+> بسّط أول: $\csc u-\cot u=\frac{1-\cos u}{\sin u}=\frac{\sin u}{1+\cos u}$. فالتكامل $-\frac12\ln(1+\cos2\theta)$، ومن $\frac\pi8$ إلى $\frac\pi4$: $\frac12\ln\left(1+\frac{\sqrt2}2\right)$. || Simplify first: $\csc u-\cot u=\frac{1-\cos u}{\sin u}=\frac{\sin u}{1+\cos u}$. So the integral is $-\frac12\ln(1+\cos2\theta)$, and from $\frac\pi8$ to $\frac\pi4$: $\frac12\ln\left(1+\frac{\sqrt2}2\right)$.
+* وحّدها كسر واحد || Make one fraction || \csc2\theta-\cot2\theta=\frac{1-\cos2\theta}{\sin2\theta}
+* اضرب في المرافق || Multiply by the conjugate || \frac{1-\cos^22\theta}{\sin2\theta(1+\cos2\theta)}=\h{\frac{\sin2\theta}{1+\cos2\theta}}
+* البسط قريب من مشتقة المقام || The top is almost the derivative of the bottom || \Big[-\frac12\ln(1+\cos2\theta)\Big]_{\pi/8}^{\pi/4}
+* عوّض: $\cos\frac\pi2=0$ و$\cos\frac\pi4=\frac{\sqrt2}2$ || Substitute: $\cos\frac\pi2=0$ and $\cos\frac\pi4=\frac{\sqrt2}2$ || -\frac12\x{\ln1}+\frac12\ln\Big(1+\frac{\sqrt2}2\Big)
+@13 5.5 2 us@13:38 us@7:41 g:shift
+$\int x\sqrt{x+6}\,dx=$
+= $\frac25(x+6)^{\frac32}(x-4)+C$
+- $\frac15(x+6)^{\frac32}(x-4)+C$
+- $\frac25(x+6)^{\frac12}(x-4)+C$
+- $\frac25(x+6)^{\frac32}(x+4)+C$
+- $\frac15(x+6)^{\frac32}(x+4)+C$
+> خذ $u=x+6$ فـ $x=u-6$: $\int(u^{3/2}-6u^{1/2})\,du=\frac25u^{5/2}-4u^{3/2}$. طلّع $\frac25u^{3/2}$ عامل مشترك: $\frac25u^{3/2}(u-10)$. || Take $u=x+6$, so $x=u-6$: $\int(u^{3/2}-6u^{1/2})\,du=\frac25u^{5/2}-4u^{3/2}$. Factor out $\frac25u^{3/2}$: $\frac25u^{3/2}(u-10)$.
+* عوّض، والـ$x$ الباقية تصير $u-6$ || Substitute; the left-over $x$ becomes $u-6$ || u=x+6,\qquad\int\h{(u-6)}\sqrt u\,du
+* وزّع || Expand || \int(u^{3/2}-6u^{1/2})\,du=\frac25u^{5/2}-4u^{3/2}
+* الخيارات محللة، فحلل || The choices are factored, so factor || \frac25u^{3/2}(u-\h{10})
+* ارجع لـ$x$ || Back to $x$ || \frac25(x+6)^{3/2}(x-4)+C
+@14 5.8 2 inv@19:49 csq@14:33 g:arcsq
+$\int\frac1{\sqrt{-x^2-4x}}\,dx=$
+= $\arcsin\left(\frac{x+2}2\right)+C$
+- $\arcsin\left(\frac{x+4}2\right)+C$
+- $\arccos\left(\frac{x+2}2\right)+C$
+- $\arccos\left(\frac{x+4}2\right)+C$
+- $\arcsin(x+2)+C$
+> كمّل المربع: $-x^2-4x=4-(x+2)^2$. على شكل $\sqrt{a^2-u^2}$ مع $a=2$: $\arcsin\frac{x+2}2+C$. || Complete the square: $-x^2-4x=4-(x+2)^2$. It is $\sqrt{a^2-u^2}$ with $a=2$: $\arcsin\frac{x+2}2+C$.
+* طلّع السالب || Take the minus out || -x^2-4x=-(x^2+4x)
+* كمّل المربع: زد وانقص $4$ || Complete the square: add and take $4$ || -(x^2+4x+\h4)+\h4=4-(x+2)^2
+* شكل arcsin مع $a=2$ || An arcsin form with $a=2$ || \int\frac{dx}{\sqrt{\h2^2-(x+2)^2}}=\arcsin\frac{x+2}2+C

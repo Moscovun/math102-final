@@ -15,4 +15,4 @@ const run=async(b,f,name,w,h)=>{const bad=[],c=await b.newContext({viewport:{wid
  await p.keyboard.press('Escape');await p.waitForTimeout(100);if(await open())bad.push('escape');
  await p.click('[data-tour]');for(let i=1;i<n;i++)await p.click('[data-w=n]');await p.click('[data-w=n]');await p.waitForSelector('#run .q');if(await open())bad.push('first question');
  console.log(name,'stops',n,'bad',bad);await c.close()};
-(async()=>{const b=await chromium.launch();await Promise.all([['index.html','ar-d',1360,900],['index.html','ar-m',390,844],['index.html','ar-s',350,640],['en.html','en-d',1360,900],['en.html','en-m',390,844],['en.html','en-s',350,640]].map(a=>run(b,...a)));await b.close()})();
+(async()=>{const b=await chromium.launch();await Promise.all([['index.html','ar-d',1360,900],['index.html','ar-m',390,844],['index.html','ar-s',350,640],['en.html','en-d',1360,900],['en.html','en-m',390,844],['en.html','en-s',350,640],['major1.html','m1-m',390,844],['major1-en.html','m1-en-s',350,640],['major1.html','m1-d',1360,900]].map(a=>run(b,...a)));await b.close()})();

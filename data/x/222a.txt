@@ -1,0 +1,218 @@
+@1 5.3 1 prop@1:44 basic@1:42:17 b:props g:limits
+If $\int_{-1}^1f(x)\,dx=-3$ and $\int_0^1f(x)\,dx=5$, then $\int_{-1}^0f(x)\,dx=$
+= $-8$
+- $-\frac32$
+- $5$
+- $2$
+- $8$
+? -3-5
+> $\int_{-1}^1=\int_{-1}^0+\int_0^1\Rightarrow-3=\int_{-1}^0+5\Rightarrow-8$. || $\int_{-1}^1=\int_{-1}^0+\int_0^1\Rightarrow-3=\int_{-1}^0+5\Rightarrow-8$.
+* قسّم عند الصفر || Split at zero || \int_{-1}^1f=\int_{-1}^0f+\int_0^1f
+* عوّض || Substitute || -3=\h{\int_{-1}^0f}+5
+* حل || Solve || \int_{-1}^0f=-3-5=-8
+@2 5.2 1 sig@3:39 sig@13:56 b:sums g:sigma
+$\sum_{i=1}^n\frac{8i+3}{n^2}=$
+= $4+\frac7n$
+- $4+\frac4n$
+- $4+\frac2n+\frac3{n^2}$
+- $4+\frac3{n^2}$
+- $4+\frac3n$
+? sum(mp.mpf(8*i+3)/49 for i in range(1,8))
+> $\frac1{n^2}\left(8\cdot\frac{n(n+1)}2+3n\right)=\frac{4n^2+7n}{n^2}=4+\frac7n$. || $\frac1{n^2}\left(8\cdot\frac{n(n+1)}2+3n\right)=\frac{4n^2+7n}{n^2}=4+\frac7n$.
+* وزّع || Split || \frac1{n^2}\Big(8\sum i+\sum3\Big)
+* القوانين، والثابت ينضرب في $n$ || The formulas; a constant is multiplied by $n$ || \frac1{n^2}\Big(8\cdot\h{\frac{n(n+1)}2}+\h{3n}\Big)
+* بسّط || Simplify || \frac{4n^2+7n}{n^2}=4+\frac7n
+@3 5.2 1 mid@1:18 g:mid
+Using the **Midpoint Rule** with $n=3$, the **area** of the region bounded by the graph of $f(x)=\sin^2x$ and the $x$-axis over the interval $[0,\pi]$ is approximately equal to
+= $\frac\pi2$
+- $\frac{2\pi}3$
+- $\frac\pi3$
+- $\frac\pi{\sqrt3}$
+- $\frac\pi4$
+? rs(lambda x:sin(x)**2,0,pi,3,.5)
+> $\Delta x=\frac\pi3$ والمنتصفات $\frac\pi6,\frac\pi2,\frac{5\pi}6$: $\frac\pi3\left(\frac14+1+\frac14\right)=\frac\pi2$. || $\Delta x=\frac\pi3$ and the midpoints are $\frac\pi6,\frac\pi2,\frac{5\pi}6$: $\frac\pi3\left(\frac14+1+\frac14\right)=\frac\pi2$.
+* المنتصفات || The midpoints || \Delta x=\frac\pi3,\qquad c=\h{\frac\pi6,\ \frac\pi2,\ \frac{5\pi}6}
+* ربّع الـ$\sin$ || Square the $\sin$ || \sin^2:\quad\frac14,\quad1,\quad\frac14
+* العرض في المجموع || The width times the sum || \frac\pi3\cdot\frac32=\frac\pi2
+@4 5.4 1 ftc1@5:01 b:ftc2 g:ftc
+If $F(x)=\int_3^{x^3}\frac3{t^3+3}\,dt$, then $F'(x)=$
+= $\frac{9x^2}{x^9+3}$
+- $\frac{9x^2}{x^6+3}$
+- $\frac3{x^9+3}$
+- $\frac3{x^9+3}-\frac1{10}$
+- $\frac{-9x^2}{x^9+3}$
+? mp.diff(lambda x:Q(lambda t:3/(t**3+3),3,x**3),mp.mpf('.7'))
+> $F'(x)=\frac3{(x^3)^3+3}\cdot3x^2=\frac{9x^2}{x^9+3}$. الحد السفلي ثابت فما يأثر. || $F'(x)=\frac3{(x^3)^3+3}\cdot3x^2=\frac{9x^2}{x^9+3}$. The lower limit is a constant, so it does nothing.
+* عوّض $x^3$ مكان $t$ || Put $x^3$ in place of $t$ || \frac3{(x^3)^3+3}=\frac3{\h{x^9}+3}
+* اضرب في مشتقته || Multiply by its derivative || \frac3{x^9+3}\cdot\h{3x^2}
+* الجواب || The answer || \frac{9x^2}{x^9+3}
+@5 5.4 2 ftc1@7:50 b:ftc2 g:ftc2
+If $f(x)=\int_{\sqrt x}^xe^{t^2}\,dt$, then $f'(4)=$
+= $e^{16}-\frac{e^4}4$
+- $\frac{e^4}4-e^{16}$
+- $e^{16}-e^4$
+- $4e^{16}-e^4$
+- $8e^{16}-4e^4$
+? exp(16)-exp(4)/4
+> فوق ناقص تحت، كل واحد في مشتقته: $f'(x)=e^{x^2}-e^x\cdot\frac1{2\sqrt x}$. عند $4$: $e^{16}-\frac{e^4}4$. || Upper minus lower, each times its derivative: $f'(x)=e^{x^2}-e^x\cdot\frac1{2\sqrt x}$. At $4$: $e^{16}-\frac{e^4}4$.
+* الحد العلوي || The upper limit || e^{x^2}\cdot1
+* ناقص السفلي في مشتقته || Minus the lower one times its derivative || \h-e^{(\sqrt x)^2}\cdot\h{\frac1{2\sqrt x}}
+* عوّض $x=4$ || Substitute $x=4$ || e^{16}-e^4\cdot\frac14
+@6 5.3 2 geom basic@1:51:42 b:area-int g:graph
+$\int_{-4}^5f(x)\,dx=$ (The graph of $y=f(x)$ is given below)
+% 222a-6
+= $\frac52-2\pi$
+- $6+2\pi$
+- $3-2\pi$
+- $5+2\pi$
+- $\frac32-2\pi$
+? -1-2*pi+4-.5
+> مثلث تحت $-1$، نص دائرة تحت $-2\pi$، ومن $2$ إلى $5$ مثلث كامل $4$ ناقص الزاوية الأخيرة $\frac12$: $\frac72$. المجموع $\frac52-2\pi$. || A triangle below $-1$, a half circle below $-2\pi$, and from $2$ to $5$ the whole triangle $4$ minus the last corner $\frac12$: $\frac72$. The total is $\frac52-2\pi$.
+! انتبه: يوقف عند $5$ مو $6$، فننقص المثلث الصغير الأخير. || Careful: it stops at $5$, not $6$, so take away the last small triangle.
+* من $-4$ إلى $-2$ || From $-4$ to $-2$ || \h-\frac12\cdot2\cdot1=-1
+* نص الدائرة تحت المحور || The half circle below the axis || \h-\frac12\pi(2)^2=-2\pi
+* من $2$ إلى $5$: الكل ناقص الزاوية || From $2$ to $5$: the whole minus the corner || \frac12\cdot4\cdot2-\frac12\cdot1\cdot1=\frac72
+* اجمع || Add || -1-2\pi+\frac72=\frac52-2\pi
+@7 5.4 1 avg@0:00 b:avg g:avg
+The **average value** of $f(x)=\sqrt x$ over the interval $[1,4]$ is
+= $\frac{14}9$
+- $\frac79$
+- $\frac83$
+- $\frac29$
+- $\frac73$
+? Q(sq,1,4)/3
+> $\frac13\int_1^4\sqrt x\,dx=\frac13\cdot\frac23\left[x^{3/2}\right]_1^4=\frac29(8-1)=\frac{14}9$. || $\frac13\int_1^4\sqrt x\,dx=\frac13\cdot\frac23\left[x^{3/2}\right]_1^4=\frac29(8-1)=\frac{14}9$.
+* قانون المتوسط || The average formula || \h{\frac13}\int_1^4x^{1/2}\,dx
+* كامل || Integrate || \frac13\cdot\frac23\Big[x^{3/2}\Big]_1^4
+* عوّض || Substitute || \frac29(8-1)=\frac{14}9
+@8 5.5 2 evenodd prop@0:00 b:even g:oddf
+If $f$ is an **even** function and $\int_0^1f(x)\,dx=5$, then $\int_{-1}^1(3x-4)f(x)\,dx=$
+= $-40$
+- $40$
+- $20$
+- $-20$
+- $0$
+? -4*2*5
+> وزّع: $3xf(x)$ فردي في زوجي = فردي، فيروح. ويبقى $-4\int_{-1}^1f=-4\cdot2\cdot5=-40$. || Expand: $3xf(x)$ is odd times even, so odd, and it vanishes. What stays is $-4\int_{-1}^1f=-4\cdot2\cdot5=-40$.
+* وزّع || Expand || \int_{-1}^1\x{3xf(x)}\,dx-4\int_{-1}^1f(x)\,dx
+* الزوجية ضعف النص || Even: twice the half || \int_{-1}^1f=2\int_0^1f=\h{10}
+* اضرب || Multiply || -4\cdot10=-40
+@9 5.5 2 us@13:38 us@7:41 g:shift
+$\int\frac{2x-1}{\sqrt{x+3}}\,dx=$
+= $\frac23(2x-15)\sqrt{x+3}+C$
+- $\frac23(2x-1)\sqrt{x+3}+C$
+- $(2x-15)\sqrt{(x+3)^3}+C$
+- $2(2x-15)\sqrt{x+3}+C$
+- $\frac13(x+3)(2x-1)+C$
+> $u=x+3$ فـ $2x-1=2u-7$: $\int(2u^{1/2}-7u^{-1/2})\,du=\frac43u^{3/2}-14u^{1/2}=\frac23\sqrt u(2u-21)$، و$2u-21=2x-15$. || $u=x+3$, so $2x-1=2u-7$: $\int(2u^{1/2}-7u^{-1/2})\,du=\frac43u^{3/2}-14u^{1/2}=\frac23\sqrt u(2u-21)$, and $2u-21=2x-15$.
+* عوّض وبدّل الـ$x$ || Substitute and replace the $x$ || u=x+3,\qquad2x-1=2(u-3)-1=\h{2u-7}
+* وزّع وكامل || Split and integrate || \int(2u^{1/2}-7u^{-1/2})\,du=\frac43u^{3/2}-14u^{1/2}
+* عامل مشترك || Factor || \frac23\sqrt u\,(2u-21)
+* ارجع لـ$x$ || Back to $x$ || \frac23(2x-15)\sqrt{x+3}+C
+@10 5.9 2 hyp@5:11 hypdef@2:02 g:tanh
+$\int_0^{\ln2}\tanh x\,dx=$
+= $\ln\left(\frac54\right)$
+- $\ln\left(\frac32\right)$
+- $\ln(2)$
+- $1$
+- $0$
+> $\int\tanh x\,dx=\ln(\cosh x)$، و$\cosh(\ln2)=\frac{2+\frac12}2=\frac54$. || $\int\tanh x\,dx=\ln(\cosh x)$, and $\cosh(\ln2)=\frac{2+\frac12}2=\frac54$.
+* البسط مشتقة المقام || The top is the derivative of the bottom || \int_0^{\ln2}\frac{\sinh x}{\cosh x}\,dx=\Big[\ln(\cosh x)\Big]_0^{\ln2}
+* من التعريف || From the definition || \cosh(\ln2)=\frac{2+\frac12}2=\h{\frac54}
+* $\cosh0=1$ || $\cosh0=1$ || \ln\frac54-\x{\ln1}
+@11 7.1 2 area@1:08 g:absarea
+The **area** of the region bounded by the curves $y=(x+1)^2$ and $y=1-|x|$ is equal to
+= $\frac16$
+- $\frac56$
+- $\frac23$
+- $1$
+- $\frac13$
+? Q(lambda x:1+x-(x+1)**2,-1,0)
+> يتقاطعون عند $-1$ و$0$ بس. هناك $x\le0$ فـ $1-|x|=1+x$: $\int_{-1}^0\left(1+x-(x+1)^2\right)dx=\int_{-1}^0(-x-x^2)\,dx=\frac16$. || They meet only at $-1$ and $0$. There $x\le0$, so $1-|x|=1+x$: $\int_{-1}^0\left(1+x-(x+1)^2\right)dx=\int_{-1}^0(-x-x^2)\,dx=\frac16$.
+* على اليسار شيل المطلق || On the left, drop the absolute value || x\le0\;\Rightarrow\;1-|x|=\h{1+x}
+* التقاطع || The intersection || (x+1)^2=x+1\;\Rightarrow\;x=\h{-1,0}
+* فوق ناقص تحت || Top minus bottom || \int_{-1}^0(-x^2-x)\,dx=\Big[-\frac{x^3}3-\frac{x^2}2\Big]_{-1}^0
+* عوّض || Substitute || 0-\Big(\frac13-\frac12\Big)=\frac16
+d منطقة نحيفة بين $-1$ و$0$: المطلق فوق والـparabola تحت. || A thin region between $-1$ and $0$: the absolute value on top and the parabola below.
+@12 5.7 2 log@8:01 log@14:52
+$\int_e^{e^2}\frac1{x(\ln x^2)^3}\,dx=$
+= $\frac3{64}$
+- $\frac3{16}$
+- $\frac1{64}$
+- $\frac5{32}$
+- $\frac5{16}$
+? Q(lambda x:1/(x*ln(x*x)**3),E,E**2)
+> $u=\ln x^2=2\ln x$ و$\frac{dx}x=\frac{du}2$ من $2$ إلى $4$: $\frac12\left[\frac{u^{-2}}{-2}\right]_2^4=\frac14\left(\frac14-\frac1{16}\right)=\frac3{64}$. || $u=\ln x^2=2\ln x$ and $\frac{dx}x=\frac{du}2$ from $2$ to $4$: $\frac12\left[\frac{u^{-2}}{-2}\right]_2^4=\frac14\left(\frac14-\frac1{16}\right)=\frac3{64}$.
+* نزّل الأس من الـ$\ln$ || Bring the power down from the $\ln$ || u=\ln x^2=2\ln x,\qquad\frac{dx}x=\h{\frac{du}2}
+* الحدود || The limits || x=e\to2,\qquad x=e^2\to4
+* كامل || Integrate || \frac12\int_2^4u^{-3}\,du=\frac12\Big[\frac{-1}{2u^2}\Big]_2^4
+* عوّض || Substitute || \frac14\Big(\frac14-\frac1{16}\Big)=\frac3{64}
+@13 5.5 2 us@2:24 basic@30:43
+$\int t\sec t^2\cdot(2\sec t^2+\tan t^2)\,dt$
+= $\tan t^2+\frac12\sec t^2+C$
+- $\frac12\tan t^2+\frac12\sec t^2+C$
+- $\tan t^2+\sec t^2+C$
+- $\sec t^2\cdot\tan t^2+C$
+- $\ln|\sec t^2+\tan t^2|+C$
+> $u=t^2$ و$t\,dt=\frac{du}2$: $\frac12\int(2\sec^2u+\sec u\tan u)\,du=\tan u+\frac12\sec u+C$. || $u=t^2$ and $t\,dt=\frac{du}2$: $\frac12\int(2\sec^2u+\sec u\tan u)\,du=\tan u+\frac12\sec u+C$.
+* عوّض || Substitute || u=t^2,\qquad t\,dt=\h{\frac{du}2}
+* وزّع || Expand || \frac12\int(2\sec^2u+\sec u\tan u)\,du
+* من القوانين || From the rules || \frac12(2\tan u+\sec u)=\tan t^2+\frac12\sec t^2+C
+@14 5.7 1 log@9:14 g:longdiv
+$\int_0^3\frac{x^2+2}{x+1}\,dx=$
+= $\frac32+3\ln4$
+- $\frac52$
+- $2-\ln4$
+- $3+3\ln4$
+- $\frac12-2\ln4$
+> القسمة $x-1+\frac3{x+1}$. $\left[\frac{x^2}2-x+3\ln|x+1|\right]_0^3=\frac92-3+3\ln4=\frac32+3\ln4$. || The division gives $x-1+\frac3{x+1}$. $\left[\frac{x^2}2-x+3\ln|x+1|\right]_0^3=\frac92-3+3\ln4=\frac32+3\ln4$.
+* قسمة مطولة || Long division || x^2+2=(x+1)(x-1)+\h3
+* كامل || Integrate || \Big[\frac{x^2}2-x+3\ln|x+1|\Big]_0^3
+* عوّض || Substitute || \frac92-3+3\ln4=\frac32+3\ln4
+@15 5.2 2 rs@45:06 sig@13:56 b:area-int,sums g:deflim
+The **area** of the region bounded by the graph of $f(x)=4-x^2$, the $x$-axis and the vertical lines $x=1$ and $x=2$ is given by
+(Choose $c_i$ to be the right endpoint)
+= $\lim_{n\to\infty}\left(\frac3n\sum_{i=1}^n1-\frac2{n^2}\sum_{i=1}^ni-\frac1{n^3}\sum_{i=1}^ni^2\right)$
+- $\lim_{n\to\infty}\left(\frac4n\sum_{i=1}^n1-\frac1{n^2}\sum_{i=1}^ni-\frac2{n^3}\sum_{i=1}^ni^2\right)$
+- $\lim_{n\to\infty}\left(\frac1n\sum_{i=1}^n3-\frac1{n^2}\sum_{i=1}^ni\right)$
+- $\lim_{n\to\infty}\left(\frac1n\sum_{i=1}^n3+\frac1{n^2}\sum_{i=1}^ni+\frac1{n^3}\sum_{i=1}^ni^2\right)$
+- $\lim_{n\to\infty}\left(\frac1n\sum_{i=1}^n2-\frac3{n^2}\sum_{i=1}^ni+\frac1{n^3}\sum_{i=1}^ni^2\right)$
+? 1
+> $\Delta x=\frac1n$ و$c_i=1+\frac in$. $f(c_i)=4-\left(1+\frac in\right)^2=3-\frac{2i}n-\frac{i^2}{n^2}$، ثم اضرب في $\frac1n$ ووزّع المجموع. || $\Delta x=\frac1n$ and $c_i=1+\frac in$. $f(c_i)=4-\left(1+\frac in\right)^2=3-\frac{2i}n-\frac{i^2}{n^2}$, then multiply by $\frac1n$ and split the sum.
+* العرض والطرف اليمين || The width and the right end || \Delta x=\frac{2-1}n=\frac1n,\qquad c_i=\h{1+\frac in}
+* عوّض في الدالة وفك || Substitute in the function and expand || 4-\Big(1+\frac{2i}n+\frac{i^2}{n^2}\Big)=3-\frac{2i}n-\frac{i^2}{n^2}
+* اضرب في $\frac1n$ ووزّع || Multiply by $\frac1n$ and split || \frac3n\sum1-\frac2{n^2}\sum i-\frac1{n^3}\sum i^2
+@16 5.4 2 basic@2:21:52 b:ftc1 g:dist
+The velocity (in m/s) of a particle moving along a line is given by $v(t)=t^2-t-12$. The **total distance** the particle travels over the interval $0\le t\le5$ is
+= $\frac{77}2$
+- $\frac{55}3$
+- $\frac{125}6$
+- $\frac{53}2$
+- $\frac{67}3$
+~ 251-13
+@17 5.8 2 inv@22:22 usd@0:00 g:arctan0
+$\int_0^{\pi/6}\frac{4\cos x}{1+4\sin^2x}\,dx=$
+= $\frac\pi2$
+- $\frac\pi4$
+- $\pi$
+- $4\pi$
+- $2\pi$
+? Q(lambda x:4*cos(x)/(1+4*sin(x)**2),0,pi/6)
+> $u=2\sin x$ و$du=2\cos x\,dx$ من $0$ إلى $1$: $2\int_0^1\frac{du}{1+u^2}=2\cdot\frac\pi4=\frac\pi2$. || $u=2\sin x$ and $du=2\cos x\,dx$ from $0$ to $1$: $2\int_0^1\frac{du}{1+u^2}=2\cdot\frac\pi4=\frac\pi2$.
+* $4\sin^2x$ هي $(2\sin x)^2$ || $4\sin^2x$ is $(2\sin x)^2$ || u=2\sin x,\qquad4\cos x\,dx=\h{2\,du}
+* الحدود || The limits || x=\frac\pi6\to u=2\cdot\frac12=1
+* arctan || arctan || 2\Big[\tan^{-1}u\Big]_0^1=2\cdot\frac\pi4=\frac\pi2
+@18 7.1 3 area3@0:00 area3@10:04 g:three
+The **area** of the region in the first quadrant bounded by the graphs of $f(x)=x^2+2$, $g(x)=4-x^2$, $h(x)=2-x$ is equal to
+= $2$
+- $3$
+- $\frac52$
+- $4$
+- $\frac72$
+? Q(lambda x:x*x+x,0,1)+Q(lambda x:2-x*x+x,1,2)
+> $f$ و$g$ يتقاطعون عند $x=1$، والخط تحت الاثنين. من $0$ إلى $1$ الأقرب للخط $f$: $\frac56$، ومن $1$ إلى $2$ الـ$g$: $\frac76$. المجموع $2$. || $f$ and $g$ meet at $x=1$, with the line below both. From $0$ to $1$ the closest above the line is $f$: $\frac56$, and from $1$ to $2$ it is $g$: $\frac76$. The total is $2$.
+* وين يتبدل اللي فوق؟ || Where does the top change? || x^2+2=4-x^2\;\Rightarrow\;x=\h1
+* من $0$ إلى $1$ || From $0$ to $1$ || \int_0^1\big((x^2+2)-(2-x)\big)\,dx=\frac13+\frac12=\frac56
+* من $1$ إلى $2$ || From $1$ to $2$ || \int_1^2\big((4-x^2)-(2-x)\big)\,dx=\frac76
+* اجمع || Add || \frac56+\frac76=2
+d جزئين: قبل $x=1$ اللي فوق $x^2+2$، وبعدها $4-x^2$. والخط تحت في الاثنين. || Two parts: before $x=1$ the top is $x^2+2$, after it $4-x^2$. The line is below in both.

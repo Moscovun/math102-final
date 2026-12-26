@@ -336,10 +336,9 @@ Taylor و power series. احفظ السلاسل الست أول. => Taylor and p
 صورة الورقة => Exam paper image
 إغلاق => Close
 الموقع يحتاج JavaScript. => This site needs JavaScript.
-href="en.html" lang="en" title="English version" aria-label="English version">EN</a> => href="index.html" lang="ar" title="النسخة العربية" aria-label="النسخة العربية">ع</a>
+href="__OTHER__" lang="en" title="English version" aria-label="English version">EN</a> => href="__OTHER__" lang="ar" title="النسخة العربية" aria-label="النسخة العربية">ع</a>
 <html lang="ar" dir="rtl"> => <html lang="en" dir="ltr">
-if(_s.lang==='en')location.replace('en.html'+location.hash); => 
-hreflang="en" href="en.html" => hreflang="ar" href="index.html"
+hreflang="en" href="__OTHER__" => hreflang="ar" href="__OTHER__"
  وقتها الأصلي 180 دقيقة بدل 120. =>  Its original time was 180 minutes, not 120.
 شرح الفكرة من <bdi> => The idea explained by <bdi>
 المقطع كامل => whole video
@@ -510,3 +509,43 @@ n+(n>10?' ترم':' أترام') => n+' terms'
 ما قدرت أحفظ الملف في جهازك => The file could not be saved on your device
 حط صوتك الخاص => Use your own sound
 عندك ملف الصوت اللي تبيه؟ اختره من جهازك ويشتغل بداله. يبقى في جهازك بس، وما ينرفع للموقع. => Have the sound file you want? Choose it from your device and it plays instead. It stays on your device and is never uploaded.
+بدّل الاختبار => Switch exam
+اختر الاختبار => Choose the exam
+وش تذاكر؟ => What are you studying for?
+كل اختبار له أسئلته وشرحه وقوانينه لحاله. نقاطك ومستواك واحد فيها كلها. => Each exam has its own questions, lessons and formulas. Your XP and level are the same in all of them.
+ميجر 1" => Major 1"
+ميجر 2" => Major 2"
+الفاينل" => Final"
+>ميجر 1< => >Major 1<
+>ميجر 2< => >Major 2<
+>الفاينل< => >Final<
+كل اختبار لحاله => Each exam on its own
+ميجر 1 وميجر 2 والفاينل، وكل واحد له أسئلته وشرحه واختباره. تقدر تبدّل بينها من فوق أي وقت. => Major 1, Major 2 and the final, each with its own questions, lessons and mock exam. You can switch between them at the top at any time.
+أهم القوانين => Key formulas
+جرّب: زوّد المستطيلات وشف المجموع يقرب من المساحة => Try it: add rectangles and watch the sum approach the area
+منتصف => Midpoint
+عدد المستطيلات => Number of rectangles
+مستطيلات تحت المنحنى => Rectangles under the curve
+غيّرت المتغير؟ غيّر الحدود معه، ولا ترجع لـ $x$. => Changed the variable? Change the limits too, and do not go back to $x$.
+شف الفترة أول: إذا كانت من $-a$ إلى $a$ والدالة فردية فالجواب $0$. => Look at the interval first: from $-a$ to $a$ with an odd function, the answer is $0$.
+**area** و **total distance** دايمًا موجبة، بس **integral** ممكن يطلع سالب. => **Area** and **total distance** are always positive, but an **integral** can be negative.
+جواب فيه $n$؟ عوض $n=1$ في السؤال وفي الخيارات. => An answer with $n$ in it? Put $n=1$ in the question and in the choices.
+شف الورقة => Look at the paper
+5.2 و 5.3 => 5.2 and 5.3
+المجاميع والمساحات ومعنى التكامل. أول الأسئلة منها. => Sums, areas and what an integral means. The first questions come from here.
+النظرية الأساسية والمتوسط. تجي في كل ترم. => The Fundamental Theorem and averages. They appear every term.
+5.5 و 5.7 => 5.5 and 5.7
+التعويض والـ ln. الباقي كله مبني عليها. => Substitution and ln. Everything else is built on them.
+5.8 و 5.9 => 5.8 and 5.9
+معكوس المثلثات و hyperbolic. احفظ الأشكال الثلاثة أول. => Inverse trig and hyperbolic functions. Learn the three forms first.
+المساحة بين منحنيين. ارسم رسمة سريعة قبل ما تحل. => Area between curves. Make a quick sketch before you solve.
+حل ميجر كامل بوقت => Solve a full major against the clock
+ابدأ من 233 وامش للأحدث، وخل 261 آخر شي. => Start with 233, move to the newer ones, and keep 261 for last.
+ميجر 233 => Major 233
+14 سؤال في 90 دقيقة وبدون ورقة قوانين. => 14 questions in 90 minutes with no formula sheet.
+'يسار' => 'Left'
+'يمين' => 'Right'
+ابدأ بـ 5.2 => Start with 5.2
+ابدأ بـ 5.5 => Start with 5.5
+ابدأ بـ 5.8 => Start with 5.8
+ · سلسلة  =>  · Streak 

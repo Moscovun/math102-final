@@ -1,0 +1,25 @@
+@ 7.2 | Volume: The Disk Method | الحجم بالقرص | 7.2 ## 7.2 | Volume: The Disk Method | Volume by Disks | 7.2
+G تعرف متى disk ومتى washer ## Know when it is a disk and when a washer
+G تطلع نصف القطر من أي محور ## Get the radius from any axis
+Z هذا السكشن جا في ميجر 1 في ترمين بس من اللي عندنا (221 و 233)، وبعدها راح لميجر 2. شف خطة ترمك قبل ما تضيع وقت عليه. ## In the papers we have, this section was on Major 1 in only two terms (221 and 233), and later moved to Major 2. Check your term's plan before spending time on it.
+Z لما تدور منطقة حول خط، كل شريحة تصير **قرص**. احسب مساحة القرص، واجمع. ## When a region turns about a line, each slice becomes a **disk**. Find the area of a disk and add them up.
+H القانون ## The formula
+F \text{disk}:\ V=\pi\int_a^bR^2\,dx,\qquad\text{washer}:\ V=\pi\int_a^b(R^2-r^2)\,dx
+P المنطقة لاصقة في المحور؟ disk. بينها وبينه فراغ؟ washer: $R$ الأبعد و $r$ الأقرب. ## Does the region touch the axis? Disk. Is there a gap? Washer: $R$ to the far curve and $r$ to the near one.
+P نصف القطر هو **المسافة من المحور**. المحور $y=1$؟ يعني $R=|1-y|$. ## The radius is the **distance from the axis**. The axis is $y=1$? Then $R=|1-y|$.
+E 221-18
+S المحور $y=1$ والمنطقة لاصقة فيه، فهي disk. ## The axis is $y=1$ and the region touches it, so it is a disk.
+S $R=1-x^2$ من $0$ إلى $1$. ## $R=1-x^2$ from $0$ to $1$.
+S $\pi\int_0^1(1-x^2)^2\,dx=\frac{8\pi}{15}$. ## $\pi\int_0^1(1-x^2)^2\,dx=\frac{8\pi}{15}$.
+E 233-13
+S $R=2x-x^2$ و $r=x^2$. ## $R=2x-x^2$ and $r=x^2$.
+S $\pi\int_0^1(4x^2-4x^3)\,dx=\frac\pi3$. ## $\pi\int_0^1(4x^2-4x^3)\,dx=\frac\pi3$.
+W $(R-r)^2$ بدل $R^2-r^2$. أشهر غلطة. ## $(R-r)^2$ instead of $R^2-r^2$. The most common mistake.
+W المحور عمودي مثل $x=5$؟ كامل بـ $dy$. ## Is the axis vertical, like $x=5$? Integrate with $dy$.
+C أطلع $R$ و $r$ من أي محور ## I can get $R$ and $r$ from any axis
+C ما أنسى $\pi$ والتربيع ## I do not forget the $\pi$ and the squares
+D Disk || قرص مليان ## Disk || A solid circular slice
+D Washer || قرص فيه فتحة ## Washer || A disk with a hole
+D Axis of revolution || محور الدوران ## Axis of revolution || The line the region turns about
+K حجم disk || $\pi\int R^2\,dx$ ## Volume by disks || $\pi\int R^2\,dx$
+K حجم washer || $\pi\int(R^2-r^2)\,dx$ ## Volume by washers || $\pi\int(R^2-r^2)\,dx$

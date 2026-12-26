@@ -1,0 +1,52 @@
+@ 5.2 | Area and Riemann Sums | المجاميع والمساحة | 5.2 ## 5.2 | Area and Riemann Sums | Sums and Area | 5.2
+G تفك أي مجموع بقوانين $\sum$ ## Work out any $\sum$ with the summation formulas
+G تقرّب المساحة بمستطيلات: يسار، يمين، منتصف ## Approximate an area with rectangles: left, right, midpoint
+G تعرف متى الطرف اليسار هو upper ومتى هو lower ## Know when the left end gives the upper sum and when it gives the lower
+Z نبي المساحة تحت منحنى، وما عندنا قانون لشكل منحني. الحل: نقطّعه **مستطيلات** ونجمعها. ## We want the area under a curve and have no formula for a curved shape. So we cut it into **rectangles** and add them up.
+Z كل مستطيل عرضه $\Delta x$ وارتفاعه قيمة الدالة عند نقطة نختارها. اختيار النقطة هو الفرق الوحيد بين الطرق كلها. ## Each rectangle has width $\Delta x$ and its height is the function at a point we choose. That choice is the only difference between the methods.
+Z الرمز $\sum$ معناه اجمع. $\sum_{i=1}^{3}i^2$ يعني $1+4+9=14$. ## The symbol $\sum$ means add. $\sum_{i=1}^{3}i^2$ means $1+4+9=14$.
+H قوانين المجاميع ## Summation formulas
+F \sum_{i=1}^nc=cn,\qquad\sum_{i=1}^ni=\frac{n(n+1)}2
+F \sum_{i=1}^ni^2=\frac{n(n+1)(2n+1)}6,\qquad\sum_{i=1}^ni^3=\frac{n^2(n+1)^2}4
+P الثابت المضروب يطلع برا، والجمع يتوزع. بس **الضرب ما يتوزع**، ففك الأقواس أول. ## A constant factor comes out and a sum splits. But a **product does not split**, so expand the brackets first.
+E 232-1
+S فك القوس: $i(i+3)^2=i^3+6i^2+9i$. ## Expand: $i(i+3)^2=i^3+6i^2+9i$.
+S عوض $n=7$ في كل قانون: $784+6\cdot140+9\cdot28$. ## Put $n=7$ in each formula: $784+6\cdot140+9\cdot28$.
+S المجموع $1876$. ## The total is $1876$.
+H المستطيلات ## The rectangles
+F \Delta x=\frac{b-a}n,\qquad A\approx\sum_{i=1}^nf(c_i)\,\Delta x
+T الطريقة || النقطة $c_i$ ## Method || The point $c_i$
+T يمين || $a+i\Delta x$ ## Right || $a+i\Delta x$
+T يسار || $a+(i-1)\Delta x$ ## Left || $a+(i-1)\Delta x$
+T منتصف || $a+\left(i-\frac12\right)\Delta x$ ## Midpoint || $a+\left(i-\frac12\right)\Delta x$
+V r
+H Midpoint Rule ## Midpoint Rule
+E 261-2
+S العرض $\Delta x=\frac{7-1}3=2$، فالقطع $[1,3],[3,5],[5,7]$. ## The width is $\Delta x=\frac{7-1}3=2$, so the pieces are $[1,3],[3,5],[5,7]$.
+S المنتصفات $2,4,6$. ## The midpoints are $2,4,6$.
+S $2(\ln2+\ln4+\ln6)=2\ln48$. ## $2(\ln2+\ln4+\ln6)=2\ln48$.
+H Upper و Lower ## Upper and lower sums
+P **upper** يعني أعلى قيمة في كل قطعة، و**lower** أقل قيمة. ## **Upper** means the highest value on each piece, **lower** the lowest.
+T الدالة || upper || lower ## The function || upper || lower
+T تزيد || يمين || يسار ## Increasing || right || left
+T تنقص || يسار || يمين ## Decreasing || left || right
+E 223-18
+S $6-2x$ تنقص، فالـupper من اليسار: $x=1+\frac{i-1}n$. ## $6-2x$ decreases, so the upper sum uses the left: $x=1+\frac{i-1}n$.
+S $\sum\left(4-\frac{2(i-1)}n\right)\frac1n=4-\frac{n-1}n$. ## $\sum\left(4-\frac{2(i-1)}n\right)\frac1n=4-\frac{n-1}n$.
+S $=3+\frac1n$. تأكيد: $n=1$ يعطي مستطيل واحد ارتفاعه $f(1)=4$. ## $=3+\frac1n$. Check: $n=1$ gives one rectangle of height $f(1)=4$.
+W تاخذ الأطراف بدل المنتصفات في Midpoint. جواب الأطراف دايمًا موجود في الخيارات. ## Using the ends instead of the middles in the Midpoint Rule. The answer from the ends is always among the choices.
+W تنسى تضرب في $\Delta x$ في الآخر. ## Forgetting to multiply by $\Delta x$ at the end.
+W السؤال قال **area** والدالة نازلة تحت المحور: خذ القيمة المطلقة. ## The question says **area** and the function dips below the axis: take the absolute value.
+C أحفظ قوانين $i$ و $i^2$ و $i^3$ ## I know the formulas for $i$, $i^2$ and $i^3$
+C أطلع $\Delta x$ والنقاط بدون ما أتلخبط ## I can find $\Delta x$ and the points without mixing them up
+C أعرف upper من شكل الدالة ## I can tell the upper sum from the shape of the function
+D Sigma notation || رمز المجموع $\sum$ ## Sigma notation || The $\sum$ symbol for adding many terms
+D Upper sum || مجموع بأعلى قيمة في كل قطعة ## Upper sum || The sum that uses the highest value on each piece
+D Lower sum || مجموع بأقل قيمة في كل قطعة ## Lower sum || The sum that uses the lowest value on each piece
+D Midpoint Rule || مستطيلات ارتفاعها عند منتصف القطعة ## Midpoint Rule || Rectangles whose height is taken at the middle of each piece
+D Subinterval || قطعة من الفترة ## Subinterval || One piece of the interval
+K $\sum_{i=1}^ni$ || $\frac{n(n+1)}2$
+K $\sum_{i=1}^ni^2$ || $\frac{n(n+1)(2n+1)}6$
+K $\sum_{i=1}^ni^3$ || $\frac{n^2(n+1)^2}4$
+K $\sum_{i=1}^nc$ || $cn$
+K دالة **تنقص**: وين الـupper؟ || عند الطرف اليسار ## A **decreasing** function: where is the upper sum? || At the left ends

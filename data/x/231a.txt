@@ -1,0 +1,203 @@
+@1 5.4 1 basic@1:59:13 g:abs
+$\int_0^5|2x-5|\,dx=$
+= $\frac{25}2$
+- $\frac{23}2$
+- $\frac{21}2$
+- $\frac{27}2$
+- $\frac{29}2$
+~ 252-6
+@2 5.4 1 ftc1@5:01 b:ftc2 g:ftc
+If $F(x)=\int_0^{x^3}\sin t^2\,dt$, then $F'(1)=$
+= $3\sin1$
+- $\sin1$
+- $2\sin1$
+- $4\sin1$
+- $0$
+? mp.diff(lambda x:Q(lambda t:sin(t*t),0,x**3),1)
+> $F'(x)=\sin(x^6)\cdot3x^2$، وعند $1$: $3\sin1$. || $F'(x)=\sin(x^6)\cdot3x^2$, and at $1$: $3\sin1$.
+* عوّض واضرب في المشتقة || Substitute and multiply by the derivative || F'(x)=\sin\big((x^3)^2\big)\cdot\h{3x^2}
+* عند $x=1$ || At $x=1$ || F'(1)=3\sin1
+* لا تنسى الـ$3$ || Do not forget the $3$ || \x{\sin1}\qquad\h3\sin1
+@3 5.3 2 prop@6:37 prop@1:44 b:props g:limits
+If $\int_{-3}^3f(x)\,dx+\int_3^6f(x)\,dx-\int_a^bf(x)\,dx=\int_{-1}^6f(x)\,dx$, then $a-b=$
+= $-2$
+- $-4$
+- $4$
+- $-6$
+- $2$
+? -3+1
+> أول اثنين $\int_{-3}^6$. فاللي ينطرح $\int_{-3}^{-1}$: $a=-3$ و$b=-1$ و$a-b=-2$. || The first two make $\int_{-3}^6$. So what is taken away is $\int_{-3}^{-1}$: $a=-3$, $b=-1$ and $a-b=-2$.
+! هنا المطلوب $a-b$، وفي 251 جا $b-a$. اقرأ السؤال. || Here they ask for $a-b$; in 251 it was $b-a$. Read the question.
+* الأولين ورا بعض || The first two follow each other || \int_{-3}^{\x3}+\int_{\x3}^6=\int_{-3}^6
+* انقل || Move terms || \int_a^b=\int_{-3}^6-\int_{-1}^6=\int_{\h{-3}}^{\h{-1}}
+* اطرح || Subtract || a-b=-3-(-1)=-2
+@4 5.2 1 sig@10:14 sig@13:56 b:sums g:sigma
+Using the summation formulas for $n=10$, $\sum_{k=1}^n\frac{6k(k-1)}{n^3}=$
+= $1.98$
+- $1.97$
+- $1.90$
+- $1.99$
+- $1.96$
+? sum(6*k*(k-1) for k in range(1,11))/mp.mpf(1000)
+> $\frac6{n^3}\left(\sum k^2-\sum k\right)=\frac6{1000}(385-55)=1.98$. || $\frac6{n^3}\left(\sum k^2-\sum k\right)=\frac6{1000}(385-55)=1.98$.
+* طلّع الثوابت || Take the constants out || \frac6{n^3}\sum_{k=1}^n(k^2-k)
+* القوانين عند $n=10$ || The formulas at $n=10$ || \sum k^2=\frac{10\cdot11\cdot21}6=\h{385},\qquad\sum k=\frac{10\cdot11}2=\h{55}
+* عوّض || Substitute || \frac6{1000}\cdot330=1.98
+@5 5.2 1 mid@1:18 g:mid
+If we use the Midpoint Rule with $n=4$ to approximate the area of the region bounded by the graph of the function $f(x)=x^2+4x$ and the $x$-axis over the interval $[0,4]$, then we get
+= $53$
+- $54$
+- $55$
+- $56$
+- $52$
+~ 251-12
+@6 5.3 2 geom basic@1:51:42 b:area-int g:graph
+Using the attached graph, $\int_{-4}^6f(x)\,dx=$
+% 231a-6
+= $3-2\pi$
+- $4-2\pi$
+- $3+2\pi$
+- $2-2\pi$
+- $4+2\pi$
+? -1-2*pi+4
+> ثلاث قطع: مثلث تحت المحور $-1$، نص دائرة تحت المحور نصف قطرها $2$: $-2\pi$، ومثلث فوق $\frac12\cdot4\cdot2=4$. المجموع $3-2\pi$. || Three pieces: a triangle below the axis $-1$, a half circle below it with radius $2$: $-2\pi$, and a triangle above $\frac12\cdot4\cdot2=4$. The total is $3-2\pi$.
+* من $-4$ إلى $-2$: مثلث تحت || From $-4$ to $-2$: a triangle below || \h-\frac12\cdot2\cdot1=-1
+* من $-2$ إلى $2$: نص دائرة تحت || From $-2$ to $2$: a half circle below || \h-\frac12\pi(2)^2=-2\pi
+* من $2$ إلى $6$: مثلث فوق || From $2$ to $6$: a triangle above || \frac12\cdot4\cdot2=4
+* اجمع || Add || -1-2\pi+4=3-2\pi
+@7 5.3 1 basic@1:32:21 g:nonuni
+The Riemann sum for $f(x)=x^2+3x$ over the interval $[0,8]$ where $x_0=0,\ x_1=1,\ x_2=3,\ x_3=7$ and $x_4=8$ and where $c_1=1,\ c_2=2,\ c_3=5$, and $c_4=8$, is equal to
+(Note: $c_i$ is a point in the $i$th subinterval)
+= $272$
+- $273$
+- $270$
+- $271$
+- $274$
+~ 252-3
+@8 5.7 2 avg@0:00 log@14:52 b:avg,log g:avg
+The average value of the function $f(x)=\sec\left(\frac{\pi x}6\right)$ over $[0,2]$ is equal to
+= $\frac3\pi\ln(2+\sqrt3)$
+- $\frac2\pi\ln(2-\sqrt3)$
+- $\frac3\pi\ln(3+\sqrt2)$
+- $\frac3\pi\ln(3-\sqrt2)$
+- $\frac2\pi\ln(2+\sqrt3)$
+? Q(lambda x:mp.sec(pi*x/6),0,2)/2
+> $\frac12\int_0^2\sec\frac{\pi x}6\,dx$ ومع $u=\frac{\pi x}6$: $\frac12\cdot\frac6\pi\left[\ln|\sec u+\tan u|\right]_0^{\pi/3}=\frac3\pi\ln(2+\sqrt3)$. || $\frac12\int_0^2\sec\frac{\pi x}6\,dx$ and with $u=\frac{\pi x}6$: $\frac12\cdot\frac6\pi\left[\ln|\sec u+\tan u|\right]_0^{\pi/3}=\frac3\pi\ln(2+\sqrt3)$.
+* قانون المتوسط || The average formula || \h{\frac12}\int_0^2\sec\frac{\pi x}6\,dx
+* عوّض وغيّر الحدود || Substitute and change the limits || u=\frac{\pi x}6,\quad dx=\h{\frac6\pi}\,du,\quad0\to\frac\pi3
+* تكامل $\sec$ || The integral of $\sec$ || \frac3\pi\Big[\ln|\sec u+\tan u|\Big]_0^{\pi/3}
+* $\sec\frac\pi3=2$ و$\tan\frac\pi3=\sqrt3$ || $\sec\frac\pi3=2$ and $\tan\frac\pi3=\sqrt3$ || \frac3\pi\ln(2+\sqrt3)
+@9 5.9 2 hypid@8:12 hypdef@2:02 g:ecosh
+$\int_0^{\ln2}2e^{-x}\cosh x\,dx=$
+= $\frac38+\ln2$
+- $\frac14-\ln2$
+- $\frac38+\ln3$
+- $\frac38-\ln4$
+- $\frac14+\ln3$
+~ 251-7
+@10 5.5 2 us@13:38 usd@0:00 g:sqrtsub
+$\int_1^9\frac{dx}{\sqrt x(1+\sqrt x)^2}=$
+= $\frac12$
+- $1$
+- $\frac32$
+- $0$
+- $\frac{-1}2$
+> $u=1+\sqrt x$ و$\frac{dx}{\sqrt x}=2\,du$ من $2$ إلى $4$: $2\left(\frac12-\frac14\right)=\frac12$. || $u=1+\sqrt x$ and $\frac{dx}{\sqrt x}=2\,du$ from $2$ to $4$: $2\left(\frac12-\frac14\right)=\frac12$.
+* عوّض || Substitute || u=1+\sqrt x,\qquad\frac{dx}{\sqrt x}=\h{2\,du}
+* الحدود || The limits || 2\int_2^4u^{-2}\,du=2\Big[\frac{-1}u\Big]_2^4
+* عوّض || Substitute || 2\Big(\frac12-\frac14\Big)=\frac12
+@11 5.4 2 basic@2:21:52 b:ftc1 g:dist
+Let the velocity function $v(t)=t^2-t-12$, in feet per second, be given for a particle moving along a straight line, where $t$ is the time in seconds. The total distance (in feet) that the particle travels over the interval $[1,5]$ is equal to
+= $\frac{79}3$
+- $\frac{56}3$
+- $\frac{77}3$
+- $\frac{80}3$
+- $\frac{65}3$
+? Q(lambda t:abs(t*t-t-12),1,5,4)
+> $v=(t-4)(t+3)$ تغير إشارتها عند $4$. $-\int_1^4v\,dt=\frac{45}2$ و$\int_4^5v\,dt=\frac{23}6$. المجموع $\frac{79}3$. || $v=(t-4)(t+3)$ changes sign at $4$. $-\int_1^4v\,dt=\frac{45}2$ and $\int_4^5v\,dt=\frac{23}6$. The total is $\frac{79}3$.
+! في أترام ثانية نفس السؤال على $[0,5]$ وجوابه $\frac{77}2$. انتبه للفترة. || Other terms have the same question on $[0,5]$ with answer $\frac{77}2$. Check the interval.
+* متى يغير اتجاهه؟ || When does it turn? || t^2-t-12=(t-4)(t+3)=0\;\Rightarrow\;t=\h4
+* الجزء السالب، اعكسه || The negative part, flipped || \h-\Big[\frac{t^3}3-\frac{t^2}2-12t\Big]_1^4=\frac{45}2
+* الجزء الموجب || The positive part || \Big[\frac{t^3}3-\frac{t^2}2-12t\Big]_4^5=\frac{23}6
+* اجمع || Add || \frac{135}6+\frac{23}6=\frac{79}3
+@12 5.5 2 us@13:38 us@7:41 g:shift
+$\int(x+1)\sqrt{2-x}\,dx=$
+= $\frac{-2}5(2-x)^{3/2}(x+3)+C$
+- $\frac{-2}5(2-x)^{1/2}(x+3)+C$
+- $\frac{-2}5(2-x)^{3/2}(x-3)+C$
+- $\frac25(2-x)^{3/2}(x-1)+C$
+- $\frac25(2-x)^{1/2}(x-3)+C$
+> $u=2-x$ فـ $x+1=3-u$: $-\int(3-u)\sqrt u\,du=-2u^{3/2}+\frac25u^{5/2}=-\frac25u^{3/2}(5-u)$، و$5-u=x+3$. || $u=2-x$, so $x+1=3-u$: $-\int(3-u)\sqrt u\,du=-2u^{3/2}+\frac25u^{5/2}=-\frac25u^{3/2}(5-u)$, and $5-u=x+3$.
+* عوّض || Substitute || u=2-x,\quad x+1=\h{3-u},\quad dx=-du
+* كامل || Integrate || -\int(3u^{1/2}-u^{3/2})\,du=-2u^{3/2}+\frac25u^{5/2}
+* عامل مشترك || Factor || -\frac25u^{3/2}(5-u)
+* ارجع لـ$x$ || Back to $x$ || 5-(2-x)=\h{x+3}\;\Rightarrow\;-\frac25(2-x)^{3/2}(x+3)+C
+@13 5.7 1 log@9:14 g:longdiv
+$\int_0^2\frac{x^2-2}{x+1}\,dx=$
+= $-\ln3$
+- $-\ln2$
+- $\ln3$
+- $\ln2$
+- $1$
+> القسمة $x-1-\frac1{x+1}$. $\left[\frac{x^2}2-x-\ln|x+1|\right]_0^2=2-2-\ln3=-\ln3$. || The division gives $x-1-\frac1{x+1}$. $\left[\frac{x^2}2-x-\ln|x+1|\right]_0^2=2-2-\ln3=-\ln3$.
+* قسمة مطولة || Long division || x^2-2=(x+1)(x-1)\h{-1}
+* كامل || Integrate || \Big[\frac{x^2}2-x-\ln|x+1|\Big]_0^2
+* عوّض || Substitute || \x2-\x2-\ln3=-\ln3
+@14 5.7 2 log@14:52 us@3:53 g:etan
+$\int e^{-x}\tan(e^{-x})\,dx=$
+= $\ln|\cos(e^{-x})|+C$
+- $\ln|\sin(e^{-x})|+C$
+- $\ln|\tan(e^{-x})|+C$
+- $\ln|\cos(e^x)|+C$
+- $\ln|\sin(e^x)|+C$
+~ 243-10
+@15 7.1 1 area@7:24 area@2:16 g:y2y
+The area of the region bounded by the graphs of $f(y)=y(2-y)$ and $g(y)=-y$ is
+= $\frac92$
+- $\frac72$
+- $\frac52$
+- $\frac{11}2$
+- $\frac{13}2$
+? Q(lambda y:3*y-y*y,0,3)
+> التقاطع $2y-y^2=-y\Rightarrow y=0,3$. يمين ناقص يسار $3y-y^2$: $\int_0^3(3y-y^2)\,dy=\frac{27}2-9=\frac92$. || They meet where $2y-y^2=-y\Rightarrow y=0,3$. Right minus left is $3y-y^2$: $\int_0^3(3y-y^2)\,dy=\frac{27}2-9=\frac92$.
+* دوال في $y$، فنكامل بـ $dy$ || Functions of $y$, so integrate with $dy$ || 2y-y^2=-y\;\Rightarrow\;y=\h{0,3}
+* يمين ناقص يسار || Right minus left || (2y-y^2)-(-y)=3y-y^2
+* كامل || Integrate || \Big[\frac{3y^2}2-\frac{y^3}3\Big]_0^3=\frac{27}2-9=\frac92
+@16 5.8 3 inv@17:15 csq@18:50 g:arcsq
+$\int_2^3\frac{2x-3}{\sqrt{4x-x^2}}\,dx=$
+= $4-2\sqrt3+\frac\pi6$
+- $2-4\sqrt3+\frac\pi6$
+- $1-\sqrt3+\frac\pi6$
+- $4+2\sqrt3-\frac\pi6$
+- $4-2\sqrt3+\frac\pi3$
+> قسّم البسط: $2x-3=(2x-4)+1$. الأول يعطي $-2\sqrt{4x-x^2}$ والثاني $\arcsin\frac{x-2}2$. من $2$ إلى $3$: $4-2\sqrt3+\frac\pi6$. || Split the top: $2x-3=(2x-4)+1$. The first gives $-2\sqrt{4x-x^2}$ and the second $\arcsin\frac{x-2}2$. From $2$ to $3$: $4-2\sqrt3+\frac\pi6$.
+* نبي مشتقة اللي تحت الجذر في البسط || We want the derivative of the inside of the root on top || (4x-x^2)'=4-2x,\qquad2x-3=\h{(2x-4)}+\h1
+* الجزء الأول جذر || The first part is a root || \int\frac{2x-4}{\sqrt{4x-x^2}}\,dx=-2\sqrt{4x-x^2}
+* الجزء الثاني arcsin || The second part is an arcsin || \int\frac{dx}{\sqrt{4-(x-2)^2}}=\arcsin\frac{x-2}2
+* عوّض || Substitute || \Big(-2\sqrt3+\frac\pi6\Big)-\Big(-4+0\Big)=4-2\sqrt3+\frac\pi6
+@17 7.1 2 area3@0:00 area3@10:04 g:three
+The area of the shaded region bounded by the graphs of $y_1=x^2+2$, $y_2=4-x^2$ and $y_3=2-x$, as shown in the figure, is
+% 231a-17
+= $2$
+- $1$
+- $3$
+- $4$
+- $5$
+? Q(lambda x:x*x+x,0,1)+Q(lambda x:2-x*x+x,1,2)
+> اللي فوق يتغير عند $x=1$. من $0$ إلى $1$: $(x^2+2)-(2-x)$ يعطي $\frac56$. من $1$ إلى $2$: $(4-x^2)-(2-x)$ يعطي $\frac76$. المجموع $2$. || The top changes at $x=1$. From $0$ to $1$: $(x^2+2)-(2-x)$ gives $\frac56$. From $1$ to $2$: $(4-x^2)-(2-x)$ gives $\frac76$. The total is $2$.
+* وين يتبدل اللي فوق؟ || Where does the top change? || x^2+2=4-x^2\;\Rightarrow\;x=\h1
+* من $0$ إلى $1$ || From $0$ to $1$ || \int_0^1(x^2+x)\,dx=\frac13+\frac12=\frac56
+* من $1$ إلى $2$ || From $1$ to $2$ || \int_1^2(2+x-x^2)\,dx=\frac76
+* اجمع || Add || \frac56+\frac76=2
+@18 5.8 3 inv@14:56 inv@2:51 g:rootexp
+$\int\sqrt{e^t-3}\,dt=$
+= $2\sqrt{e^t-3}-2\sqrt3\tan^{-1}\sqrt{\frac{e^t-3}3}+C$
+- $\sqrt{e^t-3}-\sqrt3\tan^{-1}\sqrt{\frac{e^t-3}3}+C$
+- $\tan^{-1}\sqrt{\frac{e^t-3}3}+C$
+- $2\sqrt{e^t-3}+\sqrt3\tan^{-1}\sqrt{\frac{e^t-3}3}+C$
+- $2\sqrt{e^t-3}-2\sqrt3\tan^{-1}\sqrt{\frac{e^t+3}3}+C$
+> $u=\sqrt{e^t-3}$ فـ $e^t=u^2+3$ و$dt=\frac{2u\,du}{u^2+3}$. يصير $\int\frac{2u^2}{u^2+3}\,du=\int\left(2-\frac6{u^2+3}\right)du=2u-2\sqrt3\tan^{-1}\frac u{\sqrt3}+C$. || $u=\sqrt{e^t-3}$, so $e^t=u^2+3$ and $dt=\frac{2u\,du}{u^2+3}$. It becomes $\int\frac{2u^2}{u^2+3}\,du=\int\left(2-\frac6{u^2+3}\right)du=2u-2\sqrt3\tan^{-1}\frac u{\sqrt3}+C$.
+* خذ الجذر كله $u$ || Take the whole root as $u$ || u=\sqrt{e^t-3},\quad e^t=u^2+3,\quad dt=\h{\frac{2u\,du}{u^2+3}}
+* عوّض وقسّم || Substitute and divide || \int\frac{2u^2}{u^2+3}\,du=\int\Big(2-\frac6{u^2+3}\Big)du
+* arctan مع $a=\sqrt3$ || An arctan with $a=\sqrt3$ || 2u-\frac6{\sqrt3}\tan^{-1}\frac u{\sqrt3}
+* بسّط || Simplify || \frac6{\sqrt3}=\h{2\sqrt3}

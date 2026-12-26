@@ -185,7 +185,9 @@ def strip(t,mode):
     for m,r in(('\\h{',None),('\\x{',mode)):
         while m in t:
             i=t.index(m);j=i+3;d=1
-            while d:d+={'{':1,'}':-1}.get(t[j],0);j+=1
+            while d:
+                if j>=len(t):t+='}'
+                d+={'{':1,'}':-1}.get(t[j],0);j+=1
             t=t[:i]+('{'+t[i+3:j-1]+'}' if r is None else r)+t[j:]
     return t
 def side(t):
@@ -228,8 +230,12 @@ def segs(t):
     return [a.strip(' ,') for a in t.split('§') if '=' in a]
 if __name__=='__main__':
     ok=sk=df=dk=0;db=[];fl=[];un=[]
-    for f in sorted(glob.glob('data/steps/*.txt')):
-        for l in open(f,encoding='utf8'):
+    from qparse import load
+    K=([x for x in sys.argv[1:] if x in('f','a','b')] or ['f'])[0]
+    if K=='f': src=[(f,open(f,encoding='utf8')) for f in sorted(glob.glob('data/steps/*.txt'))]
+    else: src=[(q['t']+K+'.txt',[f"@{q['n']}",*(re.sub(r'\\([hx])\s*(\\[a-zA-Z]+|[^{\s\\a-zA-Z]|(?<=\s)[a-zA-Z])',r'\\\1{\2}',' || '.join(p)) for p in q['st'])]) for q in load(K) if isinstance(q.get('st'),list)]
+    for f,lines in src:
+        for l in lines:
             l=l.rstrip('\n')
             if l[0]=='@':k=l[1:]
             if l[0] in'@#=':continue

@@ -1,0 +1,46 @@
+@ 5.3 | Definite Integrals | التكامل المحدود | 5.3 ## 5.3 | Definite Integrals | Definite Integrals | 5.3
+G تحوّل نهاية المجموع إلى تكامل ## Turn a limit of a sum into an integral
+G تطلع التكامل من الرسمة بالمساحات ## Read an integral off a graph with areas
+G تستخدم خصائص التكامل بدون ما تكامل ## Use the properties without integrating
+Z لما نزوّد المستطيلات للمالانهاية يصير المجموع بالضبط المساحة، ونسميه **definite integral**. ## When the number of rectangles goes to infinity, the sum becomes exactly the area, and we call it the **definite integral**.
+Z التكامل يحسب المساحة **بإشارة**: فوق المحور موجب، وتحته سالب. ## The integral counts area **with a sign**: plus above the axis, minus below it.
+H من مجموع إلى تكامل ## From a sum to an integral
+F \lim_{n\to\infty}\sum_{i=1}^nf\left(a+\frac{(b-a)i}n\right)\frac{b-a}n=\int_a^bf(x)\,dx
+P دوّر على $\frac1n$ أو $\frac3n$ برا: هذا $\Delta x$. واللي داخل $\frac{i}n$ يصير $x$. ## Look for a $\frac1n$ or $\frac3n$ outside: that is $\Delta x$. The $\frac{i}n$ inside becomes $x$.
+E 221-9
+S $\Delta x=\frac3n$، فطول الفترة $3$. ## $\Delta x=\frac3n$, so the interval has length $3$.
+S $\frac{3i}n$ تصير $x$ من $0$ إلى $3$. ## $\frac{3i}n$ becomes $x$, from $0$ to $3$.
+S $\int_0^3(x^3-6x)\,dx=\frac{81}4-27=-\frac{27}4$. ## $\int_0^3(x^3-6x)\,dx=\frac{81}4-27=-\frac{27}4$.
+H التكامل من الرسمة ## Integrals from a graph
+P قطّع الرسمة لأشكال تعرفها: مثلث، مستطيل، نص دائرة. واللي تحت المحور حط قدامه سالب. ## Cut the graph into shapes you know: triangles, rectangles, half circles. Put a minus in front of anything below the axis.
+F \text{circle}=\pi r^2,\qquad\text{triangle}=\frac12\,\text{base}\cdot\text{height}
+E 231-6
+S مثلث تحت المحور: $-1$. ## A triangle below the axis: $-1$.
+S نص دائرة تحت المحور، نصف قطرها $2$: $-2\pi$. ## A half circle below the axis with radius $2$: $-2\pi$.
+S مثلث فوق: $4$. المجموع $3-2\pi$. ## A triangle above: $4$. The total is $3-2\pi$.
+P شفت $\sqrt{r^2-x^2}$؟ هذي نص دائرة. لا تكامل، احسب المساحة. ## See $\sqrt{r^2-x^2}$? It is a half circle. Do not integrate, use the area.
+H الخصائص ## The properties
+F \int_a^af=0,\qquad\int_b^af=-\int_a^bf,\qquad\int_a^bf+\int_b^cf=\int_a^cf
+F \int_a^b(kf+g)\,dx=k\int_a^bf\,dx+\int_a^bg\,dx
+E 222-1
+S قسّم عند الصفر: $\int_{-1}^1=\int_{-1}^0+\int_0^1$. ## Split at zero: $\int_{-1}^1=\int_{-1}^0+\int_0^1$.
+S $-3=\int_{-1}^0+5$. ## $-3=\int_{-1}^0+5$.
+S $\int_{-1}^0=-8$. ## $\int_{-1}^0=-8$.
+H Riemann sum بعروض مختلفة ## A Riemann sum with different widths
+P إذا أعطاك النقاط $x_0,x_1,\dots$ والعروض مو متساوية، اضرب كل $f(c_i)$ في عرض قطعته. ## If it gives you points $x_0,x_1,\dots$ with unequal widths, multiply each $f(c_i)$ by the width of its own piece.
+W تحسب اللي تحت المحور موجب. إلا إذا السؤال قال **area**. ## Counting the part below the axis as positive, unless the question says **area**.
+W ربع دائرة ولا نص؟ شف الحدود: من $0$ إلى $r$ ربع، ومن $-r$ إلى $r$ نص. ## A quarter circle or a half? Look at the limits: $0$ to $r$ is a quarter, $-r$ to $r$ is a half.
+W تنسى سالب قلب الحدود. ## Forgetting the minus when the limits are flipped.
+C أعرف $\Delta x$ من شكل المجموع ## I can spot $\Delta x$ in a sum
+C أحسب التكامل من رسمة ## I can work out an integral from a graph
+C أقسم وأجمع الفترات ## I can split and join intervals
+D Definite integral || تكامل محدود، جوابه رقم ## Definite integral || An integral with limits; the answer is a number
+D Integrand || الدالة اللي داخل التكامل ## Integrand || The function inside the integral
+D Limits of integration || حدود التكامل ## Limits of integration || The numbers at the ends of the integral sign
+D Norm $\|\Delta\|$ || عرض أكبر قطعة ## Norm $\|\Delta\|$ || The width of the widest piece
+D Net area || المساحة بإشارتها ## Net area || Area with its sign
+K $\int_a^af\,dx$ || $0$
+K $\int_b^af\,dx$ || $-\int_a^bf\,dx$
+K $\int_0^r\sqrt{r^2-x^2}\,dx$ || $\frac14\pi r^2$
+K $\int_{-r}^r\sqrt{r^2-x^2}\,dx$ || $\frac12\pi r^2$
+K $\lim\frac1n\sum f\left(\frac in\right)$ || $\int_0^1f(x)\,dx$

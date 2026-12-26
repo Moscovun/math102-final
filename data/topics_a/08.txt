@@ -1,0 +1,41 @@
+@ 7.1 | Area Between Two Curves | المساحة بين منحنيين | 7.1 ## 7.1 | Area Between Two Curves | Area Between Two Curves | 7.1
+G ترسم المنطقة وتطلع التقاطع ## Sketch the region and find where the curves meet
+G تختار بين $dx$ و $dy$ ## Choose between $dx$ and $dy$
+G تقسم لما يتبدل اللي فوق ## Split when the top curve changes
+Z المساحة بين منحنيين = مساحة اللي فوق ناقص مساحة اللي تحت. ## The area between two curves is the area under the top one minus the area under the bottom one.
+Z ارسم دايمًا رسمة سريعة. نص الأخطاء من ترتيب فوق وتحت. ## Always make a quick sketch. Half the mistakes come from mixing up top and bottom.
+H شرايح عمودية: $dx$ ## Vertical slices: $dx$
+F A=\int_a^b(\text{top}-\text{bottom})\,dx
+S ساوِ الدالتين وطلع التقاطع. ## Set the two functions equal and find where they meet.
+S عوض رقم بينهم وشف مين فوق. ## Try a number in between to see which is on top.
+S كامل فوق ناقص تحت. ## Integrate top minus bottom.
+E 261-13
+S التقاطع عند $x=\pm1$. ## They meet at $x=\pm1$.
+S زوجية: $2\int_0^1\left(\frac1{1+x^2}-\frac{x^2}2\right)dx$. ## Even: $2\int_0^1\left(\frac1{1+x^2}-\frac{x^2}2\right)dx$.
+S $2\left(\frac\pi4-\frac16\right)=\frac\pi2-\frac13$. ## $2\left(\frac\pi4-\frac16\right)=\frac\pi2-\frac13$.
+H شرايح أفقية: $dy$ ## Horizontal slices: $dy$
+F A=\int_c^d(\text{right}-\text{left})\,dy
+P المعادلة $x=$ شي فيه $y$؟ هذي علامة إنك تكامل بـ $dy$. ## Is the equation $x=$ something in $y$? That is the sign to integrate with $dy$.
+E 233-12
+S $4-y^2=y+2$ عند $y=-2$ و $y=1$. ## $4-y^2=y+2$ at $y=-2$ and $y=1$.
+S الـparabola يمين: $\int_{-2}^1(2-y-y^2)\,dy$. ## The parabola is on the right: $\int_{-2}^1(2-y-y^2)\,dy$.
+S $=\frac92$. ## $=\frac92$.
+H إذا تبدل اللي فوق ## When the top changes
+P اقسم عند نقطة التبديل، واحسب كل جزء لحاله، واجمعهم موجبين. ## Split at the crossing point, work out each part on its own, and add them as positives.
+E 231-17
+S اللي فوق يتبدل عند $x=1$. ## The top changes at $x=1$.
+S $\int_0^1(x^2+x)\,dx=\frac56$ و $\int_1^2(2+x-x^2)\,dx=\frac76$. ## $\int_0^1(x^2+x)\,dx=\frac56$ and $\int_1^2(2+x-x^2)\,dx=\frac76$.
+S المجموع $2$. ## The total is $2$.
+W تكامل الفرق مرة وحدة والمنحنيين يتبادلون: يتلاغون ويطلع أقل. ## Integrating the difference in one go while the curves swap places: the parts cancel and you get too little.
+W جوابك سالب؟ عكست الترتيب. ## A negative answer? You have the order backwards.
+W المطلق $|x|$: على اليسار هو $-x$. ## The absolute value $|x|$: on the left it is $-x$.
+C أطلع التقاطع ## I can find where the curves meet
+C أعرف متى $dy$ أسهل ## I know when $dy$ is easier
+C أقسم عند التبديل ## I split at a crossing
+D Region bounded by || المنطقة المحصورة بين ## Region bounded by || The area closed in by the given curves
+D Point of intersection || نقطة التقاطع ## Point of intersection || A point where two curves meet
+D First quadrant || الربع الأول: $x$ و $y$ موجبين ## First quadrant || Where $x$ and $y$ are both positive
+D Parabola || قطع مكافئ، مثل $y=x^2$ ## Parabola || A curve like $y=x^2$
+K المساحة بـ $dx$ || $\int(\text{top}-\text{bottom})\,dx$ ## Area with $dx$ || $\int(\text{top}-\text{bottom})\,dx$
+K المساحة بـ $dy$ || $\int(\text{right}-\text{left})\,dy$ ## Area with $dy$ || $\int(\text{right}-\text{left})\,dy$
+K مساحة بين $\sin x$ و $\cos x$ على $[0,\pi]$ || $2\sqrt2$ ## The area between $\sin x$ and $\cos x$ on $[0,\pi]$ || $2\sqrt2$
