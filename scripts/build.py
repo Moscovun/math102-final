@@ -3,7 +3,7 @@ import json,glob,re,random,os,sys
 sys.path.insert(0,'scripts')
 from qparse import load
 # same idea across terms (manual: numbers change, the idea does not)
-GROUPS="""241-16 251-20|251-11 231-23 223-12|232-20 243-7 231-5 241-7 252-7|253-7 251-7|253-2 231-2|251-8 231-22 252-8 222-21|243-8 223-6|241-4 231-15
+GROUPS="""241-16 251-20|251-11 231-23 223-12|232-20 243-7 231-5 241-7 252-7|261-15 253-7 251-7|261-8 253-2 231-2|261-14 251-8 231-22 252-8 222-21|243-8 223-6|241-4 231-15
 253-3 231-12|253-14 251-14|252-3 222-15 243-3 221-16|232-17 251-5 223-2|252-6 241-8 231-20|243-6 223-4|232-7 251-1 222-17 253-5|232-15 251-4 222-22|221-18 233-10|252-13 221-28
 252-10 222-18|241-1 221-1|223-17 222-27|231-18 222-13|243-19 231-1|231-4 243-4|241-10 252-4|241-20 223-22|221-27 222-24|233-3 221-3|253-19 222-3 231-7 232-12|253-6 221-22|241-15 252-15|232-3 251-19|232-11 231-26|232-8 253-1"""
 NOKEY={'241'}  # paper without a printed "(correct)" mark: answers worked out and checked
@@ -30,12 +30,12 @@ def topic(s):
         rx=t['rx'];
         if s==rx or (not s==rx and rx[-1] in '.]' and re.match(rx.replace('.','\\.',1),s)): return i
     raise SystemExit('no topic '+s)
-qs=load();ix={};lv=dict(l.split() for l in open('data/level.txt'))
+qs=load();ix={};X={};lv=dict(l.split() for l in open('data/level.txt'))
 for q in qs:
     k=f"{q['t']}-{q['n']}";q['id']=f"{q['t']}f-{q['n']}";q['u']=topic(q['s']);ix[k]=q
     o=q['o'];r=random.Random('m102'+k);p=list(range(5));r.shuffle(p)
     q['o']=[o[i] for i in p];q['a']=p.index(0)
-    q['lv']=int(lv[q['t']][q['n']-1]);assert 1<=q['lv']<=3,k
+    q['lv']=q.get('lv') or int(lv[q['t']][q['n']-1]);X[k]={f:q.pop(f,None) for f in('vm','bk','st','en','dwt','chk')};assert 1<=q['lv']<=3,k
     if q['t'] in NOKEY:q['nk']=1
     assert os.path.exists(f"od/{q['id']}.webp"),k
 seen=set()
@@ -54,12 +54,12 @@ for l in open('data/book_map.txt',encoding='utf8'):
         a,b=l.split(':')
         for k in a.split():
             assert k in ix or '.' in k,k;mp[k]=b.split();assert all(x in bk for x in mp[k]),l
-for k,q in ix.items(): q['bk']=mp.get(k) or mp[q['s']]
+for k,q in ix.items(): q['bk']=X[k]['bk'] or mp.get(k) or mp[q['s']];assert all(x in bk for x in q['bk']),k
 used={x for q in ix.values() for x in q['bk']};print('unused clips',sorted(set(bk)-used));bk={k:v for k,v in bk.items() if k in used}
 # videos: every minute must be a real chapter start from videos.json, every question needs at least one
 vd=json.load(open('data/videos.json',encoding='utf8'));SHORT={'tests':'Series Tests','review':'Calculus 2 Final Review','defi':'Definite Integrals','basic':'Basic Integration Rules','inv':'Integrals into Inverse Trig','log':'Rational Functions into Logarithms','csq':'Completing the Square','psr':'Power Series of Functions','ps':'Radius & Interval of Convergence','psdi':'Power Series: Differentiation & Integration','int':'Integral Test','bi':'Basic Integration','evenodd':'Even, Odd, or Neither','surf':'Surface Area of Revolution','rs':'Riemann Sums'}
 sec=lambda s:sum(int(x)*60**i for i,x in enumerate(reversed(s.split(':'))));vm={}
-for l in open('data/video_map.txt',encoding='utf8'):
+for l in [*open('data/video_map.txt',encoding='utf8'),*(f"{k}: {' '.join(x['vm'])}" for k,x in X.items() if x['vm'])]:
     if l[0]=='#' or not l.strip(): continue
     a,b=l.split(': ',1)
     for k in a.split():
@@ -84,6 +84,10 @@ for f in sorted(glob.glob('data/steps/*.txt')):
         if l[0]=='@': k=f"{os.path.basename(f)[:3]}-{l[1:]}";assert k in ix and k not in st,k;st[k]=[];continue
         if l[0]=='=': st[k]=l[1:];continue  # same question as another final
         p=l.split(' || ');assert len(p)==3 and math(p[0])==math(p[1]),(k,l);st[k].append(p)
+for k,x in X.items():
+    if x['st']: st[k]=x['st']
+    if isinstance(x['st'],list):
+        for p in x['st']: assert math(p[0])==math(p[1]),(k,p)
 st={k:st[v] if isinstance(v,str) else v for k,v in st.items()}
 for k,v in st.items(): assert len(v)>2,k;ix[k]['st']=[[a,x] for a,_,x in v]
 print('step by step',len(st))
@@ -94,12 +98,17 @@ dw={}
 for l in open('data/draw.txt',encoding='utf8'):
     if l[0]=='#': continue
     k,a,b=l.rstrip('\n').split(' || ');k=k.replace('f-','-');assert k in ix and k not in dw and math(a)==math(b),('drawing',k);dw[k]=b;ix[k]['dw']=a
+for k,x in X.items():
+    if x['dwt']: ix[k]['dw'],dw[k]=x['dwt'];assert math(dw[k])==math(ix[k]['dw']),k
 print('drawings',len(dw))
 D=[{k:v for k,v in q.items() if v not in ('',None)} for q in qs]
 # English: same questions and formulas, translated explanations
 AR=re.compile('[\u0600-\u06ff]')
 en={}
+for k,x in X.items():
+    for f,v in (x['en'] or {}).items(): en[k,f]=v
 for t in {q['t'] for q in qs}:
+    if not os.path.exists(f'data/q_en/{t}f.txt'): continue
     for l in open(f'data/q_en/{t}f.txt',encoding='utf8'):
         l=l.rstrip('\n')
         if l[0]=='@':n=l[1:]

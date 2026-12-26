@@ -156,8 +156,8 @@ if __name__=='__main__':
             s=m.group(1).strip()
             if key=='223-14':s=s
             optv=[re.search(r'\$(.*)\$',o) for o in opts]
-            if key in MAN:
-                I=MAN[key]();f2=lambda o:re.sub(r'^(\d+)\\frac(.)(.)$',lambda z:str(z[1])+'+'+z[2]+'/'+z[3],o)
+            if key in MAN or q.get('chk'):
+                I=eval(q['chk']) if q.get('chk') else MAN[key]();f2=lambda o:re.sub(r'^(\d+)\\frac(.)(.)$',lambda z:str(z[1])+'+'+z[2]+'/'+z[3],o)
                 res=[bool(o) and same(ev(f2(o.group(1)))({}),I,1e-7) for o in optv]
             elif s.startswith('\\int') and s.count('\\int')==1:
                 a,b,rest=lim(s[4:].lstrip());f,v=body(rest);f=ev(f)
