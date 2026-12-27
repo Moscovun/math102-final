@@ -1,0 +1,263 @@
+# question section level videos [b:clips]   > arabic || english   ? number to compare with the options   * step: arabic || english || formula
+@1 9.7 1 ts@0:00 taypoly
+If $P_3(x)$ is the third Taylor polynomial of the function $f(x)=\frac2x$ centered at $c=1$, then $P_3(2)=$
+= $0$
+- $-4$
+- $3$
+- $-2$
+- $1$
+? mp.polyval(mp.taylor(lambda x:2/x,1,3)[::-1],1)
+> عند $1$: $f=2$ و$f'=-2$ و$f''=4$ و$f'''=-12$. اقسم على المضروب، تطلع المعاملات $2,\ {-2},\ 2,\ {-2}$. عند $x=2$ كل قوس $(x-1)$ يساوي $1$، فالجواب $2-2+2-2=0$. || At $1$: $f=2$, $f'=-2$, $f''=4$ and $f'''=-12$. Divide by the factorials and the coefficients are $2,\ {-2},\ 2,\ {-2}$. At $x=2$ every bracket $(x-1)$ equals $1$, so the answer is $2-2+2-2=0$.
+! $f(2)=1$ موجودة في الخيارات، بس المطلوب $P_3(2)$ مو $f(2)$. || $f(2)=1$ is one of the choices, but the question asks for $P_3(2)$, not $f(2)$.
+* اشتق ثلاث مرات || Differentiate three times || f'=-\frac2{x^2},\quad f''=\frac4{x^3},\quad f'''=-\frac{12}{x^4}
+* عوّض $x=1$ || Substitute $x=1$ || f(1)=2,\quad f'(1)=-2,\quad f''(1)=4,\quad f'''(1)=-12
+* اقسم كل وحدة على المضروب || Divide each one by its factorial || P_3(x)=2-2(x-1)+\h{\frac4{2!}}(x-1)^2-\h{\frac{12}{3!}}(x-1)^3
+* عوّض $x=2$ || Substitute $x=2$ || P_3(2)=2-2+2-2=0
+@2 9.2 1 geo@7:07 tests@0:12 b:geo
+The sum of the series $\sum_{n=0}^{\infty}\left(\frac1{2^n}-\frac1{3^n}\right)$ is
+= $\frac12$
+- $\frac16$
+- $0$
+- $1$
+- $2$
+? mp.nsum(lambda n:mp.mpf(2)**-n-mp.mpf(3)**-n,[0,mp.inf])
+> متسلسلتين هندسيتين. الأولى $\frac1{1-\frac12}=2$ والثانية $\frac1{1-\frac13}=\frac32$. الفرق $\frac12$. || Two geometric series. The first is $\frac1{1-\frac12}=2$ and the second is $\frac1{1-\frac13}=\frac32$. The difference is $\frac12$.
+! العد يبدأ من $n=0$، فأول حد في كل وحدة $1$. || The count starts at $n=0$, so the first term of each is $1$.
+* افصلها لمتسلسلتين هندسيتين || Split it into two geometric series || \sum_{n=0}^{\infty}\Big(\frac12\Big)^n-\sum_{n=0}^{\infty}\Big(\frac13\Big)^n
+* أول حد على واحد ناقص النسبة || First term over one minus the ratio || \frac1{1-\h{\frac12}}-\frac1{1-\h{\frac13}}
+* احسب || Work it out || 2-\frac32=\frac12
+@3 9.5 1 est@2:55
+The minimum number of terms required to approximate the sum of the series $\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n^4}$ with an error less than $0.0001$ is equal to
+= $10$
+- $14$
+- $13$
+- $8$
+- $12$
+? terms(lambda n:mp.mpf(1)/n**4,mp.mpf(1)/10**4)
+> الخطأ أصغر من أول حد نتركه: $\frac1{(N+1)^4}<\frac1{10^4}$. يعني $N+1>10$ وأول رقم يمشي $N+1=11$، فـ$N=10$. || The error is less than the first term we leave out: $\frac1{(N+1)^4}<\frac1{10^4}$. So $N+1>10$, the first number that works is $N+1=11$, and $N=10$.
+! لو $N=9$ يصير $\frac1{10^4}$ يساوي $0.0001$ بالضبط، والمطلوب **أقل** منه. || With $N=9$ we get $\frac1{10^4}$, which equals $0.0001$ exactly. The question wants **less** than that.
+* الخطأ أصغر من أول حد نتركه || The error is less than the first term we leave out || |R_N|\le b_{\h{N+1}}=\frac1{(N+1)^4}
+* نبيه أصغر من $0.0001$ || We want it below $0.0001$ || \frac1{(N+1)^4}<\frac1{10^4}\;\Rightarrow\;N+1>\h{10}
+* أول رقم صحيح بعد العشرة || The first whole number after ten || N+1=11\;\Rightarrow\;N=10
+@4 9.1 1 seq@13:51
+The sequence $a_n=\frac{n^4}{n^3-2n}$
+= diverges
+- converges and its limit equals $2$
+- converges and its limit equals $0$
+- converges and its limit equals $1$
+- converges and its limit equals $3$
+> أكبر أس فوق $4$ وتحت $3$. البسط أسرع، فالحدود تكبر بلا نهاية: diverges. || The highest power is $4$ on top and $3$ below. The top grows faster, so the terms grow without end: it diverges.
+* قارن أكبر أس فوق وتحت || Compare the highest powers on top and below || \lim_{n\to\infty}\frac{n^{\h4}}{n^{\h3}-2n}
+* اقسم على $n^3$ || Divide by $n^3$ || \lim_{n\to\infty}\frac n{1-\frac2{n^2}}=\h{\infty}
+* ما وقفت عند رقم || It does not settle on a number || \lim_{n\to\infty}a_n=\infty\;\Rightarrow\;\text{diverges}
+@5 9.4 2 lct@0:00 dct@0:00
+Which of the following is true about the series $\sum_{n=1}^{\infty}\frac{2^n+1}{5^n+1}$
+= It is convergent by the limit comparison test with $\sum_{n=1}^{\infty}\left(\frac25\right)^n$
+- It is divergent by the limit comparison test with $\sum_{n=1}^{\infty}\left(\frac25\right)^n$
+- It is convergent since $\lim_{n\to\infty}\frac{2^n+1}{5^n+1}=0$
+- It is convergent by comparison test with $\sum_{n=1}^{\infty}\frac{2^n}{5^n+1}$
+- It is divergent by the limit comparison test with $\sum_{n=1}^{\infty}\left(\frac52\right)^n$
+> شيل الـ$+1$ من فوق وتحت يطلع $\left(\frac25\right)^n$. نهاية القسمة $1$، والهندسية متقاربة لأن $\frac25<1$. || Drop the $+1$ above and below and you get $\left(\frac25\right)^n$. The limit of the ratio is $1$, and the geometric series converges because $\frac25<1$.
+! خيارين يخدعون. الحد يروح لصفر ما يكفي لحاله. والمقارنة مع $\frac{2^n}{5^n+1}$ ما تنفع لأنها **أصغر** من حدودنا. || Two choices are traps. A term that goes to zero is not enough by itself. And comparing with $\frac{2^n}{5^n+1}$ proves nothing, because it is **smaller** than our terms.
+* خل الأهم فوق وتحت || Keep the leading part on top and below || \frac{2^n+\x1}{5^n+\x1}\;\to\;\Big(\frac25\Big)^n
+* نهاية القسمة || The limit of the ratio || \lim_{n\to\infty}\frac{2^n+1}{5^n+1}\cdot\frac{5^n}{2^n}=\h1
+* الهندسية متقاربة، فالسلسلة مثلها || The geometric series converges, so ours does too || r=\frac25<1\;\Rightarrow\;\text{converges}
+@6 9.10 2 ts@10:44 psi
+$\int_0^1e^{-x^3}\,dx=$
+= $\sum_{n=0}^{\infty}\frac{(-1)^n}{n!\,(3n+1)}$
+- $\sum_{n=0}^{\infty}\frac1{n!\,(3n+2)}$
+- $\sum_{n=1}^{\infty}\frac{(-1)^n}{n!\,(3n)}$
+- $\sum_{n=0}^{\infty}\frac{(-1)^n}{(n+1)!}$
+- $\sum_{n=0}^{\infty}\frac1{n!\,(3n)}$
+> سلسلة $e^u=\sum\frac{u^n}{n!}$ مع $u=-x^3$ تعطي $\sum\frac{(-1)^nx^{3n}}{n!}$. تكامل $x^{3n}$ من $0$ إلى $1$ هو $\frac1{3n+1}$. || The series $e^u=\sum\frac{u^n}{n!}$ with $u=-x^3$ gives $\sum\frac{(-1)^nx^{3n}}{n!}$. The integral of $x^{3n}$ from $0$ to $1$ is $\frac1{3n+1}$.
+! السالب يعطي $(-1)^n$ مو $(-1)^{3n+1}$، لأنه مرفوع لـ$n$ بس. || The minus sign gives $(-1)^n$, not $(-1)^{3n+1}$, because only the power $n$ acts on it.
+* سلسلة $e^u$ مع $u=-x^3$ || The series of $e^u$ with $u=-x^3$ || e^{-x^3}=\sum_{n=0}^{\infty}\frac{(\h{-x^3})^n}{n!}=\sum_{n=0}^{\infty}\frac{(-1)^nx^{3n}}{n!}
+* كامل كل حد || Integrate each term || \sum_{n=0}^{\infty}\frac{(-1)^n}{n!}\Big[\frac{x^{3n+1}}{\h{3n+1}}\Big]_0^1
+* عوّض $1$ ثم $0$ || Substitute $1$, then $0$ || \sum_{n=0}^{\infty}\frac{(-1)^n}{n!\,(3n+1)}
+@7 9.4 2 lct@0:00 tel
+Which of the following series is **convergent**?
+I. $\sum_{n=0}^{\infty}\frac{4^n}{5^n+3}$   II. $\sum_{n=1}^{\infty}\left(\frac1{n+1}-\frac1{n+2}\right)$   III. $\sum_{n=1}^{\infty}\frac{n^3}{5n^4+3}$
+= I and II
+- I only
+- I and III
+- II and III
+- II only
+> I: مثل $\left(\frac45\right)^n$ متقاربة. II: telescoping ومجموعها $\frac12$. III: مثل $\frac1{5n}$ وهي harmonic، متباعدة. || I: like $\left(\frac45\right)^n$, converges. II: telescoping, with sum $\frac12$. III: like $\frac1{5n}$, which is harmonic, so it diverges.
+! في III الحد يروح لصفر، ومع ذلك تتباعد. || In III the term goes to zero, and it still diverges.
+* I: شيل الـ$3$ من المقام || I: drop the $3$ below || \frac{4^n}{5^n+\x3}\;\to\;\Big(\frac45\Big)^n,\quad\frac45<1\;\Rightarrow\;\text{converges}
+* II: اكتب أول الحدود وشف اللي يروح || II: write the first terms and see what cancels || \Big(\frac12-\x{\frac13}\Big)+\Big(\x{\frac13}-\x{\frac14}\Big)+\cdots=\h{\frac12}
+* III: أكبر أس فوق وتحت || III: the highest powers || \frac{n^3}{5n^4+\x3}\;\to\;\h{\frac1{5n}}\;\Rightarrow\;\text{diverges}
+@8 9.8 2 ps tests@6:02
+If the radius and interval of convergence of the power series $\sum_{n=1}^{\infty}\frac{(-1)^{n+1}x^n}{6^n}$ are $R$ and $I$ respectively, then
+= $R=6,\ I=(-6,6)$
+- $R=\frac16,\ I=\left(-\frac16,\frac16\right)$
+- $R=\frac16,\ I=(-6,6)$
+- $R=6,\ I=[-6,6]$
+- $R=\frac16,\ I=[-6,6]$
+> هي هندسية ونسبتها $-\frac x6$، فلازم $\left|\frac x6\right|<1$، يعني $R=6$. عند $x=\pm6$ الحدود حجمها $1$ وما تروح لصفر، فالطرفين برا. || It is geometric with ratio $-\frac x6$, so we need $\left|\frac x6\right|<1$, which gives $R=6$. At $x=\pm6$ the terms have size $1$ and do not go to zero, so both ends are out.
+! خيارين فيهم $R=\frac16$ مع فترة طولها $12$. نص طول الفترة لازم يساوي $R$، فاحذفهم على طول. || Two choices pair $R=\frac16$ with an interval of length $12$. Half the length must equal $R$, so cross them out at once.
+* اختبار النسبة || The ratio test || \lim_{n\to\infty}\Big|\frac{x^{n+1}}{6^{n+1}}\cdot\frac{6^n}{x^n}\Big|=\h{\Big|\frac x6\Big|}
+* لازم أصغر من واحد || It must be less than one || \Big|\frac x6\Big|<1\;\Rightarrow\;-6<x<6,\quad R=\h6
+* جرب $x=6$ || Try $x=6$ || \sum_{n=1}^{\infty}(-1)^{n+1}\;\Rightarrow\;\text{diverges}
+* جرب $x=-6$ || Try $x=-6$ || \sum_{n=1}^{\infty}(-1)\;\Rightarrow\;\text{diverges}
+@9 9.3 2 tests@29:27 int
+The set of all positive values of $p$ for which the series $\sum_{n=2}^{\infty}\frac1{n(\ln n)^p}$ **diverges** is
+= $\{p\mid0<p\le1\}$
+- $\{p\mid0<p<2\}$
+- $\{p\mid0<p\le2\}$
+- $\{p\mid p\ge1\}$
+- $\{p\mid p>1\}$
+> بالـintegral test مع $u=\ln x$ يصير $\int\frac{du}{u^p}$، وهذا نفس قاعدة الـ$p$: يتقارب إذا $p>1$ ويتباعد إذا $p\le1$. || By the integral test with $u=\ln x$ it becomes $\int\frac{du}{u^p}$, the usual $p$ rule: it converges for $p>1$ and diverges for $p\le1$.
+! السؤال عن **diverges**. اللي يستعجل يختار $p>1$. || The question asks for **diverges**. In a hurry it is easy to pick $p>1$.
+* اختبار التكامل مع $u=\ln x$ || The integral test with $u=\ln x$ || \int_2^{\infty}\frac{dx}{x(\ln x)^p}=\int_{\ln2}^{\infty}\frac{du}{\h{u^p}}
+* قاعدة $p$ || The $p$ rule || p>1\;\Rightarrow\;\text{converges},\qquad p\le1\;\Rightarrow\;\h{\text{diverges}}
+* المطلوب القيم الموجبة بس || Only positive values are asked for || 0<p\le1
+@10 9.2 2 tests@22:04 tel b:series
+$\sum_{n=1}^{\infty}\left(\cos\left(\frac1n\right)-\cos\left(\frac1{n+1}\right)\right)=$
+= $-1+\cos1$
+- $2-\cos1$
+- $1$
+- $\cos1$
+- $0$
+? mp.cos(1)-1
+> telescoping: كل الحدود اللي بالنص تروح، ويبقى أول حد ناقص نهاية الأخير: $\cos1-\cos0=\cos1-1$. || Telescoping: everything in the middle cancels, leaving the first term minus the limit of the last one: $\cos1-\cos0=\cos1-1$.
+! الحد الأخير ما يروح لصفر. $\frac1{n+1}\to0$، بس $\cos0=1$. || The last term does not go to zero. $\frac1{n+1}\to0$, but $\cos0=1$.
+* اكتب أول الحدود || Write the first terms || \Big(\cos1-\x{\cos\frac12}\Big)+\Big(\x{\cos\frac12}-\x{\cos\frac13}\Big)+\cdots
+* يبقى الأول والأخير || The first and the last remain || S_n=\cos1-\h{\cos\frac1{n+1}}
+* خذ النهاية || Take the limit || \cos1-\cos0=\cos1-1
+@11 8.2 2 parts@7:36
+$\int_0^{\pi/2}x^2\sin x\,dx=$
+= $\pi-2$
+- $2\pi-1$
+- $2\pi-3$
+- $2\pi$
+- $\pi$
+? Q(lambda x:x*x*sin(x),0,pi/2)
+> By parts مرتين أو بالجدول: $-x^2\cos x+2x\sin x+2\cos x$. عند $\frac\pi2$ يطلع $\pi$، وعند $0$ يطلع $2$. الجواب $\pi-2$. || By parts twice, or with the table: $-x^2\cos x+2x\sin x+2\cos x$. At $\frac\pi2$ it gives $\pi$ and at $0$ it gives $2$. The answer is $\pi-2$.
+! لا تحسب الحد السفلي صفر: $2\cos0=2$. || Do not take the lower limit as zero: $2\cos0=2$.
+* أول مرة: $u=x^2$ و$dv=\sin x\,dx$ || First time: $u=x^2$ and $dv=\sin x\,dx$ || -x^2\cos x+\int\h{2x\cos x}\,dx
+* ثاني مرة: $u=2x$ و$dv=\cos x\,dx$ || Second time: $u=2x$ and $dv=\cos x\,dx$ || -x^2\cos x+2x\sin x-\int\h{2\sin x}\,dx
+* كامل اللي بقى || Integrate what is left || \Big[-x^2\cos x+2x\sin x+2\cos x\Big]_0^{\pi/2}
+* عوّض || Substitute || \pi-\h2
+@12 8.8 2 imp@2:53
+The improper integral $\int_{-\infty}^02x^3e^{-x^4}\,dx$ is
+= convergent and its value is $-\frac12$
+- divergent
+- convergent and its value is $\frac18$
+- convergent and its value is $-\frac14$
+- convergent and its value is $\frac16$
+? Q(lambda x:2*x**3*mp.exp(-x**4),-mp.inf,0,-3,-1)
+> $u=x^4$ و$du=4x^3\,dx$، فالتكامل $-\frac12e^{-x^4}$. عند $0$ يعطي $-\frac12$، وعند $-\infty$ يعطي $0$. || $u=x^4$ and $du=4x^3\,dx$, so the integral is $-\frac12e^{-x^4}$. At $0$ it gives $-\frac12$ and at $-\infty$ it gives $0$.
+! $x^3$ سالب على يسار الصفر، فالجواب لازم يكون سالب. هذي لحالها تحذف $\frac18$ و$\frac16$. || $x^3$ is negative to the left of zero, so the answer must be negative. That alone rules out $\frac18$ and $\frac16$.
+* مشتقة $x^4$ موجودة برا || The derivative of $x^4$ is right there || u=x^4,\quad du=4x^3\,dx\;\Rightarrow\;2x^3\,dx=\h{\frac12\,du}
+* كامل || Integrate || \int2x^3e^{-x^4}\,dx=-\frac12e^{-x^4}+C
+* حطها نهاية || Write it as a limit || \lim_{b\to-\infty}\Big[-\frac12e^{-x^4}\Big]_b^0=\lim_{b\to-\infty}\Big(-\frac12+\h{\frac12e^{-b^4}}\Big)
+* الحد الثاني يروح لصفر || The second term goes to zero || -\frac12+0=-\frac12
+@13 9.9 2 psr@0:00
+A power series for $f(x)=\frac1{6-x}$ centered at $c=1$ is
+= $\sum_{n=0}^{\infty}\frac{(x-1)^n}{5^{n+1}}$
+- $\sum_{n=0}^{\infty}\left(\frac15\right)\left(\frac x5\right)^n$
+- $\sum_{n=0}^{\infty}\left(\frac15\right)\left(\frac1{x-5}\right)^n$
+- $\sum_{n=0}^{\infty}\left(\frac{x+1}5\right)^n$
+- $\sum_{n=1}^{\infty}\frac{(x-1)^n}5$
+> اكتب المقام بـ$x-1$: $6-x=5-(x-1)$. خذ $5$ عامل يصير $\frac15\cdot\frac1{1-\frac{x-1}5}$، وهي هندسية. || Write the denominator with $x-1$: $6-x=5-(x-1)$. Take out the $5$ to get $\frac15\cdot\frac1{1-\frac{x-1}5}$, which is geometric.
+! المركز $c=1$ يعني لازم تشوف $(x-1)^n$. هذي تحذف ثلاث خيارات على طول. || The center $c=1$ means you must see $(x-1)^n$. That removes three choices at once.
+* طلّع $x-1$ في المقام || Make $x-1$ appear below || \frac1{6-x}=\frac1{5-\h{(x-1)}}
+* خذ $5$ عامل || Take out the $5$ || \frac15\cdot\frac1{1-\h{\frac{x-1}5}}
+* سلسلة هندسية || A geometric series || \frac15\sum_{n=0}^{\infty}\Big(\frac{x-1}5\Big)^n=\sum_{n=0}^{\infty}\frac{(x-1)^n}{5^{n+1}}
+@14 9.6 2 tests@40:46 root@0:53
+Which of the following series is **divergent**?
+I. $\sum_{n=1}^{\infty}ne^{-n^2}$   II. $\sum_{n=1}^{\infty}\frac{n!}{10^n}$   III. $\sum_{n=1}^{\infty}\left(\frac{n+1}{2n+1}\right)^n$
+= II only
+- I, II and III
+- II and III
+- I and II
+- I only
+> I: بالـintegral test التكامل $\frac1{2e}$، متقاربة. II: المضروب أسرع من $10^n$، فالنسبة تروح لـ$\infty$، متباعدة. III: بالـroot النهاية $\frac12<1$، متقاربة. || I: by the integral test the integral is $\frac1{2e}$, converges. II: the factorial beats $10^n$, so the ratio goes to $\infty$, diverges. III: the root limit is $\frac12<1$, converges.
+! السؤال عن **divergent**. و$\frac{n!}{10^n}$ تصغر في أول الحدود، بس بعد $n=10$ تبدأ تكبر. || The question asks for **divergent**. The terms $\frac{n!}{10^n}$ shrink at first, but after $n=10$ they start to grow.
+* I: اختبار التكامل || I: the integral test || \int_1^{\infty}xe^{-x^2}\,dx=\frac1{2e}\;\Rightarrow\;\text{converges}
+* II: اختبار النسبة || II: the ratio test || \frac{(n+1)!}{10^{n+1}}\cdot\frac{10^n}{n!}=\frac{n+1}{10}\to\h{\infty}\;\Rightarrow\;\text{diverges}
+* III: الأس $n$ يعني root test || III: the power $n$ means the root test || \lim_{n\to\infty}\frac{n+1}{2n+1}=\h{\frac12}<1\;\Rightarrow\;\text{converges}
+@15 9.5 1 tests@11:22 abs
+The series $\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{\sqrt n}$
+= converges conditionally
+- diverges
+- converges absolutely
+- grows without bound
+- oscillates without limit
+> متناوبة، و$\frac1{\sqrt n}$ تنقص وتروح لصفر، فهي متقاربة. وبدون الإشارة تصير $p=\frac12$ متباعدة. يعني conditionally. || It alternates, and $\frac1{\sqrt n}$ decreases to zero, so it converges. Without the sign it is $p=\frac12$, which diverges. So it converges conditionally.
+* شيل الإشارة وشف || Drop the sign and look || \sum_{n=1}^{\infty}\frac1{n^{\h{1/2}}},\quad p=\frac12\le1\;\Rightarrow\;\text{diverges}
+* رجّع الإشارة: اختبار المتناوبة || Put the sign back: the alternating series test || \frac1{\sqrt{n+1}}<\frac1{\sqrt n},\qquad\lim_{n\to\infty}\frac1{\sqrt n}=\h0\;\Rightarrow\;\text{converges}
+* تتقارب مع الإشارة بس || It converges only with the sign || \text{converges conditionally}
+@16 7.2 2 disk@5:06
+If the region enclosed by the curves $y=x$ and $y=x^2$ is rotated about the $x$-axis, then the volume of the resulting solid is equal to
+= $\frac2{15}\pi$
+- $\frac52\pi$
+- $\frac\pi2$
+- $\frac\pi6$
+- $\frac35\pi$
+? pi*Q(lambda x:x*x-x**4,0,1)
+> يتقاطعون عند $0$ و$1$، و$y=x$ فوق. فيه فراغ، فهي washer: $\pi\int_0^1(x^2-x^4)\,dx=\pi\left(\frac13-\frac15\right)=\frac{2\pi}{15}$. || They meet at $0$ and $1$, with $y=x$ on top. There is a gap, so use washers: $\pi\int_0^1(x^2-x^4)\,dx=\pi\left(\frac13-\frac15\right)=\frac{2\pi}{15}$.
+! ربّع كل واحد لحاله: $R^2-r^2$ مو $(R-r)^2$. || Square each one on its own: $R^2-r^2$, not $(R-r)^2$.
+* وين يتقاطعون؟ || Where do they meet? || x^2=x\;\Rightarrow\;x=0,\ 1
+* البعيد $R=x$ والقريب $r=x^2$ || The far one is $R=x$ and the near one is $r=x^2$ || V=\pi\int_0^1\Big(\h{x}^2-(\h{x^2})^2\Big)dx
+* كامل || Integrate || \pi\Big[\frac{x^3}3-\frac{x^5}5\Big]_0^1
+* عوّض || Substitute || \pi\Big(\frac13-\frac15\Big)=\frac{2\pi}{15}
+d الشريحة ما تلمس محور $x$، فتطلع حلقة: $R=x$ للخط و$r=x^2$ للمنحنى. || The slice does not touch the $x$-axis, so it makes a ring: $R=x$ to the line and $r=x^2$ to the curve.
+@17 7.1 2 area@1:08
+The area enclosed by the line $y=x-1$ and the parabola $2x=y^2-6$ is equal to
+= $18$
+- $5$
+- $3$
+- $7$
+- $10$
+? Q(lambda y:(y+1)-(y*y-6)/2,-2,4)
+> المنحنى نايم، فاشتغل بـ$dy$. يمين $x=y+1$ ويسار $x=\frac{y^2-6}2$، ويتقاطعون عند $y=-2$ و$y=4$. المساحة $\int_{-2}^4\left(y+4-\frac{y^2}2\right)dy=18$. || The parabola lies on its side, so work with $dy$. Right is $x=y+1$, left is $x=\frac{y^2-6}2$, and they meet at $y=-2$ and $y=4$. The area is $\int_{-2}^4\left(y+4-\frac{y^2}2\right)dy=18$.
+! بـ$dx$ تضطر تقسم التكامل لجزئين. بـ$dy$ تكامل واحد: يمين ناقص يسار. || With $dx$ you must split the integral in two. With $dy$ it is one integral: right minus left.
+* خل $x$ لحالها في الاثنين || Solve both for $x$ || x=y+1,\qquad x=\frac{y^2-6}2
+* وين يتقاطعون؟ || Where do they meet? || y^2-2y-8=0\;\Rightarrow\;y=\h{-2},\ \h4
+* يمين ناقص يسار || Right minus left || \int_{-2}^4\Big((y+1)-\frac{y^2-6}2\Big)dy=\int_{-2}^4\Big(y+4-\frac{y^2}2\Big)dy
+* كامل وعوّض || Integrate and substitute || \Big[\frac{y^2}2+4y-\frac{y^3}6\Big]_{-2}^4=\frac{40}3-\Big(-\frac{14}3\Big)=18
+d المنطقة بين الخط والمنحنى النايم، من $y=-2$ إلى $y=4$. الشريحة نايمة: يمينها الخط ويسارها المنحنى. || The region between the line and the sideways parabola, from $y=-2$ to $y=4$. The slice lies flat: the line on its right and the parabola on its left.
+@18 5.5 1 exp@0:21 usd@0:00
+$\int_1^2e^{1-x}\,dx=$
+= $1-\frac1e$
+- $\frac1e$
+- $-e$
+- $0$
+- $2e+\frac1e$
+? Q(lambda x:mp.exp(1-x),1,2)
+> $u=1-x$ و$du=-dx$، فالتكامل $-e^{1-x}$. من $1$ إلى $2$: $-e^{-1}+e^0=1-\frac1e$. || $u=1-x$ and $du=-dx$, so the integral is $-e^{1-x}$. From $1$ to $2$: $-e^{-1}+e^0=1-\frac1e$.
+! الدالة موجبة، فالجواب موجب. احذف $-e$ و$0$ على طول. || The function is positive, so the answer is positive. Cross out $-e$ and $0$ right away.
+* مشتقة الأس $-1$ || The derivative of the exponent is $-1$ || \int e^{1-x}\,dx=\h{-}e^{1-x}+C
+* عوّض الحدين || Substitute both limits || \Big[-e^{1-x}\Big]_1^2=-e^{-1}+\h{e^0}
+* رتب || Tidy up || 1-\frac1e
+@19 8.4 2 tsub@8:52
+$\int_0^1\frac{dx}{(1+x^2)^{3/2}}=$
+= $\frac{\sqrt2}2$
+- $\frac{\sqrt3}2$
+- $\sqrt2$
+- $0$
+- $1$
+? Q(lambda x:(1+x*x)**-1.5,0,1)
+> $x=\tan\theta$ يخلي المقام $\sec^3\theta$ و$dx=\sec^2\theta\,d\theta$. يبقى $\int_0^{\pi/4}\cos\theta\,d\theta=\sin\frac\pi4=\frac{\sqrt2}2$. || $x=\tan\theta$ turns the denominator into $\sec^3\theta$, with $dx=\sec^2\theta\,d\theta$. What is left is $\int_0^{\pi/4}\cos\theta\,d\theta=\sin\frac\pi4=\frac{\sqrt2}2$.
+! غيّر الحدود مع التعويض: $x=1$ يعني $\theta=\frac\pi4$. || Change the limits with the substitution: $x=1$ means $\theta=\frac\pi4$.
+* شكل $1+x^2$ يعني $\tan$ || The form $1+x^2$ means $\tan$ || x=\tan\theta,\quad dx=\sec^2\theta\,d\theta,\quad1+x^2=\h{\sec^2\theta}
+* عوّض وغيّر الحدود || Substitute and change the limits || \int_0^{\h{\pi/4}}\frac{\sec^2\theta}{\sec^3\theta}\,d\theta=\int_0^{\pi/4}\cos\theta\,d\theta
+* كامل وعوّض || Integrate and substitute || \Big[\sin\theta\Big]_0^{\pi/4}=\frac{\sqrt2}2
+d المثلث من $x=\tan\theta$: المقابل $x$ والمجاور $1$. || The triangle from $x=\tan\theta$: opposite $x$ and adjacent $1$.
+@20 8.5 2 pf@12:04
+The area under the curve $y=\frac{15}{9-x^2}$ from $x=0$ to $x=2$ is equal to
+= $\frac52\ln5$
+- $\frac52\ln2$
+- $\frac15\ln5$
+- $\ln5$
+- $\ln2$
+? Q(lambda x:15/(9-x*x),0,2)
+> $\frac{15}{(3-x)(3+x)}=\frac{5/2}{3-x}+\frac{5/2}{3+x}$. التكامل $\frac52\ln\left|\frac{3+x}{3-x}\right|$ من $0$ إلى $2$ يعطي $\frac52\ln5$. || $\frac{15}{(3-x)(3+x)}=\frac{5/2}{3-x}+\frac{5/2}{3+x}$. The integral $\frac52\ln\left|\frac{3+x}{3-x}\right|$ from $0$ to $2$ gives $\frac52\ln5$.
+! تكامل $\frac1{3-x}$ هو $-\ln|3-x|$. لا تنسى السالب. || The integral of $\frac1{3-x}$ is $-\ln|3-x|$. Do not forget the minus.
+* حلل المقام وفكك || Factor the denominator and split || \frac{15}{(3-x)(3+x)}=\frac A{3-x}+\frac B{3+x}
+* عوّض $x=3$ ثم $x=-3$ || Put in $x=3$, then $x=-3$ || 15=6A\;\Rightarrow\;A=\h{\frac52},\qquad15=6B\;\Rightarrow\;B=\h{\frac52}
+* كامل || Integrate || \frac52\Big[\h{-}\ln|3-x|+\ln|3+x|\Big]_0^2
+* عوّض، وعند الصفر يروح كل شي || Substitute; at zero everything cancels || \frac52(-\ln1+\ln5)-0=\frac52\ln5
+d المساحة تحت المنحنى من $0$ إلى $2$. المنحنى ينفجر عند $x=3$، وهي برا الفترة. || The area under the curve from $0$ to $2$. The curve blows up at $x=3$, which is outside the interval.
