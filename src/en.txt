@@ -566,3 +566,7 @@ n+(n>10?' ترم':' أترام') => n+' terms'
 ابدأ بـ 8.3 => Start with 8.3
 الكسور الجزئية. عليها سؤالين أو أكثر كل ترم. => Partial fractions. Two or more questions every term.
 تعويض واحد تحفظه وتضمن سؤال. => One substitution to memorize, and one question is yours.
+هل دعيت لأبو سيف؟ => Have you prayed for Abu Saif?
+لا تنسى تدعي لي بالتوفيق وأنت تذاكر => Keep me in your prayers while you study
+إيه، بدعي له => Yes, I will
+'الله يجزاك خير' => 'May Allah reward you'

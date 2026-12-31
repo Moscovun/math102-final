@@ -84,7 +84,7 @@ const DK=__DK__,DKW=9e5,dkName=()=>O.nodk?'ذكر كل ربع ساعة: مقفو
 const topBox=()=>$('dialog[open]')||document.body,follow=get=>{const t=setInterval(()=>{const e=get();if(!e)return clearInterval(t);if(e.parentNode!==topBox()){e.classList.add('mv');topBox().append(e)}},60)};
 let dkEl=null;
 function dkShow(){if(!dkS.q.length||dkS.q.some(i=>i>=DK.length)){const l=dkS.last;dkS.q=shuf(DK.map((_,i)=>i));if(dkS.q[0]===l)dkS.q.push(dkS.q.shift())}const i=dkS.last=dkS.q.shift(),w=document.createElement('div');w.className='dkr';w.lang='ar';w.dir='rtl';w.setAttribute('role','status');w.textContent=DK[i];if(dkEl)dkEl.remove();dkEl=w;topBox().append(w);follow(()=>dkEl===w?w:null);setTimeout(()=>w.classList.add('out'),1e4);setTimeout(()=>{if(dkEl===w)dkEl=null;w.remove()},10600)}
-function dkTick(){const n=Date.now(),d=n-dkL;dkL=n;if(document.hidden||O.nodk)return;dkS.t+=Math.min(d,2e4);if(dkS.t>=DKW&&!(R&&!R.over&&R.mode==='blitz'&&location.hash==='#run')&&!$('#tour').open&&!$('.bgd')){dkS.t=0;dkShow()}put('dk',dkS)}
+function dkTick(){const n=Date.now(),d=n-dkL;dkL=n;if(document.hidden||O.nodk)return;dkS.t+=Math.min(d,2e4);if(dkS.t>=DKW&&!(R&&!R.over&&R.mode==='blitz'&&location.hash==='#run')&&!$('#tour').open&&!$('#dua').open&&!$('.bgd')){dkS.t=0;dkShow()}put('dk',dkS)}
 setInterval(dkTick,15e3);document.addEventListener('click',e=>{const b=e.target.closest('#dks');if(!b)return;O.nodk=!O.nodk;put('opt',O);b.setAttribute('aria-pressed',!O.nodk);b.textContent=dkName()});
 /* ---------- videos: [key, start second] ---------- */
 const vtime=n=>(n>=3600?Math.floor(n/3600)+':'+String(Math.floor(n%3600/60)).padStart(2,'0'):Math.floor(n/60))+':'+String(n%60).padStart(2,'0');
@@ -588,4 +588,9 @@ function route(){if(cleanup){cleanup();cleanup=null}const h=(location.hash||'#ho
  if(a==='t'){const t=T.find(t=>t.slug===b);t?V.topic(t):V.home()}else if(a==='olds')V.olds(b);else if(a==='steps')V.steps(b);else (['home','topics','bank','mock','quiz','wrong','saved','cards','match','glossary','formulas','tests','cram','guide','run'].includes(a)&&!(MJ&&a==='tests')?V[a]:V.home)();
  mark();if(APP){const u=up1(h);$('#bk').hidden=!u;$('#bk').href='#'+(u||'home');if(lastH&&h!==lastH&&!matchMedia('(prefers-reduced-motion:reduce)').matches)main.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:200,easing:'ease-out'})}if(h!==lastH){scrollTo(0,0);if(lastH)main.focus({preventScroll:true})}lastH=h;if(ixTo)a==='formulas'?ixJump():ixTo='';document.title=(($('h1',main)||{}).textContent&&a!=='home'?$('h1',main).textContent+' · ':'')+'أبو سيف · MATH 102'}
 {const r=load(RUN,{}).r;if(r&&r.ids&&r.ids.every(i=>byId[i])){R=r;mixRun();keep();mk();if(!!R.l!==EN){R.l=EN;R.t=(R.key||'').startsWith('old')?termName(R.key.slice(3)):R.mode==='mock'?'اختبار تجريبي':'تدريب'}if(R.end&&R.end<Date.now()&&R.mode==='mock')R.late=1}}
-O.sec=SEC;opts();hud();addEventListener('hashchange',()=>{if(tourOff)tourOff();route()});route();if(!O.tour&&location.hash!=='#run')tour();
+// once a day, when the site is opened: a reminder to pray for its owner
+function dua(){const g=$('#dua'),off=()=>{if(g.open)g.close()};O.du=Date.now();put('opt',O);
+ g.innerHTML='<div class="dui" aria-hidden="true">🤲</div><h2 id="duh">هل دعيت لأبو سيف؟</h2><p>لا تنسى تدعي لي بالتوفيق وأنت تذاكر</p><button type="button" class="dub" aria-pressed="false"><i></i><span>إيه، بدعي له</span></button>';
+ $('.dub',g).onclick=e=>{const b=e.currentTarget;if(b.getAttribute('aria-pressed')==='true')return off();b.setAttribute('aria-pressed',true);$('span',b).textContent='الله يجزاك خير';setTimeout(off,1100)};
+ g.onclick=e=>{if(e.target===g)off()};addEventListener('hashchange',off,{once:true});g.showModal()}
+O.sec=SEC;opts();hud();addEventListener('hashchange',()=>{if(tourOff)tourOff();route()});route();if(location.hash!=='#run'){if(!O.tour)tour();else if(Date.now()-(O.du||0)>72e6)dua()}

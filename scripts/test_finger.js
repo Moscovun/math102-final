@@ -1,6 +1,6 @@
 // the page follows a finger at once: right after the pen, from the first pixels, and with a full board
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:820,height:1180},hasTouch:true}),bad=[];p.on('pageerror',e=>bad.push(String(e)));
-await p.addInitScript(()=>localStorage.setItem('math102_opt',JSON.stringify({tour:1,bt:1,pen:1})));await p.goto(`file://${__dirname}/../index.html#olds/253`);await p.waitForSelector('[data-q="253f-1"]');
+await p.addInitScript(()=>localStorage.setItem('math102_opt',JSON.stringify({tour:1,du:9e15,bt:1,pen:1})));await p.goto(`file://${__dirname}/../index.html#olds/253`);await p.waitForSelector('[data-q="253f-1"]');
 const r=await p.evaluate(async()=>{const o={},bad=[],ok=(w,v)=>{if(!v)bad.push(w)},w=t=>new Promise(k=>setTimeout(k,t)),fr=()=>new Promise(k=>requestAnimationFrame(()=>requestAnimationFrame(k)));document.querySelector('[data-q="253f-1"] [data-ink]').click();await w(200);
  const [c0,c]=document.querySelectorAll('.bc canvas'),R=c.getBoundingClientRect(),ev=(t,type,x,y,id,more={})=>c.dispatchEvent(new PointerEvent(t,{pointerType:type,pointerId:id,clientX:R.left+x,clientY:R.top+y,bubbles:true,cancelable:true,buttons:t==='pointerup'?0:1,pressure:t==='pointerup'?0:.5,width:type==='touch'?26:1,height:type==='touch'?26:1,...more})),
  pen=(x,y)=>{ev('pointerdown','pen',x,y,1);for(let i=1;i<14;i++)ev('pointermove','pen',x+i*4,y+(i%5)*2,1);ev('pointerup','pen',x+56,y,1)},at=()=>({...BD.v});
